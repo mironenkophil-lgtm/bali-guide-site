@@ -173,13 +173,16 @@ function hoursInfo(p, now = baliTime()) {
 // Google's range is a reported spend per person, separate from menu prices and tips.
 const menuBasket = {cafe: 'кофе + завтрак', restaurant: 'салат + основное + алкогольный напиток', bar: '3 коктейля + закуска'};
 const menuCharges = {excluded: 'без налогов и сбора', included: 'налоги и сбор включены', unspecified: 'налоги и сбор не указаны'};
+// Prices print in thousands like "Rp 75k–200k"; a menu estimate above Rp 250k prints as "250k+", as Google does.
+const rpK = n => n % 1000 ? n.toLocaleString('en-US') : n / 1000 + 'k';
+const shortRp = text => text.replace(/\d{1,3}(?:,\d{3})+/g, s => rpK(+s.replace(/,/g, '')));
+const menuRange = m => m.min >= 250000 ? 'Rp 250k+' : `Rp ${rpK(m.min)}–${m.max > 250000 ? '250k+' : rpK(m.max)}`;
 function priceInfo(p) {
   if (!premium) return '';
-  if (p.googlePriceRange && safeLink(p.googlePriceSourceUrl)) return `<p class="text price">${escaped(p.googlePriceRange)} ${t('на человека')} · <a href="${escaped(p.googlePriceSourceUrl)}" target="_blank" rel="noopener noreferrer">Google Maps</a></p>`;
+  if (p.googlePriceRange && safeLink(p.googlePriceSourceUrl)) return `<p class="text price">${escaped(shortRp(p.googlePriceRange))} ${t('на человека')} · <a href="${escaped(p.googlePriceSourceUrl)}" target="_blank" rel="noopener noreferrer">Google Maps</a></p>`;
   const m = p.menuPriceEstimate;
   if (!m || !safeLink(m.sourceUrl)) return '';
-  const amount = n => n.toLocaleString('en-US');
-  return `<p class="text price">${t('Оценка по меню')}: ≈ Rp ${amount(m.min)}–${amount(m.max)} ${t('на человека')} · ${t(menuBasket[m.basket])} · ${t(menuCharges[m.charges])} · <a href="${escaped(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">${t('Официальное меню')}</a></p>`;
+  return `<p class="text price">${t('Оценка по меню')}: ${menuRange(m)} ${t('на человека')} · ${t(menuBasket[m.basket])} · ${t(menuCharges[m.charges])} · <a href="${escaped(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">${t('Официальное меню')}</a></p>`;
 }
 // Shared body text of a card and a map popup.
 const details = p => `<p class="text">${escaped(label(p, 'description'))}</p>${priceInfo(p)}${p.recommendation ? `<p class="text tip">${escaped(label(p, 'recommendation'))}</p>` : ''}${p.note ? `<p class="text note">${escaped(label(p, 'note'))}</p>` : ''}`;
