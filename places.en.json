@@ -200,12 +200,12 @@
       "name": "Tejas Spa",
       "description": "Ayurveda-based spa chain, several locations around Ubud.",
       "recommendation": "The spa has several branches around Ubud.",
-      "note": "The map pin is approximate and marks the branch near Monkey Forest; there are other branches in Ubud.",
+      "note": "",
       "address": "",
       "area": "Ubud and surroundings",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "afefa734d4ae9c020851db3c0830395999cb87af36994d000fd210e52f3c1278"
+      "_sourceHash": "dc05405618bfbaa0bfccbb55504737fcc687d3c0cad8a5b0d66cdc388d32a18b"
     },
     "3f42bc42962e": {
       "name": "Inka Spa",
@@ -1124,12 +1124,12 @@
       "name": "Eden",
       "description": "Sushi and hookah bar, there are branches in Seminyak, Ubud and Uluwatu.",
       "recommendation": "Salmon crepes.",
-      "note": "The map pin is approximate and marks the Taman Tamora complex, where the club is located.",
+      "note": "",
       "address": "",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "96abb23cbfa651cde61145db34ffce1f9d357e067258d29ee308ba089d9da4ab"
+      "_sourceHash": "29fb98f291e175af45beb0f42868553e7e30e9bd7718d6480c5480dd0ce837ff"
     },
     "3b06590de93a": {
       "name": "Losteria",
@@ -1278,12 +1278,12 @@
       "name": "Teratai Villa Canggu",
       "description": "Two-storey villa of 180 m² in the center of Canggu.",
       "recommendation": "",
-      "note": "The map pin is approximate and marks the villa’s street, Jl. Kayu Tulang Gang Teratai 8.",
+      "note": "",
       "address": "",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🏨 Hotels and villas",
       "section": "Yoga, wellness, sport, accommodation",
-      "_sourceHash": "14843ac3c2442faeb56d194fdb66dd612edb7a66d5c9d68c51d4c8edaf75be30"
+      "_sourceHash": "6b794382156938c2a6f9880c0776ba8566e932d30825fa9b3642cf545cf4e4df"
     },
     "9c92d818b489": {
       "name": "Savor Healthy Bistro (Savor Pererenan)",
@@ -1938,23 +1938,23 @@
       "name": "Fleur",
       "description": "Bakery-cafe in beige tones.",
       "recommendation": "",
-      "note": "The exact location has not been established.",
+      "note": "",
       "address": "",
       "area": "Uluwatu and the Bukit",
       "category": "🥐 Bakeries and sweets",
       "section": "Breakfast and coffee",
-      "_sourceHash": "6fd9610cb833713fbfa618469191a2543ac911d24fc0c744b2373ba2d0f31412"
+      "_sourceHash": "a1eda3292de46d5e5885fa2198df86d364980cf1e273703bc74a57b761d8ff0a"
     },
     "bfcdfaf3dfaf": {
       "name": "2Roots",
       "description": "Cafe overlooking a pond with geese.",
       "recommendation": "",
-      "note": "The exact location has not been established.",
+      "note": "",
       "address": "",
       "area": "Uluwatu and the Bukit",
       "category": "☕ Coffee and breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "12fb3b07436011890e5ee7d5f5e89be0357ed5ba149af602cc7ca2fb92995116"
+      "_sourceHash": "e89cf24032587f47cfb6f6ba6249b2dc343a22c9f0046a316d496e3f80175ee9"
     },
     "00b24c104271": {
       "name": "Drifter",
@@ -2983,12 +2983,12 @@
       "name": "Sekumpul",
       "description": "Waterfall in northern Bali reached by a long trail.",
       "recommendation": "Expect to get wet on the trail.",
-      "note": "The map pin is approximate and marks Sekumpul village, about a kilometre from the waterfall.",
+      "note": "",
       "address": "",
       "area": "North and east Bali",
       "category": "💧 Waterfalls",
       "section": "",
-      "_sourceHash": "1fe6ef9fdedc2bd4c1e022bcefa5c51dc8203e401c2e32c01151058ef62d4cc5"
+      "_sourceHash": "7e3378d4e82543ad332fa1f1ddb4e17a3306a5999af5be0ac3ee5544b263473b"
     },
     "2d9e38211cfc": {
       "name": "Aling-Aling",
@@ -3247,23 +3247,23 @@
       "name": "Mamu Garden",
       "description": "A restaurant in a glass greenhouse serving desserts and seafood.",
       "recommendation": "",
-      "note": "A match with the restaurant of the same name in central Ubud has not been confirmed.",
+      "note": "",
       "address": "",
       "area": "Location unconfirmed",
       "category": "🍽️ Restaurants",
       "section": "",
-      "_sourceHash": "937ac017dd2c67464c066add6113018be3d09c37007e9d5dbe8f6e68c1ac3c42"
+      "_sourceHash": "5846cea830c3d6b7af5b2bc2be07f4b11b0d6f549be66e05ab319314266c9a06"
     },
     "8c1d0af955c3": {
       "name": "Feel Food",
       "description": "Cafe serving baked potatoes with fillings and salmon crepes.",
       "recommendation": "",
-      "note": "The exact address has not been established.",
+      "note": "",
       "address": "",
       "area": "Location unconfirmed",
       "category": "🍔 Burgers and fast food",
       "section": "Burgers and fast food",
-      "_sourceHash": "c54d3ffe69322d10eecd052c1bddcf07f7c6abd0be123486efac60f20843942c"
+      "_sourceHash": "e2bbd87832d3b05acab908aa08f290463e0832e1408af74cebed3c2f441572b2"
     },
     "89f4aaacde2e": {
       "name": "Swan Paradise",
@@ -3885,12 +3885,12 @@
       "name": "Desa Potato Head Bali",
       "description": "Design hotel on the Seminyak shore.",
       "recommendation": "Sky View Sanctuary with its high ceiling is more comfortable than Oceanfront Studio.",
-      "note": "On Google Maps the hotel is listed as Desa Potato Head Bali; the beach club has a separate listing. Per the Google listing, check-in from 15:00, check-out until 12:00.",
+      "note": "Check-in from 15:00, check-out until 12:00.",
       "address": "Jl. Petitenget No.51B, Seminyak, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "0a0673f0de64906101bb1b43aab37d8c73c51c78600a78b880b8194e87bf20c0"
+      "_sourceHash": "eb77129b2c449c262212ade964c9889054c63fff0cf8773d7fdb894fc616bd5a"
     },
     "4893ca719285": {
       "name": "Dulu Coffee Seminyak",
@@ -4270,12 +4270,12 @@
       "name": "Pala Restaurant & Rooftop Bar",
       "description": "Restaurant at Apurva Kempinski with a lit-up bar terrace.",
       "recommendation": "",
-      "note": "The restaurant and the rooftop bar are one place on the map.",
+      "note": "",
       "address": "Jl. Raya Nusa Dua Selatan, Sawangan, Nusa Dua, Kabupaten Badung, Bali 80361",
       "area": "Uluwatu and Bukit",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "8c1dc65b8665ed17fe113f51b4e79555099453dbb438f375b91f4b834fbf2672"
+      "_sourceHash": "7788a47241e83315177f9dc495e266979fbdfa9a00dedf2c493572f5e46caefa"
     },
     "bf1c263edd12": {
       "name": "Koral: Bali’s First Aquarium Restaurant",
