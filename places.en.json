@@ -438,17 +438,6 @@
       "section": "Restaurants",
       "_sourceHash": "976483bef556c40376c039022bfb58901ae707ec9bd44b56aad0827a7070db1a"
     },
-    "1b91d51a267d": {
-      "name": "Casa Curandera Bali",
-      "description": "Colombian-Italian home cooking overlooking rice fields, Katik Lantang.",
-      "recommendation": "Arepas, tacos, homemade pasta.",
-      "note": "",
-      "address": "Jl. Katik Lantang, Singakerta, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571",
-      "area": "Ubud and surroundings",
-      "category": "🍽️ Restaurants",
-      "section": "Restaurants",
-      "_sourceHash": "f899393620f5e8d66e3dc024a000dbcf7ccbce5a5a2f5343bb98a677dc96116c"
-    },
     "4659a1507063": {
       "name": "Zest",
       "description": "Plant-based restaurant in Penestanan.",
@@ -504,17 +493,6 @@
       "section": "Restaurants",
       "_sourceHash": "51dc7aa8c04f9a7ef6bb6fd06a5d56aa9311e513ca6cf9f946b35033fe83c174"
     },
-    "78a70bec5f36": {
-      "name": "Warung Makan Teges",
-      "description": "Traditional warung in Peliatan.",
-      "recommendation": "Nasi campur.",
-      "note": "",
-      "address": "F7FC+FFG, Jl. Cok Rai Pudak, Peliatan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571",
-      "area": "Ubud and surroundings",
-      "category": "🍽️ Restaurants",
-      "section": "Restaurants",
-      "_sourceHash": "17c2b5a8eb1a250b3bf53482cdf90ea97681903788b17e4ff5f9ae4a31785cd2"
-    },
     "39de835aa6d0": {
       "name": "Nasi Ayam Kedewatan Ibu Mangku - Ubud (Pusat)",
       "description": "Main branch in Kedewatan: Balinese rice with chicken and side dishes.",
@@ -536,28 +514,6 @@
       "category": "🌄 Nature and viewpoints",
       "section": "Nature and viewpoints",
       "_sourceHash": "27d373b32f2cae57128a35acc2309ce768e16b1975c8b8d64db12652ceabea3e"
-    },
-    "83a45c7db07f": {
-      "name": "Pemulan Bali Coffee Plantation(FREE TASTING)",
-      "description": "Coffee plantation with free tasting near Tampaksiring.",
-      "recommendation": "Some tastings cost extra.",
-      "note": "",
-      "address": "",
-      "area": "Ubud and surroundings",
-      "category": "☕ Coffee and breakfast",
-      "section": "Coffee and breakfast",
-      "_sourceHash": "f0a356ec97097de0f05c7bf72c4a2399eb3e9f5312a0a4ea115a927b612eef03"
-    },
-    "66b49e6bb5ed": {
-      "name": "Pegulingan Temple",
-      "description": "Temple at Manukai, near Tirta Empul.",
-      "recommendation": "A sarong is required.",
-      "note": "",
-      "address": "Manukaya, Tampaksiring, Gianyar Regency, Bali 80552",
-      "area": "Ubud and surroundings",
-      "category": "🛕 Temples, museums and art",
-      "section": "Temples, museums, art",
-      "_sourceHash": "f79cefe369473872247e001c7618516fc497f7ad6d57a913ae485cd437f867be"
     },
     "f7d83205585c": {
       "name": "Satria Luwak Coffee",
@@ -745,17 +701,6 @@
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
       "_sourceHash": "94dae2dba5aaf66c24bba69287ed4820498eb6ccaa97989413736c5967885cfc"
-    },
-    "762d2962ae18": {
-      "name": "Adiwana Suweta",
-      "description": "Boutique resort overlooking the jungle, with rooms, private-pool villas, a spa and a fitness centre.",
-      "recommendation": "The free shuttle to central Ubud runs on a schedule, subject to seat availability.",
-      "note": "",
-      "address": "Jl. Suweta, Bentuyung Sakti, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571",
-      "area": "Ubud and surroundings",
-      "category": "🏨 Hotels and villas",
-      "section": "Hotels and villas",
-      "_sourceHash": "98f4afc2e016c2b756f4b141976c23ea289e3ee00b3d45dda0121de67f06cb65"
     },
     "c45a3a2f2d17": {
       "name": "Visesa Ubud Resort",
@@ -1351,17 +1296,6 @@
       "section": "Coffee and breakfast",
       "_sourceHash": "2587708ca44420e6d60f23b0cc906f663f713a117fbc093854ac91cbb3ba9a83"
     },
-    "3cce08bf838f": {
-      "name": "Warung Local",
-      "description": "Indonesian food at Batu Bolong: rice and side dishes to choose from.",
-      "recommendation": "Nasi campur. Sambal can be very spicy.",
-      "note": "",
-      "address": "Jl. Pantai Batu Bolong No.10, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
-      "area": "Canggu, Berawa, Pererenan, Seseh",
-      "category": "🍽️ Restaurants",
-      "section": "Restaurants",
-      "_sourceHash": "18d0cc1abb920a5297081803e94d684ed1a4c3d2122326a08d37f2a839e8e8e7"
-    },
     "2cdc0eb8dc7b": {
       "name": "CRATE Cafe",
       "description": "Breakfast, coffee and smoothies in an open space, Canggu.",
@@ -1383,17 +1317,6 @@
       "category": "☕ Coffee and breakfast",
       "section": "Coffee and breakfast",
       "_sourceHash": "fe2b34ad4692b22bec644c15e1e0f592e0e60a3725f0985f2f9c59a5c4f41051"
-    },
-    "599abf5a1840": {
-      "name": "Long Play cafe Pererenan",
-      "description": "All-day cafe in Pererenan serving coffee and wine, with music on vinyl.",
-      "recommendation": "Try the gin and tonic.",
-      "note": "",
-      "address": "Jl. Raya Tiyingtutul No.13, Pererenan, Kec. Mengwi, Kabupaten Badung, Bali 80351",
-      "area": "Canggu, Berawa, Pererenan, Seseh",
-      "category": "☕ Coffee and breakfast",
-      "section": "Coffee and breakfast",
-      "_sourceHash": "072875103a69ce455e838a2c12dbd927c00aeee6a765f090665d787bd447da24"
     },
     "29235602ba4a": {
       "name": "CINNAMOR",
@@ -1439,17 +1362,6 @@
       "section": "Restaurants",
       "_sourceHash": "fa7236d6acff10d18fd0a93619e61c74c8798efd4613611b21195a9187405581"
     },
-    "d2eff4ba457c": {
-      "name": "Hotel Sages",
-      "description": "Small boutique hotel with swimming pool, Padonan.",
-      "recommendation": "For a stay centred on wellness practices, see the Retreat Program section. The hotel also hosts organised retreats.",
-      "note": "",
-      "address": "Jl. Raya Padonan No.35, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
-      "area": "Canggu, Berawa, Pererenan, Seseh",
-      "category": "🏨 Hotels and villas",
-      "section": "Hotels and villas",
-      "_sourceHash": "aa9e6004ac8855895a8b6fda5c73f610f8e403425035f4d22a27edc8909727aa"
-    },
     "2f178d547cea": {
       "name": "Touché Cafe & Restaurant",
       "description": "Breakfast, coffee and soufflé pancakes in Pererenan.",
@@ -1493,28 +1405,6 @@
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
       "_sourceHash": "853f400edcd627b74e93d792637b29f06e571bb0691206a3b641930e598fb5b5"
-    },
-    "f47f2040b7fd": {
-      "name": "Lokale Pererenan",
-      "description": "Complex in Pererenan with rooms, separate villas and cottages with pool access.",
-      "recommendation": "If you need direct access to the pool from the terrace, choose Air Swim-Up Cottage.",
-      "note": "",
-      "address": "Jl. Jantuk Angsa No.47C, Pererenan, Kec. Mengwi, Kabupaten Badung, Bali 80351",
-      "area": "Canggu, Berawa, Pererenan, Seseh",
-      "category": "🏨 Hotels and villas",
-      "section": "Hotels and villas",
-      "_sourceHash": "ef3eb47311c57bac13d112e3754277bea68e81495fed9bd0e9eb1762d7129da6"
-    },
-    "aecd22c6239a": {
-      "name": "Kalapa Resort and Yoga Retreat",
-      "description": "Wooden villas and bungalows set in tropical gardens in Canggu, with yoga area, spa and restaurant.",
-      "recommendation": "Free yoga for guests takes place at 10:00, Monday to Saturday, with advance booking. Classes may be cancelled on days with Balinese ceremonies.",
-      "note": "",
-      "address": "Jalan Raya Uma Buluh No.14 Canggu Tibubeneng, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
-      "area": "Canggu, Berawa, Pererenan, Seseh",
-      "category": "🏨 Hotels and villas",
-      "section": "Hotels and villas",
-      "_sourceHash": "8ccb6a080eaa1fa2ae9e9c3a39cd73a8a20379b3102f9c27b09898408a68fb9d"
     },
     "98c838c549b6": {
       "name": "Gigi Susu",
@@ -1812,17 +1702,6 @@
       "category": "🍸 Bars",
       "section": "Bars",
       "_sourceHash": "992fc1a7bc94fe1c7a8823b6170f2995bc1d410286bd48dbe607ef78f226be7c"
-    },
-    "a6ce4a4d96a8": {
-      "name": "HOUSE OF DURIAN BALI",
-      "description": "Durians and durian dishes on Sunset Road.",
-      "recommendation": "Stop by for durian after dinner. The shop is open until 23:30.",
-      "note": "",
-      "address": "SUNSET SKY, Jl. Sunset Road, Kuta, Kec. Kuta, Kabupaten Badung, Bali 80361",
-      "area": "Umalas, Kerobokan, Seminyak",
-      "category": "🛍️ Shops",
-      "section": "Stores",
-      "_sourceHash": "8804c48f2b3359213ae504840df64e58f0502a7d00a405100aa0f3b3ca45875d"
     },
     "171942fcf660": {
       "name": "Spring Spa Seminyak",
