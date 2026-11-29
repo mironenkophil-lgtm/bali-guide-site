@@ -2396,17 +2396,6 @@
       "section": "Restaurants",
       "_sourceHash": "d60d0d50af82caf63871d09af894e255bd780878e0e1a04726d7ffec5f636f2d"
     },
-    "46f519e9b27f": {
-      "name": "Papi Sapi Bali - Neighbourhood Grill",
-      "description": "Grill at Labuansait: steaks and burgers.",
-      "recommendation": "Meat is selected from the display case, priced by weight.",
-      "note": "",
-      "address": "Jl. Labuansait, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
-      "area": "Uluwatu and the Bukit",
-      "category": "🍽️ Restaurants",
-      "section": "Restaurants",
-      "_sourceHash": "11d5adb425d74830368d448a26628352eaaf830fb5398f8cb6c78dfc86b178c4"
-    },
     "eaeeb55686eb": {
       "name": "Hatch Uluwatu",
       "description": "Bar and club with music and games, crafts market on weekends.",
@@ -2417,17 +2406,6 @@
       "category": "🍸 Bars",
       "section": "Bars",
       "_sourceHash": "1a6ec41e22abb1bd1d79bb2254fd3d41da25c79ea85f75e8aec7a560910a8fdb"
-    },
-    "85eeefc227db": {
-      "name": "Bingin Beach",
-      "description": "Bingin Beach under the cliffs of Uluwatu, famous for its surf spot.",
-      "recommendation": "Wear shoes with grip; account for the difficult descent and the tides.",
-      "note": "The beach is open, but access crosses a work area with demolition debris. The former cliffside venues were demolished.",
-      "address": "Bingin Beach, Bali",
-      "area": "Uluwatu and the Bukit",
-      "category": "🌊 Beaches",
-      "section": "Beaches",
-      "_sourceHash": "a02ca6413f4e310a67c980109296dafad96649410a5e87fb0572c8cff6b20352"
     },
     "51659129417f": {
       "name": "Suluban Beach",
@@ -2604,17 +2582,6 @@
       "category": "🌊 Beaches",
       "section": "",
       "_sourceHash": "14bdb9d62794c933ee1b8445b8adcb8440545ceefd9cc14a77a8ff5db09d348e"
-    },
-    "8eb6cc399194": {
-      "name": "Jimbaran Seafood Area",
-      "description": "Row of fish restaurants on Jimbaran Beach.",
-      "recommendation": "Come around sunset. Fish is priced by weight; ask for the total before ordering.",
-      "note": "",
-      "address": "Jl. Bukit Permai No.5a, Jimbaran, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
-      "area": "Jimbaran, Kuta, Sanur",
-      "category": "🍽️ Restaurants",
-      "section": "Restaurants",
-      "_sourceHash": "42796b8f5445c9bc5b53dd3e68d6eecca05985819fd5c0bf3877078161fd525f"
     },
     "eda2463cbed9": {
       "name": "Jamu Traditional Spa, Kuta",
@@ -2935,17 +2902,6 @@
       "section": "",
       "_sourceHash": "23e49ad7be95151acd80cc0d8f057236b92f57eb59310c61d3d9bec76ce1a211"
     },
-    "f983f6a6ca58": {
-      "name": "Penataran Agung Lempuyang Temple",
-      "description": "Temple in eastern Bali, gate overlooking Agung.",
-      "recommendation": "Come in the morning: the journey is long and there is a queue for the gates.",
-      "note": "",
-      "address": "",
-      "area": "North and east Bali",
-      "category": "🛕 Temples, museums and art",
-      "section": "Temples, museums, art",
-      "_sourceHash": "1c0cc0550c755ba9e5359f6bf49c83cc0f72c20cab2c0a654c552d291687b2bc"
-    },
     "c634c0780f41": {
       "name": "Git Git Waterfall",
       "description": "Waterfall in the mountains on the road to Singaraja.",
@@ -2978,17 +2934,6 @@
       "category": "🌄 Nature and viewpoints",
       "section": "Nature and viewpoints",
       "_sourceHash": "6b5d28dea3be748766ff84698b18a05c7f95d7d05e5fbd40317f8fc579c30da8"
-    },
-    "e56f5c854c0d": {
-      "name": "Pura Segara Ulun Danu Batur",
-      "description": "Temple on the shore of Lake Batur.",
-      "recommendation": "Cover your shoulders and knees and wear a sarong. Bring cash for a donation at the entrance.",
-      "note": "",
-      "address": "P9JP+9F4, Jl. Pendakian Gn. Batur, Batur Tengah, Kec. Kintamani, Kabupaten Bangli, Bali 80652",
-      "area": "North and east Bali",
-      "category": "🛕 Temples, museums and art",
-      "section": "Temples, museums, art",
-      "_sourceHash": "21f9b748e9f3ce64cdd97ed2dbbd99a134fb5fcb0c97565563320d757e0b1c6f"
     },
     "c6ea6091cbef": {
       "name": "Bali Handara Gate",
