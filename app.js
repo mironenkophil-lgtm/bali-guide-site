@@ -177,12 +177,16 @@ const menuCharges = {excluded: 'без налогов и сбора', included: 
 const rpK = n => n % 1000 ? n.toLocaleString('en-US') : n / 1000 + 'k';
 const shortRp = text => text.replace(/\d{1,3}(?:,\d{3})+/g, s => rpK(+s.replace(/,/g, '')));
 const menuRange = m => m.min >= 250000 ? 'Rp 250k+' : `Rp ${rpK(m.min)}–${m.max > 250000 ? '250k+' : rpK(m.max)}`;
+// Premium price line: Google range or menu estimate, plus the official menu link when the card has one.
 function priceInfo(p) {
   if (!premium) return '';
-  if (p.googlePriceRange && safeLink(p.googlePriceSourceUrl)) return `<p class="text price">${escaped(shortRp(p.googlePriceRange))} ${t('на человека')} · <a href="${escaped(p.googlePriceSourceUrl)}" target="_blank" rel="noopener noreferrer">Google Maps</a></p>`;
+  const link = (url, text) => `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
   const m = p.menuPriceEstimate;
-  if (!m || !safeLink(m.sourceUrl)) return '';
-  return `<p class="text price">${t('Оценка по меню')}: ${menuRange(m)} ${t('на человека')} · ${t(menuBasket[m.basket])} · ${t(menuCharges[m.charges])} · <a href="${escaped(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">${t('Официальное меню')}</a></p>`;
+  if (!p.googlePriceRange && m && safeLink(m.sourceUrl)) return `<p class="text price">${t('Оценка по меню')}: ${menuRange(m)} ${t('на человека')} · ${t(menuBasket[m.basket])} · ${t(menuCharges[m.charges])} · ${link(m.sourceUrl, t('Официальное меню'))}</p>`;
+  const parts = [];
+  if (p.googlePriceRange && safeLink(p.googlePriceSourceUrl)) parts.push(`${escaped(shortRp(p.googlePriceRange))} ${t('на человека')} · ${link(p.googlePriceSourceUrl, 'Google Maps')}`);
+  if (safeLink(p.menuUrl)) parts.push(link(p.menuUrl, t('Официальное меню')));
+  return parts.length ? `<p class="text price">${parts.join(' · ')}</p>` : '';
 }
 // Shared body text of a card and a map popup.
 const details = p => `<p class="text">${escaped(label(p, 'description'))}</p>${priceInfo(p)}${p.recommendation ? `<p class="text tip">${escaped(label(p, 'recommendation'))}</p>` : ''}${p.note ? `<p class="text note">${escaped(label(p, 'note'))}</p>` : ''}`;
