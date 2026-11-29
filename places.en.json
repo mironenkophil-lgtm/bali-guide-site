@@ -33,14 +33,14 @@
     },
     "368c3c05cdc1": {
       "name": "Taman Dedari",
-      "description": "Restaurant in park-like grounds above the Ayung River, with 10-metre statues of celestial maidens. Kedewatan.",
+      "description": "Restaurant park in Kedewatan with 10-metre statues of celestial maidens above the Ayung River.",
       "recommendation": "Sunset drinks overlooking the river.",
       "note": "",
       "address": "",
       "area": "Ubud and surroundings",
       "category": "🍽️ Restaurants",
       "section": "Restaurants and cafes",
-      "_sourceHash": "8bd3f052e5467ddb2e04b9bc39035da7d2c789dc7428fdb436a207efee56652d"
+      "_sourceHash": "a8d7700fa221120ce6e4202e088d192cea10695fdc0cabe9462b3f91651755cd"
     },
     "8f0a9c0f4d86": {
       "name": "Merlin's Magic",
@@ -77,14 +77,14 @@
     },
     "dc4ff5d1e1e0": {
       "name": "Omma Dayclub",
-      "description": "Day club with swimming pool opposite Tegenungan Falls. Kemenuh.",
+      "description": "Day club in Kemenuh with a pool facing Tegenungan Waterfall.",
       "recommendation": "Coffee or a cocktail by the pool overlooking the waterfall.",
       "note": "",
       "address": "",
       "area": "Ubud and surroundings",
       "category": "🏖️ Beach clubs and pools",
       "section": "Restaurants and cafes",
-      "_sourceHash": "2e97c670c6a2405c2428b4d24930503884e201758d2b76c3218eb079fec922ff"
+      "_sourceHash": "7fa99c506f6ad31aaaa118c8ef5922a0991b08865dd810d3fb3b9af8aae85172"
     },
     "7f145aa26fe0": {
       "name": "Poh Gading Cafe",
@@ -143,14 +143,14 @@
     },
     "48055e1a17ac": {
       "name": "Sari Timbul",
-      "description": "Art park with wooden sculptures at a glass factory. Sebatu, Tegallalang.",
+      "description": "Art park with wooden sculptures at a glass factory in Sebatu, Tegallalang.",
       "recommendation": "",
       "note": "",
       "address": "",
       "area": "Ubud and surroundings",
       "category": "🛕 Temples, museums and art",
       "section": "Restaurants and cafes",
-      "_sourceHash": "f305598431c5cf23c38f88f70e2578c9e7b569eb3afd0ceb56777b808b10259c"
+      "_sourceHash": "defa7d4de08a2918e744e9f60eec1b68bcdfdd4e9d734d8894ae6ba01841f95c"
     },
     "c477b73a82dc": {
       "name": "Ubud Ancient Spa",
@@ -176,25 +176,25 @@
     },
     "769f65bbed6b": {
       "name": "Mekar Jungle Spa",
-      "description": "Spa with river and jungle views. Kedisan, Tegallalang.",
+      "description": "Spa in Kedisan with views of the river and jungle.",
       "recommendation": "A 90-minute deep tissue massage.",
       "note": "",
       "address": "",
       "area": "Ubud and surroundings",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "77460b1db8374be0e1e0734cbd7aec1f74c056e7a5dc535765902cf06bb03fb1"
+      "_sourceHash": "188e98b8a6e41be6aeea207d37ab086a2c28ec03fd89989eb1a0cfb5a606e1f1"
     },
     "4d302e9ecd53": {
       "name": "Hammana Spa",
-      "description": "Balinese rituals and hammam. Kenderan.",
+      "description": "Spa in Kenderan with Balinese rituals and a hammam.",
       "recommendation": "",
       "note": "",
       "address": "",
       "area": "Ubud and surroundings",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "c66e37293f5f31322bd9a3146407c5389fa3ba02925089eb62c2fd8913b4aa70"
+      "_sourceHash": "10abdf15093daffa5be4b67e1bd0f95285ea5d95838cb0fd98a78ddaff719bb9"
     },
     "cee4a0b91033": {
       "name": "Tejas Spa",
@@ -847,14 +847,14 @@
     },
     "4c41bd8bc6a4": {
       "name": "Copenhagen",
-      "description": "Scandinavian style cafes and bakeries. Cafe at Jl Padang Linjong, bakeries in Pererenan and Seseh.",
-      "recommendation": "Try the breakfast tasting set. There can be a queue in the morning. Opens at 06:00.",
+      "description": "Scandinavian-style cafe and bakeries: the cafe on Jl Padang Linjong, bakeries in Pererenan and Seseh.",
+      "recommendation": "Try the tasting breakfast set; there is often a queue in the morning.",
       "note": "",
       "address": "",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee and breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "1af471f06dbdb5934c3d245acee80e2ef1be8ea82cb6c89ad74d8ffdc8c21749"
+      "_sourceHash": "73cf2f31b387fb0254b3c00aed012f4c2757272bd9f1cd5c98fe5174fc8aaf8d"
     },
     "e5c471181470": {
       "name": "Bar Boa",
@@ -902,14 +902,14 @@
     },
     "4d4e942aa46e": {
       "name": "Baked",
-      "description": "Bakery in Berawa serving coffee, fresh pastries and breakfast. There is another branch in Pererenan.",
+      "description": "Bakery in Berawa with coffee, fresh pastries and breakfast, plus a branch in Pererenan.",
       "recommendation": "",
       "note": "",
       "address": "",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🥐 Bakeries and sweets",
       "section": "Breakfast and coffee",
-      "_sourceHash": "bb16437518ee45eb5e1fc41abe07fa1391a4a5cbb49d75008057e1f19f5798a5"
+      "_sourceHash": "620bc99b4390831a37df9dbca72cf9c457a040df5b7540e02829b5349ce09b77"
     },
     "f257c316af7c": {
       "name": "Woods",
@@ -1155,14 +1155,14 @@
     },
     "2695866bd92a": {
       "name": "BB52",
-      "description": "Burger chain with its main branch in Berawa and others in Ubud and Uluwatu. Open until 03:00.",
-      "recommendation": "",
+      "description": "Burger chain, the main one in Berawa, with branches in Ubud and Uluwatu.",
+      "recommendation": "Open until 3:00.",
       "note": "",
       "address": "",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🍔 Burgers and fast food",
       "section": "Burgers and fast food",
-      "_sourceHash": "ebcb764e818ff6cd27240fabf8d8ddc4cea6caad4e955b90ee4b54f9be8997ce"
+      "_sourceHash": "a0d540f326af3999e5eb5efc44e76d865e3cb6e2fb30bf72acbbf2729f8c964f"
     },
     "74a05f70dd7a": {
       "name": "Sol Rooftop",
@@ -1309,14 +1309,14 @@
     },
     "287b891cf75d": {
       "name": "MASONRY. Restaurant Canggu",
-      "description": "Mediterranean cuisine and wood-fired grilling on Batu Bolong. Formerly called Mason.",
+      "description": "Mediterranean food and a wood-fired grill on Batu Bolong, formerly Mason.",
       "recommendation": "Grilled meat and starters to share. A burger is available at lunch.",
       "note": "",
       "address": "Jl. Pantai Batu Bolong No.39a, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "fac9e58138589157b2aad13a5676c11c741daa568da1c4d0dde483c66b556495"
+      "_sourceHash": "0c1730bb7eaa5c4c10ee90cd9b3668e5dfd4fcc32cee0c213a49418ac3df638d"
     },
     "6078ce6e6129": {
       "name": "Muda By/Suka",
@@ -1562,25 +1562,25 @@
     },
     "c818b653c608": {
       "name": "Rumah Spazio",
-      "description": "Women-only spa offering massage and hot compresses, preceded by breathwork with palo santo.",
+      "description": "Women-only spa with massage, hot compresses and a palo santo breathing practice.",
       "recommendation": "",
       "note": "",
       "address": "",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "💆 Spas, massage and saunas",
       "section": "Massage",
-      "_sourceHash": "a155b4399142d938eaa2f507dbfd7a2e6b7d1c35da1b0f2f6c460db17f69343e"
+      "_sourceHash": "3e860be544ba9567fa58d791a49cebaacbbfb1816f3d35683625cdd2eef4e287"
     },
     "92222c730c00": {
       "name": "LYAG massage studio",
-      "description": "Massage studio and gallery founded by a team from St Petersburg. Massage in the dark is available.",
+      "description": "Massage studio and gallery run by a team from St Petersburg, with massage in the dark.",
       "recommendation": "",
       "note": "",
       "address": "",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "💆 Spas, massage and saunas",
       "section": "Massage",
-      "_sourceHash": "691ed97773093ada6f15fda40793c57bf53d573e422530d33f846af32e0f0830"
+      "_sourceHash": "1bc61102f26d54ec410a7108bf96438ac3ddecc60e16120841cdb31301fff3c3"
     },
     "35fd1227db4a": {
       "name": "Elements",
@@ -1595,14 +1595,14 @@
     },
     "791a57913af3": {
       "name": "BAKED.",
-      "description": "Scandinavian-style bakery and cafe in Seminyak, with branches in Berawa, Pererenan and Uluwatu. Opens at 07:00.",
+      "description": "Scandinavian-style bakery cafe in Seminyak with branches in Berawa, Pererenan and Uluwatu.",
       "recommendation": "Almond croissant and kouign-amann. Come early; bread sells out quickly.",
       "note": "",
       "address": "",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🥐 Bakeries and sweets",
       "section": "Bakeries and coffee shops",
-      "_sourceHash": "1a0abd52c02125b14662b544d00780a2aedc2910989ed73dccba7242638e8dbe"
+      "_sourceHash": "3646540db16fef776e23ebda1957937ee5c50c34ad68cf5df67a4cf742c2b9b2"
     },
     "16284971b078": {
       "name": "7AM Bakers",
@@ -1639,25 +1639,25 @@
     },
     "5dde17bd57bb": {
       "name": "Braud Artisan Bakery",
-      "description": "Industrial-style bakery with locations in Seminyak and Uluwatu. Opens at 08:00.",
+      "description": "Industrial-style bakery in Seminyak and Uluwatu.",
       "recommendation": "Sourdough bread and a raspberry-and-rose eclair.",
       "note": "",
       "address": "",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🥐 Bakeries and sweets",
       "section": "Bakeries and coffee shops",
-      "_sourceHash": "6835fdc3175acd71ba0a21150b97715f4e4a243f71ece14f67b5e0bd6f2df6a4"
+      "_sourceHash": "f783f495c60c0058fc4a55d870ad4111814503dda536702b6bc447f4c0abfe48"
     },
     "dd0cdfd6db69": {
       "name": "Monsieur Spoon",
-      "description": "French bakery with branches in Seminyak, Canggu and Ubud. Opens at 06:30.",
+      "description": "French bakery with branches in Seminyak, Canggu and Ubud.",
       "recommendation": "Signature almond croissant.",
       "note": "",
       "address": "",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🥐 Bakeries and sweets",
       "section": "Bakeries and coffee shops",
-      "_sourceHash": "cc034f3724d87fddb7e6c0129f474bdb110c61458f8a318a52aa5d5bccc7dc76"
+      "_sourceHash": "8c7b9d5740eeba5aba9eae677c31fb59608dcc1f5775544ec547bb4ae3b5ccaa"
     },
     "30ea07acaa74": {
       "name": "Livingstone Cafe & Bakery",
@@ -1921,18 +1921,18 @@
       "area": "Uluwatu and the Bukit",
       "category": "☕ Coffee and breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "dd7d499ea15e7170dbd4a1df01d5686cb1bb09e9015a194bd75c8fe4ad978601"
+      "_sourceHash": "13f73b4dd44eda076771a8eb25799045c74ae71452704f11f4aaa9b3008e6c1e"
     },
     "12d5e594681c": {
       "name": "Chela",
-      "description": "Chalet-style restaurant-bar, seating on the floor at low tables. Bingin.",
+      "description": "Chalet-style restaurant bar in Bingin with floor seating at low tables.",
       "recommendation": "",
       "note": "",
       "address": "",
       "area": "Uluwatu and the Bukit",
       "category": "🍽️ Restaurants",
       "section": "Breakfast and coffee",
-      "_sourceHash": "40280f4ea2399a9482ab0393b312cb2fcb674040517ce1cf6fc00084abac1c52"
+      "_sourceHash": "32b523267273c73353c8bf60527b5822264b98b676aa25e55f1298ba5e6ded9d"
     },
     "00f65e736b76": {
       "name": "Fleur",
@@ -2211,14 +2211,14 @@
     },
     "99ce4dddff3e": {
       "name": "OneEighty",
-      "description": "Glass-bottom pool 162 m above the ocean at The Edge hotel. Open 11:00–22:00.",
+      "description": "Glass-bottom pool 162 m above the ocean at The Edge hotel.",
       "recommendation": "Book in advance.",
       "note": "",
       "address": "",
       "area": "Uluwatu and the Bukit",
       "category": "🏖️ Beach clubs and pools",
       "section": "Beach clubs, swimming pools, hotels",
-      "_sourceHash": "9f5310ef2147aec1f93ea4ea8404cdf64fae537a652160d13d06e0a20151f899"
+      "_sourceHash": "cb5bac41e24d2ed88a5d01f8c56cc5038a6626f36ff1f2a154417bdc028ab4c2"
     },
     "cde87f0c8db9": {
       "name": "Savaya",
@@ -2233,25 +2233,25 @@
     },
     "6d495668c81a": {
       "name": "Sundays Beach Club",
-      "description": "Beach club on a white-sand beach in Ungasan, reached by a funicular.",
+      "description": "Beach club in Ungasan on a white-sand beach, reached by funicular.",
       "recommendation": "Live music at sunset.",
       "note": "",
       "address": "",
       "area": "Uluwatu and the Bukit",
       "category": "🏖️ Beach clubs and pools",
       "section": "Beach clubs, swimming pools, hotels",
-      "_sourceHash": "eae159a04ecaf7ade152306d39a0249ea93f92560f04c108fb932a8a8cbacd8a"
+      "_sourceHash": "a8aaa67dc31edf94a5b1c4352ce0042474f64e6ec954b8f662a18b3dacc2b9c6"
     },
     "92a3b34abb39": {
       "name": "Vanara Resort",
-      "description": "Clifftop hotel above Nunggalan Beach. On Saturdays and Sundays, Pilates starts at 08:00, followed by breakfast and pool access until 12:00.",
-      "recommendation": "Spaces are limited, so book ahead. Monkeys sometimes visit the class.",
+      "description": "Hotel on a cliff above Nunggalan Beach with weekend Pilates at 8:00.",
+      "recommendation": "Places are limited, book ahead. Monkeys sometimes visit the class.",
       "note": "",
       "address": "",
       "area": "Uluwatu and the Bukit",
       "category": "🏨 Hotels and villas",
       "section": "Beach clubs, swimming pools, hotels",
-      "_sourceHash": "58200512893e3ede9d4437c5686049216d3cd5a8d8ac7d88e270fa6a12c85d0a"
+      "_sourceHash": "0c4cd41516d6e28447a6171c36089d33e45a30a1c651782edaf00205ef2d4a13"
     },
     "9600e9b32df5": {
       "name": "La Santa Rosa",
@@ -2310,14 +2310,14 @@
     },
     "1c59d019a266": {
       "name": "Bambu Fitness and Bambu Kitchen",
-      "description": "Gym for strength and functional training in Bingin, with a cafe, recovery area and Pilates.",
+      "description": "Gym in Bingin for strength and functional training, with a cafe, recovery area and pilates.",
       "recommendation": "Day visits are available; the cafe serves protein bowls.",
       "note": "",
       "address": "",
       "area": "Uluwatu and the Bukit",
       "category": "🎾 Sports",
       "section": "Spas, bathhouses and sports",
-      "_sourceHash": "9ac6328466cea2dd24e3a48d7139e7efa8b24951f9cee002dc6b2f78b5a696ca"
+      "_sourceHash": "5480537781ff6d5f6dbf21dc74b72f51d2f5600d418e209206c196def808abdb"
     },
     "3724e8f08bdc": {
       "name": "Space",
@@ -2344,13 +2344,13 @@
     "070947805e78": {
       "name": "The Edge",
       "description": "Tennis courts overlooking the ocean.",
-      "recommendation": "Book The Court separately: the court is also open to outside guests from 07:00 to 18:00.",
+      "recommendation": "Book The Court separately: the court is open to outside guests too.",
       "note": "",
       "address": "",
       "area": "Uluwatu and the Bukit",
       "category": "🎾 Sports",
       "section": "Spas, bathhouses and sports",
-      "_sourceHash": "5d7febf7613e7f97b265968601fd26ae67b730257b620dce9a207b986dd370ef"
+      "_sourceHash": "5f72c615e50e340ec581fd1037611194c951ea5a88547c61846da35b759beaa5"
     },
     "2cf240369735": {
       "name": "Tennis Villa",
@@ -2629,14 +2629,14 @@
     },
     "64f8fdfea9aa": {
       "name": "Copy House Bali (formerly The Copy Cart)",
-      "description": "Coffee spot on the Karang Boma cliffs overlooking the ocean. Formerly The Copy Cart.",
-      "recommendation": "Before sunset.",
+      "description": "Coffee stand on the Karang Boma cliffs with an ocean view, formerly The Copy Cart.",
+      "recommendation": "Come before sunset.",
       "note": "",
       "address": "Pecatu, Indah Resort, Jl. Raya Uluwatu, Pecatu, South Kuta, 80364, Pecatu, South Kuta, Badung Regency, Bali 80361",
       "area": "Uluwatu and the Bukit",
       "category": "☕ Coffee and breakfast",
       "section": "Coffee and breakfast",
-      "_sourceHash": "a69f0f486a98519143fcf61c795173528d06b90be72c8a959261cff0e8aa423b"
+      "_sourceHash": "29860c2ce5b5a022d79153bcc671baa408c845e3d4c24fc3efd168a25b89b4f7"
     },
     "0eb6ba147c7b": {
       "name": "Karma Spa - Karma Kandara",
@@ -2695,14 +2695,14 @@
     },
     "b2042082bc4e": {
       "name": "SAKA Museum",
-      "description": "Museum of Balinese culture at AYANA, opened in 2024. Featured in TIME magazine’s World’s Greatest Places list.",
+      "description": "Museum of Balinese culture at AYANA, opened in 2024 and named on TIME's World's Greatest Places list.",
       "recommendation": "A Russian-language audio guide is available via QR code.",
       "note": "",
       "address": "",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "🛕 Temples, museums and art",
       "section": "",
-      "_sourceHash": "30242473eb06ef0c444e5d49ef95f7b4fe41f06975cc02f683f4c52fe714acd1"
+      "_sourceHash": "75c95c34e0a8d7585b0b97c0669dafc2640d8015109fc46be2ae95b11302da27"
     },
     "53b5f6a0aaf5": {
       "name": "Azure Beach Club",
@@ -2827,14 +2827,14 @@
     },
     "c9535fcae8ec": {
       "name": "Luna Beach Club and Utopia",
-      "description": "Clifftop beach club, with Utopia below: a club with a pool in an artificial cave, reached by slide or stairs.",
+      "description": "Cliff beach club with Utopia below, a pool in an artificial cave reached by slide or stairs.",
       "recommendation": "Come in the morning for a quieter visit or in the evening for parties.",
       "note": "",
       "address": "",
       "area": "Tabanan",
       "category": "🏖️ Beach clubs and pools",
       "section": "",
-      "_sourceHash": "72ce014cb831e8c8dd311cf798317566fa88822dd979b4d55e6f301f4a5d76ba"
+      "_sourceHash": "1415bfe585b6a17bc1fc8848c8836c6478418a97c334e6b5c0d7880f9700992d"
     },
     "e5d14b8211af": {
       "name": "Leke Leke",
@@ -3344,14 +3344,14 @@
     },
     "da2876b3eb31": {
       "name": "SATOSHI",
-      "description": "Japanese-Italian cuisine in a wabi-sabi interior. Some flavour combinations and the nigiri rice may disappoint.",
-      "recommendation": "Try the barramundi in citrus sauce or Japanese curry risotto.",
+      "description": "Japanese-Italian cuisine in a wabi-sabi interior.",
+      "recommendation": "Try the barramundi in citrus sauce or the risotto with Japanese curry. The flavour pairings and the nigiri rice may disappoint.",
       "note": "",
       "address": "Satoshi, Jl. Bumbak No.55, Kerobokan, Kuta Utara, Badung Regency, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "557f857f88ef4acc9b75345c10d92967228da378f4dbf9e2bda0cdcc5590aca1"
+      "_sourceHash": "b177a5fb37ffd9a5961dac1f33b160f23514030086a9b62a64118d260ac542c2"
     },
     "e39775a3295b": {
       "name": "Riviera Bistro",
@@ -3685,25 +3685,25 @@
     },
     "7e9ef90d4345": {
       "name": "Kurasu Pererenan",
-      "description": "Coffee and matcha overlooking the rice fields. Branch of the Japanese chain in Pererenan.",
+      "description": "Branch of a Japanese chain in Pererenan: coffee and matcha with a rice-field view.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Babadan No.89, Pererenan, Mengwi, Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee and breakfast",
       "section": "Restaurants and cafes",
-      "_sourceHash": "70438740c6e12217436ff9022f05a8ff056ab571ce60fee40c50a84f083d753c"
+      "_sourceHash": "027f13f6701e851fe35ba33a95c27e844cc6231a946e708f1907dcc7e924b548"
     },
     "6276c85a8752": {
       "name": "Oaken Lab — Pererenan",
-      "description": "Indonesian brand boutique: perfumes, body products and home fragrances. On the ground floor of the brick Further Hotel building.",
+      "description": "Indonesian brand boutique for perfume and body care on the ground floor of Further Hotel.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Pererenan No.68, Pererenan, Mengwi, Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🛍️ Shops",
       "section": "Stores",
-      "_sourceHash": "cea83f50b789cceaf827f3a2d1c0033132373af45df7a8cc97da8029c31609ee"
+      "_sourceHash": "4d4237fc36d0fd8c794ef2d0096e1ad0b8ee61effff10e544afe99224aa78a9c"
     },
     "702ea5c4eda2": {
       "name": "Nautilus",
@@ -3751,25 +3751,25 @@
     },
     "ac456332f012": {
       "name": "Cantina Rooftop",
-      "description": "A rooftop restaurant with panoramic views and cocktails. The food may be less satisfying than the drinks.",
-      "recommendation": "Try the chicken liver parfait and mango souffle. Allow around 20 minutes for the souffle.",
+      "description": "Rooftop restaurant with a panoramic view and cocktails.",
+      "recommendation": "The food can be weaker than the drinks. Try the chicken liver parfait and the mango souffle; the souffle takes about 20 minutes.",
       "note": "",
       "address": "Sayan, Ubud, Gianyar Regency, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "ded1f97bb61b3844cfaf10abcb2a52b2892cceec1bf23df2371c8e73a3f02f2c"
+      "_sourceHash": "4aebb5f7d8ed13d056db0ce1007aacfa2a7361a0f5bfef8943d0b13c3b85c8ef"
     },
     "7a5fa20e90f4": {
       "name": "Locavore NXT",
-      "description": "A tasting-menu restaurant using local ingredients and fermentation. Diners move between different spaces during the meal.",
+      "description": "Tasting-menu restaurant built on local ingredients and fermentation, where guests move between spaces during dinner.",
       "recommendation": "Look out for the mushroom and vegetable dishes and visit the fermentation labs.",
       "note": "",
       "address": "Jl. A.A. Gede Rai Gang Pura Panti Bija, Lodtunduh, Ubud, Gianyar Regency, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "a7b26bb4c1e28b0de34c9050db5fdcef0294cb63de25deb91c4a13d55c55fdd8"
+      "_sourceHash": "ab362e62680e52c20af8ec5fdf87a98bcf7909f0b8ae27b2a808b12282f9dea6"
     },
     "156fea0f3a9c": {
       "name": "Red Gunpowder",
@@ -3795,36 +3795,36 @@
     },
     "ad438f4bb368": {
       "name": "KAJA by NUMA",
-      "description": "A restaurant with a cave-like dining room and attentive service. The steaks and sauce may be too salty.",
-      "recommendation": "Try the arancini or prawns.",
+      "description": "Restaurant with a cave-like dining room.",
+      "recommendation": "Try the arancini or the prawns. The steaks and sauce can be too salty.",
       "note": "",
       "address": "Jl. Raya Pengosekan Ubud, Mas, Ubud, Gianyar Regency, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "e4fc046656d57510dae0351d674bf6d771b94ad1cc07394258ef16f6f04eb33c"
+      "_sourceHash": "f9ef421b376eb967edbf89a61a3416aeab54a53f14182e0b5fb52ed77948243f"
     },
     "33463ca8fec0": {
       "name": "Chontea Ubud Tea & Matcha House",
-      "description": "Japanese tea house behind Pison serving matcha, tea tastings and wagashi sweets. Google reviewers praise the detailed explanations and peaceful setting; some find the prices high.",
-      "recommendation": "Google reviewers recommend Beyond The Whisk, a tasting of matcha grades paired with sweets, and hojicha as a separate drink.",
+      "description": "Japanese tea house behind Pison: matcha, tea tastings and wagashi sweets.",
+      "recommendation": "Beyond The Whisk tasting with several matcha varieties and sweets; hojicha among single drinks. Some guests find prices high.",
       "note": "",
       "address": "Behind PISON UBUD, Jl. Hanoman, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "☕ Coffee & breakfast",
       "section": "Cafés",
-      "_sourceHash": "1b771f8b6389cb1e28a724003b0ab5463a63c24e5f171420956880c8ee0460c6"
+      "_sourceHash": "86a83e5f6d31b1f18630244602e0a07c8bf68b7d4f105ae7f0233d5b502c4336"
     },
     "53f7afd43b1a": {
       "name": "Oaken Lab — Ubud",
-      "description": "Indonesian perfumery boutique with Stillroom, a space for botanical drinks. Google reviewers praise the attentive guidance and time to try fragrances on their skin.",
-      "recommendation": "Google reviewers suggest trying Far Afield and Temple Moss on your skin. The current official Stillroom page focuses on alcohol-free drinks, kombucha, coffee and sparkling tea.",
+      "description": "Indonesian perfume boutique with a Stillroom space for botanical drinks.",
+      "recommendation": "Try Far Afield and Temple Moss on the skin. Stillroom serves non-alcoholic drinks, kombucha, coffee and sparkling tea.",
       "note": "",
       "address": "Jl. Raya Sanggingan, Kedewatan, Ubud, Gianyar, Bali 80571, Indonesia",
       "area": "Ubud & surroundings",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "cdf334d6754005d957bd0cd1bf6fd577adb41dd755493dda2481e4d85a94c387"
+      "_sourceHash": "a5f6daf64598979ea2321e7ceae313aa6bf7ff0c73270df15736e6af44344c08"
     },
     "52d6a7e90d2f": {
       "name": "Komorebi Ubud — Onigiri Cafe",
@@ -3839,388 +3839,388 @@
     },
     "4d69d2887d9e": {
       "name": "Hippie Fish Pererenan Beach",
-      "description": "Mediterranean restaurant by Pererenan Beach with seafood and a rooftop bar. The post highlights the ocean view; republished Google reviews praise the service and beachfront dinner.",
-      "recommendation": "Google reviewers mention spaghetti vongole and grilled prawns. The official site recommends booking for sunset.",
+      "description": "Mediterranean seafood restaurant by Pererenan Beach with a rooftop bar and an ocean view.",
+      "recommendation": "Book a table for sunset. Try the vongole pasta and grilled prawns.",
       "note": "",
       "address": "Jalan Pantai Pererenan No. 171, Pererenan, Mengwi, Badung, Bali 80361",
       "area": "Canggu and surroundings",
       "category": "🍽️ Restaurants",
       "section": "Restaurants and sunset",
-      "_sourceHash": "6467851a6bd9ed92521c2fcabb63e59a027eee4e2567e4a4370994845caed8a2"
+      "_sourceHash": "6f50844a0d9d153b85d7ed08299a60a0aa6b98adbe3eeb3aece355697efb878f"
     },
     "ef5d03919987": {
       "name": "Burnt at Ulu Cliffhouse",
-      "description": "Restaurant with an open fire kitchen, terrace and cliffside lounge at Ulu Cliffhouse. The post highlights sunset views; republished Google reviews praise the staff, food and cocktails.",
-      "recommendation": "Google reviewers recommend scallops, ribeye and potato Parmentier. The official site suggests the Sunset Terrace for sunset.",
+      "description": "Restaurant with an open fire kitchen, a terrace and a lounge on a cliff at Ulu Cliffhouse.",
+      "recommendation": "Try the scallops, ribeye and parmentier potatoes. For sunset there is the Sunset Terrace.",
       "note": "",
       "address": "Jl. Labuansait No. 315, Pecatu, Uluwatu, Badung, Bali 80361",
       "area": "Uluwatu and Bukit",
       "category": "🍽️ Restaurants",
       "section": "Restaurants and sunset",
-      "_sourceHash": "b3476624d8dafc6cc1472868c7f093a10fb8a234c9b96bbbf378103220a06204"
+      "_sourceHash": "71a341cce9c247cfca09673d6052c1c973e554f80ec02a7a79e4b5f9a8714b6f"
     },
     "b232a43eb271": {
       "name": "Karsa Spa",
-      "description": "Spa among the rice fields in Keliki, on the route from Ubud. A Google guest notes the location and the relaxing Balinese massage.",
-      "recommendation": "A Google review describes a visit with a 90-minute Balinese massage and a 60-minute scrub.",
+      "description": "Spa among rice fields in Keliki, on the route from Ubud.",
+      "recommendation": "A 90-minute Balinese massage and a 60-minute scrub.",
       "note": "",
       "address": "Keliki, Jl. Bangkiang Sidem, Ubud, Kec. Tegallalang, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "💆 Spas, massage and saunas",
       "section": "Spas, massage and bathhouses",
-      "_sourceHash": "f487e75b65c2cf6914393c2d95fba13fda2e725bc9e77fba8fef71d4b0d01968"
+      "_sourceHash": "2d2a93502a3614c3428b9a46149f5de350e4476dfb9b37a010242c812bd2a029"
     },
     "acbbde2817c5": {
       "name": "NARI - Fire Influenced Bistro",
-      "description": "Bistro in Sayan with open-fire cooking and a view of Gunung Lebah temple. The authors mention dinner here in the chapter about day three in Ubud. A Google guest praises the staff's help with choosing dishes.",
+      "description": "Bistro in Sayan with an open fire kitchen and a view of Gunung Lebah temple.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Raya Campuhan, Sayan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571",
       "area": "Ubud and surroundings",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "ce6c3b987d55db17e5e94bba4d07b3d0385facec581d6b4f88c85fde7dc27043"
+      "_sourceHash": "56d85b5f66795b5e07e73f444c2f9cb0657dd606a3c71c2fa5e9791e0ff9766e"
     },
     "ba67d70815ce": {
       "name": "Desa Potato Head Bali",
-      "description": "Design hotel Desa Potato Head on the Seminyak beachfront. Adelle Cerna calls it one of her favorite hotels and shows the Desa Studio room. Google reviews mention the design, staff and breakfast.",
-      "recommendation": "In another vlog, Sam and Victor preferred Sky View Sanctuary for its high ceiling and asked to be moved from Oceanfront Studio.",
+      "description": "Design hotel on the Seminyak shore.",
+      "recommendation": "Sky View Sanctuary with its high ceiling is more comfortable than Oceanfront Studio.",
       "note": "On Google Maps the hotel is listed as Desa Potato Head Bali; the beach club has a separate listing. Per the Google listing, check-in from 15:00, check-out until 12:00.",
       "address": "Jl. Petitenget No.51B, Seminyak, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "ed0272f3cfe181715106d172e70aaf4c484780b1be24e0a70dbfc7361ffd4bf7"
+      "_sourceHash": "0a0673f0de64906101bb1b43aab37d8c73c51c78600a78b880b8194e87bf20c0"
     },
     "4893ca719285": {
       "name": "Dulu Coffee Seminyak",
-      "description": "Small coffee shop in Petitenget. The authors say they are glad the Seminyak branch opened and show the drinks on site.",
-      "recommendation": "In the video they try an iced latte, an oat milk latte and a pour-over from Lerida Geisha beans.",
+      "description": "Small coffee shop in Petitenget, with a branch in Seminyak.",
+      "recommendation": "Try the iced latte, the oat milk latte and the pour-over from Lerida Geisha beans.",
       "note": "",
       "address": "Jl. Petitenget, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "☕ Coffee & breakfast",
       "section": "Coffee and breakfast",
-      "_sourceHash": "978cbc34cf2d10ad27caba6c53e000cee4f72f902b62d0f071772c9e6224df58"
+      "_sourceHash": "d5330ff8f686e8ef51f8a8200f106638153e8e95c1c605e8227d50b26fe40d50"
     },
     "45dd3100f9f2": {
       "name": "The Long Table Restaurant & Bar by John Hardy",
-      "description": "Restaurant at the John Hardy jewelry gallery in Petitenget. The authors show the shared long table, the garden and the modern presentation of Indonesian dishes. A Google review notes the garden and the sunset view from the terrace.",
-      "recommendation": "Per a Google review, the set menu must be booked in advance.",
+      "description": "Restaurant at the John Hardy jewelry gallery in Petitenget, with a shared long table and a garden.",
+      "recommendation": "Book the set menu ahead. The terrace has a sunset view.",
       "note": "",
       "address": "Jl. Petitenget, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "6a69b9d5c690db99fb2c149b4052cc67153fb29aa29fdc322149b17d33406f29"
+      "_sourceHash": "32db1426a8e9c7ff8c2b06bab9278fc98737a132418e3c2fb840da44cd2090e1"
     },
     "2aa53c680c88": {
       "name": "BAR RASA",
-      "description": "Cocktail bar in Petitenget. In a Google review the guest especially highlights how the cocktails are served.",
+      "description": "Cocktail bar in Petitenget.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Lebak Sari, Br. Taman, Petitenget, Kuta, Kerobokan Kelod, Kuta Utara, Badung Regency, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🍸 Bars",
       "section": "Bars",
-      "_sourceHash": "2423c4a4a551d028f90ce53ce4815c7fe9b7788a6e96fcff18b03a9864c50728"
+      "_sourceHash": "6e9424d39d486d92359b3d25028d2b3756bfe966c904bf9ae22208ab73972bd3"
     },
     "436c09150b83": {
       "name": "Segno",
-      "description": "Cocktail bar in Canggu. A Google review notes the cocktails and the atmosphere.",
+      "description": "Cocktail bar in Canggu.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Batu Bolong No.91, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🍸 Bars",
       "section": "Bars",
-      "_sourceHash": "8e000e286f06d36a608558937fcbbd03dd357c34ef38955b4bc65a8123995cad"
+      "_sourceHash": "cf430d80ed7a56df19bec4dd6e7af34f7de9eb6db6497d3561e9142c1594d478"
     },
     "4b9a3a6e0cac": {
       "name": "SKOOL Kitchen",
-      "description": "Restaurant on the Canggu coast with open-fire cooking. A Google guest praises the service and the sunset view from the terrace.",
-      "recommendation": "A Google review highlights the beef tartare, the beef rib and the potato gratin.",
+      "description": "Restaurant on the Canggu coast with an open fire kitchen and a terrace with a sunset view.",
+      "recommendation": "Try the beef tartare, beef rib and potato gratin.",
       "note": "",
       "address": "Jl. Pura Dalem, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "8b8793fdaf73e5cc0ce8020041ebb92060b0c66acb46468206cbd565b87cbc34"
+      "_sourceHash": "03aa33c2c5e2297a07d28883d1fe6c8dd71868f92a4ec6ebd95f0c8deb7ea72d"
     },
     "87656e8be6d8": {
       "name": "Merah Putih",
-      "description": "Indonesian restaurant in Petitenget. A Google guest highlights the fresh oysters and the crispy tofu.",
-      "recommendation": "",
+      "description": "Indonesian restaurant in Petitenget.",
+      "recommendation": "Try the fresh oysters and the crispy tofu.",
       "note": "",
       "address": "Jalan Petitenget. 100X Kerobokan Kelod, Jl. Petitenget, Seminyak, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "79cb8bde68c67729b52aee328df6123dc6e951d610042ec13d1af4d31b09ae26"
+      "_sourceHash": "ab878f10ec63c26d59c32e0771a73695f6298201df3f0efae49402103d7d0df6"
     },
     "f8eed79c6151": {
       "name": "Spa at Desa Potato Head Bali",
-      "description": "Spa at the Desa Potato Head hotel. Sam and Victor show the flower bath, Adelle Cerna shows a massage. A Google guest notes the quality of the massage and writes that the session cost more than salons outside the complex.",
-      "recommendation": "",
+      "description": "Spa at Desa Potato Head hotel with flower baths and massage.",
+      "recommendation": "A session costs more than in salons outside the resort.",
       "note": "",
       "address": "Jl. Petitenget No.51B, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "💆 Spas, massage and saunas",
       "section": "Spas, massage and bathhouses",
-      "_sourceHash": "0a2516d87fd36ba8da4e9583727da4be3bf5e12ceaae3840a33ddc694a84b467"
+      "_sourceHash": "78c78225326b9759a5d61fec496d047bc8fc17a84451c23784dbaa45e1944093"
     },
     "f528426b7aaf": {
       "name": "W Bali - Seminyak",
-      "description": "Marriott beach hotel in Petitenget. The authors show the pools, a room and the spa. Google reviews highlight the staff and the choice of dishes at breakfast.",
+      "description": "Marriott beach hotel in Petitenget with pools and a spa.",
       "recommendation": "",
       "note": "Per the Google listing, check-in from 15:00, check-out until 12:00.",
       "address": "Jl. Petitenget, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "d7af219aa180994301106f3066ab4f051788c039078bd54939a73620fe2e152e"
+      "_sourceHash": "c81654719cc74f44baad4c7e137dc0a16821849ade0bf75381be16ed3ef86052"
     },
     "ef767a0a9d14": {
       "name": "Motel Mexicola",
-      "description": "Mexican restaurant in Seminyak. One Google guest praises the food and atmosphere but says the churros seemed dry.",
-      "recommendation": "",
+      "description": "Mexican restaurant in Seminyak.",
+      "recommendation": "The churros can be dry.",
       "note": "",
       "address": "Jl. Kayu Jati No.9X, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "cf7834b091307fd5f1facb16518532f0c2514d651d90bc3ae4736534236952ea"
+      "_sourceHash": "d7af14453e596a32d104a1146826de75d63f97b19c41237acfbb3919aa36bd8e"
     },
     "1b3e081fca5a": {
       "name": "Away Spa, W Bali - Seminyak",
-      "description": "Spa at W Bali. The authors show the relaxation pools and the evening treatments.",
+      "description": "Spa at W Bali with relaxation pools and evening treatments.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Petitenget, Seminyak, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "💆 Spas, massage and saunas",
       "section": "Spas, massage and bathhouses",
-      "_sourceHash": "9554c4549c5bd6c6fab85bbef711ae8264c46730caa78a70c5d63b2b09a76d2f"
+      "_sourceHash": "fc8b13cfe3102310776cbd83099566fb6a3632a8a03fac36f9efb9d14494fc06"
     },
     "c1ed3141f952": {
       "name": "Kamandalu Ubud",
-      "description": "Villa resort in Petulu. The authors stayed in a two-bedroom villa with a pool and show a picnic on a boat. Google reviews note the privacy of the villas and the friendly staff.",
+      "description": "Villa resort in Petulu: villas with a pool, boat picnic.",
       "recommendation": "",
       "note": "Per the Google listing, check-in from 14:00, check-out until 12:00.",
       "address": "Jl. Lanyahan, Petulu, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571",
       "area": "Ubud and surroundings",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "2af323fc1d8120fb5c73fe1915250240b91262a33021cb38cfb5031dd7311d0d"
+      "_sourceHash": "e77298b707a2c65214bb5890581dacbc39cca830377fa73a400d3528251ef5df"
     },
     "4b805b6587a8": {
       "name": "Nusantara by Locavore Group",
-      "description": "Restaurant of regional Indonesian cuisine in central Ubud. The authors highlight the variety of spices and a more relaxed setting compared to Locavore. Google guests note that the staff explain the ingredients and origin of the dishes.",
-      "recommendation": "A Google guest chose a set menu to try several unfamiliar Indonesian dishes in one visit.",
+      "description": "Regional Indonesian restaurant in central Ubud, more relaxed than Locavore.",
+      "recommendation": "There is a set menu to try several unfamiliar dishes in one visit.",
       "note": "",
       "address": "Jl. Dewisita No.09C, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571",
       "area": "Ubud and surroundings",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "76a17c0ba3c7bdcf6d2939e8462b69721dabfb09645078f6af19b0462aea7b3f"
+      "_sourceHash": "9712cbd16d43114556aa61b3d416fce5a42c56a6c6e24dcad17a71021b729cc0"
     },
     "d60ca851aec9": {
       "name": "Bodyworks Spa",
-      "description": "Spa with arches and a courtyard in Petitenget. The author highlights the interior and describes a 70-minute massage. A Google review notes the garden and the staff's willingness to help reschedule the booking.",
-      "recommendation": "The author advises booking a massage in advance.",
+      "description": "Spa with arches and an inner courtyard in Petitenget.",
+      "recommendation": "Book a massage ahead.",
       "note": "",
       "address": "Jl. Lebak Sari Jl. Petitenget No.3, Seminyak, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "💆 Spas, massage and saunas",
       "section": "Spas, massage and bathhouses",
-      "_sourceHash": "12d11afb01ed220d0d1c28815bfd63378c35bffbcf219c29a02bda6803e92e23"
+      "_sourceHash": "9780f09506fb809d8ed513cd2c5b513b36fdf7d0df1f85c7abdafc79ae44f42c"
     },
     "cdd0c4c32c2c": {
       "name": "Ulekan Berawa",
-      "description": "Indonesian restaurant in Berawa. Google guests note the attentive service and traditional Indonesian flavors.",
+      "description": "Indonesian restaurant in Berawa with traditional flavours.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Tegal Sari Jl. Pantai Berawa No.34, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "d0ff32a17818e0f8dd169eeb18a2581fc2d8162c3969693ec96c38793486aa9b"
+      "_sourceHash": "daa42b2e80bb2255315e40cd9d84f494fe961aa2cd88edf1d5846a88bb5197d6"
     },
     "8bd7a7cfd83e": {
       "name": "Kim Soo",
-      "description": "Home decor store with a courtyard cafe. The author calls it her favorite store in Bali and notes that many of the furnishings are for sale. A Google guest notes the selection of furniture, textiles and ceramics.",
-      "recommendation": "In the video the author takes chocolate cake and carrot cake to go.",
+      "description": "Shop of furniture, textiles and ceramics with a courtyard cafe.",
+      "recommendation": "In the cafe, take the chocolate and carrot cake to go.",
       "note": "",
       "address": "Jl. Kayu Aya No.21, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "dd4e0465a25e30abdb09f1ab4fb6305d3e347ee475b32820835982cffc983470"
+      "_sourceHash": "114046addbad7a4a2ef3aaa4b253c7383e93105153a119726f9adff6a4f0f9c3"
     },
     "2848eac89e0f": {
       "name": "Victoriā Uluwatu",
-      "description": "Villa in Uluwatu with a private pool. A Google guest notes it is quiet away from the main road and describes getting around the complex by buggy.",
-      "recommendation": "",
+      "description": "Villa in Uluwatu with its own pool, away from the main street.",
+      "recommendation": "Guests get around the complex by buggy.",
       "note": "Per the Google listing, check-in from 14:00, check-out until 11:00.",
       "address": "Jl. Pantai Cemongkak, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Uluwatu and Bukit",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "3f492567646618d23adc053849a828a1309a595bc7c4d0950b03a293cd426b09"
+      "_sourceHash": "e737df7be5655c64f2d00a4ff7fdb774adbe6234d5433a4d0a5c928d0ff58c67"
     },
     "d0c306338f79": {
       "name": "House of Merchants by Merchants of the Sun",
-      "description": "Boutique in Uluwatu. A Google review notes the friendly boutique staff in Bingin.",
+      "description": "Boutique in Uluwatu.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Bingin No.11-9, Pecatu, Kec. Kuta Sel., Kabupaten, Bali 80361",
       "area": "Uluwatu and Bukit",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "902c5b89c2cf0ad8c8a904f2cb37ac0878bfc2f02aba8b2ffec131a68c2aabb9"
+      "_sourceHash": "02d94cdc352bd6831592b35be9b73d0cac06b7e3316b21a8fbe8b01f3b414962"
     },
     "464b19862db1": {
       "name": "Bluvana | Reformer Pilates Studio Uluwatu",
-      "description": "Pilates studio in Pecatu. A Google review praises the instructor's attentiveness and the condition of the reformers.",
+      "description": "Reformer Pilates studio in Pecatu.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Cemongkak No.9b, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
       "area": "Uluwatu and Bukit",
       "category": "🧘 Yoga and retreats",
       "section": "Yoga and wellness practices",
-      "_sourceHash": "5cb6daddb1d0da1aa30fbc9a5d4d62097de19c255d8835a462487cc4a2030bf0"
+      "_sourceHash": "0f144851f1b91140f96cffb58fd21025c7861052931b44c0416f0817f250fc2a"
     },
     "7629773ef823": {
       "name": "Segaran Dining Terrace",
-      "description": "Hillside restaurant at Jumeirah Bali with an ocean view toward Dreamland. A Google guest praises the service during a celebration dinner.",
+      "description": "Hillside restaurant at Jumeirah Bali with an ocean view toward Dreamland.",
       "recommendation": "",
       "note": "",
       "address": "Kawasan Pecatu Indah Resort, Jl. Raya Uluwatu Street, Pecatu, South Kuta, Badung Regency, Bali 80361, Indonesia",
       "area": "Uluwatu and Bukit",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "9db948f90d9e5d778923df03e795c51d8094ccd0cd4b53fba5bcdba4c3c75f7c"
+      "_sourceHash": "2e13a865270197323361410f6dd1ef89016a6e433d2b43d6702dd9be1fa75dc2"
     },
     "8e346dced0f0": {
       "name": "Dreamland Beach",
-      "description": "Beach below the cliffs of Pecatu, next to Jumeirah Bali. A Google guest describes places to relax on the sand and the option to rent a gazebo.",
-      "recommendation": "",
+      "description": "Beach below the Pecatu cliffs next to Jumeirah Bali.",
+      "recommendation": "You can rent a gazebo on the sand.",
       "note": "",
       "address": "Jl. Pantai Balangan No.54, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Uluwatu and Bukit",
       "category": "🌊 Beaches",
       "section": "Beaches",
-      "_sourceHash": "7abf829178b0942a3053ce910b2f3ccd80b9ef9f7b67b8dc5870ac267b02ca7a"
+      "_sourceHash": "bb763747599ba805d1d3ff0a93fea43e32dbc05a8dbe39819603abba335f1408"
     },
     "2a5020f3cbfe": {
       "name": "Osteria Luna",
-      "description": "Italian restaurant in Uluwatu. A Google review notes the cozy dining room and attentive service.",
-      "recommendation": "A Google guest advises booking a table in advance because it is busy in the evening.",
+      "description": "Italian restaurant in Uluwatu with a cosy dining room.",
+      "recommendation": "It gets busy in the evening, so book a table ahead.",
       "note": "",
       "address": "Jl. Pantai Padang-Padang No.140, Pecatu, Kec. Kuta Sel, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Uluwatu and Bukit",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "c5fe2d578f57b80a8b15324944a6ec5509d9929ba2f7d7fb71ea7f935f431550"
+      "_sourceHash": "d4f2662f0309131aaa810f40b3353382df27069249705815873e0b7e66cfa242"
     },
     "d05832ae343d": {
       "name": "Sumitra Luxury Villas & Resort by Pramana",
-      "description": "Villa resort on the Sanur seafront. The author shows a room, the pool and the access to the shore. In a Google review a family with a small child praises the staff's help with everyday matters.",
+      "description": "Villa resort by the Sanur promenade, with a pool and access to the shore.",
       "recommendation": "",
       "note": "Per the Google listing, check-in from 14:00, check-out until 12:00.",
       "address": "Jl. Tirta Empul, Sanur, Denpasar Selatan, Kota Denpasar, Bali 80228",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "ec8653c418a472ae7277ddf9314285e2dddadef46bb398db2e3bcfc70eafe3e1"
+      "_sourceHash": "70be905371768948c63ae80b48fdc5d50bd786b3abd312f31b7c54e6c7b35725"
     },
     "4d3f06b3963a": {
       "name": "Mertasari Beach",
-      "description": "Beach at the southern end of the Sanur seafront. A Google guest notes many boats at the shore.",
+      "description": "Beach at the southern end of the Sanur promenade, with many boats near the shore.",
       "recommendation": "",
       "note": "",
       "address": "Bali",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "🌊 Beaches",
       "section": "Beaches",
-      "_sourceHash": "6adc2b803a8470afa38fdcd48681bf9dc5b7ee6da00223ed599e4ec0d2bb3da9"
+      "_sourceHash": "32b55b1b646b183a4598fc9b5d94fd541060489492a56ba624bb4e009c83c1aa"
     },
     "8f581e848cc8": {
       "name": "COSTA - Beach Restaurant Sanur",
-      "description": "Restaurant on the Sanur seafront. A Google review notes the drinks and the service; the reviewer found the bill high.",
-      "recommendation": "",
+      "description": "Restaurant by the Sanur promenade.",
+      "recommendation": "The bill can feel high.",
       "note": "",
       "address": "Jl. Cemara No.3, Sanur, Denpasar Selatan, Kota Denpasar, Bali 80227",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "950041d22ca5d14ea9132abd20700922aa0265b5cb12cc4ade7d4e7212525bc2"
+      "_sourceHash": "f95c2a47e74099f64db8af6911d7a637f972fe60b964995ba182dffe794ad44b"
     },
     "662c49f5744b": {
       "name": "Naked Baked",
-      "description": "Coffee shop and bakery in Sanur. A Google guest praises the takeaway coffee during a walk along the seafront.",
-      "recommendation": "",
+      "description": "Coffee shop and bakery in Sanur.",
+      "recommendation": "Take a coffee to go for a walk along the promenade.",
       "note": "",
       "address": "Jl. Kusuma Sari Pantai, Semawang, Sanur, Denpasar Selatan, Kota Denpasar, Bali 80229",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "☕ Coffee & breakfast",
       "section": "Coffee and breakfast",
-      "_sourceHash": "9154eba5a143d7cee5b76965e08a93ad36e03953e884d41ef5b76815165e3a2a"
+      "_sourceHash": "a4542b967d76502ffa8319be479c0e026ad8c0b740f21215b7ffa9523c1b74b8"
     },
     "ae71f4461b31": {
       "name": "The FACES Sanur",
-      "description": "Facial care salon in Sanur. A Google review highlights the facial massage.",
+      "description": "Facial care salon in Sanur with face massage.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Danau Buyan No.34a, Sanur, Denpasar Selatan, Kota Denpasar, Bali 80227",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "💆 Spas, massage and saunas",
       "section": "Spas, massage and bathhouses",
-      "_sourceHash": "129641ca9797b2095a99e01954145b7fe0c16a53472a391fa25c9366bbaff716"
+      "_sourceHash": "fa8f7ade45d33e610e1b3f060a92b82bcc1309dc5fe53068137852afbca0a847"
     },
     "c43e7bbebf98": {
       "name": "Stuja di Pantai",
-      "description": "Cafe on the Sanur shore. A Google guest describes tables under the trees and the sound of the waves.",
-      "recommendation": "A Google guest tried nasi goreng genyol and hand-cut potatoes.",
+      "description": "Cafe on the Sanur shore, tables under trees and the sound of waves.",
+      "recommendation": "Try the nasi goreng genyol and the hand-cut potatoes.",
       "note": "",
       "address": "Jl. Kusuma Sari No.4, Sanur, Denpasar Selatan, Kota Denpasar, Bali 80239",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "☕ Coffee & breakfast",
       "section": "Coffee and breakfast",
-      "_sourceHash": "850d5d0cf73dac30fc7f89c4012715b7f781f0f02b095d5bc19e01d139d191fb"
+      "_sourceHash": "08a0c4fb31cbd3abe0c6f9b02f056f37f06f9f69a202fa30dfb95832a5618382"
     },
     "2ce03090742c": {
       "name": "Sanur Padel Club",
-      "description": "Padel club in Sanur. A Google review praises the courts, the greenery and the morning coolness.",
-      "recommendation": "",
+      "description": "Padel club in Sanur with courts among greenery.",
+      "recommendation": "It is cooler in the morning.",
       "note": "",
       "address": "Jl. Danau Poso No.58, Sanur Kauh, Denpasar Selatan, Kota Denpasar, Bali 80228",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "🎾 Sports",
       "section": "Sport",
-      "_sourceHash": "e7b0f734c572e79800476cb150d1df6a5631d312f6cefc0a38edd170a4f82e74"
+      "_sourceHash": "5a201034b14d62c7347fe50deeb6daaa5d4c9bab6ce1b57bd1d4ed81d06f093d"
     },
     "3fa06763ce75": {
       "name": "Tsune Japanese Restaurant Sanur by Wonderspace",
-      "description": "Japanese restaurant in Sanur. One Google guest praises the jackfruit creme brulee.",
-      "recommendation": "Per a Google review, dishes are served on small wooden boats when sitting at the counter.",
+      "description": "Japanese restaurant in Sanur.",
+      "recommendation": "Try the jackfruit creme brulee. At the counter, dishes come on small wooden boats.",
       "note": "",
       "address": "Jl. Aruna No.8A, Sanur Kaja, Denpasar Selatan, Kota Denpasar, Bali 80237, Indonesia",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "b3ad4f768646bfb7f4d171dde40bab9470e939ecb9c6d8961af68fcd8aa69d0e"
+      "_sourceHash": "38c6e022ecf4d4472a73932dc591a6890ab4b99605fd3c74a5de0fee1256c1b0"
     },
     "c6e52ace7b58": {
       "name": "Svaha Spa Sanur by Svaha Wellness",
-      "description": "Spa at Seascape Resort Sanur. A Google guest notes the massage and the singing bowl ritual.",
+      "description": "Spa at Seascape Resort Sanur: massage and a singing bowl ritual.",
       "recommendation": "",
       "note": "Spa at Seascape Resort on Jl. Aruna, a separate branch from Svaha Spa Sanora.",
       "address": "Jl. Aruna No.8A, Sanur, Denpasar Selatan, Kota Denpasar, Bali 80237, Indonesia",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "💆 Spas, massage and saunas",
       "section": "Spas, massage and bathhouses",
-      "_sourceHash": "8656a488762ce1c15ade096a364662c2c42f23fe15edf503b9cbef5be17dd981"
+      "_sourceHash": "37ae20aed406535b797cdccd40513d0f2efe75db3393aaa37e510eecd60c13fa"
     },
     "16aff63bc285": {
       "name": "Café Bloom Bali",
@@ -4235,366 +4235,366 @@
     },
     "9c81dad8298d": {
       "name": "Sunrise Hill Camp",
-      "description": "Camping site in Kintamani. The author shows a VIP tent, a compact Tiny Haus cabin and a pool with hot water.",
+      "description": "Camping site in Kintamani with a VIP tent, a Tiny Haus cabin and a pool with hot water.",
       "recommendation": "",
       "note": "Per the Google listing, check-out until 11:00.",
       "address": "Jl. Song Dikit, Songan A, Kec. Kintamani, Kabupaten Bangli, Bali 80652",
       "area": "North and east Bali",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "ed42f3214817d2b7e53fed5023d5631b8db3f0a7075af6d369a221b989db207e"
+      "_sourceHash": "4d62bddb5c78dd837854ec20ead43f0624695c7b3f0af82ebab3f8f91f2338ab"
     },
     "2d3ebda57391": {
       "name": "BATUR AQUA RIDE || JETSKI DANAU BATUR",
-      "description": "Water bike rental on Lake Batur. A Google guest notes the view from the water.",
-      "recommendation": "One Google guest advises bringing a phone strap.",
+      "description": "Water bike rental on Lake Batur.",
+      "recommendation": "Bring a phone strap.",
       "note": "",
       "address": "Jl. Trunyan, Kedisan, Kec. Kintamani, Kabupaten Bangli, Bali 80652",
       "area": "North and east Bali",
       "category": "🎯 Activities",
       "section": "Entertainment",
-      "_sourceHash": "1cab89d89a0a8a743a0f6f4ba70314d9a43f6c4cdeeba56bda5fe721a51234e2"
+      "_sourceHash": "0b74e67364cadba0b4c4394084586321275e5fe909716131646990d0c2dff283"
     },
     "62b52c12dd14": {
       "name": "The Apurva Kempinski Bali",
-      "description": "Resort on the Nusa Dua coast. The author highlights the architecture, the large pools and the chance to spend a few quiet days with the family. Google reviews note the views, the cleanliness and the staff's hospitality.",
+      "description": "Resort on the Nusa Dua coast with large pools, suited to a quiet family stay.",
       "recommendation": "",
       "note": "Per the Google listing, check-in from 15:00, check-out until 12:00.",
       "address": "Jl. Raya Nusa Dua Selatan No.4, Benoa, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
       "area": "Uluwatu and Bukit",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "dd44c735b921e2e12595c4b3324f0f056be2fe4b506298534225923cdbb589e0"
+      "_sourceHash": "4374836e9ef040b40efe265885be59ed66767358f7f9f8c4cb764e25c96a5e63"
     },
     "68f418f1a3ad": {
       "name": "Pala Restaurant & Rooftop Bar",
-      "description": "Restaurant at Apurva Kempinski. In the video the author shows the lit-up bar terrace in the evening. A Google review notes the presentation of dishes and the staff's work.",
+      "description": "Restaurant at Apurva Kempinski with a lit-up bar terrace.",
       "recommendation": "",
       "note": "The restaurant and the rooftop bar are one place on the map.",
       "address": "Jl. Raya Nusa Dua Selatan, Sawangan, Nusa Dua, Kabupaten Badung, Bali 80361",
       "area": "Uluwatu and Bukit",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "ae2380fe57f151326c862ac0a4929ea4b9fecc082d03f11bfc484987c9378dc1"
+      "_sourceHash": "8c1dc65b8665ed17fe113f51b4e79555099453dbb438f375b91f4b834fbf2672"
     },
     "bf1c263edd12": {
       "name": "Koral: Bali’s First Aquarium Restaurant",
-      "description": "Restaurant with an aquarium at Apurva Kempinski. The author shows dinner under a glass tunnel. Google reviews especially highlight the view of the aquarium.",
-      "recommendation": "Per Google reviews, tables in the tunnel should be requested in advance.",
+      "description": "Aquarium restaurant in Apurva Kempinski, with dinner under a glass tunnel.",
+      "recommendation": "Request tunnel tables in advance.",
       "note": "",
       "address": "Jl. Raya Nusa Dua Selatan No.3 Lantai LL Lot, Sawangan, Kec. Kuta Sel., Kabupaten Badung, Bali",
       "area": "Uluwatu and Bukit",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "596f60a2560e80f2d5b3694e4d2536122c78d4bdf3bb89a295f4d94a149b09b8"
+      "_sourceHash": "64553a69a815cadad19a95ceb0815881d5e4c3dd4fa94e3ec2d10ebe75a837da"
     },
     "62833a71f38b": {
       "name": "Reef Beach Club",
-      "description": "Beach club at Apurva Kempinski in Nusa Dua. A Google guest notes the variety at breakfast and the attentive service.",
+      "description": "Beach club at Apurva Kempinski in Nusa Dua.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Raya Nusa Dua Selatan, Sawangan, Nusa Dua, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
       "area": "Uluwatu and Bukit",
       "category": "🏖️ Beach clubs and pools",
       "section": "Beach clubs and swimming pools",
-      "_sourceHash": "3313d1736857ed8dfc2ce6da82638616b03029a0f5028449ce4e6a33adc88d6c"
+      "_sourceHash": "ede63c5bf6676e52f5166762cfb069261a1332e248da7282bdcdefe6f33f8d1e"
     },
     "29e583339897": {
       "name": "Bali Collection",
-      "description": "Shopping gallery in the resort area of Nusa Dua. A Google guest describes open-air shopping rows and a choice of cafes and stores.",
+      "description": "Open-air shopping gallery in the resort area of Nusa Dua, with cafes and shops.",
       "recommendation": "",
       "note": "",
       "address": "56WJ+X3V, Jl. Kw. Nusa Dua Resort, Benoa, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
       "area": "Uluwatu and Bukit",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "67343f2e2744a8adc952e9d170624b15e98ff1c9519ed2a5a41d6018a4cf2a95"
+      "_sourceHash": "78705b34b263c71c48988860e276a4d5c4be94bc80e9be6ac28f15d252d9ad4e"
     },
     "024c2d45bc69": {
       "name": "The Apurva Spa",
-      "description": "Spa at Apurva Kempinski in Nusa Dua. A Google review notes the spa's decor and the staff's attentiveness.",
+      "description": "Spa at Apurva Kempinski in Nusa Dua.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Raya Nusa Dua Selatan Jl. Nusa Dua Lot 4, Benoa, Kec. Kuta Sel., Kabupaten Badung, Bali",
       "area": "Uluwatu and Bukit",
       "category": "💆 Spas, massage and saunas",
       "section": "Spas, massage and bathhouses",
-      "_sourceHash": "a925aa78b2836e922885fb5c7888608391a7b12eb451fa2e93d2a11d4d3cc901"
+      "_sourceHash": "6bc333ca20c5e4ea40859657548a43f58c148f9b863f93cae1561591bb13da79"
     },
     "edb3174d80b0": {
       "name": "Stray Dog",
-      "description": "Coffee shop in Berawa. A Google guest praises the coffee, the juices and the small cozy space.",
+      "description": "Small coffee shop in Berawa with coffee and juices.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Pemelisan Agung Gg. Anggrek V No.7, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee & breakfast",
       "section": "Coffee and breakfast",
-      "_sourceHash": "541ae3c012255f4208cd870b75fd139ecdda5d1a2a43beb08e6bdc56390ca9f0"
+      "_sourceHash": "1328fd07c8d04098fd0996e7ab5fec20a28f73ff5e7f972e164fb0e9782069de"
     },
     "8ff5f642a287": {
       "name": "Le concept",
-      "description": "Boutique in Berawa. A Google guest notes the attentive sales staff and the unusual accessories.",
+      "description": "Boutique with unusual accessories in Berawa.",
       "recommendation": "",
       "note": "",
       "address": "banjar pelambingan, Jl. Karang Suwung perumahan canggu asri blok A1, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80225",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "68bf30e2ef1f7a5a2675a5b2d948eb41549c6da9b1264445e2c6d36775dd1a52"
+      "_sourceHash": "7f525fce293c5aa7269cdc38cbcb02c3c440c615a49e3382c916c80a1eff7f2d"
     },
     "2d70da29385b": {
       "name": "Longtime Bali",
-      "description": "Modern Asian restaurant in Berawa. A Google review praises the Asian dishes and the service.",
+      "description": "Modern Asian restaurant in Berawa.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Berawa No.13, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "81255c1fbb1808920d633cf89677987514d7aa6b3c6f4feafc90e44b463e5a68"
+      "_sourceHash": "979b0dfffb4bca18286d1f4a98b44d2690cc0c5d42a8b39b93e6bb6582b5bee7"
     },
     "9b06bfbb2fbb": {
       "name": "ClayClub NUSA",
-      "description": "Ceramics studio with pottery and painting classes. Google guests note that the instructors explain the technique clearly to beginners.",
-      "recommendation": "",
+      "description": "Ceramic studio with pottery and painting classes.",
+      "recommendation": "Classes suit beginners: instructors explain the technique from scratch.",
       "note": "",
       "address": "Jl. Pemelisan Agung, Berawa, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🎯 Activities",
       "section": "Entertainment",
-      "_sourceHash": "93e487c80a6a9c34f02f83f707f6e278ec7e3520cf1e8e2402e16c5109f68e96"
+      "_sourceHash": "eb29467a7fe97adce6cbc14b1662cde373d05f737b6d55639d5a09b8665c9b07"
     },
     "07855aa9ab64": {
       "name": "Archive Coffee • Parkcafe",
-      "description": "Coffee shop in Berawa. A Google guest describes the inconspicuous entrance to the building.",
-      "recommendation": "",
+      "description": "Coffee shop in Berawa.",
+      "recommendation": "The entrance to the building is easy to miss.",
       "note": "",
       "address": "Jl. Pantai Berawa No.2, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee & breakfast",
       "section": "Coffee and breakfast",
-      "_sourceHash": "1df717b436f4cbdd7bfc0158ee34f587783d3b4cd94dd99e0bab2d0e83be0734"
+      "_sourceHash": "a6fa3ce373b5119b19a1981da75fb7fe4a9a8b981c44fe9a3c07a5bcbd15bd51"
     },
     "c66ce0f04ecd": {
       "name": "The Rustic Sun Berawa Nail, Hair & Spa",
-      "description": "Beauty salon in Berawa. A Google guest praises the neatness of the manicure.",
+      "description": "Beauty salon in Berawa that does manicures.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Berawa No.101 1st Floor, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "💆 Spas, massage and saunas",
       "section": "Spas, massage and bathhouses",
-      "_sourceHash": "4160ac68b59f6a8c822304187b35f9165a9c7a3051419e8522bdaf4309dac257"
+      "_sourceHash": "e08deb151745993c7038f5fff50c9e0c0b8f02b4b4abe38249be1bc45f1c520d"
     },
     "c2fb6dd70765": {
       "name": "Villa Kimaya",
-      "description": "Five-bedroom villa in Berawa. The author notes the manager's care, the space for several families and the food cooked on site.",
-      "recommendation": "From the author's experience, lunch and dinner must be ordered the day before, and for Grab the address should be entered manually: searching by name led to the wrong place.",
+      "description": "Five-bedroom villa in Berawa for several families, with food cooked on site.",
+      "recommendation": "Order lunch and dinner the day before. For Grab, enter the address manually: searching by name leads to the wrong place.",
       "note": "Per the Google listing, check-out until 11:00.",
       "address": "Gg. Ulun Kul-Kul, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "c5272b92ae100b0a61c8f283a8b7b3cd2416dafb779f0fcb354d341270f32cee"
+      "_sourceHash": "5111a6d54604f5d6588f5438556ccb24854afa02540a584ae284cc1d0bf4e9bb"
     },
     "cfe05ee779c3": {
       "name": "Prana Spa",
-      "description": "Spa in Seminyak. A Google review notes the unusual interior and the calm atmosphere in the treatment area.",
+      "description": "Spa in Seminyak with an unusual interior.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Kunti I No.118X, Seminyak, Kec. Kuta, Kabupaten Badung, Bali 80361",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "💆 Spas, massage and saunas",
       "section": "Spas, massage and bathhouses",
-      "_sourceHash": "31d0fb9a684f538e15278712c0844fbf1fab0ed72c25866497fd28bab0f99ff7"
+      "_sourceHash": "f9068e72d713693091113db54f72c586d811b8212c29fc8b42d81e7e582ce43f"
     },
     "1a26539644eb": {
       "name": "Beach Bar - Alila Seminyak",
-      "description": "Beachfront bar at Alila Seminyak. The author ends the day here and shows the sunset from the beach. A Google guest notes the attentive service and the beach view.",
-      "recommendation": "One Google guest advises choosing the bean bags at the edge of the terrace for a direct sea view.",
+      "description": "Beach bar at Alila Seminyak with sunset views over the beach.",
+      "recommendation": "For a direct sea view, pick the bean bags at the edge of the terrace.",
       "note": "",
       "address": "Inside Alila Seminyak, Jl. Taman Ganesha Jl. Petitenget No.9A, Seminyak, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🍸 Bars",
       "section": "Bars",
-      "_sourceHash": "42908b497b652ed36b9605adc1818f979971512ff796ddbf4d98ee6827ed1ab4"
+      "_sourceHash": "8597e803bdb0db2c5144e5c1616b7a1dfb1058e9be3d7b40d681c59399e85ce2"
     },
     "73a1ddc6f434": {
       "name": "AYANA Spa, BALI",
-      "description": "Spa complex in the AYANA resort in Jimbaran. A Google guest highlights the massage in a separate pavilion on the cliff with the sound of the waves.",
+      "description": "Spa complex at AYANA in Jimbaran, with massage in a separate pavilion on the cliff.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Karang Mas Sejahtera, Jimbaran, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "💆 Spas, massage and saunas",
       "section": "Spas, massage and bathhouses",
-      "_sourceHash": "13a0300095720d9efdf09c70a988e26df2cb3887bd78751338d3e6d890660f31"
+      "_sourceHash": "710d86ffedd32dfda8f68cdb84482506182399c161575052c5f6c67374552ed3"
     },
     "780a305f7151": {
       "name": "Luna Rooftop Bar",
-      "description": "Rooftop bar at the AYANA Segara hotel. A Google review notes the warm welcome for guests who came from another hotel.",
-      "recommendation": "A Google guest praises the beef sliders and the spring rolls.",
+      "description": "Rooftop bar at the AYANA Segara hotel.",
+      "recommendation": "Order the beef sliders and spring rolls. Guests from other hotels are welcome.",
       "note": "",
       "address": "Sejahtera on Rooftop at AYANA Segara, Jl. Karang Mas, Jimbaran, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "🍸 Bars",
       "section": "Bars",
-      "_sourceHash": "7506574681e5ebc1fd15e01ff677c2792bb56f68038d7f425816522e72b8c5ab"
+      "_sourceHash": "61a19afa315b56bd613e81e594bbdf6a579683f0c093e30a5ed483f210e107f9"
     },
     "4db377af1d9d": {
       "name": "SUMIZEN",
-      "description": "Japanese restaurant in the AYANA resort. A Google guest notes the presentation of the omakase dishes and the quality of the ingredients.",
+      "description": "Japanese restaurant at AYANA serving omakase.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Karang Mas Sejahtera, Jimbaran, Kec. Kuta Sel., Kabupaten Badung, Bali 80364",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "485f8e37e8338ca38c92db4b0d07e35e6aac56d43aceb213236012ab79197c56"
+      "_sourceHash": "b0fb9d7802fa1ed4036c09da6c29e62a830f08565269f4d7c40b4883dec5d2d0"
     },
     "e6d6bf003e84": {
       "name": "Tevana Garden",
-      "description": "Garden in the AYANA resort. A Google guest describes bridges, ponds and wide lawns.",
+      "description": "Garden at the AYANA resort with bridges, ponds and wide lawns.",
       "recommendation": "",
       "note": "",
       "address": "Tevana Garden, Jl. Karang Mas Sejahtera, Jimbaran, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "🌄 Nature and viewpoints",
       "section": "Nature and viewpoints",
-      "_sourceHash": "8fb3475e335a2c71ddc417c505e598705aea4d9fadae0a852b3a04b164e7f779"
+      "_sourceHash": "1a231781e7f5629b4c54f6f4497d2c27df52e2dfc8ead74fa8363d9101c284f1"
     },
     "c86cd7e4b355": {
       "name": "To'ge Restaurant",
-      "description": "Restaurant at the RIMBA hotel. In the video the author shows breakfast. A Google guest notes the large breakfast selection and the team's work.",
+      "description": "Restaurant in the RIMBA hotel with a wide breakfast choice.",
       "recommendation": "",
       "note": "",
       "address": "Sejahtera, RIMBA Jimbaran BALI by AYANA, Jl. Karang Mas, Jimbaran, South Kuta, Badung Regency, Bali 80364, Indonesia",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "c2bb3077120b9a201c8bfb246f410d8b8649f92dd6ab2b4162be9151ee4ecc88"
+      "_sourceHash": "ec6724107b5bdad2c3be10287722c21beeb2d3f1d568496a22020b553fb208b3"
     },
     "85c9e557b313": {
       "name": "Kubu Beach",
-      "description": "Beach below a cliff in the AYANA resort. In the video the author describes it as the resort's private beach. A Google guest notes the clean beach and the elevator down to it.",
-      "recommendation": "A Google review advises arriving earlier to get a sun lounger.",
+      "description": "Private beach of the AYANA resort under the cliff, reached by lift.",
+      "recommendation": "Come early to get a sun lounger.",
       "note": "",
       "address": "AYANA Resort Bali, Jl. Pantai Balangan, Jimbaran, South Kuta, Badung Regency, Bali 80361, Indonesia",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "🌊 Beaches",
       "section": "Beaches",
-      "_sourceHash": "6eef364a44cd361dda048bb4842bb5420c68ed6fb9a17abd88237f982686c0ca"
+      "_sourceHash": "879ec0f0afb3d6374c80b9fb3440ad54a3cc8ce2a8a81b1126c2ae75ca890d3c"
     },
     "8ef47c4606f3": {
       "name": "AYANA Resort Bali",
-      "description": "Resort in Jimbaran. The author shows the ocean pool and tram rides between parts of the complex. A Google review notes that you can use the facilities of several hotels in the grounds.",
-      "recommendation": "",
+      "description": "Resort in Jimbaran with an ocean pool and a tram between parts of the complex.",
+      "recommendation": "You can use the facilities of several hotels on the grounds.",
       "note": "Per the Google listing, check-in from 15:00, check-out until 12:00.",
       "address": "Jl. Karang Mas Sejahtera, Jimbaran, Kec. Kuta Sel., Kabupaten Badung, Bali 80364",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "c16619d20fc5efc15cd2a3e7e6ace83b874923739da501e0939b9d232ea5dd16"
+      "_sourceHash": "02acfe6207eea7bf60ee5cf6b234190ee4d3fa6b2b82faf38cd5e1ec067d56e3"
     },
     "d91b7772c9d7": {
       "name": "Dreamsea Surf Camp Uluwatu",
-      "description": "Hillside hotel by the water in Uluwatu. A Google guest notes the overall atmosphere and the work of the surf camp team.",
+      "description": "Hillside hotel by the water in Uluwatu, run with a surf camp.",
       "recommendation": "",
       "note": "Per the Google listing, check-in from 14:00, check-out until 12:00.",
       "address": "Jl. Labuansait No.432, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80364",
       "area": "Uluwatu and Bukit",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "79c1eb8591356c0b307d4d2155fd00890a7b93a65d597922e810c37e5f2c8038"
+      "_sourceHash": "8430643947f3ffcfb4796f01cb570a0e86afc3e550f7ca83e16b0e189cb67fc7"
     },
     "9d2de3b1f193": {
       "name": "Thomas Beach",
-      "description": "Beach below the Uluwatu cliffs. One Google guest notes that the beach is easy to reach on foot.",
+      "description": "Beach under the cliffs of Uluwatu, easy to reach on foot.",
       "recommendation": "",
       "note": "",
       "address": "Pecatu, South Kuta, Badung Regency, Bali 80361",
       "area": "Uluwatu and Bukit",
       "category": "🌊 Beaches",
       "section": "Beaches",
-      "_sourceHash": "30aac75c144dbddf33f082f8c2eb44bed81a3351ef0d4c7f70feef3fe7563046"
+      "_sourceHash": "d94f574bff3fa0af8a72fecfda4aedf35518815a8eca8b21ef526ab478aa5706"
     },
     "1bb1cab569e0": {
       "name": "Rolling Fork Padang Padang",
-      "description": "Restaurant in Bingin. The author shows a ring-making workshop that took place at the venue during her visit. A Google review notes the breakfast and the light evening snacks.",
+      "description": "Restaurant in Bingin with breakfast and light evening snacks.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Labuansait No.32, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
       "area": "Uluwatu and Bukit",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "11eb429eba17c9d101365ec51e8805a9b1b44b6775d2eb9ef63a34c54afd5697"
+      "_sourceHash": "252712e0d8dc5dee11da9c86e53190336aebd8b0a99de8d2883a7e3f654ede08"
     },
     "0c0b47d678d5": {
       "name": "Grün Uluwatu",
-      "description": "Resort in Pecatu. In the video the author shows a Pilates class on the grounds. A Google guest notes the treehouse with an ocean view and the staff's help.",
+      "description": "Resort in Pecatu with a treehouse overlooking the ocean and Pilates classes on site.",
       "recommendation": "",
       "note": "Per the Google listing, check-in from 14:00, check-out until 11:00.",
       "address": "Jl. Pura Kulat, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
       "area": "Uluwatu and Bukit",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "546e06cec2eb271f328bc2a09bb881885fb314788b9cb4ad29a19a40ba6591bd"
+      "_sourceHash": "d15326fa2c3c44079f8b9dc601faab70d63b3d4f922154f8d60aebef1603d687"
     },
     "c2da39721c57": {
       "name": "La Cima Bali",
-      "description": "Day club at Grün Resort in Uluwatu. A Google guest notes the hilltop location and describes the breakfast included in the room rate.",
-      "recommendation": "",
+      "description": "Day club at Grün Resort on a hill in Uluwatu.",
+      "recommendation": "Breakfast is included in the room rate.",
       "note": "",
       "address": "Jl. Pura Kulat, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80362, Indonesia",
       "area": "Uluwatu and Bukit",
       "category": "🏖️ Beach clubs and pools",
       "section": "Beach clubs and swimming pools",
-      "_sourceHash": "4e685a065c4865f35e0718cb25897415885d1490941f2df02e5b79acbf371083"
+      "_sourceHash": "94291d0d2a752e8aec69b91d0b9145a8ac79e9f2d1c5718f1414a68ade0a36a4"
     },
     "84ba5bed78d4": {
       "name": "Karma Kandara",
-      "description": "Villa resort on a cliff in Ungasan. The author shows the grounds, the spa and the beach. A Google review highlights the villa and the funicular down to the beach.",
+      "description": "Cliff-top villa resort in Ungasan, with a funicular down to the beach.",
       "recommendation": "",
       "note": "Per the Google listing, check-in from 15:00, check-out until 11:00.",
       "address": "Jl. Villa Kandara Banjar Wijaya Kusuma Ungasan Benoa Kuta Sel. Banjar Wijaya Kusuma, Ungasan, Kec. Kuta Sel., Kabupaten Badung, Bali 80362",
       "area": "Uluwatu and Bukit",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "dadc897f6cbf8e496274b50bd1e5958539ccb4f4a20929047ec586848c83b9c2"
+      "_sourceHash": "4fc71baa27d1e5d4207c9a58f23c16b7c9cd233d3faa3517cbc039f45cb8f907"
     },
     "529a61d9ed9c": {
       "name": "di Mare Restaurant - Karma Kandara",
-      "description": "Restaurant with an ocean view at Karma Kandara. A Google guest notes the ocean view and the staff's work.",
-      "recommendation": "A Google guest praises the four cheese pizza.",
+      "description": "Restaurant with an ocean view at Karma Kandara.",
+      "recommendation": "Try the four cheese pizza.",
       "note": "",
       "address": "Villa Karma Kandara, Jl. Villa Kandara Banjar Wijaya Kusuma Ungasan Benoa Kuta Sel., Ungasan, Kec. Kuta Sel., Kabupaten Badung, Bali 80362",
       "area": "Uluwatu and Bukit",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "317fb2259782d29a35d963d02bb0e99580e7dc05ac2e5eb732e5a302e4a6196c"
+      "_sourceHash": "0a41e2fc32e7328d1511660ab5e79046d7be7df3d4d0d3a25784c5da3b333e8a"
     },
     "c506b3f96881": {
       "name": "Karma Kandara Private Beach",
-      "description": "Karma Kandara resort beach at the foot of the cliffs. A Google guest notes the clear water and tells about kayaking and paddleboarding during the visit.",
+      "description": "Karma Kandara resort beach at the foot of the cliffs with clear water, with kayaking and paddleboarding.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Villa, Kandara, Ungasan, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
       "area": "Uluwatu and Bukit",
       "category": "🌊 Beaches",
       "section": "Beaches",
-      "_sourceHash": "1bb164e4238a1533476f0aef4a08a1984a15766325de655ba54cbf8cbc957f0a"
+      "_sourceHash": "b5cd2e010ca9de2fe15e50f50073e4d329e6b16e3e0a5f653272c7dfc06aa11e"
     },
     "2f3b94d1211c": {
       "name": "Ikigai Uluwatu Beach",
-      "description": "Boutique hotel in Uluwatu. A Google review highlights the Japanese-style interior and a room with a private mini pool.",
+      "description": "Japanese-style boutique hotel in Uluwatu, with a room that has a private mini pool.",
       "recommendation": "",
       "note": "Per the Google listing, check-in from 14:00.",
       "address": "Jl. Pantai Padang-Padang, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
       "area": "Uluwatu and Bukit",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "3557fb623ed300006cc92dc048632c4a9b470e140f4c73d160cff60fcde84a88"
+      "_sourceHash": "561294af35d787dc15e0bd97e7b10773a3583230388addc267c768a886e13b82"
     },
     "cdd465c5a1a2": {
       "name": "PHENOMENA",
@@ -4609,69 +4609,69 @@
     },
     "a8919a9e5a05": {
       "name": "Dome",
-      "description": "Restaurant at Desa Potato Head. The author shows the breakfast included in her hotel rate.",
-      "recommendation": "",
+      "description": "Restaurant at Desa Potato Head.",
+      "recommendation": "Breakfast may be included in the hotel rate.",
       "note": "",
       "address": "Desa Potato Head Bali, Jl. Petitenget No.51B, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "6a73ec3ace9d8649c8cc009127258504d02cdbb468b5fec900e3155749bdf732"
+      "_sourceHash": "e265d4939119037c25c539a7041e9c4fdde47d8c6583ff35ae8ed0cc7010b180"
     },
     "68e0d5f295cf": {
       "name": "Tanamera Coffee Seminyak",
-      "description": "Coffee shop in Petitenget. The author chose it for morning coffee on her birthday and notes that it is next to Potato Head.",
+      "description": "Coffee shop in Petitenget next to Potato Head.",
       "recommendation": "",
       "note": "",
       "address": "Jln. Petitenget 237, Br. Uma Alas Kauh, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "☕ Coffee & breakfast",
       "section": "Coffee and breakfast",
-      "_sourceHash": "1004270c135f72a7d03158fee40c2ffa3bb1c2ae4f3449fddc16dd35614d1bec"
+      "_sourceHash": "7d437481f44819df299d26d7c347d3b58958f84fb5ec12b67802e0bd6982d0ea"
     },
     "dc089fa293a3": {
       "name": "Baby Revs",
-      "description": "Small Revolver coffee shop in Seminyak. The author describes the room with four tables as cramped but cozy.",
-      "recommendation": "The author had the banana bread toast.",
+      "description": "Small Revolver coffee shop in Seminyak with four tables inside.",
+      "recommendation": "There is banana bread toast.",
       "note": "",
       "address": "Jl. Petitenget No.103a, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "☕ Coffee & breakfast",
       "section": "Coffee and breakfast",
-      "_sourceHash": "0460208ea74fd68b4020c62bb7cb3523d513fd6dd1a835f8e4ce25dcba15f855"
+      "_sourceHash": "980292031b846714c66ff630b2ccacab31ce9d9a41c6c76c697d34b5adea971e"
     },
     "912c66ccf93b": {
       "name": "Titik Temu Coffee - Ubud Palace",
-      "description": "Coffee shop in Ubud. The author describes the menu as a mix of Indonesian and Australian flavors.",
-      "recommendation": "In the video they try a mango smoothie bowl and pasta aglio e olio.",
+      "description": "Coffee shop in Ubud with a menu mixing Indonesian and Australian flavors.",
+      "recommendation": "There is a mango smoothie bowl and aglio e olio pasta.",
       "note": "",
       "address": "Jl. Suweta No.6, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571",
       "area": "Ubud and surroundings",
       "category": "☕ Coffee & breakfast",
       "section": "Coffee and breakfast",
-      "_sourceHash": "65865210289e7b03941c0ddaea6249e8ef7de63b8686cf645afb0e06ba5bd177"
+      "_sourceHash": "8d0bfabd8b9fc1c21694d2884e0f9c88118552b6eb0473c080759acc01d45fa8"
     },
     "2b1a0eb81456": {
       "name": "Revolver International Airport",
-      "description": "Revolver coffee shop at Ngurah Rai airport. The authors found it after checking in for their flight.",
+      "description": "Revolver coffee shop at Ngurah Rai airport, after flight check-in.",
       "recommendation": "",
       "note": "",
       "address": "Jalan Raya I Gusti Ngurah Rai, Tuban, Kuta Utara, Badung Regency, Bali 80362",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "☕ Coffee & breakfast",
       "section": "Coffee and breakfast",
-      "_sourceHash": "86a1a306a470835440a3b1d6eb562045928e5753c435f629c0909c227fb6ba9a"
+      "_sourceHash": "eabc2c3a5ec131e4c3fe872a4db15bb182ea9f6399ef71921520a4304ac5777e"
     },
     "cb473d990f0b": {
       "name": "Bali Boat Shed",
-      "description": "Clothing boutique in Seminyak. The author notes the printed dresses and linen sets.",
+      "description": "Clothing boutique in Seminyak with printed dresses and linen sets.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Kayu Aya Jl. Petitenget No.20, Seminyak, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "4de344e081b42ed3ff8de4f7722cee1d131824e39c1d9df413d39f05334f7cd5"
+      "_sourceHash": "8d6817c3ab23025487bcc17ed596030499b288f85a5c2ebb1e6a665c2fa94486"
     },
     "a1ca63ee540b": {
       "name": "Bamboo Blonde Flagship Oberoi",
@@ -4686,729 +4686,729 @@
     },
     "95b419317727": {
       "name": "Palma",
-      "description": "Clothing store in Seminyak. The author says she likes to buy dresses here.",
+      "description": "Clothing store in Seminyak with dresses.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Drupadi No.1, Seminyak, Kec. Kuta, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "1a2c06ea60bbf22f00896979cb64588c25b1b823ece436769eaa266ce35ed04c"
+      "_sourceHash": "51d4870128f3d2df41c9e32e6c429e8924bde0517f4c80df7fb54baa2c153cf7"
     },
     "a3d4a4b6fc42": {
       "name": "Expat. Roasters Seminyak Petitenget",
-      "description": "Coffee shop in Seminyak. The authors liked the coffee, the barista showed them latte art, and they bought beans to take home.",
-      "recommendation": "",
+      "description": "Coffee shop in Seminyak.",
+      "recommendation": "You can buy beans to take home.",
       "note": "",
       "address": "Petitenget St No.1a, Kerobokan Kelod, Kuta Utara, Badung Regency, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "☕ Coffee & breakfast",
       "section": "Coffee and breakfast",
-      "_sourceHash": "7732ded0701a994170290f429ebb99d9ca1d19a8357d14fb9519f18b382c60bd"
+      "_sourceHash": "3372caa0466037048bdb3d12dc8403aca6e13570131e0c1be6297be046d1f273"
     },
     "d42e92a68f3c": {
       "name": "Magali Pascal Oberoi",
-      "description": "Women's clothing boutique in Seminyak. The author praises the design and notes the high prices.",
-      "recommendation": "",
+      "description": "Women's clothing boutique in Seminyak.",
+      "recommendation": "Prices are high.",
       "note": "",
       "address": "Jl. Kayu Aya Gg. 100X No.52, Seminyak, Kec. Kuta, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "05c4cbe211f7c907b36434cfaf84052e8b5446bba38094928f29d440c9505489"
+      "_sourceHash": "9d529d3e52f5493487524588c0fa7a28b579ddf40a710a6d2828fbf2b2abe599"
     },
     "eb85e101711f": {
       "name": "Cove. Berawa",
-      "description": "Boutique in Canggu. The author highlights the gold-plated silver jewelry with pearls. A Google review notes the staff's help with choosing accessories.",
+      "description": "Boutique in Canggu with gilded silver jewelry with pearls.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Berawa No.50, Canggu, Kec. Kuta Utara, BALI, Bali 80361",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "b2341208e572cf7e9c917dfa7dc2f85075b8985eb7314229f9a20749dec382be"
+      "_sourceHash": "3c32f7891686b498df4866d9bb3f04d16237ee9f5e4a816e4a029e35d50cbac4"
     },
     "68d918035588": {
       "name": "THE MEDIUM",
-      "description": "Home decor store. The authors stopped by to look at the selection of items. A Google guest highlights the selection of paintings.",
+      "description": "Home decor store with a selection of paintings.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Berawa, Tibubeneng, Canggu, Kabupaten Badung, Bali 80361",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "f7978ba0e6d4da0a260cf90bb6e338ae406e476647cd7afaf13a62c66fff13b8"
+      "_sourceHash": "4640dd9c06ea0d8253195820e8fbb63678a91205b778ba61f951d32fa634acc4"
     },
     "83b10b4ef06b": {
       "name": "Nataoka Canggu | Linen Clothes",
-      "description": "Clothing store the authors visit during a walk around Canggu.",
+      "description": "Linen clothing store in Canggu.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Batu Mejan Canggu, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "87c10954b9f8f75d6754d572162ddf97df86a8edc4b6e9527ad49ae3206cc4ff"
+      "_sourceHash": "f4cfcab1407be3af261699f3c7a7f17df0a7a68e8fdb2c0dd03936c4fcdb36da"
     },
     "6551c5902c59": {
       "name": "Circle Store at Desa Potato Head",
-      "description": "Store at Desa Potato Head. The authors show clothing and small home items from the club's collections.",
+      "description": "Store at Desa Potato Head with clothing and small home items from the club's collections.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Petitenget No.51B, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "266f50ff88018c41082a15ff1c9a4cf3465615d6a721a109b19632f8c4484f3a"
+      "_sourceHash": "a5a0c3de2a025d8ff66c9d44934d17f0e888306cb5c29d232a67ee14cc6806f5"
     },
     "984c23823304": {
       "name": "Klymax Discotheque",
-      "description": "Underground nightclub in the Desa Potato Head complex. The authors show the hall and the lighting. A Google guest notes the design of the entrance and how entry to the club is organized.",
+      "description": "Underground nightclub in the Desa Potato Head complex with light design.",
       "recommendation": "",
       "note": "",
       "address": "Desa Potato Head Bali, Jl. Petitenget No.51B, Seminyak, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🍸 Bars",
       "section": "Bars",
-      "_sourceHash": "550f99f0bed754790dca5c26e1be049adbd9138c8d4ba37f89d57263a41e0264"
+      "_sourceHash": "cfa132385178417a720fb3e025166169ceeb31a0677d9ed91c55a5b0866db9a1"
     },
     "9420ca8eae2b": {
       "name": "Oemah Etnik (OE) Flagship Store - Bali",
-      "description": "Clothing boutique in Petitenget. The authors highlight the modern silhouettes, batik and handmade fabrics. A Google guest notes the texture of the fabrics and the unusual patterns.",
+      "description": "Clothing boutique in Petitenget with modern silhouettes, batik and handmade fabrics.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Petitenget No.100X, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "d85a7397c0f49a94e89dc185ab3bb02b6b4c51934efc2eebe1b8a3bd6b275c0a"
+      "_sourceHash": "8b2598a66b107cd56cc0ebb9d76ed33fc7f590fed6fb7817501420cec2f48bce"
     },
     "25c57e206cc9": {
       "name": "Magali Pascal Petitenget",
-      "description": "Women's clothing boutique in Petitenget. The author notes the French influence in the design and the holiday outfits. A Google guest praises the staff's help during fitting.",
+      "description": "Women's clothing boutique in Petitenget with French-influenced design and resort outfits.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Petitenget No.100X, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "87f32194898afdb314227dd142ecd334b2f360fcdd598b188afde0eaabe654fd"
+      "_sourceHash": "02d1241d7fe9d4bbe1059e0d89a40eec0d1081cd1fd7b58e6c8e2649a49b9dbc"
     },
     "d9b54e8fbd1f": {
       "name": "FAITHFULL THE BRAND",
-      "description": "Resort clothing boutique in Pererenan. The author shows the color combinations and loose silhouettes. A Google guest highlights the boutique's decor and the choice of clothing.",
+      "description": "Resort clothing boutique in Pererenan with loose silhouettes.",
       "recommendation": "",
       "note": "",
       "address": "Canggu, Jl. Pantai Pererenan No.108, Pererenan, Kec. Mengwi, Kabupaten Badung, Bali 80351",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "6a357dc7eb2a8489ce62a8cb73f207b548473f375030011abbac1baace326422"
+      "_sourceHash": "7abf65f9d845acdd611e2ae2631e12a203a2adff95ccec62decf7adced473269"
     },
     "2dfd33a65cee": {
       "name": "HANAKA STORE CANGGU",
-      "description": "Clothing and shoe store with a coffee counter at the entrance. The video shows the men's and women's collections. A Google guest says he came in for both shopping and coffee.",
+      "description": "Clothing and shoe store with a coffee counter at the entrance, with men's and women's collections.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Tanah Barak No.19, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "a782c1c468be5d1d5b7062cfe9b9d1771b7c6bfba23159d552e1e6639c8ecae1"
+      "_sourceHash": "cb7f1d2fec61db761bd613c0ecdfd71e600bff4fa47baa5ad7b04607b9cc51ad"
     },
     "103ff09999e7": {
       "name": "Neighbour's Table",
-      "description": "Coffee shop in Canggu. The authors note the warm atmosphere, books on the shelf and the view of greenery from the room.",
+      "description": "Coffee shop in Canggu with books on a shelf and a view of greenery from the dining room.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Raya Tiyingtutul No.34, Pererenan, Kec. Mengwi, Kabupaten Badung, Bali 80351",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee & breakfast",
       "section": "Coffee and breakfast",
-      "_sourceHash": "f174a6e8f61100beca3b5fb446ac45e0d6a2b6c2b097561d0f10e37afc12110e"
+      "_sourceHash": "401c6ca8b09cc7056600f2a7f6a5653939684a89c44a4b5c30e05461889e32e2"
     },
     "80086451d084": {
       "name": "Nataoka Berawa | Linen Clothes and homeware",
-      "description": "Linen clothing store in Berawa. The author notes that this branch has more jewelry and home goods.",
+      "description": "Linen clothing store in Berawa, with more jewelry and homeware in this branch.",
       "recommendation": "",
       "note": "",
       "address": "Tegal Gundul, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "7a227a0645b4b52feece07412223c75917660d34b6d8595bfb3ed47144d53ef2"
+      "_sourceHash": "8e1754fa3d8ea3043167bd3818b052c3b029f72130470ba441e9f1b79ee38d89"
     },
     "0f394a6ad8d1": {
       "name": "Haze & Glory Berawa",
-      "description": "Boutique in Berawa. The authors show items and accessories arranged by color.",
+      "description": "Boutique in Berawa with clothes and accessories arranged by color.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Berawa No.52, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "76c47345a30287bbaca174ed51666aeccfadbd6b325ec31e0b8130f9daa68d6d"
+      "_sourceHash": "d989816177d76464866710ae5e8f75fbe5325106bdd2908bf7f186aa534061cb"
     },
     "cc225516454f": {
       "name": "Projects Coffee",
-      "description": "Coffee shop on Jalan Nelayan with a minimalist interior and a clothing display. Google reviews most often praise the dirty coffee and the Mont Blanc.",
-      "recommendation": "Order the dirty coffee or the Mont Blanc, per Google reviews.",
+      "description": "Coffee shop on Jalan Nelayan with a minimalist interior and a clothing display.",
+      "recommendation": "Order the dirty coffee or the Mont Blanc.",
       "note": "",
       "address": "Jl. Nelayan No.1, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "d040eb82d35565f64bd2ac9654897b819d404769a71e32cb841006eede072680"
+      "_sourceHash": "541cced0dcf6ac1d2e8aecdf3fcab54553db6ea566831ecc69c9e4f1903d2759"
     },
     "3569dda801d2": {
       "name": "The Cali Villas",
-      "description": "Villas with private pools on Jalan Nelayan. Google reviews note the cleanliness, the quiet location and the attentive staff.",
+      "description": "Villas with private pools on Jalan Nelayan in a quiet spot.",
       "recommendation": "",
       "note": "Per the Google Maps listing, check-in from 14:00, check-out until 11:00.",
       "address": "Jl. Nelayan No.36e, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "50ddbc2bc423258211d64ef41b0a095be0f93bfc2412d2572e0282386535ae27"
+      "_sourceHash": "b863e37ec9671afbef28cb2652b54e063950e0e7cb32587b49ac62844b3a6492"
     },
     "8b73998f1019": {
       "name": "The Pilates Project Bali",
-      "description": "Reformer Pilates studio in Pererenan. Google guests praise the instructors for correcting technique; there is one complaint about loud music.",
-      "recommendation": "",
+      "description": "Reformer Pilates studio in Pererenan.",
+      "recommendation": "The music can be loud.",
       "note": "",
       "address": "Jl. Munduk Tengah, Pererenan, Kec. Mengwi, Kabupaten Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🎾 Sports",
       "section": "Sport",
-      "_sourceHash": "710e7736e291d518079e9e09eb238d529acbfbe306a98e7869796513701509f7"
+      "_sourceHash": "5fd58686b88e98aaa110c6ea347613b6c62f8f1a369ed6bd551567b84a9be53a"
     },
     "d456d6c42b19": {
       "name": "JOSUN SPA",
-      "description": "Spa with Korean facials and massage. Google reviews highlight the 100-minute programs and the four-hands massage.",
+      "description": "Spa with Korean facials and massage, including 100-minute programs and four-hands massage.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Batu Mejan No.31, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "8830eab7d33e7e54ea1e24881fc88ff4060b77cedf86adf7fd5e7fa91d795805"
+      "_sourceHash": "0ae453c51555c08e999fa0e58244aa523ea3b4d656939c5933282084c0b927c5"
     },
     "a814c2a0b30d": {
       "name": "Beach House Massage by Tonic",
-      "description": "Massage salon in Canggu on Jalan Padang Linjong. Google reviews note the clean treatment rooms and the foot massage.",
+      "description": "Massage salon in Canggu on Jalan Padang Linjong, with foot massage.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Canggu Padang Linjong No.86, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "6d21a7bbb850bdf3a7b30b771257bd265b1c66ac044cff634bb56d3d1f39a0e2"
+      "_sourceHash": "02fe81e2d4538c4b544546be01c9c2b59ecea7bd09a2df4f05616d472e13c01c"
     },
     "0781b0fc299d": {
       "name": "K Club Ubud",
-      "description": "Resort in the Tegallalang jungle with villas, a restaurant, a spa and a pool club. Google guests praise the service, and the author also notes the butlers' attention.",
-      "recommendation": "The author warns about loud music by the pool on weekends.",
+      "description": "Jungle resort in Tegallalang with villas, a restaurant, a spa and a pool club.",
+      "recommendation": "On weekends the music by the pool is loud.",
       "note": "Per the Google Maps listing, check-in from 15:00, check-out until 12:00.",
       "address": "Jalan Raya Cebok , Kedisan Tegallalang, Kedisan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80561, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "9cb71e42ffd1e81a97492a090b3dbc66bcf5a1c8b8fee6155d6c3b3301aeadc2"
+      "_sourceHash": "ddaef40164b5cab26ff20765ec509aaaf509fa560bc327d16d668ab5a54a25fd"
     },
     "fc0d796d1632": {
       "name": "Kanva Ubud by K Club",
-      "description": "Glamping at K Club with suspended tents. Google reviews note the space and the views from the rooms. The author especially enjoyed the jacuzzi on a cool August evening.",
-      "recommendation": "There are many steps up to the hanging tent. The author chose the Sensual Hanging Tent with a jacuzzi.",
+      "description": "Glamping at K Club with hanging tents and jacuzzis.",
+      "recommendation": "The hanging tent has many steps. A good pick is the Sensual Hanging Tent with a jacuzzi.",
       "note": "Per the Google Maps listing, check-in from 15:00, check-out until 12:00.",
       "address": "Jalan Raya Cebok , Kedisan Tegallalang, Kedisan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80561, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "473a0cc37a0cef383563534dca3e1041ce16add8216f814d4bf86b9c059f2bc4"
+      "_sourceHash": "2d0232fde94fba6d648e3e7fc2dd61e861a5abeebac2eca3ad99fbbed44fa706"
     },
     "4c1ae66e6a4f": {
       "name": "Titik Dua",
-      "description": "Boutique hotel in Peliatan with a gallery of contemporary Indonesian art. Google guests note the architecture and the attentive staff.",
-      "recommendation": "From the author's experience, the shopping streets in the center are 15-20 minutes away by scooter, and the pool is in shade for part of the day.",
+      "description": "Boutique hotel in Peliatan with a modern Indonesian art gallery.",
+      "recommendation": "It is 15-20 minutes by scooter to the shopping streets of the center, and the pool is shaded for part of the day.",
       "note": "Per the Google Maps listing, check-in from 14:00, check-out until 12:00.",
       "address": "Jl. Cok Rai Pudak No.48, Peliatan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "2d040ba8d31a6d885b1180794e73a50df28eb4888a24b99cf9482d45ad847291"
+      "_sourceHash": "4bdcc0ba0cbf8e0dd9fad5fda0c04841d425407f15c50040024b6855af93d28b"
     },
     "c08e6a0d0b35": {
       "name": "Jl. Dewisita",
-      "description": "Street in central Ubud that the author shows during a walk along the shopping streets.",
+      "description": "Shopping street in central Ubud.",
       "recommendation": "",
       "note": "",
       "address": "Ubud, Gianyar Regency, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🌄 Nature and viewpoints",
       "section": "Nature and viewpoints",
-      "_sourceHash": "9f4fdffc3a8bba93e3ac151a6a5a7e1a504f1cf39499aa1084da017135be9818"
+      "_sourceHash": "d0f2295cda36cbcfcef0ea5306cfd008e736f44842fd53f8219cb73ca803b6e5"
     },
     "739f3ad93de4": {
       "name": "Jl. Goutama",
-      "description": "Narrow street near Jalan Raya Ubud. The author calls it one of her favorite streets in the center.",
+      "description": "Narrow street near Jalan Raya Ubud in the center.",
       "recommendation": "",
       "note": "",
       "address": "Ubud, Gianyar Regency, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🌄 Nature and viewpoints",
       "section": "Nature and viewpoints",
-      "_sourceHash": "f041eaac56be518f9c775c8cb0f4563dbd97dfe2d43b8f72fc2f39fb911da7a9"
+      "_sourceHash": "fb022849c51f507830bdc7704f04176458f33f4b7c71bbabc43c1eb65ddc46d9"
     },
     "9eaba07f7585": {
       "name": "Jaens Spa Triloka Ubud",
-      "description": "Spa on Jalan Raya Pengosekan. Google reviews praise the massage, the bath after the treatment and the facial.",
+      "description": "Spa on Jalan Raya Pengosekan with massage, a bath after treatment and facials.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Raya Pengosekan Ubud, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "e76a2b7b45ddea7bdfe3807db08e1701451135170d78c86067de9be672f9f030"
+      "_sourceHash": "fd74b23e1a88dab68582065e227b517e5394d88dc51d1e31ea1cecac6542360b"
     },
     "16da6de9cfdb": {
       "name": "Bisma Eight",
-      "description": "Boutique hotel on Jalan Bisma with a pool and suites. Google reviews praise the spacious rooms and wooden bathtubs. The author notes that the Monkey Forest is within walking distance.",
-      "recommendation": "The author recommends the spacious Forest Suite with a valley view. The separate villas are about a seven-minute walk from the hotel.",
+      "description": "Boutique hotel on Jalan Bisma with a pool and suites, within walking distance of the Monkey Forest.",
+      "recommendation": "Take the spacious Forest Suite with a valley view. The separate villas are about a seven-minute walk from the hotel.",
       "note": "Per the Google Maps listing, check-in from 14:00, check-out until 12:00.",
       "address": "Jl. Bisma No.68, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "974441ccd6cfea6f76330d19a41966de220c6a060fcc740c1fdc5d9120277be0"
+      "_sourceHash": "1388f57544dff17e74d5f6677ee936ea75057e8b0a892fd5d8ee73c8228e8e28"
     },
     "503670324e9d": {
       "name": "Lazy Cats Cafe",
-      "description": "Top-floor cafe in central Ubud. Google reviews highlight the iced coffee and the breakfast tacos.",
+      "description": "Top-floor cafe in central Ubud with iced coffee and breakfast tacos.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Raya Ubud No.11, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "53ee5bc84703d8ba0e99c1da27dcd23e51c4d5ef317dbed610166519b9255231"
+      "_sourceHash": "eea680e1b45b5c3f9ce5e4f52bfc79f387d8aec74a32e993342b5858f202fbdd"
     },
     "71bd16fc081d": {
       "name": "Mandala Spa",
-      "description": "Spa at the Bisma Eight Villas complex. Google reviews praise the relaxing massage and the attention to the chosen pressure.",
-      "recommendation": "Google reviews advise booking a sound therapy session a day ahead.",
+      "description": "Spa at the Bisma Eight Villas complex, with massage.",
+      "recommendation": "Book a sound therapy session a day ahead.",
       "note": "",
       "address": "Jl. Bisma No.97, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "ff031ad2e9a532c7d704446791f7672d5e1467a4299c28aec3bfc774add6bfef"
+      "_sourceHash": "4c0c57670497d63391b2603007302a768fc3e1ebdb9d99d97d8bef5aa3ce650d"
     },
     "f90e57c98e39": {
       "name": "BACARI",
-      "description": "Small wine bar on Jalan Goutama. Google reviews praise the selection of wines by the glass and the vegetable tapas.",
+      "description": "Small wine bar on Jalan Goutama with wine by the glass and vegetable tapas.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Goutama No.15, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🍸 Bars",
       "section": "Bars",
-      "_sourceHash": "89f22af28f2dd4b533e174890e0129c5900b724cafa509abeeb469224b07666a"
+      "_sourceHash": "4d7c7294229da9bf3304b90768177bae8de3c434ce707da26f856474c0172efd"
     },
     "8951e0af956f": {
       "name": "Ramu Kitchen",
-      "description": "Restaurant at Titik Dua in Peliatan. Google reviews note the presentation of the dishes and the architecture of the dining room.",
+      "description": "Restaurant at Titik Dua in Peliatan.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Cok Rai Pudak No.48, Peliatan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🍽️ Restaurants",
       "section": "Restaurants and cafes",
-      "_sourceHash": "c307277a1dbc237269170a1ec46d99f09a60dcd636ea408268ecf7616951d444"
+      "_sourceHash": "29b1b521ada751905ddaa2c77c576874dc2079a515b714de78862bdc38e3bb0c"
     },
     "46ae244c10e3": {
       "name": "The Jangkar Canggu Guesthouse",
-      "description": "Family guesthouse on Jalan Tanah Barak with a garden and a pool. The author stayed here on her second trip in a row and praises the hosts.",
+      "description": "Family guesthouse on Jalan Tanah Barak with a garden and a pool.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Tanah Barak No.39C, Banjar, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80365, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "6d0255264836901fa16c4f5771a634ce7395e00325f60b943185a05cdac1d4e4"
+      "_sourceHash": "ccb13d544d9e803b03f07017d8db307ae028df41618c2bf566b041edd25aa64d"
     },
     "4fa41b797df1": {
       "name": "AMÈLINE Canggu",
-      "description": "Spa on Jalan Padang Linjong. Google visitors praise the Balinese and signature massages and the attentiveness of the therapists.",
+      "description": "Spa on Jalan Padang Linjong with Balinese and signature massage.",
       "recommendation": "",
       "note": "",
       "address": "Jalan Padang Linjong, Canggu, Bali, Kabupaten Badung, Bali 80363, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "b5c31d2366e39ce45374aa757cd65334a98fb843bf57885dc26f95d491854dab"
+      "_sourceHash": "f23dc92ad90580fecbbc336f4fd55e5f6ce7daedf4ab60f4729389f8df894467"
     },
     "bed212ee4a21": {
       "name": "Moiselle Beauty Salon Bali",
-      "description": "Nail salon on Jalan Pantai Batu Mejan. Google reviews praise the nail work, brow lamination and lash lift.",
+      "description": "Nail salon on Jalan Pantai Batu Mejan, also doing brow lamination and lash lift.",
       "recommendation": "",
       "note": "",
       "address": "Jalan Raya Jl. Pantai Batu Mejan No.52A, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "21a25cae4f14721e1090ab07505b837597caba386b9a1f49715497f26e3496aa"
+      "_sourceHash": "129eef59948ea135d442445437ba8f258b5f0b10c00669a5df08f6aa636242dc"
     },
     "ff9a7e45a915": {
       "name": "Pererenan Beach",
-      "description": "Beach at the entrance from Jalan Pantai Pererenan. Google describes a calm atmosphere and sunset views.",
-      "recommendation": "Per Google reviews, there are usually fewer people at sunset on weekdays.",
+      "description": "Beach at the Jalan Pantai Pererenan entrance, calm and good at sunset.",
+      "recommendation": "On weekdays there are usually fewer people at sunset.",
       "note": "",
       "address": "84XF+RMJ, Jl. Pantai Pererenan No.171, Pererenan, Kec. Mengwi, Kabupaten Badung, Bali, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🌊 Beaches",
       "section": "Beaches",
-      "_sourceHash": "4248104689d6fafa17e3a30a2c26de5dc4c609528abc3bc9e6543c8b00a15111"
+      "_sourceHash": "294cd572909d1545e57e0ad1ad1168e05baa7dcf25cb8d772edf313eeb537b6e"
     },
     "96499813b067": {
       "name": "Spring Spa Canggu",
-      "description": "Spa on Jalan Pantai Batu Bolong. Google guests note the cleanliness and calm atmosphere, and especially praise the 90-minute body and face massage.",
+      "description": "Spa on Jalan Pantai Batu Bolong with a 90-minute body and face massage.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Batu Bolong No.83C, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "209727c17a95d329d520834ae3325259d721dad9eeacbdf145af411c8f563939"
+      "_sourceHash": "895a5fa268aa871d247e3a4c60f568b4fa5647b0fe43e85a4f59cc3f7040f94a"
     },
     "99beaa72263b": {
       "name": "Sa'Mesa Canggu",
-      "description": "Italian dinner at a long shared table. Google guests tell about meeting their table neighbors and note that the kitchen accommodated a request for gluten-free dishes.",
-      "recommendation": "",
+      "description": "Italian dinner at a long shared table.",
+      "recommendation": "The kitchen accommodates gluten-free requests.",
       "note": "",
       "address": "Jl. Canggu Padang Linjong No.1e, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🍽️ Restaurants",
       "section": "Restaurants and cafes",
-      "_sourceHash": "ac62a3fc093b3a75a6be7c91b21be37d6434224f34cc9944f158281e43c2c1f1"
+      "_sourceHash": "5c8efccd094727eeb1d407fde83e5f5b0bb7a4c84a9deba0d87f37b896a8d7de"
     },
     "ff3fabac70dc": {
       "name": "GOLDUST SPA",
-      "description": "Spa on Batu Bolong with massage and treatments. Google reviews praise the cleanliness and the pedicure with massage.",
+      "description": "Spa on Batu Bolong with massage and treatments, including a pedicure with massage.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Batu Bolong Gg. Nyepi, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "6cfdde87f064e3bc810082a3dff2984e48dc90a2d9facffe8b8368d48cc66be7"
+      "_sourceHash": "3aaffe69ca362f116b9728682dfc81fe2c3cce7909e9c4fe467b75c8c99c4ded"
     },
     "a7f4651960fb": {
       "name": "Kawisari Coffee Farm Shop & Eatery Bali",
-      "description": "Coffee shop and coffee store near Batu Bolong beach. Google reviews praise the large breakfast portions and the acai bowl.",
+      "description": "Coffee shop and coffee store near Batu Bolong beach, with large breakfast portions and an acai bowl.",
       "recommendation": "",
       "note": "",
       "address": "84RJ+G6, Jl. Pantai Batu bolong, Canggu Beach, Jl. Pantai Batu Bolong No.117, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "4a44fd6dbf1cf8e8f1da55827edf53e77799daf2721999c10caf3f9c05be4612"
+      "_sourceHash": "87dd955d132829a28b2d9061cfd43923b3f30e39f63843d29f694d9c772a9352"
     },
     "7a99d061b4c0": {
       "name": "Dulu Coffee",
-      "description": "Small coffee shop. Google reviews praise the coffee, the simple pastries and the calm atmosphere inside.",
+      "description": "Small coffee shop with simple pastries and a calm room.",
       "recommendation": "",
       "note": "",
       "address": "Gg. Asri I No.45, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Tibubeneng, Kec. Kuta Utara, Bali, 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "b199af73dcf0c0d79c2f9df3942b569aa3545dd89f261d314486337aa07d877e"
+      "_sourceHash": "46bec16f7715509c47adc758425eeea51ea7898e174cdfb7ca4cff0d31047d9f"
     },
     "f901a74ea728": {
       "name": "Pantai Batu Bolong",
-      "description": "Dark-sand beach with surf waves in Canggu. Google reviews note sunsets from the shore. The author ended her trip here.",
-      "recommendation": "The author came for the sunset.",
+      "description": "Dark-sand beach with surf waves in Canggu, popular for sunsets.",
+      "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Batu Bolong, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🌊 Beaches",
       "section": "Beaches",
-      "_sourceHash": "91b5803dcd3591db13c6f5782dfbfc475235e37eaf1d9c72bbd3b550c8ea39fe"
+      "_sourceHash": "47c28faab0cd1f5f2909f8a661807c17769c54a91211d0eff0c7ee426bb4e420"
     },
     "dc1fc72de67a": {
       "name": "Nü Beauty Cartel",
-      "description": "Nail salon in Kerobokan Kelod. Google notes neat, fast work and mentions the move to the current salon.",
-      "recommendation": "The author chose Gel-X extensions, airbrush and 3D decor on three nails.",
+      "description": "Nail salon in Kerobokan Kelod.",
+      "recommendation": "They do Gel-X extensions, airbrush and 3D decor.",
       "note": "",
       "address": "Jl. Persada No.17, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "0106b9f32209553986aa48381488d8f2d63c776452e61ecb637f085156d7cbc1"
+      "_sourceHash": "a3b4d7ddfcb8328f7d57d8576c10fff830a9d7d0913b56c99f2a79bf384226c1"
     },
     "eea554bacd70": {
       "name": "Body Factory Bali",
-      "description": "Fitness club on Jalan Nelayan. Google notes the gym equipment, the option of a single-visit pass and the friendly atmosphere.",
-      "recommendation": "The author found the gym crowded. Google reviews mention a day pass for a short visit.",
+      "description": "Gym on Jalan Nelayan with a drop-in pass.",
+      "recommendation": "A day pass is available for a short visit, and the gym can be crowded.",
       "note": "",
       "address": "Jl. Nelayan No.27, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🎾 Sports",
       "section": "Sport",
-      "_sourceHash": "37d5d0b948d1d789a27f0ecc7c989eb804bb2a8e44eca70d2e07193b708c7868"
+      "_sourceHash": "d7289301bfc2ea58ae48ee948f8808e98458fbe628df710d46010a8ff7b83dce"
     },
     "ba7c718ef122": {
       "name": "Doppio Cafe",
-      "description": "Cafe on Jalan Nelayan with turquoise details and breakfasts. Google reviews note the smoothie bowls and the choice of dishes for a family.",
-      "recommendation": "",
+      "description": "Cafe on Jalan Nelayan with turquoise details and breakfasts.",
+      "recommendation": "There are smoothie bowls and dishes for families.",
       "note": "",
       "address": "Jl. Nelayan No.25a, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "2bc25259c084de923b4644a6ce745239d158c1766d709a37cc433eaa6a9b6ca8"
+      "_sourceHash": "cdb8e204f88ca7350593cf9c3afe4269bed4d7826b538c533748d4f0262a3457"
     },
     "1b4e839dfb59": {
       "name": "EYSP (Our Projects)",
-      "description": "Perfume studio on Jalan Padang Linjong. Google reviews note the choice of scents and the staff's help with composing a blend.",
-      "recommendation": "At the workshop the author made her own scent and took the bottle with her.",
+      "description": "Perfume studio on Jalan Padang Linjong where you blend your own scent.",
+      "recommendation": "At the workshop the staff help you build the blend, and you take the bottle home.",
       "note": "",
       "address": "Jl. Canggu Padang Linjong No.47d, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "09d7981cf7e6a42959ea4aeb69763ab7ce70eb2d3206d0e8398281115c40648d"
+      "_sourceHash": "75a2c8e0eacf79e713f0133b036de7186cdeeb6d0e722f5cc6bbbcbc88de2e64"
     },
     "0dccdd19e9bd": {
       "name": "Tonic Massage and Botanicals",
-      "description": "Spa near Echo Beach with massage and treatments. Google guests praise the warm herbal massage and the flower bath in the Balinese Royal Package.",
-      "recommendation": "The author and her companion chose a 90-minute massage. The author noted that he especially liked the massage.",
+      "description": "Spa near Echo Beach with massage and treatments.",
+      "recommendation": "The Balinese Royal Package includes a warm herbal massage and a flower bath. A 90-minute massage is available.",
       "note": "",
       "address": "Echo Beach villa, Jl. Pantai Batu Mejan, Canggu, Kuta Utara, Badung Regency, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "8bd81fb5124e2a04c9f07301c0fe809105fc02c64208b9cccbab43f53ff74fa1"
+      "_sourceHash": "0d5ab6e409f24868c27039f05a6224fa4c97bd2da4b0c546147ffbd81f7ec447"
     },
     "c41e35544f64": {
       "name": "Love Anchor Canggu",
-      "description": "Market on Jalan Pantai Batu Bolong with clothing and souvenirs. Google reviews mention a large selection and high prices at some stalls.",
-      "recommendation": "",
+      "description": "Market on Jalan Pantai Batu Bolong with clothes and souvenirs.",
+      "recommendation": "Wide choice, but some stalls have high prices.",
       "note": "",
       "address": "Jl. Pantai Batu Bolong No.56 Unit A, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "9e306054a214e053f06ce9763b626dc565b85ded1b40d49c2c4741ab1954e57b"
+      "_sourceHash": "1cf91a33d7e987a70e10081f76b1725a6be172710c2f498110d7be0cf93792ca"
     },
     "ff0a6d2e7023": {
       "name": "Jamu Spa & Concept Store",
-      "description": "Spa and store on Jalan Pantai Berawa. Google notes a calm atmosphere; there is one complaint about no car parking. The author called it her favorite spa of the trip.",
-      "recommendation": "The author chose the Polynesian lomi-lomi massage and later returned for a facial.",
+      "description": "Spa and shop on Jalan Pantai Berawa.",
+      "recommendation": "There is no parking for cars. They offer Lomi Lomi Polynesian massage and facials.",
       "note": "",
       "address": "Jl. Pantai Berawa No.59, Tibubeneng, Kec. Kuta Utara, Bali, 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "a0b95dc817c1112c200d0122bd76c749f2598b59e32aad2477fe80b1c62c9ad8"
+      "_sourceHash": "3db91f84735720c52ae48dae1e7bfd702f9f56c567ead45bd7b724f54cf0795f"
     },
     "ff04bc07cd22": {
       "name": "Luma",
-      "description": "Mediterranean restaurant on Batu Bolong. Google reviews note the calm atmosphere, the decor of the dining room and the presentation of the dishes.",
+      "description": "Mediterranean restaurant on Batu Bolong.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Batu Bolong No.91, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🍽️ Restaurants",
       "section": "Restaurants and cafes",
-      "_sourceHash": "b10069d23fb0687e6ed0295f8136dccb2730b47163caa1b49db98b5028807ef1"
+      "_sourceHash": "4c01a8cd7464af5805590d7c9da5f3e02922c335d392ecf06537fca7169fa312"
     },
     "cd5179470acf": {
       "name": "Ketut's Losmen Bungalows",
-      "description": "Bungalows on Jungutbatu beach on Nusa Lembongan. Google guests praise the location and the quiet. The author valued being close to restaurants.",
-      "recommendation": "The author noticed rocks in the shallow water and said water shoes came in handy for her companion.",
+      "description": "Bungalows on Jungutbatu beach on Nusa Lembongan, with restaurants nearby.",
+      "recommendation": "There are rocks in the shallows, so water shoes help.",
       "note": "",
       "address": "8CJX+476, Lembongan island, Jungutbatu, Nusapenida, Klungkung Regency, Bali, Indonesia, Jungutbatu, Kec. Nusa Penida, Kabupaten Klungkung, Bali 80771, Indonesia",
       "area": "Nusa Islands",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "1974989a353b62ea02e37487ba3179e6ae1430dffa18e849c07246e2361d3679"
+      "_sourceHash": "45e0b7836034f353af03e23c1bb2303e7083374fd1b11ac6a9abc7f0c7d15597"
     },
     "f8941a24c812": {
       "name": "Spring Spa Nusa Lembongan",
-      "description": "Spa on Nusa Lembongan with massage rooms over the sea. Google guests praise the massage and the panoramic view. The author noticed a mirror under the massage bed that shows the water.",
-      "recommendation": "Per Google reviews, book in advance for a time slot with a view.",
+      "description": "Spa on Nusa Lembongan with massage rooms over the sea.",
+      "recommendation": "Book ahead for a slot with the view. A mirror under the massage bed shows the water.",
       "note": "",
       "address": "Jungutbatu, Nusa Penida, Klungkung Regency, Bali 80771, Indonesia",
       "area": "Nusa Islands",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "dcecb202499f3aa6f1c8f0d3efb4d9179fe3bdc072ff936fc06993073df1cc57"
+      "_sourceHash": "067b10993c4f2dd2e091baa49873ff27148f4ede1cc4103c408f3ba7a329c520"
     },
     "618081a15d7f": {
       "name": "La Bianca",
-      "description": "Waterfront restaurant in Jungutbatu. Google praises the daiquiri and the front-row seating with a sea view.",
-      "recommendation": "Google reviews describe booking the front row via WhatsApp two days ahead.",
+      "description": "Waterfront restaurant in Jungutbatu with front-row seats by the sea.",
+      "recommendation": "Book a front-row table by the sea via WhatsApp, ideally two days ahead.",
       "note": "",
       "address": "Gg. Nusa Indah No.222, Jungutbatu, Kec. Nusa Penida, Kabupaten Klungkung, Bali 80771, Indonesia",
       "area": "Nusa Islands",
       "category": "🍽️ Restaurants",
       "section": "Restaurants and cafes",
-      "_sourceHash": "dd5fe0754c655d982ce0e08d8b82356c990810868fa4230d7f54e9c52fab7e7b"
+      "_sourceHash": "33bac12f0ba383778f291e98a5487fb0bfd7b7f4db2effb17e29de2439f6e16d"
     },
     "93239b1cfafb": {
       "name": "Ombak Cafe & Huts",
-      "description": "Cafe with waterfront huts on Nusa Lembongan. Google notes the shade, the fans and the pina colada.",
-      "recommendation": "",
+      "description": "Waterfront cafe with huts on Nusa Lembongan, with shade and fans.",
+      "recommendation": "Try the pina colada.",
       "note": "",
       "address": "Jungutbatu, Nusa Lembongan, Klungkung Regency, Bali 80771, Indonesia",
       "area": "Nusa Islands",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "327434fa6e5320f4d43caf74179c9c7d6654cf1fffb5cd813390c9d6a49ebc79"
+      "_sourceHash": "c8b9754a5dcc84c55433461e43ddc737bf55299f40f0bbebab08827f02acf2e0"
     },
     "fd45dc264642": {
       "name": "Jepun Sari Uluwatu Bali",
-      "description": "Small hotel in Pecatu on Jalan Pantai Cemongkak. Google guests mention the quiet and the attentive staff.",
+      "description": "Small, quiet hotel in Pecatu on Jalan Pantai Cemongkak.",
       "recommendation": "",
       "note": "Per the Google Maps listing, check-in from 15:00, check-out until 12:00.",
       "address": "Jl. Pantai Cemongkak, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Uluwatu and Bukit",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "859cee3359c64df91b7fa9c5aae3b0a0c2775f61da4f6c9980bb46af79ebdb8e"
+      "_sourceHash": "be3928f4dd2e09c545fd732a0cbf404e111d03324658e8eb6e10a755de08ce82"
     },
     "ea07b537fdc8": {
       "name": "SUNDARI Wellness",
-      "description": "Spa on Petitenget. Google reviews praise the foot reflexology massage; the author liked the atmosphere of the salon most.",
+      "description": "Spa on Petitenget with foot reflexology massage.",
       "recommendation": "",
       "note": "",
       "address": "Seminyak, Jl. Petitenget No.7, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "c7773a24d44d459ef31ac9f3a0879b02a4eaaf54b8e3da6ff93b90fb73bbdef5"
+      "_sourceHash": "eb0a6d20e1fbb11d9850fcde5a0eec012a5bc7492f0c9a7f458fa8f642d9d17a"
     },
     "f15bc13f39de": {
       "name": "G88 Coworking Space (Le Matrix Coworking)",
-      "description": "Coworking space at Jalan Raya Kerobokan 88. On Google it is listed as Le Matrix Coworking. The reviews read describe large shared tables and work areas on the ground floor.",
-      "recommendation": "",
+      "description": "Coworking space at Jalan Raya Kerobokan 88 with large shared tables.",
+      "recommendation": "Listed on Google as Le Matrix Coworking. Work areas are on the ground floor.",
       "note": "",
       "address": "Jl. Raya Kerobokan No.88, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🎯 Activities",
       "section": "",
-      "_sourceHash": "d28d10ee780236d7518474f9c029568eb32710777fca088e649c1caa715e3da2"
+      "_sourceHash": "82edfb269ba5619fc7946eaa168cda4c1697c9cdbb1a96abdf0d305364a472cd"
     },
     "18319c24b19b": {
       "name": "Corner House Bali",
-      "description": "Restaurant on the corner of Jalan Kayu Aya with seating indoors and on the terrace, and a bar upstairs. Google notes a relaxed atmosphere.",
+      "description": "Restaurant on the corner of Jalan Kayu Aya with a dining room, a terrace and a bar upstairs.",
       "recommendation": "",
       "note": "",
       "address": "Kerobokan Seminyak, Jl. Kayu Aya No.10A, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🍽️ Restaurants",
       "section": "Restaurants and cafes",
-      "_sourceHash": "a9abefc663cbfee75a2228d1b1297e9e72670aa60e50f45d72ffcc04039b378c"
+      "_sourceHash": "5ffe1ff9bc906ea827bf6a7319a2f2238c9c1c6a6cb47fbc9e1bf02b25185b97"
     },
     "397c07426a1c": {
       "name": "Novotel Bali Ngurah Rai Airport",
-      "description": "Hotel at Ngurah Rai airport. Google reviews note that it is easy to walk to from the terminal.",
-      "recommendation": "During a layover you can walk to the hotel from the terminal following the signs, per Google reviews.",
+      "description": "Hotel at Ngurah Rai Airport.",
+      "recommendation": "You can walk from the terminal by the signs, handy for a layover.",
       "note": "Per the Google Maps listing, check-in from 14:00, check-out until 12:00.",
       "address": "Jalan Raya Ngurah Rai, Tuban, Kuta, Badung Regency, Bali 80362, Indonesia",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "7fefae673f0ac02ce400b1f451c52b1b2c1fb032db722d26e65de8de9c35bb84"
+      "_sourceHash": "91885450cc52be7894da687569fcfe760cf85170ac51622b117d522c8fa7e1da"
     },
     "0a08c06bdb34": {
       "name": "Doppio Cafe Pink",
-      "description": "Cafe with a pink interior on Jalan Raya Basangkasa. Google reviews praise the corn fritters with eggs Benedict and the large smoothie bowls.",
-      "recommendation": "",
+      "description": "Cafe with a pink interior on Jalan Raya Basangkasa.",
+      "recommendation": "Get the corn fritters with eggs benedict and the large smoothie bowls.",
       "note": "",
       "address": "Jl. Raya Basangkasa No.8x, Seminyak, Kec. Kuta, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "f3fef50e4dbe412e75dab52b3b4bf6d12b2d2344429db5e1592dc3768fa9cf94"
+      "_sourceHash": "d82f82dcedff21dffdfd0e0f045fbd8479e8942aee7529887be066e8d3616b02"
     },
     "63d2a6f37fae": {
       "name": "Nyaman Art Cafe",
-      "description": "Cafe on Jalan Raya Basangkasa. Google reviews note the air conditioning, the Wi-Fi and the chicken Caesar salad.",
-      "recommendation": "",
+      "description": "Cafe on Jalan Raya Basangkasa with air conditioning and Wi-Fi.",
+      "recommendation": "Order the chicken Caesar salad.",
       "note": "",
       "address": "Jl. Raya Basangkasa No.88, Seminyak, Kec. Kuta, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "a232e7aa71b88db8de2d7b2319432e27ad422b6f1a70e9706fc6a34dc659c89a"
+      "_sourceHash": "7e0ddbd4121aa143211379b8193f6ce5a984fc0d24afb4bed25c40fb0fd2fafc"
     },
     "dd4d282ef2b0": {
       "name": "Jari Menari",
-      "description": "Massage salon on Jalan Raya Basangkasa. Google notes professional technique and a calm atmosphere. The author called the massage one of the best she has tried.",
-      "recommendation": "During the author's visit the salon had male therapists. Google reviews also mention this.",
+      "description": "Massage salon on Jalan Raya Basangkasa with a calm setting.",
+      "recommendation": "Male therapists work here.",
       "note": "",
       "address": "Jl. Raya Basangkasa No.21, Seminyak, Kec. Kuta, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "💆 Spas, massage and saunas",
       "section": "Spa and massage",
-      "_sourceHash": "055eb68d7ffe54909d53b4b3244fb6808a4f7f7d4d8d586a4613adbc4cbd44bb"
+      "_sourceHash": "5e8d0d73573651ca8a6dc4209e58224539dd90d60f02d50316e39f8d308c703e"
     },
     "62c8d72fc246": {
       "name": "Grün Canggu Garden",
-      "description": "Boutique hotel with stilt houses, multi-level rooms and a pool in Buduk. Google ratings of the stay vary. The author showed a house with a loft bedroom.",
-      "recommendation": "The author noted it is about a 15-minute ride to the lively part of Canggu, so she did not recommend this address for a short visit with frequent trips to the center.",
+      "description": "Boutique hotel with stilted cottages, multi-level rooms and a pool in Buduk.",
+      "recommendation": "It is about 15 minutes to the busy part of Canggu, so it does not suit a short stay with frequent trips to the center.",
       "note": "Per the Google Maps listing, check-in from 15:00, check-out until 11:00.",
       "address": "Jl. Veteran No.87, Buduk, Kec. Mengwi, Kabupaten Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "19c6586ae97ed608b79fe5d665f1a66057d70a8740a2fe2903f9a2abebfd3817"
+      "_sourceHash": "4638cebb73814f964140dfab98ed59d9436e44f346b2f19739f174d6572ab814"
     },
     "17e336637e60": {
       "name": "Indiana Kenanga",
-      "description": "Boutique hotel with a restaurant on Jungutbatu beach. Google guests praise the location; the author came for lunch and noted the sea view.",
+      "description": "Boutique hotel with a restaurant by Jungutbatu beach and a sea view.",
       "recommendation": "",
       "note": "Per the Google Maps listing, check-in from 14:00, check-out until 12:00.",
       "address": "Jl. Pantai Jungut Batu No. 56, Desa Jungut Batu, Nusa Lembongan, Jungutbatu, Kec. Klungkung, Kabupaten Klungkung, Bali 80771, Indonesia",
       "area": "Nusa Islands",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "661756a1d87fb06e9ca6793c1cd6f56606d8b5725eed9d0b73a79fc13f13b449"
+      "_sourceHash": "acd9dddce9990370f84b06d666a42c1c99f7a563aab29f47bab47024f318db28"
     },
     "ffe8b6e192d1": {
       "name": "Mû Bali Boutique Resort & Villas",
-      "description": "Hotel with villas and bungalows above Bingin. Google guests highlight the rooms on the cliff edge and the view. The author came for dinner at the hotel restaurant.",
-      "recommendation": "",
+      "description": "Hotel with villas and bungalows above Bingin, with rooms on the cliff edge.",
+      "recommendation": "The hotel has a restaurant, so you can come just for dinner.",
       "note": "Per the Google Maps listing, check-in from 14:00, check-out until 12:00.",
       "address": "Jl. Pantai Bingin, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80364, Indonesia",
       "area": "Uluwatu and Bukit",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "b67871980ebac846cc81b67a3b617f9112bd23e4905f9fcf71451d332f6925d3"
+      "_sourceHash": "e6b2126de34acc9322f58ed248564d2d66e76492dae580ce363553fcca92b074"
     },
     "22fa2380952f": {
       "name": "Pantai Mahagiri",
-      "description": "White-sand beach in the north of Nusa Lembongan. Google notes the turquoise water and a calmer atmosphere than at neighboring Jungutbatu.",
-      "recommendation": "",
+      "description": "White-sand beach in the north of Nusa Lembongan with turquoise water.",
+      "recommendation": "Calmer than neighboring Jungutbatu.",
       "note": "",
       "address": "8FP3+P6J, Nusa Lembongan, Jungutbatu, Nusa Penida, Klungkung Regency, Bali 80771, Indonesia",
       "area": "Nusa Islands",
       "category": "🌊 Beaches",
       "section": "Beaches",
-      "_sourceHash": "e1ee27aabd512dad54abf42b8c54318c3d772766546268e09976dc89596df1c6"
+      "_sourceHash": "c5059d1df1406f0d6cdca86c746afa107a77663f14ec0307c69a0afb4bed7916"
     },
     "9620eef92e8f": {
       "name": "Slab Crafted Chocolate - Ubud",
-      "description": "Chocolate shop in Penestanan. A Google review notes the wide choice of sweets sold by weight.",
-      "recommendation": "",
+      "description": "Chocolate shop in Penestanan with a large choice of sweets.",
+      "recommendation": "Sweets are sold by weight.",
       "note": "",
       "address": "Jl. Penestanan Kelod No.8, Sayan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🥐 Bakeries and sweets",
       "section": "Bakeries and sweets",
-      "_sourceHash": "849724507075d536714ce9729a6cd932cc0bf08e043e47f0750b5fb9e8babd6b"
+      "_sourceHash": "5b3d34efe930b0492c23e56eb28dabbd9ab6a830d285f05771f2c940b856a3a9"
     },
     "1a84921d7ff5": {
       "name": "BloomWerk & Bloom After Dark Bali",
@@ -5423,223 +5423,223 @@
     },
     "db08e2f9bfb9": {
       "name": "48 Collagen Café Bali - Canggu",
-      "description": "Café in Berawa. A Google guest highlights the post-workout protein shakes.",
-      "recommendation": "",
+      "description": "Cafe in Berawa with protein shakes.",
+      "recommendation": "Protein shakes are popular after a workout.",
       "note": "",
       "address": "Berawa, Jl. Pantai Berawa, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee & breakfast",
       "section": "Coffee and breakfast",
-      "_sourceHash": "8d90d7c25ad4e459b47dc9d318948e023c40b623fd106133ae5a84e1cb96b4eb"
+      "_sourceHash": "8136058f0bdfe96ae12653d71ca43f4294e59e298444135f3f9417659096552a"
     },
     "e8d98f1840ed": {
       "name": "Orchid Tea Lounge",
-      "description": "Tea lounge at the RIMBA hotel. A Google guest highlights the blueberry cake and the service.",
-      "recommendation": "",
+      "description": "Tea lounge in the RIMBA hotel.",
+      "recommendation": "Order the blueberry cake.",
       "note": "",
       "address": "RIMBA Jimbaran BALI Jl. Karang Mas Sejahtera Jimbaran, Jimbaran, Kec. Kuta Sel., Kabupaten Badung, Bali 80364",
       "area": "Jimbaran, Kuta, Sanur",
       "category": "☕ Coffee & breakfast",
       "section": "Coffee and breakfast",
-      "_sourceHash": "d62f3a16a256aaa535ae798c11653a12aba1a598d398eb451a94296e224dc39e"
+      "_sourceHash": "32b71c17dd29e3d7233b74661a40268d3c130e625004377f558583840e56b65d"
     },
     "71375421e887": {
       "name": "Tanaman",
-      "description": "Plant-based restaurant at Desa Potato Head. The authors tried the Balinese hot chocolate, a coconut smoothie and an iced latte.",
-      "recommendation": "",
+      "description": "Plant-based restaurant at Desa Potato Head.",
+      "recommendation": "There is Balinese hot chocolate, a coconut smoothie and iced latte.",
       "note": "",
       "address": "Desa Potato Head Bali, Jl. Petitenget No.51B, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "48375479472a5a9a9dbc8b493c79eafb039c74414d314fbe7b7d1754872eb98f"
+      "_sourceHash": "66a302e959fd5a6f57c14f4f489e73d5f7d601ec3d75ca02b8c1eb92d4e7f762"
     },
     "e3037e4c8644": {
       "name": "KAWI UBUD",
-      "description": "Intimate cocktail bar in Kedewatan. The authors note the calm setting and drinks made with Indonesian spirits. A Google guest mentions the quiet room and highlights the Salak cocktail and the rempeyek snack.",
-      "recommendation": "The authors liked the Salak and Kolak cocktails.",
+      "description": "Intimate cocktail bar in Kedewatan with drinks made on Indonesian spirits.",
+      "recommendation": "Try the Salak and Kolak cocktails and the rempeyek snack. The room is quiet.",
       "note": "",
       "address": "Jl. Raya Lungsiakan, Kedewatan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80561",
       "area": "Ubud and surroundings",
       "category": "🍸 Bars",
       "section": "Bars",
-      "_sourceHash": "94847732b48608722c1b2f47412fc7dcde90be3903de99530fb850b71ce03c07"
+      "_sourceHash": "b5c7f78f296f2ba4abb17983d4a54a44bf6d5265edaee5d361411226880a2307"
     },
     "3ce4e8ef6707": {
       "name": "Tukies Coconut Shop",
-      "description": "Coconut dessert shop at Jl. Raya Ubud No.14. The author shows two servings of coconut ice cream with a crunchy topping and a wafer roll.",
-      "recommendation": "In the video they try coconut ice cream with coconut brittle.",
+      "description": "Coconut dessert shop at Jl. Raya Ubud No.14.",
+      "recommendation": "They serve coconut ice cream with a crunchy topping, a wafer cone and coconut brittle.",
       "note": "",
       "address": "Jl. Raya Ubud No.14, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🥐 Bakeries and sweets",
       "section": "Bakeries and sweets",
-      "_sourceHash": "cb3413a3251bbf18eba7327c8a3be7c23819c1573063e1e1720300402db4ec67"
+      "_sourceHash": "f75c38a11a66d39033ade0650b879d9085e5a916a36bd11ca72084499540266d"
     },
     "a0f16191f3ab": {
       "name": "Revolver Canggu",
-      "description": "Coffee shop on Jalan Nelayan with an indoor room and an open patio. Google reviews highlight the crème brûlée latte and the chopped chicken salad.",
-      "recommendation": "Google reviews advise drinking the crème brûlée latte without a straw to get the top layer.",
+      "description": "Coffee shop on Jalan Nelayan with an indoor room and an open patio.",
+      "recommendation": "Drink the crème brûlée latte without a straw to get the top layer. There is also a chopped chicken salad.",
       "note": "",
       "address": "Jl. Nelayan No.5, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "2572d62df11080e373a9280b303ab77c9d8318de7d9ace87f4e7bb6b03358ab0"
+      "_sourceHash": "018392083f15f82df7e02ac66246470eec307ec81826667767fadba95cbd23b2"
     },
     "dbf884afbe3c": {
       "name": "Luigi's Hot Pizza Canggu",
-      "description": "Pizzeria with neon lights and a DJ. Google reviews praise the pizza and describe a busy evening crowd.",
-      "recommendation": "The author preferred a Friday after finding a very crowded Monday evening.",
+      "description": "Pizzeria with neon lights and a DJ.",
+      "recommendation": "Monday evening is very crowded, Friday is calmer.",
       "note": "",
       "address": "Jl. Batu Mejan Canggu, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🍽️ Restaurants",
       "section": "Restaurants and cafes",
-      "_sourceHash": "95f831b90daf4c0d5261822799edbae7a145c32c88f1d04cdf0f4f3ab3f1b44d"
+      "_sourceHash": "b683a3eda4ef8322b22aa911d59c9a2506456f86b70b6e0d3c73d47523eb0c56"
     },
     "0e7af39b7945": {
       "name": "MUNAY CONCEPT STORE CANGGU",
-      "description": "Café and shop in one space on Jalan Pantai Batu Mejan. Google reviews note the design; the video shows a rice-field view.",
+      "description": "Cafe and shop in one space on Jalan Pantai Batu Mejan, with a rice field view.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Batu Mejan, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "d8b964ab54e5992df9d27111fb70e6fc4ec70d65508a1fc6ed02cc0525c32b23"
+      "_sourceHash": "4d7ae5b7a7c78f960703ad0b050c53cb740d6e47f12ed0c6018e6c284c2ee0c0"
     },
     "d28a3bb5c495": {
       "name": "Revolver Seminyak",
-      "description": "Coffee shop in a lane off Jalan Kayu Aya. Google reviews note the strong flat white, the food and the service.",
-      "recommendation": "",
+      "description": "Coffee shop in a side street off Jalan Kayu Aya.",
+      "recommendation": "Order the rich flat white.",
       "note": "",
       "address": "Jl. Kayu Aya No.51, Seminyak, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "86d62370fe21348599394dfa58da1396b0b03e0e3475247407d08fc7fa180640"
+      "_sourceHash": "252e6175f6473b87b0d3f84dd0bab4892a0095db078b2ec2b998bb420d8333b4"
     },
     "218d0d98d8c6": {
       "name": "Ling-Ling's Bali",
-      "description": "Asian restaurant on Petitenget. Google reviews praise the crispy chicken karaage with spicy Kewpie sauce.",
-      "recommendation": "",
+      "description": "Asian restaurant on Petitenget.",
+      "recommendation": "Get the crispy chicken karaage with spicy Kewpie sauce.",
       "note": "",
       "address": "Jl. Petitenget No.43B, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🍽️ Restaurants",
       "section": "Restaurants and cafes",
-      "_sourceHash": "cb66ca0dda5d404f704446edd5443476c5ac89f3a29d0c7e7db3fb706159a22e"
+      "_sourceHash": "8ec09ab010d7c0660aaead7a4fbdb8fe76d415b27f8ea96c66b4f94c4b70de5b"
     },
     "a28de7131c09": {
       "name": "Bottega Italiana Batu Bolong",
-      "description": "Italian restaurant on Batu Bolong with fresh pasta and a choice of sauce. Google reviews praise the agnolotti.",
-      "recommendation": "The author tried pasta with pomodorino and zucchini cream and said she liked it.",
+      "description": "Italian restaurant on Batu Bolong with fresh pasta and a choice of sauce.",
+      "recommendation": "Try the agnolotti. There is also pasta with pomodorino and courgette cream.",
       "note": "",
       "address": "Jl. Pantai Batu Bolong No.77, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🍽️ Restaurants",
       "section": "Restaurants and cafes",
-      "_sourceHash": "7179e490a2d70962586a255abe1ec28df39fe9eb4a6592fc5cdd5a287537525f"
+      "_sourceHash": "62e44038fce7a77ac0b109ced789ddf215b4032ad0e22290814099b9253c4570"
     },
     "69ae8f3ab64d": {
       "name": "Ours Uluwatu",
-      "description": "Restaurant on Jalan Labuansait in Pecatu. Google reviews note the Italian dishes, steaks and service. The author showed the open room under a wooden roof.",
-      "recommendation": "",
+      "description": "Restaurant with Italian dishes and steaks on Jalan Labuansait in Pecatu.",
+      "recommendation": "The dining room is open, under a wooden roof.",
       "note": "",
       "address": "Jl. Labuansait, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Uluwatu and Bukit",
       "category": "🍽️ Restaurants",
       "section": "Restaurants and cafes",
-      "_sourceHash": "fbdd9899a35a8f37fd71e2610b7467bd315d6a3b21ad0fbf7a0abcfc610d0ebf"
+      "_sourceHash": "12c20e2189f7e9ad855dbdfad34a1219737342a80f800a15715b05b5de7acc9d"
     },
     "1106be792d7b": {
       "name": "NEON PALMS",
-      "description": "Second-floor café and restaurant on Jalan Kayu Aya. Google reviews praise the vegan dishes and note attentive service.",
+      "description": "Second-floor cafe-restaurant on Jalan Kayu Aya with vegan dishes.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Kayu Aya No.22 2nd floor, Seminyak, Kec. Kuta, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🍽️ Restaurants",
       "section": "Restaurants and cafes",
-      "_sourceHash": "934083cf8220f9b12336d88d930a02614948b68b96f58efac2ea1ed3d8bb393f"
+      "_sourceHash": "ce9566b7f3e0a3e96897801bb5ea37940cc0dab97d148349b5699a5d3ce9a3c5"
     },
     "7ee644464185": {
       "name": "Expo Art Gallery & Coffee",
-      "description": "Coffee shop and art gallery on Jalan Kayu Aya. Google reviews praise the latte, the cappuccino and the baristas.",
+      "description": "Coffee shop and art gallery on Jalan Kayu Aya.",
       "recommendation": "",
       "note": "",
       "address": "Jl. Kayu Aya No.7, Seminyak, Kec. Kuta, Kabupaten Badung, Bali, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "2323a911d4137a94bb8e3b426f8f364b8b0acef665c6a4255dfb92e9304ba214"
+      "_sourceHash": "a755db7bb3f1f23ae25f209321ff904f966d5892a33bf1add2aa59f5cf574891"
     },
     "d8f1657c55be": {
       "name": "Ginger Moon Canteen",
-      "description": "Asian restaurant on Jalan Kayu Aya with an upstairs room. Google reviews mention the prawn dumplings, duck pancakes and quick service.",
-      "recommendation": "",
+      "description": "Asian restaurant on Jalan Kayu Aya with an upstairs dining room.",
+      "recommendation": "Get the shrimp dumplings and duck pancakes, service is fast.",
       "note": "",
       "address": "Jl. Kayu Aya No. 7 Seminyak Kuta, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Umalas, Kerobokan, Seminyak",
       "category": "🍽️ Restaurants",
       "section": "Restaurants and cafes",
-      "_sourceHash": "1f542b8b439156c114d626afd15d4fa1e8620311f16783e91dc4bc5d6a3182a0"
+      "_sourceHash": "be12f6120d6abe1d6941f20abb1d42d9626ca33be64f4722099d2f19705f1fa8"
     },
     "8ac2b61324f2": {
       "name": "FLOWERBOY",
-      "description": "Coffee shop in Seseh with a running club. Google reviews praise the coffee with house-made almond milk.",
-      "recommendation": "",
+      "description": "Coffee shop in Seseh with a running club.",
+      "recommendation": "Coffee is made with house-made almond milk.",
       "note": "",
       "address": "Jl. Pantai Seseh No.888, Cemagi, Kec. Mengwi, Kabupaten Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "be0462bfe5acd38b485a7fdce385450fc260117970f7b3c65cfd54ab93378447"
+      "_sourceHash": "8f7f4b43207586aa95e37d42a267f74b6ed12ce7c70e5ba78b57720861cb5a6a"
     },
     "12725cdda77d": {
       "name": "The Deck Cafe & Bar",
-      "description": "Café over the water at Batu Karang Lembongan. Google reviews agree on the view; opinions on the food vary.",
-      "recommendation": "",
+      "description": "Overwater cafe at Batu Karang Lembongan.",
+      "recommendation": "The view is better than the food.",
       "note": "",
       "address": "Batu Karang Lembongan Resort, Nusa Lembongan, Nusa Penida, Klungkung Regency, Bali 80771, Indonesia",
       "area": "Nusa Islands",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "6f840b7e1537da926f32517de12b1c5d92401a8bc7b706f8af5293f1a2db57bc"
+      "_sourceHash": "4a7a26e172bb868c029cf75c1ff7b6c715f5755c861fc5633e43d13a951285ce"
     },
     "25750c4b508e": {
       "name": "Ashita Coffee",
       "description": "Quiet coffee shop in Peliatan with a view of greenery.",
-      "recommendation": "The author praises the flat white and cappuccino and calls the lemon pound cake one of the best.",
+      "recommendation": "Try the flat white and the lemon cake.",
       "note": "",
       "address": "Jl. Raya Andong No.99, Peliatan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "d194d51531051a8fd7eb19f5c6f5a15d349ab7a7382f7293e56229fad616a8be"
+      "_sourceHash": "86108d160e7851aa0bb33fa5d5413d6873946efdee0803f365c7c9a1ecb35633"
     },
     "d8c87f7ebdb4": {
       "name": "Asia Ceramic",
       "description": "Ceramics shop with bright handmade cups and plates.",
-      "recommendation": "The author notes reasonable prices.",
+      "recommendation": "",
       "note": "",
       "address": "No Jl. Raya Andong No.11, Peliatan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "6435e1dc3840a4edbfbaa79bf882bd72f2eb026704bf1bde216e60f1011a4488"
+      "_sourceHash": "81b9b489bc28e80c25700350c9c92bcf3d97807ed27149f2a31df2d7bcc8b585"
     },
     "e9c677b741cd": {
       "name": "kus.bakes bakery & coffee",
       "description": "Small bakery and coffee shop near Monkey Forest, opened by three friends.",
-      "recommendation": "The author praises the coffee and the creamy iced matcha latte and came back again.",
+      "recommendation": "Try the creamy iced matcha latte.",
       "note": "",
       "address": "Jl. Monkey Forest, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "acd55f147062be7ef611f98b0eb19c5f96becf61dcdaa55bb4100e5f275614fa"
+      "_sourceHash": "1e4da54bc30527253a2a2d77df023800aefa23d02adf1696823c66d378d8d9a1"
     },
     "f5bc49473165": {
       "name": "Balizen Ubud",
@@ -5654,14 +5654,14 @@
     },
     "97946f30a98f": {
       "name": "Sanak Retreat",
-      "description": "Wooden villas among rice fields near Munduk, an infinity pool facing the sunset, a spa and a herb garden. The hotel is plastic-free.",
-      "recommendation": "The author had afternoon tea at sunset with fried bananas and crêpes; dinner comes with a Balinese dance performance.",
+      "description": "Plastic-free wooden villas among rice fields near Munduk, with an infinity pool, a spa and an herb garden.",
+      "recommendation": "At sunset they serve tea with fried bananas and pancakes, and dinner comes with a Balinese dance show.",
       "note": "",
       "address": "Banjar Dinas Menagung, Desa Kayuputih, Tirtasari, Kec. Banjar, Kabupaten Buleleng, Bali 81152, Indonesia",
       "area": "North and east Bali",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "8a331a9503ddc12dd87868deff6d0a0812e8aaa5896f4171b693676c5087f2f0"
+      "_sourceHash": "f09c45df3feab1bb3119c8fe2887d14f6dc74784111fa8511e0b6df6c3e0f3ab"
     },
     "e7c5a36f8905": {
       "name": "Twin Lake Viewpoint",
@@ -5677,13 +5677,13 @@
     "8919014cce29": {
       "name": "Banyumala Waterfall",
       "description": "Twin waterfall with a clear pool below; on sunny days there are many rainbows over the water.",
-      "recommendation": "Ticket 50,000 IDR. The pool is safe for swimming and the water is not too cold. The author ranks it first of the five Munduk waterfalls.",
+      "recommendation": "Ticket 50,000 IDR. You can swim in the pool, the water is not too cold.",
       "note": "",
       "address": "Wanagiri, Sukasada, Buleleng Regency, Bali 81161, Indonesia",
       "area": "North and east Bali",
       "category": "💧 Waterfalls",
       "section": "Waterfalls",
-      "_sourceHash": "46a1b21b3cf38d6c653c4c654e174dd69762acad82f6e073ff6f9f8533679726"
+      "_sourceHash": "91dcb90e6ea5fad254ea169177a91fcddf46fd7763807838dfbc9d0683e435cd"
     },
     "8a6ef94c43cd": {
       "name": "BB Luwak Coffee Banyumala Wanagiri",
@@ -5721,35 +5721,35 @@
     "4472be021e33": {
       "name": "Labuhan Kebo Waterfall",
       "description": "Wide twin waterfall with a strong flow; it is windy near the base.",
-      "recommendation": "Entry 20,000 IDR. Second in the author's ranking after Banyumala.",
+      "recommendation": "Entry 20,000 IDR.",
       "note": "",
       "address": "Banyuatis, Banjar, Buleleng Regency, Bali 81152, Indonesia",
       "area": "North and east Bali",
       "category": "💧 Waterfalls",
       "section": "Waterfalls",
-      "_sourceHash": "0ed3ba0ed6962fb3e9549e69deb3f8b4f197e96a4289d0c0e2212f297e5657e2"
+      "_sourceHash": "9fc222a00bbbe3f818c39953a8f3ea4d3edb7857a2a71210ed3b4018475110fd"
     },
     "b195b5465a6b": {
       "name": "Warung Lembah Melanting",
       "description": "Wooden warung by Melanting Waterfall with an open view of the mountains.",
-      "recommendation": "The author had nasi goreng and mie goreng; the owners helped plan the route.",
+      "recommendation": "They serve nasi goreng and mie goreng. The hosts help plan your route.",
       "note": "",
       "address": "P3W7+55F, Jl. Air Terjun Melanting, Gobleg, Kec. Banjar, Kabupaten Buleleng, Bali 81152, Indonesia",
       "area": "North and east Bali",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "533af5ac43b1e8f030e9c7ab6b27cf0a899b3569bafbcec7794da3279370fe2a"
+      "_sourceHash": "908d326830b42fcb30157ded3fcffc63e046b57e4817a919bc228cffbf2cebfb"
     },
     "4dbc9c48c704": {
       "name": "Melanting Waterfall",
-      "description": "Tall waterfall, the most powerful on the author's route, with rainbows in the spray.",
+      "description": "Tall, powerful waterfall with rainbows in the spray.",
       "recommendation": "Entry 20,000 IDR, with many stairs down. The path from the waterfall to the main road is difficult and unsigned.",
       "note": "",
       "address": "P3W7+55F, Jl. Air Terjun Melanting No.Desa, Gobleg, Kec. Banjar, Kabupaten Buleleng, Bali 81152, Indonesia",
       "area": "North and east Bali",
       "category": "💧 Waterfalls",
       "section": "Waterfalls",
-      "_sourceHash": "2af86d71dba18a52d3c3c88aed0cc90188bee850ec18b88a4416cebcac27f2c6"
+      "_sourceHash": "1e8c914d55ecd8c62e51982995645df66f8ca0627ff7598d3ed7a15df0bc808c"
     },
     "659be380b23d": {
       "name": "Pundi Kaya Villas",
@@ -5765,13 +5765,13 @@
     "938d9454e0bf": {
       "name": "Sunkiss Restaurant",
       "description": "Indonesian restaurant among plants in Petulu.",
-      "recommendation": "The author ordered chicken nasi goreng, mango sticky rice and a sirloin steak.",
+      "recommendation": "There is chicken nasi goreng, mango with sticky rice and a tenderloin steak.",
       "note": "",
       "address": "Jl. Raya Ubud, Petulu, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "fe0097c8b121cbd1b50eb8a9ebf3fcc8fde5471b17819bdf1b6aa1514d59c63b"
+      "_sourceHash": "31d53c96433de873ec337acc51d8084145b2e57fcbbcd4ee462c46434e021041"
     },
     "636e75626ea8": {
       "name": "Subak Juwuk Manis Rice Fields Walk",
@@ -5787,13 +5787,13 @@
     "fe7d9316cf35": {
       "name": "Dicarik Warung",
       "description": "Warung in the middle of rice fields with Balinese food and cooking classes.",
-      "recommendation": "The author suggests coming before sunset, when it is cool and quiet.",
+      "recommendation": "Come before sunset, when it is cool and quiet.",
       "note": "",
       "address": "Jl. Kajeng, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "9c7b45280fece4321224ff4b7aaf8a7dda5f2c0d71aa23a6c6847cfc248b4afc"
+      "_sourceHash": "d929f597db20fbc0b1120ac32d4fbf0f380c3aacf66fdc111e6a480fcea4081c"
     },
     "b784645b8911": {
       "name": "Paon Bali Cooking Class",
@@ -5820,13 +5820,13 @@
     "acbebf2d1fb9": {
       "name": "PUKAKO by Paddyfield",
       "description": "Panini and coffee spot overlooking a rice field with egrets.",
-      "recommendation": "The author calls the dadar gulung with ice cream one of her favourite desserts in Bali.",
+      "recommendation": "Try the dadar gulung with ice cream.",
       "note": "",
       "address": "Jl. Raya Uma Jl. Subak Sok Wayah, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "c9ffeb63b597382dc2db0c5d779773cb522ab50801ce5237bd0ee1eb80b30e9d"
+      "_sourceHash": "83589242b559ccd286ca4a6b898fe530df6599ff1e7b227092d62b89c3431e20"
     },
     "9c430dd64903": {
       "name": "Zanzibar Art House Ubud",
@@ -5842,13 +5842,13 @@
     "2dc5591a0c64": {
       "name": "Sun Sun Warung",
       "description": "Warung in a traditional Balinese house serving local food.",
-      "recommendation": "In the evening you get a queue number and tables turn over fast. The author had chicken satay with three sauces.",
+      "recommendation": "In the evening they hand out queue numbers, and tables free up quickly. There is chicken satay with three sauces.",
       "note": "",
       "address": "F7R6+PR8, Jl. Jembawan No.2, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
       "area": "Ubud and surroundings",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "7f89db64aa4285e6401f099a91d4d0990c0145b2fd8431b852763458f332c07f"
+      "_sourceHash": "b431468fe510460f93109b1c1ea0f1b1134a90b2e31be6480849cbee0625df7b"
     },
     "6ddc5b640580": {
       "name": "Kevala Home Ubud",
@@ -5875,24 +5875,24 @@
     "dae66e80c747": {
       "name": "Antawali Kitchen",
       "description": "Quiet Indonesian restaurant away from the crowds.",
-      "recommendation": "The author calls the Opor Antawali, a yellow beef curry, one of the best dishes she had in Bali.",
+      "recommendation": "Try the opor Antawali, a yellow beef curry.",
       "note": "",
       "address": "",
       "area": "Ubud and surroundings",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "df9de8ea6628538739d5b6f108fa0ef62157c65e4b179aef654110137876565c"
+      "_sourceHash": "055ba3c781a66b1dc373072d49acf9a1a43ef91e6cfe23bc296b7db0270a9d70"
     },
     "181eed79ab2a": {
       "name": "Agny Ubud",
       "description": "Brunch spot surrounded by dense greenery on a very narrow lane.",
-      "recommendation": "The author ordered berry French toast on brioche with coconut ice cream and a chilli scramble.",
+      "recommendation": "There is a berry brioche French toast with coconut ice cream and spicy scrambled eggs.",
       "note": "",
       "address": "",
       "area": "Ubud and surroundings",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "8b26700cd26366319b08716c2baff03dfc47a2979ebcaf3f099d4621ba16abc2"
+      "_sourceHash": "5e67299ddd1bf27865a036b6ef35a7347bf19acd6ae2f5bd8f7097e387d4fef7"
     },
     "c01d3320f982": {
       "name": "Bali Teaky",
@@ -5930,24 +5930,24 @@
     "91aea4b068b4": {
       "name": "Pande Silver Sidemen",
       "description": "Workshop where you make a silver ring in one session: melting, rolling, stamping and polishing.",
-      "recommendation": "The author booked the day before for 11:00. Tea and fried bananas are served afterwards.",
+      "recommendation": "A booking made the day before for 11:00 worked. After the class they serve tea and fried bananas.",
       "note": "",
       "address": "Jl. Raya Sangkan Gunung-Sidemen, Sidemen, Kec. Sidemen, Kabupaten Karangasem, Bali 80864, Indonesia",
       "area": "North and east Bali",
       "category": "🎯 Activities",
       "section": "Entertainment",
-      "_sourceHash": "c417edc840c092ba4e915155b52160d72488d42dd60c75cea147785f609fe8a0"
+      "_sourceHash": "7168f8a1a03db8c98822850880607f8dd0d81b979572b7fa9b5ccc2c2766da44"
     },
     "ad23d9fe6522": {
       "name": "Blue Paradise Coffee Bakery and Eatery",
       "description": "Café with a terrace by a rice field in Sidemen.",
-      "recommendation": "The author had nasi goreng, a burger and a smoothie.",
+      "recommendation": "There is nasi goreng, a burger and smoothies.",
       "note": "",
       "address": "Jl. Raya Sangkan Gunung-Sidemen Jl. Raya Tebola, Telaga Tawang, Kec. Sidemen, Kabupaten Karangasem, Bali 80864, Indonesia",
       "area": "North and east Bali",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "3a6e145b80fe30b27dfe5e497e110477b6bf7ceda01683541aebd1b48a71ee21"
+      "_sourceHash": "d4ea92d50723b56036f409cb0ee27b3d2fb64994b659c4e2770926c0ee2c0a34"
     },
     "a1d782763c01": {
       "name": "Citrus & Vine",
@@ -5963,13 +5963,13 @@
     "59fbd65aa8d2": {
       "name": "Asri Dining by Samanvaya",
       "description": "Restaurant with sunset views and dishes from several cuisines.",
-      "recommendation": "Book ahead. The author praises the 8-hour beef cheek, the chicken tacos and the gambas pil pil.",
+      "recommendation": "Booking needed. Try the 8-hour braised beef cheeks and the pil-pil prawns.",
       "note": "",
       "address": "Banjar Tabola, Telaga Tawang, Kec. Sidemen, Kabupaten Karangasem, Bali 80864, Indonesia",
       "area": "North and east Bali",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "c3725b1e591d039e5256ff4d26b408715365be2e735571659fd772792ae085c1"
+      "_sourceHash": "1073c32c9929de42c1d605840a5bb3bc621afe03ba62d6b20043d1b077cf16e9"
     },
     "232e3f775d95": {
       "name": "Villa Libelle",
@@ -5985,68 +5985,68 @@
     "ad03f6c90ea0": {
       "name": "Two Face Coffee & Brunch",
       "description": "Breakfast café in Canggu.",
-      "recommendation": "The author praises the coffee and fresh juices, ordered the truffle mushroom scramble and eggs Benedict, and came back again.",
+      "recommendation": "Try the truffle scramble or eggs Benedict with a fresh juice.",
       "note": "",
       "address": "Jl. Munduk Catu No.9, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "69e439ef7bfed7f3aa94af766dc9ae373e72274a2ffa6837e72d41c729b26fdb"
+      "_sourceHash": "edb6d2ad85f730335231cfdeb89b5194c48354d42ef76a2220ad83507fd63422"
     },
     "d7fb16557727": {
       "name": "Inklusiv Warung",
       "description": "Inclusive restaurant whose staff come from different communities; Indonesian and Western food.",
-      "recommendation": "The author had Madurese chicken satay with peanut sauce and nasi goreng kecombrang.",
+      "recommendation": "There is Madurese chicken satay with peanut sauce and nasi goreng with kecombrang.",
       "note": "",
       "address": "",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "20a1269e06e6fdb980f6abaf5ffccce119b1cb63b30e9f55f3b78849cee04990"
+      "_sourceHash": "6653e1bf4997d9947de4ddc81649f51ffe5307d4d575f273042b2036c0e8d905"
     },
     "9ab603ff8240": {
       "name": "Sawah Noerman",
       "description": "Path through the Canggu rice fields with sunset views.",
-      "recommendation": "Scooters use the path. The author suggests coming at sunrise, when it is quieter.",
+      "recommendation": "Bikes ride along the path, it is quieter at dawn.",
       "note": "",
       "address": "Jl. Pantai Batu Mejan, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🌄 Nature and viewpoints",
       "section": "Nature and viewpoints",
-      "_sourceHash": "934abe29e896e8a7368a52c7fff26f68d1b1a6dd21f1a6a0f079992c6978115c"
+      "_sourceHash": "e6fd2a6771166a85b4581282c5df6db92dddfc4e49198f3cf1138f96dff43224"
     },
     "08fd46bbfc0a": {
       "name": "SISTA Dumpling Berawa",
       "description": "Dumpling restaurant; some seats look out on a small rice field.",
-      "recommendation": "The author ordered crab and prawn xiao long bao, laksa noodle soup and golden wagyu onion bao.",
+      "recommendation": "There are crab and shrimp xiaolongbao, laksa soup and wagyu bao.",
       "note": "",
       "address": "Jl. Raya Semat No.7, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "4b2012dca60784235e0f20c71cd048d6b7fafd95284f9cb7018fea0461b7954c"
+      "_sourceHash": "ca2e02ddaed33916ea322d96c97fa6bc774824563065dd18e41f3f444d59eef9"
     },
     "5bf3fd20e302": {
       "name": "My Kitchenware",
       "description": "Tableware shop with glasses, cups, plates and bowls in many styles.",
-      "recommendation": "The author notes good prices.",
+      "recommendation": "",
       "note": "",
       "address": "Jl. Pantai Batu Bolong No.8, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🛍️ Shops",
       "section": "Shops",
-      "_sourceHash": "af83c9e390840407031a0779eb0d7bd6d800be10b0b6d441c643ab7e34169fd0"
+      "_sourceHash": "ac63968676be9e7d6d619d5cae8d3f4a8f9459ff1be07aeb943e4420f5010ddf"
     },
     "f5531a1c5110": {
       "name": "Milk & Madu Berawa",
       "description": "Large café under woven rattan lamps in Berawa.",
-      "recommendation": "The author had a flat white and an iced matcha latte.",
+      "recommendation": "There is a flat white and an iced matcha latte.",
       "note": "",
       "address": "",
       "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee & breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "7e0efd7dcc6a42e97c0a4ee86942e53804642a5f742365fd50fca92d08ff4626"
+      "_sourceHash": "94e2421ecf927f3ea9812353740dbafa085f8399175c72cca9a5e2dda5d132d0"
     }
   }
 }
