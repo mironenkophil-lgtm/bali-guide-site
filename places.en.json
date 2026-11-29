@@ -1824,17 +1824,6 @@
       "section": "Stores",
       "_sourceHash": "8804c48f2b3359213ae504840df64e58f0502a7d00a405100aa0f3b3ca45875d"
     },
-    "78b51e0043b6": {
-      "name": "Petitenget Beach",
-      "description": "Beach near Seminyak, with a temple and beach clubs nearby.",
-      "recommendation": "At sunset. Swim only between lifeguard flags.",
-      "note": "",
-      "address": "Petitenget Beach, Seminyak, Kuta, Badung, Bali",
-      "area": "Umalas, Kerobokan, Seminyak",
-      "category": "🌊 Beaches",
-      "section": "Beaches",
-      "_sourceHash": "560cd5a545c161ee0302e1738a80f1fcfc8b3e4d24c339210d7e0d1ef438dd6a"
-    },
     "171942fcf660": {
       "name": "Spring Spa Seminyak",
       "description": "Massage and spa treatments on Kayu Jati.",
@@ -2593,17 +2582,6 @@
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
       "_sourceHash": "3059e5c4ac2bfaeeed6a1175701952d0234a151211e0980bc0ecb3428dcc4019"
-    },
-    "144a100ed28b": {
-      "name": "Satu Uluwatu",
-      "description": "Breakfast, coffee and a display of Indonesian side dishes to choose from, on Labuansait.",
-      "recommendation": "For lunch, choose rice and side dishes from the display.",
-      "note": "",
-      "address": "Jl. Labuansait No.47, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
-      "area": "Uluwatu and the Bukit",
-      "category": "☕ Coffee and breakfast",
-      "section": "Coffee and breakfast",
-      "_sourceHash": "9bedf47fdf48e74475fc8e48fc8e92ab92fc64383308da54ce4ed581c9e6caf5"
     },
     "c70b5b00588c": {
       "name": "BAKED. Uluwatu",
