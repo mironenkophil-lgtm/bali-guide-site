@@ -94,13 +94,19 @@ function clearSimilar() {
 // «1 место», «3 места», «25 мест».
 const places = n => english ? n + (n === 1 ? ' place' : ' places') : n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'место' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'места' : 'мест');
 const safeLink = value => {try {const u = new URL(value); return u.protocol === 'https:' ? u.href : null;} catch {return null;}};
+// Button text for a source link: the site it opens.
+const sourceLabel = url => /youtu\.?be/.test(url) ? 'YouTube' : /goo\.gl|google\./.test(url) ? 'Google Maps' : 'Instagram';
 function links(p, popup = false) {
   let html = '';
   if (safeLink(p.mapUrl)) html += `<a href="${escaped(p.mapUrl)}" target="_blank" rel="noopener noreferrer">Google Maps</a>`;
   if (p.lat !== null && p.lng !== null) html += `<a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener noreferrer">${t('Маршрут')}</a>`;
   if (safeLink(p.reserveUrl)) html += `<a href="${escaped(p.reserveUrl)}" target="_blank" rel="noopener noreferrer">${t('Забронировать')}</a>`;
   const sources = !premium ? [] : (popup ? (p.sourceUrls || []).slice(0, 1) : (p.sourceUrls || []));
-  sources.forEach((url, i) => {if (safeLink(url)) html += `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">Instagram${sources.length > 1 ? ' ' + (i + 1) : ''}</a>`;});
+  const labels = sources.map(sourceLabel);
+  sources.forEach((url, i) => {
+    const same = labels.filter(l => l === labels[i]).length, n = labels.slice(0, i + 1).filter(l => l === labels[i]).length;
+    if (safeLink(url)) html += `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${labels[i]}${same > 1 ? ' ' + n : ''}</a>`;
+  });
   return html;
 }
 
