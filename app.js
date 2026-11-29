@@ -100,6 +100,7 @@ function links(p, popup = false) {
   let html = '';
   if (safeLink(p.mapUrl)) html += `<a href="${escaped(p.mapUrl)}" target="_blank" rel="noopener noreferrer">Google Maps</a>`;
   if (p.lat !== null && p.lng !== null) html += `<a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener noreferrer">${t('Маршрут')}</a>`;
+  if (menuLink(p)) html += `<a href="${escaped(menuLink(p))}" target="_blank" rel="noopener noreferrer">${t('Меню')}</a>`;
   if (safeLink(p.reserveUrl)) html += `<a href="${escaped(p.reserveUrl)}" target="_blank" rel="noopener noreferrer">${t('Забронировать')}</a>`;
   const sources = !premium ? [] : (popup ? (p.sourceUrls || []).slice(0, 1) : (p.sourceUrls || []));
   const labels = sources.map(sourceLabel);
@@ -170,24 +171,19 @@ function hoursInfo(p, now = baliTime()) {
   const week = weekdays.map((day, index) => `<dt>${t(weekdayLabels[index])}</dt><dd>${escaped(hoursLabel(p.hours[day]))}</dd>`).join('');
   return `<p class="meta">${t('Сегодня')} ${escaped(today)}${status && status !== today ? ' · ' + status : ''}</p><details class="hours-week meta"><summary>${t('Часы на неделю')}</summary><dl>${week}</dl></details>`;
 }
-// Google's range is a reported spend per person, separate from menu prices and tips.
-const menuBasket = {cafe: 'кофе + завтрак', restaurant: 'салат + основное + алкогольный напиток', bar: '3 коктейля + закуска'};
-const menuCharges = {excluded: 'без налогов и сбора', included: 'налоги и сбор включены', unspecified: 'налоги и сбор не указаны'};
 // Prices print in thousands like "Rp 75k–200k"; a menu estimate above Rp 250k prints as "250k+", as Google does.
 const rpK = n => n % 1000 ? n.toLocaleString('en-US') : n / 1000 + 'k';
 const shortRp = text => text.replace(/\d{1,3}(?:,\d{3})+/g, s => rpK(+s.replace(/,/g, '')));
 const menuRange = m => m.min >= 250000 ? 'Rp 250k+' : `Rp ${rpK(m.min)}–${m.max > 250000 ? '250k+' : rpK(m.max)}`;
-// Premium price line: Google range or menu estimate, plus the official menu link when the card has one.
+// Premium price line, just the range: Google's reported spend wins over our menu estimate. Sources sit in the links row.
 function priceInfo(p) {
   if (!premium) return '';
-  const link = (url, text) => `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
   const m = p.menuPriceEstimate;
-  if (!p.googlePriceRange && m && safeLink(m.sourceUrl)) return `<p class="text price">${t('Оценка по меню')}: ${menuRange(m)} ${t('на человека')} · ${t(menuBasket[m.basket])} · ${t(menuCharges[m.charges])} · ${link(m.sourceUrl, t('Официальное меню'))}</p>`;
-  const parts = [];
-  if (p.googlePriceRange && safeLink(p.googlePriceSourceUrl)) parts.push(`${escaped(shortRp(p.googlePriceRange))} ${t('на человека')} · ${link(p.googlePriceSourceUrl, 'Google Maps')}`);
-  if (safeLink(p.menuUrl)) parts.push(link(p.menuUrl, t('Официальное меню')));
-  return parts.length ? `<p class="text price">${parts.join(' · ')}</p>` : '';
+  const range = p.googlePriceRange && safeLink(p.googlePriceSourceUrl) ? shortRp(p.googlePriceRange) : m && safeLink(m.sourceUrl) ? menuRange(m) : '';
+  return range ? `<p class="text price">${escaped(range)} ${t('на человека')}</p>` : '';
 }
+// Premium menu link: the official menu, or the menu the estimate was read from.
+const menuLink = p => premium ? [p.menuUrl, p.menuPriceEstimate?.sourceUrl].map(safeLink).find(Boolean) || null : null;
 // Shared body text of a card and a map popup.
 const details = p => `<p class="text">${escaped(label(p, 'description'))}</p>${priceInfo(p)}${p.recommendation ? `<p class="text tip">${escaped(label(p, 'recommendation'))}</p>` : ''}${p.note ? `<p class="text note">${escaped(label(p, 'note'))}</p>` : ''}`;
 // Straight-line distance in km; Google's drive times on Bali run low, so no travel time is shown.
@@ -198,7 +194,11 @@ function km([lat1, lng1], [lat2, lng2]) {
 const distance = d => d < 1 ? Math.round(d * 100) * 10 + (english ? ' m' : ' м') : d.toLocaleString(english ? 'en-GB' : 'ru-RU', {maximumFractionDigits: d < 10 ? 1 : 0}) + (english ? ' km' : ' км');
 // Category without its leading emoji, area and, once the location is known, distance: «Рестораны · Убуд и окрестности · 3,2 км».
 const meta = p => `<p class="meta">${escaped(label(p, 'category').replace(/^\S+\s+/, ''))} · ${escaped(label(p, 'area'))}${state.here && p.lat !== null ? ' · ' + distance(km(state.here, [p.lat, p.lng])) : ''}</p>`;
-const markButtons = p => showcase ? '' : `<div class="marks">${[['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')}</div>`;
+// One row under the links: «Хочу», «Был» (not in the showcase) and «Найти похожее».
+const markButtons = p => {
+  const row = (showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')) + similarButton(p);
+  return row ? `<div class="marks">${row}</div>` : '';
+};
 // One shared Canvas; sprites cache the expensive emoji/font/shadow painting.
 // CircleMarker keeps Leaflet hit testing, tooltips and popups; the list provides keyboard access.
 function emojiRenderer() {
@@ -241,11 +241,11 @@ function photoCredit(p) {
   return `<p class="photo-credit">${t('Фото')}: <a href="${escaped(source)}" target="_blank" rel="noopener noreferrer">${escaped(p.imageSourceAuthor)}${title}</a>, <a href="${escaped(license)}" target="_blank" rel="noopener noreferrer">${escaped(p.imageLicense)}</a> · ${t('уменьшено и кадрировано при показе')}</p>`;
 }
 function popup(p) {
-  return `${p.image ? `<img class="popup-img" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}">` : ''}${photoCredit(p)}<h2>${escaped(label(p, 'name'))}</h2>${meta(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}<div class="links">${links(p, true)}</div>${markButtons(p)}${similarButton(p)}`;
+  return `${p.image ? `<img class="popup-img" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}">` : ''}${photoCredit(p)}<h2>${escaped(label(p, 'name'))}</h2>${meta(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}<div class="links">${links(p, true)}</div>${markButtons(p)}`;
 }
 function card(p, now) {
   const photo = p.image ? `<img class="card-photo" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}" loading="lazy" decoding="async">` : `<div class="card-photo card-placeholder" aria-hidden="true">${escaped(p.emoji)}</div>`;
-  return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"><div class="card-top">${photo}<div class="card-heading"><h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>${meta(p)}${hoursInfo(p, now)}${details(p)}${photoCredit(p)}${similarityReason(p)}<div class="links">${links(p)}</div>${markButtons(p)}${similarButton(p)}</div></div></article>`;
+  return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"><div class="card-top">${photo}<div class="card-heading"><h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>${meta(p)}${hoursInfo(p, now)}${details(p)}${photoCredit(p)}${similarityReason(p)}<div class="links">${links(p)}</div>${markButtons(p)}</div></div></article>`;
 }
 function fit() {
   const coords = state.visible.filter(p => p.lat !== null).map(p => [p.lat, p.lng]);

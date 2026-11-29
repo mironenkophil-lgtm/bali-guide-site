@@ -33,7 +33,7 @@ select{appearance:none;padding:0 28px 0 10px;text-overflow:ellipsis;background:#
 .tip,.note{color:var(--muted)}
 .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:14px}
 .links a{color:var(--accent);text-decoration:none}.links a:hover{text-decoration:underline}
-.marks{display:flex;gap:6px;margin-top:10px}
+.marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .marks button{height:28px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;color:var(--muted)}
 .marks button:hover{color:var(--text)}
 .marks button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
@@ -81,8 +81,8 @@ footer{font-size:13px;color:var(--muted);padding:16px 20px 32px}
 }
 @media(prefers-reduced-motion:no-preference){.card{transition:background-color .15s}}
 
-.similar-button{margin-top:10px;padding:7px 12px;border:1px solid var(--accent);border-radius:8px;background:#fff;color:var(--accent);font-size:14px}
-.similar-button:hover{background:var(--soft)}
+.marks .similar-button{border-color:var(--accent);color:var(--accent)}
+.marks .similar-button:hover{background:var(--soft)}
 .similar-panel{padding:12px 20px;border-bottom:1px solid var(--line);background:var(--soft)}
 .similar-panel[hidden]{display:none}
 .similar-title{display:flex;align-items:start;gap:8px;margin-bottom:10px;font-size:15px}
