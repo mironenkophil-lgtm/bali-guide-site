@@ -34,7 +34,7 @@ previewFeatures.textContent = previewTier === 'showcase'
   ? previewText('15 карточек и серые точки остальных мест. Поиск, фильтры, расстояние и маршрут.', '15 open cards and grey dots for other places. Search, filters, distance and directions.')
   : previewTier === 'standard'
     ? previewText('Все места, поиск, фильтры, маршрут, расстояние, «Хочу» и «Был», офлайн.', 'All places, search, filters, directions, distance, Want to go and Been, offline.')
-    : previewText('Всё из обычного + диапазоны цен, «Найти похожее», исходные рилсы, HTML, PDF и KML.', 'Everything in Standard + price ranges, similar places, original reels, HTML, PDF and KML.');
+    : previewText('Всё из обычного + диапазоны цен, «Найти похожее», исходные рилсы, HTML и KML.', 'Everything in Standard + price ranges, similar places, original reels, HTML and KML.');
 previewPanel.append(previewFeatures);
 document.querySelector('.sidebar').prepend(previewPanel);
 if (previewTier === 'showcase') {

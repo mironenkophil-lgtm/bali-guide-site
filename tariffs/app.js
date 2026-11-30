@@ -192,8 +192,8 @@ function km([lat1, lng1], [lat2, lng2]) {
   return 12742 * Math.asin(Math.sqrt(a));
 }
 const distance = d => d < 1 ? Math.round(d * 100) * 10 + (english ? ' m' : ' м') : d.toLocaleString(english ? 'en-GB' : 'ru-RU', {maximumFractionDigits: d < 10 ? 1 : 0}) + (english ? ' km' : ' км');
-// Category without its leading emoji, district and, once the location is known, distance: «Рестораны · Убуд и окрестности · 3,2 км».
-const meta = p => `<p class="meta">${escaped(label(p, 'category').replace(/^\S+\s+/, ''))} · ${escaped(p.district || label(p, 'area'))}${state.here && p.lat !== null ? ' · ' + distance(km(state.here, [p.lat, p.lng])) : ''}</p>`;
+// Category without its leading emoji, district and, once the location is known, distance: «Рестораны · Убуд · 3,2 км».
+const meta = p => `<p class="meta">${escaped(label(p, 'category').replace(/^\S+\s+/, ''))} · ${escaped(p.district)}${state.here && p.lat !== null ? ' · ' + distance(km(state.here, [p.lat, p.lng])) : ''}</p>`;
 // One row under the links: «Хочу», «Был» (not in the showcase) and «Найти похожее».
 const markButtons = p => {
   const row = (showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')) + similarButton(p);
@@ -247,26 +247,10 @@ function card(p, now) {
   const photo = p.image ? `<img class="card-photo" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}" loading="lazy" decoding="async">` : `<div class="card-photo card-placeholder" aria-hidden="true">${escaped(p.emoji)}</div>`;
   return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"><div class="card-top"><div class="photo-wrap">${photo}${photoCredit(p)}</div><div class="card-heading"><h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>${meta(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}<div class="links">${links(p)}</div>${markButtons(p)}</div></div></article>`;
 }
-// One grouping for the map and the list (operator 30.11): each place joins its nearest district center.
-// Below the pin zoom the map shows one bubble per district; bubbles that would overlap on screen merge.
-// The list filters and orders places by the same districts, in this order.
-const districts = [['Чангу', 'Canggu', -8.650, 115.137], ['Берава', 'Berawa', -8.664, 115.148], ['Переренан', 'Pererenan', -8.643, 115.119],
-  ['Сесех', 'Seseh', -8.640, 115.100], ['Умалас', 'Umalas', -8.660, 115.162], ['Керобокан', 'Kerobokan', -8.672, 115.172],
-  ['Семиньяк', 'Seminyak', -8.688, 115.160], ['Легиан', 'Legian', -8.705, 115.170], ['Кута', 'Kuta', -8.722, 115.173],
-  ['Денпасар', 'Denpasar', -8.655, 115.220], ['Санур', 'Sanur', -8.690, 115.262], ['Джимбаран', 'Jimbaran', -8.780, 115.170],
-  ['Бингин', 'Bingin', -8.807, 115.113], ['Улувату', 'Uluwatu', -8.820, 115.088], ['Унгасан', 'Ungasan', -8.835, 115.160],
-  ['Нуса-Дуа', 'Nusa Dua', -8.800, 115.228], ['Убуд', 'Ubud', -8.507, 115.263], ['Тегаллаланг', 'Tegallalang', -8.430, 115.285],
-  ['Тампаксиринг', 'Tampaksiring', -8.410, 115.320], ['Танах-Лот', 'Tanah Lot', -8.620, 115.087], ['Джатилувих', 'Jatiluwih', -8.375, 115.150],
-  ['Бедугул', 'Bedugul', -8.260, 115.120], ['Кинтамани', 'Kintamani', -8.260, 115.370], ['Сидемен', 'Sidemen', -8.470, 115.440],
-  ['Карангасем', 'Karangasem', -8.390, 115.620], ['Лембонган', 'Lembongan', -8.675, 115.447], ['Нуса-Пенида', 'Nusa Penida', -8.750, 115.500]];
+// One grouping for the map, the list, the downloads and the bot (operator 30.11): build.py sets `area` to the nearest
+// district from districts.py and orders the places by district. Below the pin zoom the map shows one bubble per
+// district; bubbles that would overlap on screen merge.
 const pinZoom = 15;
-// Localized name of the nearest district; places without coordinates have none.
-function district(p) {
-  if (p.lat === null) return null;
-  let best = null, distance = Infinity;
-  for (const d of districts) {const e = (p.lat - d[2]) ** 2 + (p.lng - d[3]) ** 2; if (e < distance) {distance = e; best = english ? d[1] : d[0];}}
-  return best;
-}
 // Shows district bubbles when zoomed out and the place pins from the pin zoom on.
 function drawDistricts() {
   const map = state.map, zoom = map.getZoom(), pins = zoom >= pinZoom;
@@ -404,7 +388,7 @@ function render() {
   const candidates = source ? matches.map(match => match.place) : state.places;
   state.visible = candidates.filter(p => (!area || p.district === area) && (!category || p.category === category) && (!mark || marks[p.id] === mark)
     && (!openNow || (p.hours && openingStatus(p.hours, now).open))
-    && words.every(word => fold([p.name, p.description, p.recommendation, p.area, p.district, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
+    && words.every(word => fold([p.name, p.description, p.recommendation, p.district, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
   renderList(now);
   if (state.map) {
     const wanted = new Set(state.visible.filter(p => p.lat !== null).map(p => p.id));
@@ -437,15 +421,14 @@ async function start() {
   const response = await fetch(datasetPath + 'places.json', {cache: 'no-cache'});
   if (!response.ok) throw new Error(t('Не удалось загрузить подборку'));
   const data = await response.json(); state.places = data.places;
-  // List order follows the district order; within a district the data order stays.
-  const order = p => p.district ? names.indexOf(p.district) : names.length, names = districts.map(d => english ? d[1] : d[0]);
-  state.places.forEach(p => {p.district = district(p);}); state.places.sort((a, b) => order(a) - order(b));
   state.lockedPlaces = showcase ? data.lockedPlaces || [] : [];
   if (showcase) {
     $('mark').closest('label').hidden = true;
     $('showcase-status').textContent = t('Открыто ') + places(state.places.length) + t(' · Серые точки — места в платной карте. Поиск и фильтры работают по открытым карточкам.');
   }
   if (english) {const response = await fetch(datasetPath + 'places.en.json', {cache: 'no-cache'}); if (!response.ok) throw new Error('Could not load English translations'); translations = await response.json();}
+  // The data comes ordered by district, which the list and the filter keep.
+  state.places.forEach(p => {p.district = label(p, 'area');});
   $('updated').textContent = t('Обновлено ') + new Date(data.updated + 'T12:00:00').toLocaleDateString(english ? 'en-GB' : 'ru-RU');
   [...new Set(state.places.map(p => p.district).filter(Boolean))].forEach(name => $('area').add(new Option(name, name)));
   [...new Set(state.places.map(p => p.category))].forEach(value => $('category').add(new Option(label(state.places.find(p => p.category === value), 'category'), value)));
