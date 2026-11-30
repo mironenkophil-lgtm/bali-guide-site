@@ -266,9 +266,9 @@ function district(p) {
 }
 // Shows district bubbles when zoomed out and the place pins from the pin zoom on.
 function drawDistricts() {
-  const map = state.map, pins = map.getZoom() >= pinZoom;
-  if (pins !== map.hasLayer(state.pins)) pins ? state.pins.addTo(map) : state.pins.remove();
+  const map = state.map, zoom = map.getZoom(), pins = zoom >= pinZoom;
   state.districts.clearLayers();
+  if (pins !== map.hasLayer(state.pins)) pins ? state.pins.addTo(map) : state.pins.remove();
   if (pins) return;
   const groups = new Map();
   state.visible.forEach(p => {if (p.lat === null) return; const name = district(p); if (!groups.has(name)) groups.set(name, {names: [name], places: []}); groups.get(name).places.push(p);});
@@ -281,12 +281,15 @@ function drawDistricts() {
     if (!overlap(bubbles[i], bubbles[j])) continue;
     bubbles[i].names.push(...bubbles[j].names); bubbles[i].places.push(...bubbles[j].places); bubbles.splice(j, 1); i = -1; break;
   }
+  // A small district spreads over the countryside (Jatiluwih: 6 places over 10 km), so from zoom 12 it shows its pins instead of a bubble.
+  const small = b => b.names.length === 1 && b.places.length <= 30;
   bubbles.forEach(b => {
+    if (small(b) && zoom >= 12) return b.places.forEach(p => state.markers.get(p.id)?.addTo(state.districts));
     L.marker(b.at, {icon: L.divIcon({className: 'district-pin', html: `<span>${text(b)}</span><b>${b.places.length}</b>`, iconSize: null}), title: b.names.join(', ')})
       .on('click', () => {
-        // One district opens straight at the pin zoom; merged bubbles zoom to fit and split into districts.
+        // A small district opens whole with its pins, a big one at the pin zoom; merged bubbles zoom in and split into districts.
         const bounds = L.latLngBounds(b.places.map(p => [p.lat, p.lng])), fit = map.getBoundsZoom(bounds.pad(0.15));
-        map.setView(bounds.getCenter(), Math.min(16, b.names.length > 1 ? Math.max(fit, map.getZoom() + 2) : Math.max(fit, pinZoom)));
+        map.setView(bounds.getCenter(), Math.min(16, b.names.length > 1 ? Math.max(fit, zoom + 2) : Math.max(fit, small(b) ? 12 : pinZoom)));
       }).addTo(state.districts);
   });
 }
