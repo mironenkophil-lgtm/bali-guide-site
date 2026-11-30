@@ -192,8 +192,8 @@ function km([lat1, lng1], [lat2, lng2]) {
   return 12742 * Math.asin(Math.sqrt(a));
 }
 const distance = d => d < 1 ? Math.round(d * 100) * 10 + (english ? ' m' : ' м') : d.toLocaleString(english ? 'en-GB' : 'ru-RU', {maximumFractionDigits: d < 10 ? 1 : 0}) + (english ? ' km' : ' км');
-// Category without its leading emoji, area and, once the location is known, distance: «Рестораны · Убуд и окрестности · 3,2 км».
-const meta = p => `<p class="meta">${escaped(label(p, 'category').replace(/^\S+\s+/, ''))} · ${escaped(label(p, 'area'))}${state.here && p.lat !== null ? ' · ' + distance(km(state.here, [p.lat, p.lng])) : ''}</p>`;
+// Category without its leading emoji, district and, once the location is known, distance: «Рестораны · Убуд и окрестности · 3,2 км».
+const meta = p => `<p class="meta">${escaped(label(p, 'category').replace(/^\S+\s+/, ''))} · ${escaped(p.district || label(p, 'area'))}${state.here && p.lat !== null ? ' · ' + distance(km(state.here, [p.lat, p.lng])) : ''}</p>`;
 // One row under the links: «Хочу», «Был» (not in the showcase) and «Найти похожее».
 const markButtons = p => {
   const row = (showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')) + similarButton(p);
@@ -247,8 +247,9 @@ function card(p, now) {
   const photo = p.image ? `<img class="card-photo" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}" loading="lazy" decoding="async">` : `<div class="card-photo card-placeholder" aria-hidden="true">${escaped(p.emoji)}</div>`;
   return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"><div class="card-top"><div class="photo-wrap">${photo}${photoCredit(p)}</div><div class="card-heading"><h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>${meta(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}<div class="links">${links(p)}</div>${markButtons(p)}</div></div></article>`;
 }
-// Overview groups by district (operator 30.11): each place joins its nearest district center.
+// One grouping for the map and the list (operator 30.11): each place joins its nearest district center.
 // Below the pin zoom the map shows one bubble per district; bubbles that would overlap on screen merge.
+// The list filters and orders places by the same districts, in this order.
 const districts = [['Чангу', 'Canggu', -8.650, 115.137], ['Берава', 'Berawa', -8.664, 115.148], ['Переренан', 'Pererenan', -8.643, 115.119],
   ['Сесех', 'Seseh', -8.640, 115.100], ['Умалас', 'Umalas', -8.660, 115.162], ['Керобокан', 'Kerobokan', -8.672, 115.172],
   ['Семиньяк', 'Seminyak', -8.688, 115.160], ['Легиан', 'Legian', -8.705, 115.170], ['Кута', 'Kuta', -8.722, 115.173],
@@ -259,7 +260,9 @@ const districts = [['Чангу', 'Canggu', -8.650, 115.137], ['Берава', '
   ['Бедугул', 'Bedugul', -8.260, 115.120], ['Кинтамани', 'Kintamani', -8.260, 115.370], ['Сидемен', 'Sidemen', -8.470, 115.440],
   ['Карангасем', 'Karangasem', -8.390, 115.620], ['Лембонган', 'Lembongan', -8.675, 115.447], ['Нуса-Пенида', 'Nusa Penida', -8.750, 115.500]];
 const pinZoom = 15;
+// Localized name of the nearest district; places without coordinates have none.
 function district(p) {
+  if (p.lat === null) return null;
   let best = null, distance = Infinity;
   for (const d of districts) {const e = (p.lat - d[2]) ** 2 + (p.lng - d[3]) ** 2; if (e < distance) {distance = e; best = english ? d[1] : d[0];}}
   return best;
@@ -271,7 +274,7 @@ function drawDistricts() {
   if (pins !== map.hasLayer(state.pins)) pins ? state.pins.addTo(map) : state.pins.remove();
   if (pins) return;
   const groups = new Map();
-  state.visible.forEach(p => {if (p.lat === null) return; const name = district(p); if (!groups.has(name)) groups.set(name, {names: [name], places: []}); groups.get(name).places.push(p);});
+  state.visible.forEach(p => {if (p.lat === null) return; const name = p.district; if (!groups.has(name)) groups.set(name, {names: [name], places: []}); groups.get(name).places.push(p);});
   const text = g => g.names.slice(0, 2).join(', ') + (g.names.length > 2 ? '…' : '');
   const overlap = (a, b) => Math.abs(a.point.x - b.point.x) < (100 + 8 * (text(a).length + text(b).length)) / 2 && Math.abs(a.point.y - b.point.y) < 38;
   const bubbles = [...groups.values()].sort((a, b) => b.places.length - a.places.length);
@@ -399,9 +402,9 @@ function render() {
   const matches = source ? similarPlaces(source, state.places, state.focus) : [];
   state.matches = new Map(matches.map(match => [match.place.id, match]));
   const candidates = source ? matches.map(match => match.place) : state.places;
-  state.visible = candidates.filter(p => (!area || p.area === area) && (!category || p.category === category) && (!mark || marks[p.id] === mark)
+  state.visible = candidates.filter(p => (!area || p.district === area) && (!category || p.category === category) && (!mark || marks[p.id] === mark)
     && (!openNow || (p.hours && openingStatus(p.hours, now).open))
-    && words.every(word => fold([p.name, p.description, p.recommendation, p.area, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
+    && words.every(word => fold([p.name, p.description, p.recommendation, p.area, p.district, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
   renderList(now);
   if (state.map) {
     const wanted = new Set(state.visible.filter(p => p.lat !== null).map(p => p.id));
@@ -434,6 +437,9 @@ async function start() {
   const response = await fetch(datasetPath + 'places.json', {cache: 'no-cache'});
   if (!response.ok) throw new Error(t('Не удалось загрузить подборку'));
   const data = await response.json(); state.places = data.places;
+  // List order follows the district order; within a district the data order stays.
+  const order = p => p.district ? names.indexOf(p.district) : names.length, names = districts.map(d => english ? d[1] : d[0]);
+  state.places.forEach(p => {p.district = district(p);}); state.places.sort((a, b) => order(a) - order(b));
   state.lockedPlaces = showcase ? data.lockedPlaces || [] : [];
   if (showcase) {
     $('mark').closest('label').hidden = true;
@@ -441,9 +447,8 @@ async function start() {
   }
   if (english) {const response = await fetch(datasetPath + 'places.en.json', {cache: 'no-cache'}); if (!response.ok) throw new Error('Could not load English translations'); translations = await response.json();}
   $('updated').textContent = t('Обновлено ') + new Date(data.updated + 'T12:00:00').toLocaleDateString(english ? 'en-GB' : 'ru-RU');
-  for (const [id, field] of [['area', 'area'], ['category', 'category']]) {
-    [...new Set(state.places.map(p => p[field]))].forEach(value => {const opt = new Option(label(state.places.find(p => p[field] === value), field), value); $(id).add(opt);});
-  }
+  [...new Set(state.places.map(p => p.district).filter(Boolean))].forEach(name => $('area').add(new Option(name, name)));
+  [...new Set(state.places.map(p => p.category))].forEach(value => $('category').add(new Option(label(state.places.find(p => p.category === value), 'category'), value)));
   const params = new URLSearchParams(location.search); const savedPlace = params.get('place');
   $('search').value = params.get('q') || '';
   const openOption = $('open-now-option'), openFilter = $('open-now');
