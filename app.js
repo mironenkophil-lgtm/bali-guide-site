@@ -270,22 +270,15 @@ function drawDistricts() {
     if (!overlap(bubbles[i], bubbles[j])) continue;
     bubbles[i].names.push(...bubbles[j].names); bubbles[i].places.push(...bubbles[j].places); bubbles.splice(j, 1); i = -1; break;
   }
-  // A district spread over the countryside (Jatiluwih: 6 places over 10 km) shows its pins from zoom 12 instead of a bubble.
-  // It opens by spacing, not by count: when half its pins sit 24 px or more from their nearest neighbour on screen.
-  // Bingin (46) and Uluwatu (30) are packed alike, so they stay bubbles together.
-  const spread = (b, z) => {
-    const points = b.places.map(p => map.project([p.lat, p.lng], z));
-    const gaps = points.map(a => Math.min(...points.filter(c => c !== a).map(c => a.distanceTo(c)))).sort((x, y) => x - y);
-    return gaps.length > 1 && gaps[Math.floor(gaps.length / 2)] >= 24;
-  };
-  const small = (b, z = zoom) => b.names.length === 1 && spread(b, z);
   bubbles.forEach(b => {
-    if (small(b) && zoom >= 12) return b.places.forEach(p => state.markers.get(p.id)?.addTo(state.districts));
     L.marker(b.at, {icon: L.divIcon({className: 'district-pin', html: `<span>${text(b)}</span><b>${b.places.length}</b>`, iconSize: null}), title: b.names.join(', ')})
       .on('click', () => {
-        // A small district opens whole with its pins, a big one at the pin zoom; merged bubbles zoom in and split into districts.
-        const bounds = L.latLngBounds(b.places.map(p => [p.lat, p.lng])), fit = map.getBoundsZoom(bounds.pad(0.15));
-        map.setView(bounds.getCenter(), Math.min(16, b.names.length > 1 ? Math.max(fit, zoom + 2) : Math.max(fit, small(b, 12) ? 12 : pinZoom)));
+        // All districts open together at the pin zoom (operator 30.11: mixed labels and pins looked broken).
+        // A district opens on its place nearest the label, so a spread one (Jatiluwih) never lands on empty fields;
+        // merged bubbles zoom in and split into districts.
+        if (b.names.length === 1) return map.setView(b.places.map(p => L.latLng(p.lat, p.lng)).sort((x, y) => x.distanceTo(b.at) - y.distanceTo(b.at))[0], pinZoom);
+        const bounds = L.latLngBounds(b.places.map(p => [p.lat, p.lng]));
+        map.setView(bounds.getCenter(), Math.min(16, Math.max(map.getBoundsZoom(bounds.pad(0.15)), zoom + 2)));
       }).addTo(state.districts);
   });
 }
