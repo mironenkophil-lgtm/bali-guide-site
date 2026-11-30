@@ -407,10 +407,14 @@ async function start() {
   }
   for (const [id, key] of [['area', 'area'], ['category', 'type'], ['mark', 'mark']]) {if (showcase && id === 'mark') continue; if ([...$(id).options].some(o => o.value === params.get(key))) $(id).value = params.get(key);}
   if (typeof L !== 'undefined') {
-    state.map = L.map('map', {zoomControl: false, scrollWheelZoom: true}).setView([-8.52, 115.18], 10);
+    state.map = L.map('map', {zoomControl: false, scrollWheelZoom: true, maxZoom: 19}).setView([-8.52, 115.18], 10);
     L.control.zoom({position: 'topright', zoomInTitle: t('Приблизить'), zoomOutTitle: t('Отдалить')}).addTo(state.map);
-    // crossOrigin lets the offline copy (sw.js) save tiles as normal images.
-    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, crossOrigin: true, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(state.map);
+    // Warm base: OpenFreeMap vector tiles (free, commercial use allowed) in the site colors, vendor/map-style.json.
+    // Phones without WebGL get the plain OSM raster; crossOrigin lets sw.js save those tiles.
+    const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+    const gl = typeof L.maplibreGL === 'function' && !!document.createElement('canvas').getContext('webgl');
+    const tiles = (gl ? L.maplibreGL({style: 'vendor/map-style.json', attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> ' + osm})
+      : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, crossOrigin: true, attribution: osm})).addTo(state.map);
     // Calibrate against the whole Ubud area, rather than a fixed zoom number:
     // the same geographic view has different zooms on phones and wide screens.
     const districtZoom = () => state.map.getBoundsZoom([[-8.58, 115.21], [-8.43, 115.31]]);
@@ -431,8 +435,9 @@ async function start() {
     // Closed points have no names, IDs, popups or filterable attributes.
     L.layerGroup(state.lockedPlaces.map(p => L.circleMarker([p.lat, p.lng], {radius: 4, color: '#777', weight: 1, fillColor: '#999', fillOpacity: 0.65, interactive: false}))).addTo(state.map);
     let tileErrors = 0;
-    tiles.on('tileerror', () => {if (++tileErrors >= 3) {$('map-status').hidden = false; $('map-status').textContent = t('Подложка карты не загрузилась. Места есть в списке.');}});
-    tiles.on('load', () => {if (!tileErrors) $('map-status').hidden = true;});
+    const base = gl ? tiles.getMaplibreMap() : tiles;
+    base.on(gl ? 'error' : 'tileerror', () => {if (++tileErrors >= 3) {$('map-status').hidden = false; $('map-status').textContent = t('Подложка карты не загрузилась. Места есть в списке.');}});
+    base.on(gl ? 'idle' : 'load', () => {if (!tileErrors) $('map-status').hidden = true;});
     new ResizeObserver(() => state.map.invalidateSize()).observe($('map-panel'));
   } else {$('map-status').hidden = false; $('map-status').textContent = t('Карта недоступна. Места есть в списке.');}
   const similar = premium && state.places.find(p => p.id === params.get('similar') && dining(p));

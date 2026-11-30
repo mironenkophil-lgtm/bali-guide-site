@@ -1,8 +1,8 @@
 'use strict';
 // Offline copy of the map. The first visit saves the page, the data and every photo;
 // map tiles are saved as they are viewed (no bulk download, per the tile servers' rules).
-const PAGE = 'tariff-page-v4', PHOTOS = 'tariff-photos-v1', TILES = 'tariff-tiles-v1', MAX_TILES = 2000;
-const FILES = ['./', 'style.css', 'theme.css', 'vendor/inter-tight-cyrillic.woff2', 'vendor/inter-tight-latin.woff2', 'app.js', 'i18n.js', 'tariff-preview.js', 'showcase/places.json', 'showcase/places.en.json', 'standard/places.json', 'standard/places.en.json', 'premium/places.json', 'premium/places.en.json', 'vendor/leaflet.css', 'vendor/leaflet.js', 'vendor/MarkerCluster.css', 'vendor/leaflet.markercluster.js'];
+const PAGE = 'tariff-page-v5', PHOTOS = 'tariff-photos-v1', TILES = 'tariff-tiles-v1', MAX_TILES = 2000;
+const FILES = ['./', 'style.css', 'theme.css', 'vendor/inter-tight-cyrillic.woff2', 'vendor/inter-tight-latin.woff2', 'app.js', 'i18n.js', 'tariff-preview.js', 'showcase/places.json', 'showcase/places.en.json', 'standard/places.json', 'standard/places.en.json', 'premium/places.json', 'premium/places.en.json', 'vendor/leaflet.css', 'vendor/leaflet.js', 'vendor/MarkerCluster.css', 'vendor/leaflet.markercluster.js', 'vendor/maplibre-gl.css', 'vendor/maplibre-gl.js', 'vendor/leaflet-maplibre-gl.js', 'vendor/map-style.json'];
 
 addEventListener('install', event => event.waitUntil((async () => {
   await (await caches.open(PAGE)).addAll(FILES);
@@ -41,10 +41,19 @@ async function saved(request, name) {
   return response;
 }
 
+// The network copy when online, the saved one offline.
+async function latest(request) {
+  const cache = await caches.open(TILES);
+  try {const response = await fetch(request); if (response.ok) await cache.put(request, response.clone()); return response;}
+  catch (error) {return await cache.match(request) || Promise.reject(error);}
+}
+
 addEventListener('fetch', event => {
   const {request} = event, url = new URL(request.url);
   if (request.method !== 'GET') return;
-  if (url.hostname === 'tile.openstreetmap.org') event.respondWith(saved(request, TILES));
+  // OpenFreeMap: tiles, fonts and icons sit under versioned addresses; its tile index (/planet) points to the latest version.
+  if (url.hostname === 'tiles.openfreemap.org' && url.pathname === '/planet') event.respondWith(latest(request));
+  else if (url.hostname === 'tile.openstreetmap.org' || url.hostname === 'tiles.openfreemap.org') event.respondWith(saved(request, TILES));
   else if (url.origin !== location.origin) return;
   else if (url.pathname.includes('/photos/')) event.respondWith(saved(request, PHOTOS));
   else event.respondWith(fresh(request, request.mode === 'navigate' ? url.origin + url.pathname : request));
