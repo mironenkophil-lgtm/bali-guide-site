@@ -486,4 +486,4 @@ $('map-view').addEventListener('click', () => view(true)); $('list-view').addEve
 $('locate').addEventListener('click', locate);
 addEventListener('pagehide', stopLocation);
 if ('serviceWorker' in navigator && (!showcase || preview)) navigator.serviceWorker.register('sw.js').catch(() => {});
-start().catch(error => {$('count').textContent = t('Ошибка загрузки'); $('cards').innerHTML = `<div class="empty"><strong>${escaped(error.message)}</strong>${!premium ? t('Обновите страницу.') : `${t('Обновите страницу или откройте')} <a href="${preview ? '../' : ''}downloads/Bali-places${english ? '-en' : ''}.html">${t('подборку')}</a>.`}</div>`;});
+start().catch(error => {$('count').textContent = t('Ошибка загрузки'); $('cards').innerHTML = `<div class="empty"><strong>${escaped(error.message)}</strong>${t('Обновите страницу.')}</div>`;});
