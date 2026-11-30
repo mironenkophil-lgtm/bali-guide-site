@@ -1,11 +1,11 @@
 'use strict';
 // Offline copy of the map. The first visit saves the page, the data and every photo;
 // map tiles are saved as they are viewed (no bulk download, per the tile servers' rules).
-const PAGE = 'tariff-page-v5', PHOTOS = 'tariff-photos-v1', TILES = 'tariff-tiles-v1', MAX_TILES = 2000;
+const PAGE = 'tariff-page-v6', PHOTOS = 'tariff-photos-v1', TILES = 'tariff-tiles-v1', MAX_TILES = 2000;
 const FILES = ['./', 'style.css', 'theme.css', 'vendor/inter-tight-cyrillic.woff2', 'vendor/inter-tight-latin.woff2', 'app.js', 'i18n.js', 'tariff-preview.js', 'showcase/places.json', 'showcase/places.en.json', 'standard/places.json', 'standard/places.en.json', 'premium/places.json', 'premium/places.en.json', 'vendor/leaflet.css', 'vendor/leaflet.js', 'vendor/MarkerCluster.css', 'vendor/leaflet.markercluster.js', 'vendor/maplibre-gl.css', 'vendor/maplibre-gl.js', 'vendor/leaflet-maplibre-gl.js', 'vendor/map-style.json'];
 
 addEventListener('install', event => event.waitUntil((async () => {
-  await (await caches.open(PAGE)).addAll(FILES);
+  await (await caches.open(PAGE)).addAll(FILES.map(file => new Request(file, {cache: 'no-cache'})));
   const data = await (await caches.match('premium/places.json')).json();
   const photos = await caches.open(PHOTOS);
   await Promise.allSettled(data.places.filter(p => p.image).map(p => photos.add(p.image)));
@@ -18,9 +18,10 @@ addEventListener('activate', event => event.waitUntil((async () => {
 })()));
 
 // Page files and data: the network copy when it answers within 3 s, otherwise the saved one.
+// no-cache asks the server every time, so a new version shows up without the browser's 10-minute wait.
 async function fresh(request, key) {
   const cache = await caches.open(PAGE);
-  const network = fetch(request).then(response => {if (response.ok) cache.put(key, response.clone()); return response;});
+  const network = fetch(request, {cache: 'no-cache'}).then(response => {if (response.ok) cache.put(key, response.clone()); return response;});
   const fast = await Promise.race([network.catch(() => null), new Promise(resolve => setTimeout(resolve, 3000))]);
   return fast || await cache.match(key, {ignoreSearch: true}) || network;
 }
