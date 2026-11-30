@@ -442,6 +442,10 @@ async function start() {
   for (const [id, key] of [['area', 'area'], ['category', 'type'], ['mark', 'mark']]) {if (showcase && id === 'mark') continue; if ([...$(id).options].some(o => o.value === params.get(key))) $(id).value = params.get(key);}
   if (typeof L !== 'undefined') {
     state.map = L.map('map', {zoomControl: false, scrollWheelZoom: true, maxZoom: 19}).setView([-8.52, 115.18], 10);
+    // Map credit: no Leaflet flag; the sources stay (OSM/OpenMapTiles require them) but fold into an «i» that opens on tap.
+    const credit = state.map.attributionControl.setPrefix(false).getContainer();
+    credit.classList.add('folded');
+    credit.addEventListener('click', event => {if (!event.target.closest('a')) credit.classList.toggle('folded'); else if (credit.classList.contains('folded')) {event.preventDefault(); credit.classList.remove('folded');}});
     L.control.zoom({position: 'topright', zoomInTitle: t('Приблизить'), zoomOutTitle: t('Отдалить')}).addTo(state.map);
     // Warm base: OpenFreeMap vector tiles (free, commercial use allowed) in the site colors, vendor/map-style.json.
     // Phones without WebGL get the plain OSM raster; crossOrigin lets sw.js save those tiles.
