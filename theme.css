@@ -11,6 +11,7 @@ header,.filters,.view-switch,.map-status,#locate,.leaflet-popup-content-wrapper,
 h1{font-size:22px;font-weight:800;letter-spacing:-.05em}h1 a::after{content:'.';color:var(--orange)}
 nav{gap:6px}nav a{padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:500;color:var(--text)}
 nav a:hover{border-color:var(--text)}
+nav{align-items:center}#telegram{display:flex;padding:5px 8px}
 
 #search,select,.marks button,.similar-focus button{background-color:var(--paper)}
 #search,select,#similar-close,#filters-done,.view-switch button,.similar-focus button,.tariff-preview nav a{border-radius:999px}
