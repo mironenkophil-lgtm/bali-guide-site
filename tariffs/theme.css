@@ -25,7 +25,6 @@ nav a:hover{border-color:var(--text)}
 .marks button{border-color:var(--line);color:var(--text)}
 
 #map{background:#e4ddcf}
-.pin-cluster{background:var(--orange);color:#fff;font-weight:700}
 
 /* Карточка как в макете: фото во всю ширину, над названием категория и район, крупное название. */
 .card{padding:20px 20px 28px}
@@ -38,3 +37,4 @@ nav a:hover{border-color:var(--text)}
 .card p.text{font-size:15px}
 .marks{margin-top:14px}.marks button{height:34px;padding:0 14px}
 @media(max-width:760px){.card{padding:20px 16px 28px}}
+.district-pin b{background:var(--orange)}

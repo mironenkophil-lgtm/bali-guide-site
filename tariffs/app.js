@@ -247,6 +247,49 @@ function card(p, now) {
   const photo = p.image ? `<img class="card-photo" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}" loading="lazy" decoding="async">` : `<div class="card-photo card-placeholder" aria-hidden="true">${escaped(p.emoji)}</div>`;
   return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"><div class="card-top"><div class="photo-wrap">${photo}${photoCredit(p)}</div><div class="card-heading"><h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>${meta(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}<div class="links">${links(p)}</div>${markButtons(p)}</div></div></article>`;
 }
+// Overview groups by district (operator 30.11): each place joins its nearest district center.
+// Below the pin zoom the map shows one bubble per district; bubbles that would overlap on screen merge.
+const districts = [['Чангу', 'Canggu', -8.650, 115.137], ['Берава', 'Berawa', -8.664, 115.148], ['Переренан', 'Pererenan', -8.643, 115.119],
+  ['Сесех', 'Seseh', -8.640, 115.100], ['Умалас', 'Umalas', -8.660, 115.162], ['Керобокан', 'Kerobokan', -8.672, 115.172],
+  ['Семиньяк', 'Seminyak', -8.688, 115.160], ['Легиан', 'Legian', -8.705, 115.170], ['Кута', 'Kuta', -8.722, 115.173],
+  ['Денпасар', 'Denpasar', -8.655, 115.220], ['Санур', 'Sanur', -8.690, 115.262], ['Джимбаран', 'Jimbaran', -8.780, 115.170],
+  ['Бингин', 'Bingin', -8.807, 115.113], ['Улувату', 'Uluwatu', -8.820, 115.088], ['Унгасан', 'Ungasan', -8.835, 115.160],
+  ['Нуса-Дуа', 'Nusa Dua', -8.800, 115.228], ['Убуд', 'Ubud', -8.507, 115.263], ['Тегаллаланг', 'Tegallalang', -8.430, 115.285],
+  ['Тампаксиринг', 'Tampaksiring', -8.410, 115.320], ['Танах-Лот', 'Tanah Lot', -8.620, 115.087], ['Джатилувих', 'Jatiluwih', -8.375, 115.150],
+  ['Бедугул', 'Bedugul', -8.260, 115.120], ['Кинтамани', 'Kintamani', -8.260, 115.370], ['Сидемен', 'Sidemen', -8.470, 115.440],
+  ['Карангасем', 'Karangasem', -8.390, 115.620], ['Лембонган', 'Lembongan', -8.675, 115.447], ['Нуса-Пенида', 'Nusa Penida', -8.750, 115.500]];
+const pinZoom = 15;
+function district(p) {
+  let best = null, distance = Infinity;
+  for (const d of districts) {const e = (p.lat - d[2]) ** 2 + (p.lng - d[3]) ** 2; if (e < distance) {distance = e; best = english ? d[1] : d[0];}}
+  return best;
+}
+// Shows district bubbles when zoomed out and the place pins from the pin zoom on.
+function drawDistricts() {
+  const map = state.map, pins = map.getZoom() >= pinZoom;
+  if (pins !== map.hasLayer(state.pins)) pins ? state.pins.addTo(map) : state.pins.remove();
+  state.districts.clearLayers();
+  if (pins) return;
+  const groups = new Map();
+  state.visible.forEach(p => {if (p.lat === null) return; const name = district(p); if (!groups.has(name)) groups.set(name, {names: [name], places: []}); groups.get(name).places.push(p);});
+  const text = g => g.names.slice(0, 2).join(', ') + (g.names.length > 2 ? '…' : '');
+  const overlap = (a, b) => Math.abs(a.point.x - b.point.x) < (100 + 8 * (text(a).length + text(b).length)) / 2 && Math.abs(a.point.y - b.point.y) < 38;
+  const bubbles = [...groups.values()].sort((a, b) => b.places.length - a.places.length);
+  bubbles.forEach(g => {g.at = [g.places.reduce((s, p) => s + p.lat, 0) / g.places.length, g.places.reduce((s, p) => s + p.lng, 0) / g.places.length]; g.point = map.latLngToLayerPoint(g.at);});
+  // A merged label grows, so repeat until no two bubbles overlap; the bigger district keeps its spot.
+  for (let i = 0; i < bubbles.length; i++) for (let j = i + 1; j < bubbles.length; j++) {
+    if (!overlap(bubbles[i], bubbles[j])) continue;
+    bubbles[i].names.push(...bubbles[j].names); bubbles[i].places.push(...bubbles[j].places); bubbles.splice(j, 1); i = -1; break;
+  }
+  bubbles.forEach(b => {
+    L.marker(b.at, {icon: L.divIcon({className: 'district-pin', html: `<span>${text(b)}</span><b>${b.places.length}</b>`, iconSize: null}), title: b.names.join(', ')})
+      .on('click', () => {
+        // One district opens straight at the pin zoom; merged bubbles zoom to fit and split into districts.
+        const bounds = L.latLngBounds(b.places.map(p => [p.lat, p.lng])), fit = map.getBoundsZoom(bounds.pad(0.15));
+        map.setView(bounds.getCenter(), Math.min(16, b.names.length > 1 ? Math.max(fit, map.getZoom() + 2) : Math.max(fit, pinZoom)));
+      }).addTo(state.districts);
+  });
+}
 function fit() {
   const coords = state.visible.filter(p => p.lat !== null).map(p => [p.lat, p.lng]);
   if (state.map && coords.length) state.map.fitBounds(coords, {padding: [55, 55], maxZoom: 14});
@@ -316,7 +359,7 @@ function select(id, fromMap = false) {
   // Revealing the map must not start a competing fitBounds animation over this selection.
   if (matchMedia('(max-width:760px)').matches) view(true, false);
   const marker = state.markers.get(id);
-  if (state.map && marker) requestAnimationFrame(() => {state.map.setView([p.lat, p.lng], 15, {animate: false}); if (state.map.hasLayer(marker)) marker.openPopup(); else state.pins.zoomToShowLayer(marker, () => marker.openPopup());});
+  if (state.map && marker) requestAnimationFrame(() => {state.map.setView([p.lat, p.lng], pinZoom, {animate: false}); if (state.map.hasLayer(marker)) marker.openPopup(); else state.pins.zoomToShowLayer(marker, () => marker.openPopup());});
 }
 function setMark(id, mark) {
   if (showcase) return;
@@ -377,7 +420,7 @@ function render() {
       state.markers.set(p.id, marker); added.push(marker);
     });
     state.pins.addLayers(added);
-    fit();
+    fit(); drawDistricts();
   }
   const url = new URL(location.href);
   for (const [key, value] of [['area', area], ['type', category], ['mark', mark], ['q', $('search').value], ['open', openNow ? '1' : ''], ['similar', state.similar || ''], ['focus', state.similar && state.focus !== 'all' ? state.focus : '']]) {if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);}
@@ -415,23 +458,11 @@ async function start() {
     const gl = typeof L.maplibreGL === 'function' && !!document.createElement('canvas').getContext('webgl');
     const tiles = (gl ? L.maplibreGL({style: 'vendor/map-style.json', attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> ' + osm})
       : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, crossOrigin: true, attribution: osm})).addTo(state.map);
-    // Calibrate against the whole Ubud area, rather than a fixed zoom number:
-    // the same geographic view has different zooms on phones and wide screens.
-    const districtZoom = () => state.map.getBoundsZoom([[-8.58, 115.21], [-8.43, 115.31]]);
     state.emojiCanvas = emojiRenderer();
-    // Wider grouping when zoomed out, so no lone pin sits beside a cluster (operator 30.11).
-    state.pins = L.markerClusterGroup({animate: false, maxClusterRadius: zoom => zoom <= 10 ? 120 : zoom <= 11 ? 80 : 45, disableClusteringAtZoom: districtZoom() || 12, showCoverageOnHover: false, chunkedLoading: true,
-      iconCreateFunction: c => L.divIcon({className: 'pin-cluster', html: c.getChildCount(), iconSize: [36, 36]})}).addTo(state.map);
-    state.map.on('resize', () => {
-      const size = state.map.getSize(), zoom = districtZoom();
-      if (!size.x || !size.y || zoom === state.pins.options.disableClusteringAtZoom) return;
-      const opened = [...state.markers.values()].find(marker => marker.isPopupOpen());
-      state.pins.options.disableClusteringAtZoom = zoom;
-      // clearLayers rebuilds markercluster's zoom grids with the new threshold.
-      state.pins.clearLayers();
-      state.pins.addLayers([...state.markers.values()]);
-      if (opened && state.map.getZoom() >= zoom) opened.openPopup();
-    });
+    // Pins appear one by one from pinZoom (only those in view, via markercluster); zoomed out, drawDistricts shows district bubbles instead.
+    state.pins = L.markerClusterGroup({animate: false, disableClusteringAtZoom: pinZoom, chunkedLoading: true});
+    state.districts = L.layerGroup().addTo(state.map);
+    state.map.on('zoomend', drawDistricts);
     // Closed points have no names, IDs, popups or filterable attributes.
     L.layerGroup(state.lockedPlaces.map(p => L.circleMarker([p.lat, p.lng], {radius: 4, color: '#777', weight: 1, fillColor: '#999', fillOpacity: 0.65, interactive: false}))).addTo(state.map);
     let tileErrors = 0;
