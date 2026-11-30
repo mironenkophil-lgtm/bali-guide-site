@@ -3238,7 +3238,7 @@
       "recommendation": "Try the crepes with caviar.",
       "note": "",
       "address": "Jl. Tanah Barak No.47, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
-      "area": "Canggu",
+      "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
       "_sourceHash": "9f540bb4a4e7a2cb52bc60609ff9d628494b616dd42d75e3e6ba8beeee666835"
@@ -3337,7 +3337,7 @@
       "recommendation": "Choose a hand-brewed coffee from the Manual Brewing section. Jamu and kombucha are also available.",
       "note": "",
       "address": "Jl. Bumbak No.170, Kerobokan, Kuta Utara, Badung, Bali 80361",
-      "area": "Berawa",
+      "area": "Umalas, Kerobokan, Seminyak",
       "category": "☕ Coffee and breakfast",
       "section": "Breakfast and coffee",
       "_sourceHash": "8b90ac9b31af2867cb8a262f58cde3c66220c493849c1acc189ba733be5c6c07"
@@ -5229,7 +5229,7 @@
       "recommendation": "Protein shakes are popular after a workout.",
       "note": "",
       "address": "Berawa, Jl. Pantai Berawa, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
-      "area": "Berawa",
+      "area": "Canggu, Berawa, Pererenan, Seseh",
       "category": "☕ Coffee & breakfast",
       "section": "Coffee and breakfast",
       "_sourceHash": "8136058f0bdfe96ae12653d71ca43f4294e59e298444135f3f9417659096552a"
