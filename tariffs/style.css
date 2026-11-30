@@ -61,6 +61,8 @@ footer{font-size:13px;color:var(--muted);padding:16px 20px 32px}
 .leaflet-control-attribution.folded{font-size:0!important;width:22px;height:22px;padding:0!important;margin:0 6px 6px 0!important;border-radius:50%}
 .leaflet-control-attribution.folded>*{display:none}
 .leaflet-control-attribution.folded::before{content:'i';display:block;font:italic 600 13px/22px Georgia,serif;text-align:center;color:#555}
+/* Open credit closes with a visible ×; any tap outside a link folds it back (app.js). */
+.leaflet-control-attribution:not(.folded)::after{content:'×';margin-left:8px;font-size:15px;line-height:1;vertical-align:-1px;color:#555}
 
 #locate{position:absolute;right:16px;bottom:32px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#fff;color:var(--muted);box-shadow:0 1px 6px #0003;z-index:2}
 #locate:hover{color:var(--text)}#locate[aria-busy="true"]{opacity:.55}#locate.is-located{color:#2475db}
@@ -128,7 +130,7 @@ select:disabled{opacity:.55}
 #sort-option[hidden]{display:none}
 
 .showcase-status{margin:0;padding:12px 16px;background:#f3f3f0;color:#444;font-size:14px;line-height:1.45}
-.district-pin{display:flex;align-items:center;gap:6px;width:max-content;transform:translate(-50%,-50%);padding:4px 5px 4px 11px;background:#fff;border-radius:999px;box-shadow:0 1px 4px #0003;color:#222;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
-.district-pin b{min-width:24px;padding:3px 6px;border-radius:999px;background:#222;color:#fff;text-align:center;font-size:12px}
+.district-pin{display:flex;flex-direction:column;align-items:center;width:max-content;transform:translate(-50%,-50%);color:#4a4341;font-size:11.5px;font-weight:700;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;cursor:pointer;text-shadow:0 0 1px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff}
+.district-pin b{letter-spacing:0;font-size:12.5px;color:#222}
 
 .tariff-preview{padding:16px 20px;background:var(--soft);border-bottom:1px solid var(--line)}.tariff-preview p{margin:8px 0;font-size:14px}.tariff-preview nav{display:flex;flex-wrap:wrap;gap:8px}.tariff-preview nav a{padding:8px 10px;border:1px solid var(--accent);border-radius:8px;color:var(--accent)}.tariff-preview a[aria-current]{background:var(--accent);color:white}

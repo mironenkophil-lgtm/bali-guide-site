@@ -37,4 +37,4 @@ nav a:hover{border-color:var(--text)}
 .card p.text{font-size:15px}
 .marks{margin-top:14px}.marks button{height:34px;padding:0 14px}
 @media(max-width:760px){.card{padding:20px 16px 28px}}
-.district-pin b{background:var(--orange)}
+.district-pin b{color:var(--orange)}

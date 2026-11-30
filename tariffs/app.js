@@ -249,7 +249,7 @@ function card(p, now) {
 }
 // One grouping for the map, the list, the downloads and the bot (operator 30.11): build.py sets `area` to the nearest
 // district from districts.py and orders the places by district. Below the pin zoom the map shows one bubble per
-// district; bubbles that would overlap on screen merge.
+// district, drawn as a map-style caps label over the place count; labels that would overlap on screen merge.
 const pinZoom = 15;
 // Shows district bubbles when zoomed out and the place pins from the pin zoom on.
 function drawDistricts() {
@@ -259,8 +259,10 @@ function drawDistricts() {
   if (pins) return;
   const groups = new Map();
   state.visible.forEach(p => {if (p.lat === null) return; const name = p.district; if (!groups.has(name)) groups.set(name, {names: [name], places: []}); groups.get(name).places.push(p);});
-  const text = g => g.names.slice(0, 2).join(', ') + (g.names.length > 2 ? '…' : '');
-  const overlap = (a, b) => Math.abs(a.point.x - b.point.x) < (100 + 8 * (text(a).length + text(b).length)) / 2 && Math.abs(a.point.y - b.point.y) < 38;
+  // A merged bubble is named after its biggest district; the title lists all of them.
+  const text = g => g.names[0];
+  // Caps label over its count, about 10 px per letter and two lines tall.
+  const overlap = (a, b) => Math.abs(a.point.x - b.point.x) < (32 + 10 * (text(a).length + text(b).length)) / 2 && Math.abs(a.point.y - b.point.y) < 34;
   const bubbles = [...groups.values()].sort((a, b) => b.places.length - a.places.length);
   bubbles.forEach(g => {g.at = [g.places.reduce((s, p) => s + p.lat, 0) / g.places.length, g.places.reduce((s, p) => s + p.lng, 0) / g.places.length]; g.point = map.latLngToLayerPoint(g.at);});
   // A merged label grows, so repeat until no two bubbles overlap; the bigger district keeps its spot.
