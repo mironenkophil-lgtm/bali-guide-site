@@ -282,12 +282,13 @@ function drawDistricts() {
       }).addTo(state.districts);
   });
 }
+// No animation: a running zoom animation ends after select() and would override a deep-linked place (phone opens on the map).
 function fit() {
   const coords = state.visible.filter(p => p.lat !== null).map(p => [p.lat, p.lng]);
-  if (state.map && coords.length) state.map.fitBounds(coords, {padding: [55, 55], maxZoom: 14});
+  if (state.map && coords.length) state.map.fitBounds(coords, {padding: [55, 55], maxZoom: 14, animate: false});
 }
 function view(mapMode, fitPlaces = true) {
-  document.body.classList.toggle('map-mode', mapMode);
+  document.body.classList.toggle('list-mode', !mapMode);
   $('map-view').classList.toggle('active', mapMode);
   $('list-view').classList.toggle('active', !mapMode);
   $('map-view').setAttribute('aria-pressed', String(mapMode));

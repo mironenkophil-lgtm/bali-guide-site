@@ -74,8 +74,8 @@ footer{font-size:13px;color:var(--muted);padding:16px 20px 32px}
   main{display:block;height:calc(100dvh - 52px)}
   .sidebar{height:100%;border-right:0}
   .filters,.card{padding-left:16px;padding-right:16px}
-  .map-panel{display:none;height:100%}
-  body.map-mode .sidebar{display:none}body.map-mode .map-panel{display:block}
+  .map-panel{height:100%}
+  body:not(.list-mode) .sidebar{display:none}body.list-mode .map-panel{display:none}
   body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   header{flex:none}
   main{flex:1;min-height:0;height:auto}
