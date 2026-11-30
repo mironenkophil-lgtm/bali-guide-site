@@ -79,6 +79,7 @@ function chooseSimilar(id) {
   state.similar = id;
   state.focus = 'all';
   for (const id of ['search', 'area', 'category', 'mark', 'sort']) $(id).value = '';
+  if ($('open-now')) $('open-now').checked = false;
   $('filter-drawer').open = false;
   render(); view(false);
   document.querySelector('.sidebar').scrollTop = 0;
@@ -93,25 +94,96 @@ function clearSimilar() {
 // «1 место», «3 места», «25 мест».
 const places = n => english ? n + (n === 1 ? ' place' : ' places') : n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'место' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'места' : 'мест');
 const safeLink = value => {try {const u = new URL(value); return u.protocol === 'https:' ? u.href : null;} catch {return null;}};
+// Button text for a source link: the site it opens.
+const sourceLabel = url => /youtu\.?be/.test(url) ? 'YouTube' : /goo\.gl|google\./.test(url) ? 'Google Maps' : 'Instagram';
 function links(p, popup = false) {
   let html = '';
   if (safeLink(p.mapUrl)) html += `<a href="${escaped(p.mapUrl)}" target="_blank" rel="noopener noreferrer">Google Maps</a>`;
   if (p.lat !== null && p.lng !== null) html += `<a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener noreferrer">${t('Маршрут')}</a>`;
+  if (menuLink(p)) html += `<a href="${escaped(menuLink(p))}" target="_blank" rel="noopener noreferrer">${t('Меню')}</a>`;
+  if (safeLink(p.reserveUrl)) html += `<a href="${escaped(p.reserveUrl)}" target="_blank" rel="noopener noreferrer">${t('Забронировать')}</a>`;
   const sources = !premium ? [] : (popup ? (p.sourceUrls || []).slice(0, 1) : (p.sourceUrls || []));
-  sources.forEach((url, i) => {if (safeLink(url)) html += `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">Instagram${sources.length > 1 ? ' ' + (i + 1) : ''}</a>`;});
+  const labels = sources.map(sourceLabel);
+  sources.forEach((url, i) => {
+    const same = labels.filter(l => l === labels[i]).length, n = labels.slice(0, i + 1).filter(l => l === labels[i]).length;
+    if (safeLink(url)) html += `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${labels[i]}${same > 1 ? ' ' + n : ''}</a>`;
+  });
   return html;
 }
-// Google's range is a reported spend per person, separate from menu prices and tips.
-const menuBasket = {cafe: 'кофе + завтрак', restaurant: 'салат + основное + алкогольный напиток', bar: '3 коктейля + закуска'};
-const menuCharges = {excluded: 'без налогов и сбора', included: 'налоги и сбор включены', unspecified: 'налоги и сбор не указаны'};
+
+const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const weekdayLabels = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
+const baliClock = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Makassar', weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+function baliTime(date = new Date()) {
+  const parts = Object.fromEntries(baliClock.formatToParts(date).map(({type, value}) => [type, value]));
+  return {day: weekdays.indexOf(parts.weekday), minute: Number(parts.hour) * 60 + Number(parts.minute)};
+}
+
+// A closing time after midnight is measured from the day the range starts.
+// Missing or unrecognized hours are null. Only an explicit "Closed" is empty.
+function parseHours(raw) {
+  const text = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+  if (text === 'closed') return [];
+  if (text === 'open 24 hours') return [[0, 1440]];
+  if (!text) return null;
+  const ranges = [];
+  for (const range of text.split(',')) {
+    const match = range.trim().match(/^(1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm)?\s*(?:to|[-‒–—−])\s*(1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm)$/);
+    if (!match) return null;
+    const [, startHour, startMinute, startPeriod, endHour, endMinute, endPeriod] = match;
+    const minutes = (hour, minute, period) => (Number(hour) % 12 + (period === 'pm' ? 12 : 0)) * 60 + Number(minute || 0);
+    const start = minutes(startHour, startMinute, startPeriod || endPeriod);
+    const end = minutes(endHour, endMinute, endPeriod);
+    if (start === end) return null;
+    ranges.push([start, end < start ? end + 1440 : end]);
+  }
+  return ranges.sort(([a], [b]) => a - b);
+}
+
+function openingStatus(hours, {day, minute}) {
+  const today = parseHours(hours[weekdays[day]]);
+  if (!today && hours[weekdays[day]]) return {};
+  const yesterday = parseHours(hours[weekdays[(day + 6) % 7]]) || [];
+  const ranges = [...yesterday.filter(([, end]) => end > 1440).map(([start, end]) => [start - 1440, end - 1440]), ...(today || [])];
+  const until = ranges.reduce((end, [start, stop]) => start <= end ? Math.max(end, stop) : end, minute);
+  if (until > minute) return {open: true, until, allDay: today?.[0]?.[1] === 1440 && today[0][0] === 0};
+  if (!today) return {};
+  const next = today.find(([start]) => start > minute);
+  const tomorrow = parseHours(hours[weekdays[(day + 1) % 7]]);
+  return {open: false, next: next?.[0] ?? tomorrow?.[0]?.[0], tomorrow: !next};
+}
+
+const clockTime = minute => `${Math.floor(minute / 60) % 24}:${String(minute % 60).padStart(2, '0')}`;
+function hoursLabel(raw) {
+  const ranges = parseHours(raw);
+  if (!ranges) return raw || t('Нет данных');
+  if (!ranges.length) return t('Закрыто');
+  if (ranges[0][0] === 0 && ranges[0][1] === 1440) return t('Круглосуточно');
+  return ranges.map(([start, end]) => `${clockTime(start)}–${clockTime(end)}`).join(', ');
+}
+function hoursInfo(p, now = baliTime()) {
+  if (!p.hours || !Object.keys(p.hours).length) return '';
+  const {open, until, allDay, next, tomorrow} = openingStatus(p.hours, now);
+  let status = '';
+  if (open) status = allDay ? t('Открыто') : t('Открыто до ') + clockTime(until);
+  if (open === false) status = next === undefined ? t('Закрыто') : t(tomorrow ? 'Закрыто, откроется завтра в ' : 'Закрыто, откроется в ') + clockTime(next);
+  const today = hoursLabel(p.hours[weekdays[now.day]]);
+  const week = weekdays.map((day, index) => `<dt>${t(weekdayLabels[index])}</dt><dd>${escaped(hoursLabel(p.hours[day]))}</dd>`).join('');
+  return `<p class="meta">${t('Сегодня')} ${escaped(today)}${status && status !== today ? ' · ' + status : ''}</p><details class="hours-week meta"><summary>${t('Часы на неделю')}</summary><dl>${week}</dl></details>`;
+}
+// Prices print in thousands like "Rp 75k–200k"; a menu estimate above Rp 250k prints as "250k+", as Google does.
+const rpK = n => n % 1000 ? n.toLocaleString('en-US') : n / 1000 + 'k';
+const shortRp = text => text.replace(/\d{1,3}(?:,\d{3})+/g, s => rpK(+s.replace(/,/g, '')));
+const menuRange = m => m.min >= 250000 ? 'Rp 250k+' : `Rp ${rpK(m.min)}–${m.max > 250000 ? '250k+' : rpK(m.max)}`;
+// Premium price line, just the range: Google's reported spend wins over our menu estimate. Sources sit in the links row.
 function priceInfo(p) {
   if (!premium) return '';
-  if (p.googlePriceRange && safeLink(p.googlePriceSourceUrl)) return `<p class="text price">${escaped(p.googlePriceRange)} ${t('на человека')} · <a href="${escaped(p.googlePriceSourceUrl)}" target="_blank" rel="noopener noreferrer">Google Maps</a></p>`;
   const m = p.menuPriceEstimate;
-  if (!m || !safeLink(m.sourceUrl)) return '';
-  const amount = n => n.toLocaleString('en-US');
-  return `<p class="text price">${t('Оценка по меню')}: ≈ Rp ${amount(m.min)}–${amount(m.max)} ${t('на человека')} · ${t(menuBasket[m.basket])} · ${t(menuCharges[m.charges])} · <a href="${escaped(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">${t('Официальное меню')}</a></p>`;
+  const range = p.googlePriceRange && safeLink(p.googlePriceSourceUrl) ? shortRp(p.googlePriceRange) : m && safeLink(m.sourceUrl) ? menuRange(m) : '';
+  return range ? `<p class="text price">${escaped(range)} ${t('на человека')}</p>` : '';
 }
+// Premium menu link: the official menu, or the menu the estimate was read from.
+const menuLink = p => premium ? [p.menuUrl, p.menuPriceEstimate?.sourceUrl].map(safeLink).find(Boolean) || null : null;
 // Shared body text of a card and a map popup.
 const details = p => `<p class="text">${escaped(label(p, 'description'))}</p>${priceInfo(p)}${p.recommendation ? `<p class="text tip">${escaped(label(p, 'recommendation'))}</p>` : ''}${p.note ? `<p class="text note">${escaped(label(p, 'note'))}</p>` : ''}`;
 // Straight-line distance in km; Google's drive times on Bali run low, so no travel time is shown.
@@ -122,7 +194,11 @@ function km([lat1, lng1], [lat2, lng2]) {
 const distance = d => d < 1 ? Math.round(d * 100) * 10 + (english ? ' m' : ' м') : d.toLocaleString(english ? 'en-GB' : 'ru-RU', {maximumFractionDigits: d < 10 ? 1 : 0}) + (english ? ' km' : ' км');
 // Category without its leading emoji, area and, once the location is known, distance: «Рестораны · Убуд и окрестности · 3,2 км».
 const meta = p => `<p class="meta">${escaped(label(p, 'category').replace(/^\S+\s+/, ''))} · ${escaped(label(p, 'area'))}${state.here && p.lat !== null ? ' · ' + distance(km(state.here, [p.lat, p.lng])) : ''}</p>`;
-const markButtons = p => showcase ? '' : `<div class="marks">${[['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')}</div>`;
+// One row under the links: «Хочу», «Был» (not in the showcase) and «Найти похожее».
+const markButtons = p => {
+  const row = (showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')) + similarButton(p);
+  return row ? `<div class="marks">${row}</div>` : '';
+};
 // One shared Canvas; sprites cache the expensive emoji/font/shadow painting.
 // CircleMarker keeps Leaflet hit testing, tooltips and popups; the list provides keyboard access.
 function emojiRenderer() {
@@ -158,12 +234,18 @@ function emojiRenderer() {
     }
   }))({padding: 0.2});
 }
-function popup(p) {
-  return `${p.image ? `<img class="popup-img" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}">` : ''}<h2>${escaped(label(p, 'name'))}</h2>${meta(p)}${details(p)}${similarityReason(p)}<div class="links">${links(p, true)}</div>${markButtons(p)}${similarButton(p)}`;
+function photoCredit(p) {
+  const source = safeLink(p.imageReferenceUrl), license = safeLink(p.imageLicenseUrl);
+  if (!p.image || !p.imageSourceAuthor || !p.imageLicense || !source || !license) return '';
+  const title = p.imageSourceTitle ? ` («${escaped(p.imageSourceTitle)}»)` : '';
+  return `<details class="photo-credit"><summary aria-label="${t('Фото')}">©</summary><span>${t('Фото')}: <a href="${escaped(source)}" target="_blank" rel="noopener noreferrer">${escaped(p.imageSourceAuthor)}${title}</a>, <a href="${escaped(license)}" target="_blank" rel="noopener noreferrer">${escaped(p.imageLicense)}</a> · ${t('уменьшено и кадрировано при показе')}</span></details>`;
 }
-function card(p) {
+function popup(p) {
+  return `${p.image ? `<div class="photo-wrap"><img class="popup-img" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}">${photoCredit(p)}</div>` : ''}<h2>${escaped(label(p, 'name'))}</h2>${meta(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}<div class="links">${links(p, true)}</div>${markButtons(p)}`;
+}
+function card(p, now) {
   const photo = p.image ? `<img class="card-photo" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}" loading="lazy" decoding="async">` : `<div class="card-photo card-placeholder" aria-hidden="true">${escaped(p.emoji)}</div>`;
-  return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"><div class="card-top">${photo}<div class="card-heading"><h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>${meta(p)}${details(p)}${similarityReason(p)}<div class="links">${links(p)}</div>${markButtons(p)}${similarButton(p)}</div></div></article>`;
+  return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"><div class="card-top"><div class="photo-wrap">${photo}${photoCredit(p)}</div><div class="card-heading"><h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>${meta(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}<div class="links">${links(p)}</div>${markButtons(p)}</div></div></article>`;
 }
 function fit() {
   const coords = state.visible.filter(p => p.lat !== null).map(p => [p.lat, p.lng]);
@@ -245,32 +327,36 @@ function setMark(id, mark) {
   if (p) state.markers.get(id)?.redraw();
   if ($('mark').value) render();
 }
-function renderList() {
+function renderList(now = baliTime()) {
   const shown = !state.similar && $('sort').value && state.here
     ? [...state.visible].sort((a, b) => (a.lat === null) - (b.lat === null) || (a.lat !== null && km(state.here, [a.lat, a.lng]) - km(state.here, [b.lat, b.lng])))
     : state.visible;
   const pins = state.visible.filter(p => p.lat !== null).length;
   $('count').textContent = !state.similar && $('sort').value && !state.here ? t('Определяю местоположение…') : places(state.visible.length) + (pins < state.visible.length ? `, ${pins} ${t('на карте')}` : '');
-  $('cards').innerHTML = shown.length ? shown.map(card).join('') : `<div class="empty"><strong>${t('Ничего не нашлось')}</strong>${state.similar ? t('Совпадений по описаниям нет. Выберите другой признак или сбросьте фильтры.') : $('mark').value ? t('Отметок пока нет: нажмите «Хочу» или «Был» в карточке.') : t('Измените запрос или сбросьте фильтры.')}</div>`;
+  $('cards').innerHTML = shown.length ? shown.map(p => card(p, now)).join('') : `<div class="empty"><strong>${t('Ничего не нашлось')}</strong>${state.similar ? t('Совпадений по описаниям нет. Выберите другой признак или сбросьте фильтры.') : $('mark').value ? t('Отметок пока нет: нажмите «Хочу» или «Был» в карточке.') : t('Измените запрос или сбросьте фильтры.')}</div>`;
 }
 function render() {
   clearTimeout(searchTimer);
   const words = fold($('search').value).trim().split(/\s+/).filter(Boolean);
   const area = $('area').value, category = $('category').value, mark = $('mark').value;
+  const openNow = !showcase && $('open-now')?.checked;
+  const now = baliTime();
   const source = state.places.find(p => p.id === state.similar);
   $('similar-panel').hidden = !source;
   $('similar-close').hidden = !source;
   $('similar-name').textContent = source ? label(source, 'name') : '';
   document.querySelectorAll('[data-focus]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.focus === state.focus)));
   $('sort-option').hidden = Boolean(source);
-  const activeFilters = ['area', 'category', 'mark'].map(id => $(id)).filter(input => input.value);
-  $('filter-label').textContent = activeFilters.length ? t('Фильтры') + ' (' + activeFilters.length + ')' : t('Фильтры');
+  const activeFilters = [area, category, mark, openNow].filter(Boolean).length;
+  $('filter-label').textContent = activeFilters ? t('Фильтры') + ' (' + activeFilters + ')' : t('Фильтры');
   $('sort').disabled = Boolean(source);
   const matches = source ? similarPlaces(source, state.places, state.focus) : [];
   state.matches = new Map(matches.map(match => [match.place.id, match]));
   const candidates = source ? matches.map(match => match.place) : state.places;
-  state.visible = candidates.filter(p => (!area || p.area === area) && (!category || p.category === category) && (!mark || marks[p.id] === mark) && words.every(word => fold([p.name, p.description, p.recommendation, p.area, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
-  renderList();
+  state.visible = candidates.filter(p => (!area || p.area === area) && (!category || p.category === category) && (!mark || marks[p.id] === mark)
+    && (!openNow || (p.hours && openingStatus(p.hours, now).open))
+    && words.every(word => fold([p.name, p.description, p.recommendation, p.area, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
+  renderList(now);
   if (state.map) {
     const wanted = new Set(state.visible.filter(p => p.lat !== null).map(p => p.id));
     const removed = [...state.markers].filter(([id]) => !wanted.has(id));
@@ -294,7 +380,7 @@ function render() {
     fit();
   }
   const url = new URL(location.href);
-  for (const [key, value] of [['area', area], ['type', category], ['mark', mark], ['q', $('search').value], ['similar', state.similar || ''], ['focus', state.similar && state.focus !== 'all' ? state.focus : '']]) {if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);}
+  for (const [key, value] of [['area', area], ['type', category], ['mark', mark], ['q', $('search').value], ['open', openNow ? '1' : ''], ['similar', state.similar || ''], ['focus', state.similar && state.focus !== 'all' ? state.focus : '']]) {if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);}
   if (!state.visible.some(p => p.id === state.selected)) {state.selected = null; url.searchParams.delete('place');}
   history.replaceState(null, '', url);
 }
@@ -314,6 +400,11 @@ async function start() {
   }
   const params = new URLSearchParams(location.search); const savedPlace = params.get('place');
   $('search').value = params.get('q') || '';
+  const openOption = $('open-now-option'), openFilter = $('open-now');
+  if (openOption && openFilter && !showcase) {
+    openOption.hidden = !state.places.some(p => p.hours && Object.keys(p.hours).length);
+    openFilter.checked = !openOption.hidden && params.get('open') === '1';
+  }
   for (const [id, key] of [['area', 'area'], ['category', 'type'], ['mark', 'mark']]) {if (showcase && id === 'mark') continue; if ([...$(id).options].some(o => o.value === params.get(key))) $(id).value = params.get(key);}
   if (typeof L !== 'undefined') {
     state.map = L.map('map', {zoomControl: false, scrollWheelZoom: true}).setView([-8.52, 115.18], 10);
@@ -324,7 +415,8 @@ async function start() {
     // the same geographic view has different zooms on phones and wide screens.
     const districtZoom = () => state.map.getBoundsZoom([[-8.58, 115.21], [-8.43, 115.31]]);
     state.emojiCanvas = emojiRenderer();
-    state.pins = L.markerClusterGroup({animate: false, maxClusterRadius: 45, disableClusteringAtZoom: districtZoom() || 12, showCoverageOnHover: false, chunkedLoading: true,
+    // Wider grouping when zoomed out, so no lone pin sits beside a cluster (operator 30.11).
+    state.pins = L.markerClusterGroup({animate: false, maxClusterRadius: zoom => zoom <= 10 ? 120 : zoom <= 11 ? 80 : 45, disableClusteringAtZoom: districtZoom() || 12, showCoverageOnHover: false, chunkedLoading: true,
       iconCreateFunction: c => L.divIcon({className: 'pin-cluster', html: c.getChildCount(), iconSize: [36, 36]})}).addTo(state.map);
     state.map.on('resize', () => {
       const size = state.map.getSize(), zoom = districtZoom();
@@ -350,8 +442,9 @@ async function start() {
 }
 $('search').addEventListener('input', () => {clearTimeout(searchTimer); searchTimer = setTimeout(clearSimilar, 160);});
 $('area').addEventListener('change', render); $('category').addEventListener('change', render); $('mark').addEventListener('change', render);
+$('open-now')?.addEventListener('change', render);
 $('sort').addEventListener('change', () => {if ($('sort').value && !watchLocation()) $('sort').value = ''; renderList(); document.querySelector('.sidebar').scrollTop = 0;});
-$('reset').addEventListener('click', () => {$('filter-drawer').open = false;state.similar = null; state.focus = 'all'; $('search').value = ''; $('area').value = ''; $('category').value = ''; $('mark').value = ''; render();});
+$('reset').addEventListener('click', () => {$('filter-drawer').open = false;state.similar = null; state.focus = 'all'; $('search').value = ''; $('area').value = ''; $('category').value = ''; $('mark').value = ''; if ($('open-now')) $('open-now').checked = false; render();});
 $('cards').addEventListener('click', event => {const button = event.target.closest('[data-place]'); if (button) select(button.dataset.place);});
 $('similar-focus').addEventListener('click', event => {
   const button = event.target.closest('[data-focus]');

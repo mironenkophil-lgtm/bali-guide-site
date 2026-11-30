@@ -415,7 +415,8 @@ async function start() {
     // the same geographic view has different zooms on phones and wide screens.
     const districtZoom = () => state.map.getBoundsZoom([[-8.58, 115.21], [-8.43, 115.31]]);
     state.emojiCanvas = emojiRenderer();
-    state.pins = L.markerClusterGroup({animate: false, maxClusterRadius: 45, disableClusteringAtZoom: districtZoom() || 12, showCoverageOnHover: false, chunkedLoading: true,
+    // Wider grouping when zoomed out, so no lone pin sits beside a cluster (operator 30.11).
+    state.pins = L.markerClusterGroup({animate: false, maxClusterRadius: zoom => zoom <= 10 ? 120 : zoom <= 11 ? 80 : 45, disableClusteringAtZoom: districtZoom() || 12, showCoverageOnHover: false, chunkedLoading: true,
       iconCreateFunction: c => L.divIcon({className: 'pin-cluster', html: c.getChildCount(), iconSize: [36, 36]})}).addTo(state.map);
     state.map.on('resize', () => {
       const size = state.map.getSize(), zoom = districtZoom();
