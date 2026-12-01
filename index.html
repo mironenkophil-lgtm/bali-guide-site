@@ -40,8 +40,8 @@
           <summary><span id="filter-label">Фильтры</span><span id="count" role="status" aria-live="polite">Загрузка…</span></summary>
           <div class="filter-options">
             <div class="selects">
-              <label>Район<select id="area"><option value="">Все районы</option></select></label>
-              <label>Категория<select id="category"><option value="">Все категории</option></select></label>
+              <div class="pick-field">Район<details id="area" class="pick"><summary>Все районы</summary><div class="pick-list"></div></details></div>
+              <div class="pick-field">Категория<details id="category" class="pick"><summary>Все категории</summary><div class="pick-list"></div></details></div>
               <label>Отметки<select id="mark"><option value="">Все отметки</option><option value="want">Хочу сходить</option><option value="been">Уже был</option></select></label>
               <label id="sort-option">Порядок<select id="sort"><option value="">По районам</option><option value="near">Ближе ко мне</option></select></label>
             </div>

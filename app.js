@@ -78,7 +78,8 @@ function chooseSimilar(id) {
   if (!premium || !source || !dining(source)) return;
   state.similar = id;
   state.focus = 'all';
-  for (const id of ['search', 'area', 'category', 'mark', 'sort']) $(id).value = '';
+  for (const id of ['search', 'mark', 'sort']) $(id).value = '';
+  pick('area', []); pick('category', []);
   if ($('open-now')) $('open-now').checked = false;
   $('filter-drawer').open = false;
   render(); view(false);
@@ -371,10 +372,17 @@ function renderList(now = baliTime()) {
   $('count').textContent = !state.similar && $('sort').value && !state.here ? t('Определяю местоположение…') : places(state.visible.length) + (pins < state.visible.length ? `, ${pins} ${t('на карте')}` : '');
   $('cards').innerHTML = shown.length ? shown.map(p => card(p, now)).join('') : `<div class="empty"><strong>${t('Ничего не нашлось')}</strong>${state.similar ? t('Совпадений по описаниям нет. Выберите другой признак или сбросьте фильтры.') : $('mark').value ? t('Отметок пока нет: нажмите «Хочу» или «Был» в карточке.') : t('Измените запрос или сбросьте фильтры.')}</div>`;
 }
+// District and category filters: checkbox lists, one or several values; none checked means all.
+const picked = id => [...$(id).querySelectorAll('input:checked')].map(box => box.value);
+function pick(id, values) {
+  $(id).querySelectorAll('input').forEach(box => {box.checked = values.includes(box.value);});
+  const names = [...$(id).querySelectorAll('input:checked')].map(box => box.parentElement.textContent.trim());
+  $(id).querySelector('summary').textContent = !names.length ? t(id === 'area' ? 'Все районы' : 'Все категории') : names[0] + (names.length > 1 ? ' +' + (names.length - 1) : '');
+}
 function render() {
   clearTimeout(searchTimer);
   const words = fold($('search').value).trim().split(/\s+/).filter(Boolean);
-  const area = $('area').value, category = $('category').value, mark = $('mark').value;
+  const areas = picked('area'), categories = picked('category'), mark = $('mark').value;
   const openNow = !showcase && $('open-now')?.checked;
   const now = baliTime();
   const source = state.places.find(p => p.id === state.similar);
@@ -383,13 +391,13 @@ function render() {
   $('similar-name').textContent = source ? label(source, 'name') : '';
   document.querySelectorAll('[data-focus]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.focus === state.focus)));
   $('sort-option').hidden = Boolean(source);
-  const activeFilters = [area, category, mark, openNow].filter(Boolean).length;
+  const activeFilters = [areas.length, categories.length, mark, openNow].filter(Boolean).length;
   $('filter-label').textContent = activeFilters ? t('Фильтры') + ' (' + activeFilters + ')' : t('Фильтры');
   $('sort').disabled = Boolean(source);
   const matches = source ? similarPlaces(source, state.places, state.focus) : [];
   state.matches = new Map(matches.map(match => [match.place.id, match]));
   const candidates = source ? matches.map(match => match.place) : state.places;
-  state.visible = candidates.filter(p => (!area || p.district === area) && (!category || p.category === category) && (!mark || marks[p.id] === mark)
+  state.visible = candidates.filter(p => (!areas.length || areas.includes(p.district)) && (!categories.length || categories.includes(p.category)) && (!mark || marks[p.id] === mark)
     && (!openNow || (p.hours && openingStatus(p.hours, now).open))
     && words.every(word => fold([p.name, p.description, p.recommendation, p.district, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
   renderList(now);
@@ -416,7 +424,8 @@ function render() {
     fit(); drawDistricts();
   }
   const url = new URL(location.href);
-  for (const [key, value] of [['area', area], ['type', category], ['mark', mark], ['q', $('search').value], ['open', openNow ? '1' : ''], ['similar', state.similar || ''], ['focus', state.similar && state.focus !== 'all' ? state.focus : '']]) {if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);}
+  for (const [key, values] of [['area', areas], ['type', categories]]) {url.searchParams.delete(key); values.forEach(value => url.searchParams.append(key, value));}
+  for (const [key, value] of [['mark', mark], ['q', $('search').value], ['open', openNow ? '1' : ''], ['similar', state.similar || ''], ['focus', state.similar && state.focus !== 'all' ? state.focus : '']]) {if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);}
   if (!state.visible.some(p => p.id === state.selected)) {state.selected = null; url.searchParams.delete('place');}
   history.replaceState(null, '', url);
 }
@@ -433,8 +442,9 @@ async function start() {
   // The data comes ordered by district, which the list and the filter keep.
   state.places.forEach(p => {p.district = label(p, 'area');});
   $('updated').textContent = t('Обновлено ') + new Date(data.updated + 'T12:00:00').toLocaleDateString(english ? 'en-GB' : 'ru-RU');
-  [...new Set(state.places.map(p => p.district).filter(Boolean))].forEach(name => $('area').add(new Option(name, name)));
-  [...new Set(state.places.map(p => p.category))].forEach(value => $('category').add(new Option(label(state.places.find(p => p.category === value), 'category'), value)));
+  const boxes = (id, items) => {$(id).querySelector('.pick-list').innerHTML = items.map(([value, text]) => `<label><input type="checkbox" value="${escaped(value)}"> ${escaped(text)}</label>`).join('');};
+  boxes('area', [...new Set(state.places.map(p => p.district).filter(Boolean))].map(name => [name, name]));
+  boxes('category', [...new Set(state.places.map(p => p.category))].map(value => [value, label(state.places.find(p => p.category === value), 'category')]));
   const params = new URLSearchParams(location.search); const savedPlace = params.get('place');
   $('search').value = params.get('q') || '';
   const openOption = $('open-now-option'), openFilter = $('open-now');
@@ -442,7 +452,8 @@ async function start() {
     openOption.hidden = !state.places.some(p => p.hours && Object.keys(p.hours).length);
     openFilter.checked = !openOption.hidden && params.get('open') === '1';
   }
-  for (const [id, key] of [['area', 'area'], ['category', 'type'], ['mark', 'mark']]) {if (showcase && id === 'mark') continue; if ([...$(id).options].some(o => o.value === params.get(key))) $(id).value = params.get(key);}
+  pick('area', params.getAll('area')); pick('category', params.getAll('type'));
+  if (!showcase && [...$('mark').options].some(o => o.value === params.get('mark'))) $('mark').value = params.get('mark');
   if (typeof L !== 'undefined') {
     state.map = L.map('map', {zoomControl: false, scrollWheelZoom: true, maxZoom: 19}).setView([-8.52, 115.18], 10);
     // Map credit: no Leaflet flag; the sources stay (OSM/OpenMapTiles require them) but fold into an «i» that opens on tap.
@@ -475,10 +486,10 @@ async function start() {
   render(); if (savedPlace) select(savedPlace);
 }
 $('search').addEventListener('input', () => {clearTimeout(searchTimer); searchTimer = setTimeout(clearSimilar, 160);});
-$('area').addEventListener('change', render); $('category').addEventListener('change', render); $('mark').addEventListener('change', render);
+for (const id of ['area', 'category']) $(id).addEventListener('change', () => {pick(id, picked(id)); render();}); $('mark').addEventListener('change', render);
 $('open-now')?.addEventListener('change', render);
 $('sort').addEventListener('change', () => {if ($('sort').value && !watchLocation()) $('sort').value = ''; renderList(); document.querySelector('.sidebar').scrollTop = 0;});
-$('reset').addEventListener('click', () => {$('filter-drawer').open = false;state.similar = null; state.focus = 'all'; $('search').value = ''; $('area').value = ''; $('category').value = ''; $('mark').value = ''; if ($('open-now')) $('open-now').checked = false; render();});
+$('reset').addEventListener('click', () => {$('filter-drawer').open = false;state.similar = null; state.focus = 'all'; $('search').value = ''; pick('area', []); pick('category', []); $('mark').value = ''; if ($('open-now')) $('open-now').checked = false; render();});
 $('cards').addEventListener('click', event => {const button = event.target.closest('[data-place]'); if (button) select(button.dataset.place);});
 $('similar-focus').addEventListener('click', event => {
   const button = event.target.closest('[data-focus]');

@@ -13,9 +13,9 @@ nav{gap:6px}nav a{padding:5px 12px;border:1px solid var(--line);border-radius:99
 nav a:hover{border-color:var(--text)}
 nav{align-items:center}#telegram{display:flex;padding:5px 8px}
 
-#search,select,.marks button,.similar-focus button{background-color:var(--paper)}
-#search,select,#similar-close,#filters-done,.view-switch button,.similar-focus button,.tariff-preview nav a{border-radius:999px}
-.filter-drawer summary,.hours-week summary{font-weight:500}
+#search,select,.pick summary,.marks button,.similar-focus button{background-color:var(--paper)}
+#search,select,.pick summary,#similar-close,#filters-done,.view-switch button,.similar-focus button,.tariff-preview nav a{border-radius:999px}
+.filter-drawer>summary,.hours-week summary{font-weight:500}
 
 .card.selected{box-shadow:inset 3px 0 var(--orange)}
 .card-photo,.popup-img{border-radius:4px}
