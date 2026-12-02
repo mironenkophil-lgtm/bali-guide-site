@@ -6113,6 +6113,127 @@
       "category": "🌊 Beaches",
       "section": "Beaches",
       "_sourceHash": "edd2e7b99117012c04613e9c043c44190af4cdefbf402bd69f89bdfa842740b3"
+    },
+    "1a408524778f": {
+      "name": "Cora Restaurant",
+      "description": "Intimate Spanish and Mediterranean restaurant with an open kitchen and tapas to share.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Raya Uluwatu St 80, Ungasan, Kec. Kuta Sel., Kabupaten Badung, Bali 80362, Indonesia",
+      "area": "Ungasan",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants and cafes",
+      "_sourceHash": "bba109697c3863fa31b6ea50c9986b6edad9f0cd838a8290aeeb03613962f97d"
+    },
+    "54182a334478": {
+      "name": "NAMI Teppanyaki",
+      "description": "Japanese teppanyaki restaurant at The Apurva Kempinski Bali serving tasting menus.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Raya Nusa Dua Selatan Jl. Nusa Dua, Benoa, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Nusa Dua",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants and cafes",
+      "_sourceHash": "7a73cff391c6fe23c74b658414a1bc24a2d3a050f5b7ee2681ce97cca8d1397b"
+    },
+    "e4586c536cb7": {
+      "name": "Elliniko Bali",
+      "description": "Greek restaurant in Berawa serving mezze, seafood and charcoal-grilled dishes.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Pemelisan Agung, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Tibubeneng, Kec. Kuta Utara, Bali, 80363, Indonesia",
+      "area": "Berawa",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants and cafes",
+      "_sourceHash": "d5dcbd3cc229557b53fd94343c77c0d9e34352b3d5436636502142cfc3e878ed"
+    },
+    "097b3a03e5b7": {
+      "name": "Kumo Fusion Omakase and Sushi",
+      "description": "Japanese fusion omakase restaurant at Riviera Boutique Hotel with four seats at the chef’s counter.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Raya Pengosekan Ubud, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
+      "area": "Ubud",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants and cafes",
+      "_sourceHash": "8701918801b16ff255d728bb8022e404c09280d8bab65494dc06c084781c1ab1"
+    },
+    "9dd2bcab864f": {
+      "name": "Hide Out Bistro",
+      "description": "Breakfast cafe overlooking rice fields, with a swimming pool and billiards.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Kayu Tulang No.22, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Canggu",
+      "category": "☕ Cafes",
+      "section": "Restaurants and cafes",
+      "_sourceHash": "36d06b5ce315ef16e9bcc6f355720d8e825397921de40586ea4156fe7b730f19"
+    },
+    "4106e8034388": {
+      "name": "Jang Table",
+      "description": "Contemporary Korean restaurant at Avala Nusa Dua focusing on fermented sauces.",
+      "recommendation": "",
+      "note": "",
+      "address": "Kawasan Pariwisata, ITDC, Jl. Pantai Mengiat Jl. Raya Nusa Dua Selatan No.C1 Lot RA, Benoa, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Nusa Dua",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants and cafes",
+      "_sourceHash": "efc9e69c0ce2f638f523691ce9e3e243d9f4fdb024d77136ec4f29b7767bacfc"
+    },
+    "5c1a97f424d9": {
+      "name": "Sol De Mira",
+      "description": "Beachfront restaurant at Batu Belig with an open terrace and sunset views.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Pantai Batu Belig No.6, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Berawa",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants and cafes",
+      "_sourceHash": "7f34bcfe8d4be6b8e88b43ac7602ec6b2cb1d9d22183a493839f6105b2db85d4"
+    },
+    "0efa581c3bf8": {
+      "name": "Al Qasr",
+      "description": "Middle Eastern restaurant serving Yemeni mandi, mezze and charcoal-grilled dishes.",
+      "recommendation": "",
+      "note": "",
+      "address": "100X, Petitenget St, Seminyak, Kuta Utara, Badung Regency, Bali 80361, Indonesia",
+      "area": "Kerobokan",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants and cafes",
+      "_sourceHash": "ec5eecba0afb7c1c23cb9c80d212fbeba54f4132fa566b165235c208218c4b30"
+    },
+    "90ade0e9a400": {
+      "name": "Wild Air Ubud",
+      "description": "International restaurant at Kaamala Resort with a tiered dining room overlooking a green valley.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Bisma No.888A, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
+      "area": "Ubud",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants and cafes",
+      "_sourceHash": "3c8f66c224f456cb288e3b87d30e390a4ad4d53f94d6600bf35e29d72147457f"
+    },
+    "91e95667d515": {
+      "name": "Bonnie's",
+      "description": "Poolside cafe and lounge in Bingin serving breakfast and an all-day menu.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Pantai Cemongkak Gg. Mecutan No.1, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80362, Indonesia",
+      "area": "Bingin",
+      "category": "☕ Cafes",
+      "section": "Restaurants and cafes",
+      "_sourceHash": "300d4d47ca6eaeabe8a011d08594ca5c30633de2ee353b2eeaa2a8423e668b89"
+    },
+    "b08ca9ae3dba": {
+      "name": "Siga Siga Ubud",
+      "description": "Greek and Turkish restaurant in Nyuh Kuning serving mezze and fire-cooked dishes.",
+      "recommendation": "",
+      "note": "",
+      "address": "Nyuh Kuning Rd No.7, Mas, Ubud, Gianyar Regency, Bali 80571, Indonesia",
+      "area": "Ubud",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants and cafes",
+      "_sourceHash": "32bd340709d205f20bf55ae7b20d446fe9c35460959afef380cbaadea9f5e9e1"
     }
   }
 }
