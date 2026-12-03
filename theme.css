@@ -38,9 +38,10 @@ nav{align-items:center}#telegram{display:flex;padding:5px 8px}
 .card-heading>p.meta:first-of-type{order:-1;margin-bottom:4px}
 .place-name,.place-name .place-button{font-size:24px;line-height:1.1;font-weight:800;letter-spacing:-.04em}.place-name{margin:0 0 6px}
 .card p.text{font-size:15px}
-.marks{margin-top:14px}.marks button{height:34px;padding:0 14px}
+.marks{margin-top:14px}.marks button{height:34px;padding:0 12px}
 @media(max-width:760px){
   .card{padding:20px 16px 28px}
+  .marks button{padding:0 11px}
   .filter-drawer>summary,.list-count{background:var(--paper)}
   .filter-drawer.has-filters>summary{color:var(--paper)}
   .filter-drawer[open]>summary::after{background:rgba(41,36,38,.42)}

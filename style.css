@@ -93,7 +93,7 @@ footer{font-size:13px;color:var(--muted);padding:16px 20px 32px}
 
 .marks .similar-button{border-color:var(--accent);color:var(--accent)}
 .marks .similar-button:hover{background:var(--soft)}
-.marks .map-jump{margin-left:auto;border-color:var(--accent);color:var(--accent)}
+.marks .map-jump{border-color:var(--accent);color:var(--accent)}
 .marks .map-jump:hover{background:var(--soft);color:var(--accent)}
 .similar-panel{padding:12px 20px;border-bottom:1px solid var(--line);background:var(--soft)}
 .similar-panel[hidden]{display:none}
