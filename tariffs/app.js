@@ -12,6 +12,8 @@ const marks = (() => {try {if (showcase) return {}; return JSON.parse(localStora
 const escaped = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label = (p, field) => english ? translations.places[p.id][field] : p[field];
 const fold = value => String(value).toLocaleLowerCase('ru').replace(/ё/g, 'е');
+const DISTRICT_ORDER = ['Чангу','Берава','Переренан','Сесех','Умалас','Керобокан','Семиньяк','Легиан','Кута','Денпасар','Санур','Джимбаран','Бингин','Улувату','Унгасан','Нуса-Дуа','Убуд','Тегаллаланг','Тампаксиринг','Танах-Лот','Балиан','Джатилувих','Бедугул','Кинтамани','Сидемен','Карангасем','Лембонган','Нуса-Пенида','Canggu','Berawa','Pererenan','Seseh','Umalas','Kerobokan','Seminyak','Legian','Kuta','Denpasar','Sanur','Jimbaran','Bingin','Uluwatu','Ungasan','Nusa Dua','Ubud','Tegallalang','Tampaksiring','Tanah Lot','Balian','Jatiluwih','Bedugul','Kintamani','Sidemen','Karangasem','Lembongan','Nusa Penida'];
+const districtRank = name => {const idx = DISTRICT_ORDER.indexOf(name); return idx === -1 ? DISTRICT_ORDER.length : idx;};
 // Compare facts in each place's category/description/tip, verified price tier and curated atmosphere tags.
 const dining = p => /Кофе|Рестораны|Бич-клубы|Пекарни|Бары|Бургеры/.test(p.category);
 function priceRange(p) {
@@ -401,7 +403,7 @@ function lost(error) {
   stopLocation();
   const message = error.code === 1 ? t('Доступ к местоположению выключен в настройках браузера.') : t('Не удалось определить местоположение.');
   locationStatus(message);
-  if ($('sort').value) {$('sort').value = ''; renderList(); $('count').textContent = message;}
+  if ($('sort').value === 'near') {$('sort').value = ''; renderList(); $('count').textContent = message;}
 }
 function locate() {
   locationStatus('');
@@ -434,11 +436,14 @@ function setMark(id, mark) {
   if ($('mark').value) render();
 }
 function renderList(now = baliTime()) {
-  const shown = !state.similar && $('sort').value && state.here
+  const sortBy = !state.similar ? $('sort').value : '';
+  const shown = sortBy === 'near' && state.here
     ? [...state.visible].sort((a, b) => (a.lat === null) - (b.lat === null) || (a.lat !== null && km(state.here, [a.lat, a.lng]) - km(state.here, [b.lat, b.lng])))
-    : state.visible;
+    : sortBy === 'area'
+      ? [...state.visible].sort((a, b) => districtRank(a.district) - districtRank(b.district))
+      : state.visible;
   const pins = state.visible.filter(p => p.lat !== null).length;
-  $('count').textContent = !state.similar && $('sort').value && !state.here ? t('Определяю местоположение…') : places(state.visible.length) + (pins < state.visible.length ? `, ${pins} ${t('на карте')}` : '');
+  $('count').textContent = sortBy === 'near' && !state.here ? t('Определяю местоположение…') : places(state.visible.length) + (pins < state.visible.length ? `, ${pins} ${t('на карте')}` : '');
   if ($('list-count')) $('list-count').textContent = $('count').textContent;
   if ($('mobile-count')) $('mobile-count').textContent = $('count').textContent;
   if ($('filters-done')) $('filters-done').textContent = t('Показать места') + ' (' + state.visible.length + ')';
@@ -512,11 +517,11 @@ async function start() {
     $('showcase-status').textContent = t('Открыто ') + places(state.places.length) + t(' · Серые точки — места в платной карте. Поиск и фильтры работают по открытым карточкам.');
   }
   if (english) {const response = await fetch(datasetPath + 'places.en.json', {cache: 'no-cache'}); if (!response.ok) throw new Error('Could not load English translations'); translations = await response.json();}
-  // The data comes ordered by district, which the list and the filter keep.
+  // Keep the area filter options in canonical geographic district order.
   state.places.forEach(p => {p.district = label(p, 'area');});
   $('updated').textContent = t('Обновлено ') + new Date(data.updated + 'T12:00:00').toLocaleDateString(english ? 'en-GB' : 'ru-RU');
   const boxes = (id, items) => {$(id).querySelector('.pick-list').innerHTML = items.map(([value, text]) => `<label><input type="checkbox" value="${escaped(value)}"> ${escaped(text)}</label>`).join('');};
-  boxes('area', [...new Set(state.places.map(p => p.district).filter(Boolean))].map(name => [name, name]));
+  boxes('area', [...new Set(state.places.map(p => p.district).filter(Boolean))].sort((a, b) => districtRank(a) - districtRank(b)).map(name => [name, name]));
   boxes('category', [...new Set(state.places.map(p => p.category))].map(value => [value, label(state.places.find(p => p.category === value), 'category')]));
   const params = new URLSearchParams(location.search); const savedPlace = params.get('place');
   $('search').value = params.get('q') || '';
@@ -561,8 +566,8 @@ async function start() {
 $('search').addEventListener('input', () => {clearTimeout(searchTimer); searchTimer = setTimeout(clearSimilar, 160);});
 for (const id of ['area', 'category']) $(id).addEventListener('change', () => {pick(id, picked(id)); render();}); $('mark').addEventListener('change', render);
 $('open-now')?.addEventListener('change', render);
-$('sort').addEventListener('change', () => {if ($('sort').value && !watchLocation()) $('sort').value = ''; renderList(); document.querySelector('.sidebar').scrollTop = 0;});
-$('reset').addEventListener('click', () => {$('filter-drawer').open = false;state.similar = null; state.focus = 'all'; $('search').value = ''; pick('area', []); pick('category', []); $('mark').value = ''; if ($('open-now')) $('open-now').checked = false; render();});
+$('sort').addEventListener('change', () => {if ($('sort').value === 'near' && !watchLocation()) $('sort').value = ''; renderList(); document.querySelector('.sidebar').scrollTop = 0;});
+$('reset').addEventListener('click', () => {$('filter-drawer').open = false;state.similar = null; state.focus = 'all'; $('search').value = ''; pick('area', []); pick('category', []); $('mark').value = ''; $('sort').value = ''; if ($('open-now')) $('open-now').checked = false; render();});
 $('cards').addEventListener('click', event => {const button = event.target.closest('[data-place],[data-jump]'); if (button) select(button.dataset.place || button.dataset.jump);});
 $('similar-focus').addEventListener('click', event => {
   const button = event.target.closest('[data-focus]');

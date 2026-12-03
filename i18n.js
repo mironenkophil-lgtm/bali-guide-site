@@ -27,6 +27,7 @@ const messages = {
   "Хочу сходить": "Want to go",
   "Уже был": "Visited",
   "Порядок": "Sort by",
+  "По умолчанию": "Default",
   "По районам": "By area",
   "Ближе ко мне": "Nearest to me",
   "Сбросить всё": "Reset all",
