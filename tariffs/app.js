@@ -12,8 +12,20 @@ const marks = (() => {try {if (showcase) return {}; return JSON.parse(localStora
 const escaped = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label = (p, field) => english ? translations.places[p.id][field] : p[field];
 const fold = value => String(value).toLocaleLowerCase('ru').replace(/ё/g, 'е');
-// Compare facts in each place's category/description/tip; names and photos are not evidence.
+// Compare facts in each place's category/description/tip, verified price tier and curated atmosphere tags.
 const dining = p => /Кофе|Рестораны|Бич-клубы|Пекарни|Бары|Бургеры/.test(p.category);
+function priceRange(p) {
+  if (p.googlePriceRange) {
+    const nums = p.googlePriceRange.match(/\d[\d,]*/g);
+    if (nums) {
+      const min = Number(nums[0].replace(/,/g, ''));
+      const max = p.googlePriceRange.includes('+') ? Infinity : Number((nums[1] || nums[0]).replace(/,/g, ''));
+      return {min, max};
+    }
+  }
+  if (p.menuPriceEstimate) return {min: p.menuPriceEstimate.min, max: p.menuPriceEstimate.max};
+  return null;
+}
 function diningFormat(p) {
   // Primary format is an eligibility rule, not another bonus for incidental menu words.
   if (/Бич-клубы/.test(p.category)) return 'beachclub';
@@ -21,44 +33,100 @@ function diningFormat(p) {
   if (/Бургеры/.test(p.category)) return 'fastfood';
   if (/Кофе|Пекарни/.test(p.category)) return 'cafe';
   const description = fold(p.description || '');
+  const text = fold([p.description || '', p.recommendation || ''].join(' '));
   if (/кафе/.test(description) && /завтрак|бранч/.test(description) && !/ресторан|бистро/.test(description)) return 'cafe';
+  const price = priceRange(p);
+  if (p.diningTier === 'warung'
+    || /(?:^|[^а-яa-z])варунг|придорожн|цены низкие|низкие цены/.test(text)
+    || /\bwarung\b/i.test(p.name || '')
+    || (price && price.max <= 150000)) return 'warung';
   return 'restaurant';
+}
+function diningTier(p) {
+  if (p.diningTier) return p.diningTier;
+  const price = priceRange(p);
+  const text = fold([p.description || '', p.recommendation || ''].join(' '));
+  if ((price && (price.min >= 250000 || price.max === Infinity))
+    || /белыми скатерт|дегустационн.{0,12}(?:ужин|ресторан)|омакас[еэ]|стойк.{0,8}шефа|chef.?s counter|гастрономическ.{0,10}ужин/.test(text)) return 'upscale';
+  if ((price && price.max <= 200000) || /раменная|арт-кафе|придорожн|столиками на песке/.test(text)) return 'casual';
+  return 'mid';
 }
 const similarityTraits = {
   cuisine: [
-    ['Итальянская кухня', /итальян/], ['Японская кухня', /японск[^.：:]{0,16}(?:кухн|идзака)|суши|сашими|рамен|гюкацу/],
-    ['Индонезийская кухня', /индонезийск|балийск.{0,12}кухн|наси|баби гулинг/], ['Греческая кухня', /греческ/],
-    ['Французская кухня', /французск/], ['Средиземноморская кухня', /средиземномор/], ['Грузинская кухня', /грузинск|хинкали|хачапури/],
-    ['Русская кухня', /русск.{0,12}кухн|солянк|вареник/], ['Испанская кухня', /испанск|паэль/],
-    ['Мексиканская кухня', /мексиканск/], ['Азиатская кухня', /азиатск|юго.восточн.{0,12}ази/], ['Европейская кухня', /европейск.{0,12}кухн/],
-    ['Морепродукты', /морепродукт|кревет|устриц|осьминог/], ['Пицца и паста', /пицц|паст[ауые]|фокачч/],
-    ['Гриль и стейки', /грил|стейк|барбекю|дровян|на дровах|на огне|живом огне/], ['Бургеры', /бургер/],
-    ['Веганское меню', /веган/], ['Выпечка и десерты', /выпечк|круассан|пекарн|десерт|торт/]
+    ['Итальянская кухня', /итальян/],
+    ['Японская кухня', /япон[а-я]{0,6}(?:[^.：:]{0,18}(?:кухн|идзака|ресторан|омакас|кафе|латино))|суши|сашими|рамен|гюкацу|омакас[еэ]|тэппанъяки|онигири/],
+    ['Индонезийская кухня', /индонезийск.{0,14}(?:кухн|ресторан|вкус|блюд)|балийск.{0,12}(?:кухн|ед|рис|ресторан|стил)|(?:^|[^а-яa-z])наси(?=$|[^а-яa-z])|баби гулинг|(?:^|[^а-яa-z])сате(?=$|[^а-яa-z])|сото аям|ми горенг/],
+    ['Греческая кухня', /греческ/],
+    ['Французская кухня', /французск.{0,14}(?:кухн|бистро|ресторан|пекарн|кондитер|выпеч|итальян)/],
+    ['Средиземноморская кухня', /средиземномор/],
+    ['Ближневосточная кухня', /ближневосточ|ближнего востока|мезе|хумус|бабагануш|кебаб|турецк|йеменск/],
+    ['Грузинская кухня', /грузинск|хинкали|хачапури/],
+    ['Русская кухня', /русск.{0,16}(?:кухн|блюд)|солянк|вареник|сырник|драник|борщ/],
+    ['Испанская кухня', /испан[а-я]{0,4}(?:[^.：:]{0,16}(?:кухн|средиземномор))|паэль|тапас/],
+    ['Мексиканская кухня', /мексиканск|(?:^|[^а-яa-z])тако(?=$|[^а-яa-z])|буррито/],
+    ['Азиатская кухня', /азиатск|юго.восточн.{0,12}ази|китайск|корейск|тайск|индийск|лакса|карри|(?:^|[^а-яa-z])бао(?=$|[^а-яa-z])/],
+    ['Европейская кухня', /европейск.{0,14}(?:кухн|бистро)|австралийск/],
+    ['Морепродукты', /морепродукт|кревет|устриц|осьминог|тунец|гребешк/],
+    ['Пицца и паста', /пицц|(?:^|[^а-яa-z])паст[ауые](?=$|[^а-яa-z])|фокачч|ригатони|аньолотти|феттучини/],
+    ['Гриль и стейки', /грил|стейк|барбекю|дровян|на дровах|на (?:живом |открытом )?огне|живом огне|огнев.{0,8}кухн|на углях/],
+    ['Бургеры', /бургер/],
+    ['Веганское меню', /веган|растительн.{0,14}(?:кухн|меню|кафе|ресторан)/],
+    ['Выпечка и десерты', /выпечк|круассан|пекарн|кондитер|десерт|торт|булочк|пончик|джелато|морожен|эклер|синнабон|круффл/]
   ],
   atmosphere: [
-    ['Сад и зелень', /в саду|с садом|садом|водным сад|оранжере|зеленью|зелен.{0,12}террас/],
-    ['У океана', /на пляже|на берегу|у пляжа|над океаном|вид.{0,16}(?:океан|море)|столик.{0,12}на песке/],
-    ['На скале', /на скале|со скалы|на краю скалы|над обрывом/], ['В пещере', /пещер|грот/],
-    ['Вид на поля', /вид.{0,16}(?:поля|террас)|у полей|рисов.{0,12}(?:пол|террас)/],
-    ['Европейский интерьер', /европейск.{0,12}(?:интерьер|атмосфер)/],
-    ['Ваби-саби', /ваби.саби/], ['Винтаж', /винтаж|антиквар/], ['Уютная атмосфера', /уютн/],
-    ['Романтическая атмосфера', /романтич|свидани/], ['Живая музыка', /жив.{0,6}музык/], ['Вечеринки и диджеи', /вечеринк|дидже|клуб с музык/]
+    ['Светлый минимализм', /скандинав|норвежск|лаконичн|минимали|светл.{0,10}(?:кафе|зал|интерьер)|бежев|просторн.{0,12}(?:интерьер|посадк)/],
+    ['Лофт и индустриальный стиль', /(?:^|[^а-яa-z])лофт|индустриальн/],
+    ['Тёплое дерево и уют', /уютн|деревянн.{0,12}(?:интерьер|дом|крыш)|в стиле шале/],
+    ['Вечерний приглушённый свет', /приглушенн.{0,10}свет|вечерн.{0,12}атмосфер/],
+    ['Европейский интерьер', /европейск.{0,12}(?:интерьер|атмосфер)|белыми скатерт/],
+    ['Сад и зелень', /в саду|с садом|(?:^|[^а-яa-z])садом|водным сад|оранжере|теплиц|в зелени|зеленью|вид.{0,12}зелен|зелен.{0,12}(?:террас|долин)|среди растений|джунгл|под деревь|бугенвилли|у пруда|у небольшого озера|водопад/],
+    ['Открытая терраса', /на крыше|крыша с|rooftop|террас|патио|открыт.{0,12}(?:пространств|посадк|зал)|на воздухе|под плетен.{0,10}люстр/],
+    ['У океана', /на пляже|на берегу|у пляжа|вид на пляж|над океаном|вид.{0,16}(?:океан|мор|пляж)|у океан|у моря|у воды|над водой|у набережн|на побереж|прибрежн|пляжн.{0,12}(?:бар|клуб)|столик.{0,12}на песке|с белым песком|с черным песком|(?:над|на) серф/],
+    ['На скале', /на скале|со скалы|на краю скалы|над обрывом|под белыми скалами|на скалах/],
+    ['В пещере', /пещер|грот|подземн/],
+    ['Вид на поля', /вид.{0,16}(?:поля|террас)|у полей|рисов.{0,12}(?:пол|террас)|посреди рисов/],
+    ['Горы и долина', /вулкан|батур|на горы|горное|вид на долин|на долину|на реку|панорамн|на холме|на склоне|на хребте/],
+    ['Винтаж и арт', /винтаж|антиквар|ваби.саби|арт-|арт-пространств|арт-галере|предметами искусств|произведениями искусств|вулканическ.{0,10}декор|аквариум|стату|падающей водой|книгами на полк/],
+    ['Яркий интерьер', /яркий интерьер|розов|бирюзов|неонов|гирлянд|каменными арками|стеклянной крыш/],
+    ['Спокойная и камерная атмосфера', /спокойн|камерн|тих.{0,12}(?:кофейн|ресторан|дворик|зал)|в зале тихо|четыре столика/],
+    ['Романтическая атмосфера', /романтич|свидани/],
+    ['Живая музыка', /жив.{0,6}музык|джаз.{0,12}винил|с музык/],
+    ['Вечеринки и диджеи', /вечеринк|дидже|клуб с музык|ночной клуб|танц/],
+    ['Традиционный балийский стиль', /традиционн.{0,12}балийск|бамбуков.{0,12}(?:дом|крыш)|вид на храм|павильон/]
   ],
   format: [
-    ['Завтраки и бранчи', /завтрак|бранч/], ['Кофе', /кофе|кофейн/], ['Вино', /вин[аоуы]|винный|винная/],
-    ['Коктейли', /коктейл/], ['На компанию', /на компани|с друзьями|на стол|совместн/],
-    ['С детьми', /детск|для семьи/], ['На закат', /закат/], ['Дегустационный ужин', /дегустацион|шеф.{0,8}(?:стол|меню)|chef.s counter/],
-    ['Бассейн и лежаки', /бассейн|лежаки/]
+    ['Завтраки и бранчи', /завтрак|бранч/],
+    ['Кофе', /кофе|кофейн/],
+    ['Вино', /(?:^|[^а-яa-z])вин[аоуы](?=$|[^а-яa-z])|винный|винная|винами/],
+    ['Коктейли', /коктейл/],
+    ['На компанию', /на компани|с друзьями|на стол|совместн|общим столом|общего стола|длинным общим/],
+    ['С детьми', /детск|для семьи|для семей/],
+    ['На закат', /закат/],
+    ['Дегустационный ужин', /дегустационн.{0,12}(?:ужин|ресторан|меню|сет(?!.{0,10}(?:кофе|завтрак|ча)))|шеф.{0,8}(?:стол|меню)|стойк.{0,8}шефа|chef.?s counter|омакас[еэ]|гастрономическ.{0,10}ужин/],
+    ['Бассейн и лежаки', /бассейн|лежак|купел/],
+    ['Для работы с ноутбуком', /ноутбук|рабочими местами|удобно работать|wi-fi|розетк/]
   ]
 };
+const atmosphereAllowed = new Set(similarityTraits.atmosphere.map(([label]) => label));
 function traits(p) {
   const text = fold([p.description || '', p.recommendation || ''].join(' '));
-  return Object.fromEntries(Object.entries(similarityTraits).map(([group, rules]) => [group, rules.filter(([, re]) => re.test(text)).map(([label]) => label)]));
+  const result = Object.fromEntries(Object.entries(similarityTraits).map(([group, rules]) => [group, rules.filter(([, re]) => re.test(text)).map(([label]) => label)]));
+  if (Array.isArray(p.atmosphere)) {
+    for (const tag of p.atmosphere) if (atmosphereAllowed.has(tag) && !result.atmosphere.includes(tag)) result.atmosphere.push(tag);
+  }
+  return result;
 }
 function similarPlaces(source, candidates, focus = 'all') {
   if (!dining(source)) return [];
-  const base = traits(source), format = diningFormat(source);
-  return candidates.filter(p => p.id !== source.id && dining(p) && diningFormat(p) === format).map(p => {
+  const base = traits(source), format = diningFormat(source), tier = format === 'restaurant' ? diningTier(source) : null;
+  return candidates.filter(p => {
+    if (p.id === source.id || !dining(p) || diningFormat(p) !== format) return false;
+    if (format === 'restaurant') {
+      const otherTier = diningTier(p);
+      if ((tier === 'upscale' && otherTier === 'casual') || (tier === 'casual' && otherTier === 'upscale')) return false;
+    }
+    return true;
+  }).map(p => {
     const other = traits(p), reasons = [];
     let score = 0;
     for (const group of Object.keys(similarityTraits)) {
@@ -78,7 +146,8 @@ function chooseSimilar(id) {
   if (!premium || !source || !dining(source)) return;
   state.similar = id;
   state.focus = 'all';
-  for (const id of ['search', 'area', 'category', 'mark', 'sort']) $(id).value = '';
+  for (const id of ['search', 'mark', 'sort']) $(id).value = '';
+  pick('area', []); pick('category', []);
   if ($('open-now')) $('open-now').checked = false;
   $('filter-drawer').open = false;
   render(); view(false);
@@ -194,9 +263,10 @@ function km([lat1, lng1], [lat2, lng2]) {
 const distance = d => d < 1 ? Math.round(d * 100) * 10 + (english ? ' m' : ' м') : d.toLocaleString(english ? 'en-GB' : 'ru-RU', {maximumFractionDigits: d < 10 ? 1 : 0}) + (english ? ' km' : ' км');
 // Category without its leading emoji, district and, once the location is known, distance: «Рестораны · Убуд · 3,2 км».
 const meta = p => `<p class="meta">${escaped(label(p, 'category').replace(/^\S+\s+/, ''))} · ${escaped(p.district)}${state.here && p.lat !== null ? ' · ' + distance(km(state.here, [p.lat, p.lng])) : ''}</p>`;
-// One row under the links: «Хочу», «Был» (not in the showcase) and «Найти похожее».
-const markButtons = p => {
-  const row = (showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')) + similarButton(p);
+// One row under the links: «Хочу», «Был» (not in the showcase), «Найти похожее» and «На карте» (on cards with coordinates).
+const mapButton = p => p.lat !== null && p.lng !== null ? `<button class="map-jump" type="button" data-jump="${escaped(p.id)}">${t('На карте')}</button>` : '';
+const markButtons = (p, inPopup = false) => {
+  const row = (showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')) + similarButton(p) + (inPopup ? '' : mapButton(p));
   return row ? `<div class="marks">${row}</div>` : '';
 };
 // One shared Canvas; sprites cache the expensive emoji/font/shadow painting.
@@ -241,7 +311,7 @@ function photoCredit(p) {
   return `<details class="photo-credit"><summary aria-label="${t('Фото')}">©</summary><span>${t('Фото')}: <a href="${escaped(source)}" target="_blank" rel="noopener noreferrer">${escaped(p.imageSourceAuthor)}${title}</a>, <a href="${escaped(license)}" target="_blank" rel="noopener noreferrer">${escaped(p.imageLicense)}</a> · ${t('уменьшено и кадрировано при показе')}</span></details>`;
 }
 function popup(p) {
-  return `${p.image ? `<div class="photo-wrap"><img class="popup-img" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}">${photoCredit(p)}</div>` : ''}<h2>${escaped(label(p, 'name'))}</h2>${meta(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}<div class="links">${links(p, true)}</div>${markButtons(p)}`;
+  return `${p.image ? `<div class="photo-wrap"><img class="popup-img" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}">${photoCredit(p)}</div>` : ''}<h2>${escaped(label(p, 'name'))}</h2>${meta(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}<div class="links">${links(p, true)}</div>${markButtons(p, true)}`;
 }
 function card(p, now) {
   const photo = p.image ? `<img class="card-photo" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}" loading="lazy" decoding="async">` : `<div class="card-photo card-placeholder" aria-hidden="true">${escaped(p.emoji)}</div>`;
@@ -270,24 +340,25 @@ function drawDistricts() {
     if (!overlap(bubbles[i], bubbles[j])) continue;
     bubbles[i].names.push(...bubbles[j].names); bubbles[i].places.push(...bubbles[j].places); bubbles.splice(j, 1); i = -1; break;
   }
-  // A small district spreads over the countryside (Jatiluwih: 6 places over 10 km), so from zoom 12 it shows its pins instead of a bubble.
-  const small = b => b.names.length === 1 && b.places.length <= 30;
   bubbles.forEach(b => {
-    if (small(b) && zoom >= 12) return b.places.forEach(p => state.markers.get(p.id)?.addTo(state.districts));
     L.marker(b.at, {icon: L.divIcon({className: 'district-pin', html: `<span>${text(b)}</span><b>${b.places.length}</b>`, iconSize: null}), title: b.names.join(', ')})
       .on('click', () => {
-        // A small district opens whole with its pins, a big one at the pin zoom; merged bubbles zoom in and split into districts.
-        const bounds = L.latLngBounds(b.places.map(p => [p.lat, p.lng])), fit = map.getBoundsZoom(bounds.pad(0.15));
-        map.setView(bounds.getCenter(), Math.min(16, b.names.length > 1 ? Math.max(fit, zoom + 2) : Math.max(fit, small(b) ? 12 : pinZoom)));
+        // All districts open together at the pin zoom (operator 30.11: mixed labels and pins looked broken).
+        // A district opens on its place nearest the label, so a spread one (Jatiluwih) never lands on empty fields;
+        // merged bubbles zoom in and split into districts.
+        if (b.names.length === 1) return map.setView(b.places.map(p => L.latLng(p.lat, p.lng)).sort((x, y) => x.distanceTo(b.at) - y.distanceTo(b.at))[0], pinZoom);
+        const bounds = L.latLngBounds(b.places.map(p => [p.lat, p.lng]));
+        map.setView(bounds.getCenter(), Math.min(16, Math.max(map.getBoundsZoom(bounds.pad(0.15)), zoom + 2)));
       }).addTo(state.districts);
   });
 }
+// No animation: a running zoom animation ends after select() and would override a deep-linked place (phone opens on the map).
 function fit() {
   const coords = state.visible.filter(p => p.lat !== null).map(p => [p.lat, p.lng]);
-  if (state.map && coords.length) state.map.fitBounds(coords, {padding: [55, 55], maxZoom: 14});
+  if (state.map && coords.length) state.map.fitBounds(coords, {padding: [55, 55], maxZoom: 14, animate: false});
 }
 function view(mapMode, fitPlaces = true) {
-  document.body.classList.toggle('map-mode', mapMode);
+  document.body.classList.toggle('list-mode', !mapMode);
   $('map-view').classList.toggle('active', mapMode);
   $('list-view').classList.toggle('active', !mapMode);
   $('map-view').setAttribute('aria-pressed', String(mapMode));
@@ -368,12 +439,22 @@ function renderList(now = baliTime()) {
     : state.visible;
   const pins = state.visible.filter(p => p.lat !== null).length;
   $('count').textContent = !state.similar && $('sort').value && !state.here ? t('Определяю местоположение…') : places(state.visible.length) + (pins < state.visible.length ? `, ${pins} ${t('на карте')}` : '');
+  if ($('list-count')) $('list-count').textContent = $('count').textContent;
+  if ($('mobile-count')) $('mobile-count').textContent = $('count').textContent;
+  if ($('filters-done')) $('filters-done').textContent = t('Показать места') + ' (' + state.visible.length + ')';
   $('cards').innerHTML = shown.length ? shown.map(p => card(p, now)).join('') : `<div class="empty"><strong>${t('Ничего не нашлось')}</strong>${state.similar ? t('Совпадений по описаниям нет. Выберите другой признак или сбросьте фильтры.') : $('mark').value ? t('Отметок пока нет: нажмите «Хочу» или «Был» в карточке.') : t('Измените запрос или сбросьте фильтры.')}</div>`;
+}
+// District and category filters: checkbox lists, one or several values; none checked means all.
+const picked = id => [...$(id).querySelectorAll('input:checked')].map(box => box.value);
+function pick(id, values) {
+  $(id).querySelectorAll('input').forEach(box => {box.checked = values.includes(box.value);});
+  const names = [...$(id).querySelectorAll('input:checked')].map(box => box.parentElement.textContent.trim());
+  $(id).querySelector('summary').textContent = !names.length ? t(id === 'area' ? 'Все районы' : 'Все категории') : names[0] + (names.length > 1 ? ' +' + (names.length - 1) : '');
 }
 function render() {
   clearTimeout(searchTimer);
   const words = fold($('search').value).trim().split(/\s+/).filter(Boolean);
-  const area = $('area').value, category = $('category').value, mark = $('mark').value;
+  const areas = picked('area'), categories = picked('category'), mark = $('mark').value;
   const openNow = !showcase && $('open-now')?.checked;
   const now = baliTime();
   const source = state.places.find(p => p.id === state.similar);
@@ -382,13 +463,14 @@ function render() {
   $('similar-name').textContent = source ? label(source, 'name') : '';
   document.querySelectorAll('[data-focus]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.focus === state.focus)));
   $('sort-option').hidden = Boolean(source);
-  const activeFilters = [area, category, mark, openNow].filter(Boolean).length;
+  const activeFilters = [areas.length, categories.length, mark, openNow].filter(Boolean).length;
   $('filter-label').textContent = activeFilters ? t('Фильтры') + ' (' + activeFilters + ')' : t('Фильтры');
+  $('filter-drawer').classList?.toggle('has-filters', activeFilters > 0);
   $('sort').disabled = Boolean(source);
   const matches = source ? similarPlaces(source, state.places, state.focus) : [];
   state.matches = new Map(matches.map(match => [match.place.id, match]));
   const candidates = source ? matches.map(match => match.place) : state.places;
-  state.visible = candidates.filter(p => (!area || p.district === area) && (!category || p.category === category) && (!mark || marks[p.id] === mark)
+  state.visible = candidates.filter(p => (!areas.length || areas.includes(p.district)) && (!categories.length || categories.includes(p.category)) && (!mark || marks[p.id] === mark)
     && (!openNow || (p.hours && openingStatus(p.hours, now).open))
     && words.every(word => fold([p.name, p.description, p.recommendation, p.district, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
   renderList(now);
@@ -415,7 +497,8 @@ function render() {
     fit(); drawDistricts();
   }
   const url = new URL(location.href);
-  for (const [key, value] of [['area', area], ['type', category], ['mark', mark], ['q', $('search').value], ['open', openNow ? '1' : ''], ['similar', state.similar || ''], ['focus', state.similar && state.focus !== 'all' ? state.focus : '']]) {if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);}
+  for (const [key, values] of [['area', areas], ['type', categories]]) {url.searchParams.delete(key); values.forEach(value => url.searchParams.append(key, value));}
+  for (const [key, value] of [['mark', mark], ['q', $('search').value], ['open', openNow ? '1' : ''], ['similar', state.similar || ''], ['focus', state.similar && state.focus !== 'all' ? state.focus : '']]) {if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);}
   if (!state.visible.some(p => p.id === state.selected)) {state.selected = null; url.searchParams.delete('place');}
   history.replaceState(null, '', url);
 }
@@ -432,8 +515,9 @@ async function start() {
   // The data comes ordered by district, which the list and the filter keep.
   state.places.forEach(p => {p.district = label(p, 'area');});
   $('updated').textContent = t('Обновлено ') + new Date(data.updated + 'T12:00:00').toLocaleDateString(english ? 'en-GB' : 'ru-RU');
-  [...new Set(state.places.map(p => p.district).filter(Boolean))].forEach(name => $('area').add(new Option(name, name)));
-  [...new Set(state.places.map(p => p.category))].forEach(value => $('category').add(new Option(label(state.places.find(p => p.category === value), 'category'), value)));
+  const boxes = (id, items) => {$(id).querySelector('.pick-list').innerHTML = items.map(([value, text]) => `<label><input type="checkbox" value="${escaped(value)}"> ${escaped(text)}</label>`).join('');};
+  boxes('area', [...new Set(state.places.map(p => p.district).filter(Boolean))].map(name => [name, name]));
+  boxes('category', [...new Set(state.places.map(p => p.category))].map(value => [value, label(state.places.find(p => p.category === value), 'category')]));
   const params = new URLSearchParams(location.search); const savedPlace = params.get('place');
   $('search').value = params.get('q') || '';
   const openOption = $('open-now-option'), openFilter = $('open-now');
@@ -441,7 +525,8 @@ async function start() {
     openOption.hidden = !state.places.some(p => p.hours && Object.keys(p.hours).length);
     openFilter.checked = !openOption.hidden && params.get('open') === '1';
   }
-  for (const [id, key] of [['area', 'area'], ['category', 'type'], ['mark', 'mark']]) {if (showcase && id === 'mark') continue; if ([...$(id).options].some(o => o.value === params.get(key))) $(id).value = params.get(key);}
+  pick('area', params.getAll('area')); pick('category', params.getAll('type'));
+  if (!showcase && [...$('mark').options].some(o => o.value === params.get('mark'))) $('mark').value = params.get('mark');
   if (typeof L !== 'undefined') {
     state.map = L.map('map', {zoomControl: false, scrollWheelZoom: true, maxZoom: 19}).setView([-8.52, 115.18], 10);
     // Map credit: no Leaflet flag; the sources stay (OSM/OpenMapTiles require them) but fold into an «i» that opens on tap.
@@ -474,16 +559,18 @@ async function start() {
   render(); if (savedPlace) select(savedPlace);
 }
 $('search').addEventListener('input', () => {clearTimeout(searchTimer); searchTimer = setTimeout(clearSimilar, 160);});
-$('area').addEventListener('change', render); $('category').addEventListener('change', render); $('mark').addEventListener('change', render);
+for (const id of ['area', 'category']) $(id).addEventListener('change', () => {pick(id, picked(id)); render();}); $('mark').addEventListener('change', render);
 $('open-now')?.addEventListener('change', render);
 $('sort').addEventListener('change', () => {if ($('sort').value && !watchLocation()) $('sort').value = ''; renderList(); document.querySelector('.sidebar').scrollTop = 0;});
-$('reset').addEventListener('click', () => {$('filter-drawer').open = false;state.similar = null; state.focus = 'all'; $('search').value = ''; $('area').value = ''; $('category').value = ''; $('mark').value = ''; if ($('open-now')) $('open-now').checked = false; render();});
-$('cards').addEventListener('click', event => {const button = event.target.closest('[data-place]'); if (button) select(button.dataset.place);});
+$('reset').addEventListener('click', () => {$('filter-drawer').open = false;state.similar = null; state.focus = 'all'; $('search').value = ''; pick('area', []); pick('category', []); $('mark').value = ''; if ($('open-now')) $('open-now').checked = false; render();});
+$('cards').addEventListener('click', event => {const button = event.target.closest('[data-place],[data-jump]'); if (button) select(button.dataset.place || button.dataset.jump);});
 $('similar-focus').addEventListener('click', event => {
   const button = event.target.closest('[data-focus]');
   if (button) {state.focus = button.dataset.focus; render();}
 });
 $('filters-done').addEventListener('click', () => {$('filter-drawer').open = false; document.querySelector('.sidebar').scrollTop = 0; $('filter-drawer').querySelector('summary').focus();});
+$('filters-close-x')?.addEventListener('click', () => {$('filter-drawer').open = false; $('filter-drawer').querySelector('summary').focus();});
+document.addEventListener('keydown', event => {if (event.key === 'Escape' && $('filter-drawer').open) {$('filter-drawer').open = false; $('filter-drawer').querySelector('summary').focus();}});
 $('similar-close').addEventListener('click', () => {clearSimilar(); $('search').focus();});
 document.addEventListener('click', event => {const button = event.target.closest('[data-similar]'); if (button) chooseSimilar(button.dataset.similar);});
 // Mark buttons sit in cards and in map popups.
@@ -491,5 +578,5 @@ document.addEventListener('click', event => {const button = event.target.closest
 $('map-view').addEventListener('click', () => view(true)); $('list-view').addEventListener('click', () => view(false));
 $('locate').addEventListener('click', locate);
 addEventListener('pagehide', stopLocation);
-if ('serviceWorker' in navigator && (!showcase || preview)) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && (!showcase || preview)) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 start().catch(error => {$('count').textContent = t('Ошибка загрузки'); $('cards').innerHTML = `<div class="empty"><strong>${escaped(error.message)}</strong>${t('Обновите страницу.')}</div>`;});

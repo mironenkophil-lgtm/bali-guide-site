@@ -44,6 +44,3 @@ if (previewTier === 'showcase') {
   status.setAttribute('role', 'status');
   previewPanel.after(status);
 }
-if (previewTier !== 'premium') {
-  for (const link of document.querySelectorAll('a[href*="downloads/"]')) link.remove();
-}

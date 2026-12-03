@@ -812,28 +812,6 @@
       "section": "Breakfast and coffee",
       "_sourceHash": "3ee625fd5197c29352bbfcc820551f8cee93d51b907cd4d58bba0ee09e90f8b8"
     },
-    "70e9d7e3c6bf": {
-      "name": "Miel Specialty Coffee",
-      "description": "Coffee shop on Batu Bolong with five bean options and space to work.",
-      "recommendation": "Try pour-over coffee, avocado toast or French toast. A good place to work.",
-      "note": "",
-      "address": "",
-      "area": "Canggu",
-      "category": "☕ Coffee and breakfast",
-      "section": "Breakfast and coffee",
-      "_sourceHash": "d3d804dfd7f5ca5082095f9b870ff5c4a6bdb4036585a876cc3632072895b0c3"
-    },
-    "4c08e19ec8b0": {
-      "name": "Word.Bali",
-      "description": "Cafe with bowls and large portions on Batu Bolong.",
-      "recommendation": "Try the berry kombucha. Listed opening hours conflict, with both 24-hour service and 08:00–21:00 reported.",
-      "note": "",
-      "address": "",
-      "area": "Canggu",
-      "category": "☕ Coffee and breakfast",
-      "section": "Breakfast and coffee",
-      "_sourceHash": "fd9070876abf08aaf3706395819319789e65e5dc208a190a7b416029890dba9f"
-    },
     "629d0e4eafca": {
       "name": "Artisan",
       "description": "Bakery and restaurant on Labuansait serving sourdough bread, croissants, breakfast, pasta and grilled dishes in the evening.",
@@ -932,17 +910,6 @@
       "category": "☕ Coffee and breakfast",
       "section": "Breakfast and coffee",
       "_sourceHash": "a4714ae917b712b0ff239c579ffa421b12c2a6f4358ccdd980cbf87c59af6c2d"
-    },
-    "0ca99cc57dfe": {
-      "name": "NALU",
-      "description": "Gelato, milkshakes and cookies on Batu Bolong, from 11:00.",
-      "recommendation": "Banoffee, tiramisu or lemon sorbet.",
-      "note": "",
-      "address": "",
-      "area": "Canggu",
-      "category": "🥐 Bakeries and sweets",
-      "section": "Breakfast and coffee",
-      "_sourceHash": "36badaa9efd96cfba039fff572e20adfeafd7c01b64781361880affeb1b824f8"
     },
     "cf4291a6ee17": {
       "name": "Shelter",
@@ -1153,17 +1120,6 @@
       "section": "Yoga, wellness, sport, accommodation",
       "_sourceHash": "5c1a32e321405ff0e151b89bc2ba6e7306923ae37c2414ea11a95b1ca801cd34"
     },
-    "bad111ce05e1": {
-      "name": "Mission Flow",
-      "description": "Yoga and Pilates studio in Pererenan, with classes in English.",
-      "recommendation": "Classes cover different experience levels. Choose Rocket for an advanced practice.",
-      "note": "",
-      "address": "",
-      "area": "Canggu",
-      "category": "🧘 Yoga and retreats",
-      "section": "Yoga, wellness, sport, accommodation",
-      "_sourceHash": "3cbb8d402c66b758130f0a73dec2bdaf3fcc7b76eec22fc80195b08ea153f3b0"
-    },
     "f96db23e0c61": {
       "name": "Chandra Yoga",
       "description": "Wooden yoga studio among rice fields in Pererenan.",
@@ -1207,17 +1163,6 @@
       "category": "💆 Spas, massage and saunas",
       "section": "Yoga, wellness, sport, accommodation",
       "_sourceHash": "016578e1080767ab7d73a13dafb5180e70954f6e4e13d8e725d8da6300067693"
-    },
-    "9c351259d925": {
-      "name": "Teratai Villa Canggu",
-      "description": "Two-storey villa of 180 m² in the center of Canggu.",
-      "recommendation": "",
-      "note": "",
-      "address": "",
-      "area": "Canggu",
-      "category": "🏨 Hotels and villas",
-      "section": "Yoga, wellness, sport, accommodation",
-      "_sourceHash": "6b794382156938c2a6f9880c0776ba8566e932d30825fa9b3642cf545cf4e4df"
     },
     "9c92d818b489": {
       "name": "Savor Healthy Bistro (Savor Pererenan)",
@@ -1593,17 +1538,6 @@
       "section": "Bakeries and coffee shops",
       "_sourceHash": "c40ec6d4976feb6c5b3b5e2e2451dd8673d4d8f805fe597393ef32261142f5ab"
     },
-    "5150966e8271": {
-      "name": "Tiflis",
-      "description": "Georgian restaurant in Umalas.",
-      "recommendation": "Dolma, pilaf, tarragon soda and aubergine rolls.",
-      "note": "",
-      "address": "",
-      "area": "Umalas",
-      "category": "🍽️ Restaurants",
-      "section": "Restaurants and sunset",
-      "_sourceHash": "66a635f95b408ee6f5549231c5ec66621690ef3bea1b3832b9f501018176678b"
-    },
     "4beaeaeed111": {
       "name": "Potato Head Beach Club",
       "description": "Beach club in Seminyak.",
@@ -1614,17 +1548,6 @@
       "category": "🏖️ Beach clubs and pools",
       "section": "Restaurants and sunset",
       "_sourceHash": "72f031e0af99764fb2d848c0d2eca296082c7c37a6fd3f450687be6d9af750b1"
-    },
-    "dacb0cb5e948": {
-      "name": "Kutha Kutha Bali",
-      "description": "Dessert cafe at 554A Sunset Road, opposite Tanamera Coffee.",
-      "recommendation": "Try coconut gelato in its shell, affogato or the matcha version. Open 10:00–17:00.",
-      "note": "",
-      "address": "",
-      "area": "Seminyak",
-      "category": "🥐 Bakeries and sweets",
-      "section": "Bakeries and coffee shops",
-      "_sourceHash": "61475122c6f49b0d55bd203c11e84879d743fc5dcfba7fd1a3629e5b4ffbebc2"
     },
     "6fd34f9fdf45": {
       "name": "Younghee Bali",
@@ -2538,17 +2461,6 @@
       "category": "🏖️ Beach clubs and pools",
       "section": "",
       "_sourceHash": "db6139fa85471c3af0a27e42c230e1fce3a1c1ff14534a552166615b1748c9b8"
-    },
-    "a4de2822b173": {
-      "name": "Tous les Jours",
-      "description": "Korean Bakery at Beachwalk Mall, Kuta.",
-      "recommendation": "Try the tuna pastry, strawberry bun or chocolate roll.",
-      "note": "",
-      "address": "",
-      "area": "Kuta",
-      "category": "🥐 Bakeries and sweets",
-      "section": "",
-      "_sourceHash": "e4c672365a7f12682b84ba4b11fe50107309f1a8fc0261ecfe9b631bdd1056a2"
     },
     "561612f36825": {
       "name": "ICON Bali Mall",
@@ -4727,28 +4639,6 @@
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
       "_sourceHash": "4bdcc0ba0cbf8e0dd9fad5fda0c04841d425407f15c50040024b6855af93d28b"
-    },
-    "c08e6a0d0b35": {
-      "name": "Jl. Dewisita",
-      "description": "Shopping street in central Ubud.",
-      "recommendation": "",
-      "note": "",
-      "address": "Ubud, Gianyar Regency, Bali 80571, Indonesia",
-      "area": "Ubud",
-      "category": "🌄 Nature and viewpoints",
-      "section": "Nature and viewpoints",
-      "_sourceHash": "d0f2295cda36cbcfcef0ea5306cfd008e736f44842fd53f8219cb73ca803b6e5"
-    },
-    "739f3ad93de4": {
-      "name": "Jl. Goutama",
-      "description": "Narrow street near Jalan Raya Ubud in the center.",
-      "recommendation": "",
-      "note": "",
-      "address": "Ubud, Gianyar Regency, Bali 80571, Indonesia",
-      "area": "Ubud",
-      "category": "🌄 Nature and viewpoints",
-      "section": "Nature and viewpoints",
-      "_sourceHash": "fb022849c51f507830bdc7704f04176458f33f4b7c71bbabc43c1eb65ddc46d9"
     },
     "9eaba07f7585": {
       "name": "Jaens Spa Triloka Ubud",

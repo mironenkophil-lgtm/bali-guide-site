@@ -11,10 +11,11 @@ header,.filters,.view-switch,.map-status,#locate,.leaflet-popup-content-wrapper,
 h1{font-size:22px;font-weight:800;letter-spacing:-.05em}h1 a::after{content:'.';color:var(--orange)}
 nav{gap:6px}nav a{padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:500;color:var(--text)}
 nav a:hover{border-color:var(--text)}
+nav{align-items:center}#telegram{display:flex;padding:5px 8px}
 
-#search,select,.marks button,.similar-focus button{background-color:var(--paper)}
-#search,select,#similar-close,#filters-done,.view-switch button,.similar-focus button,.tariff-preview nav a{border-radius:999px}
-.filter-drawer summary,.hours-week summary{font-weight:500}
+#search,select,.pick summary,.marks button,.similar-focus button{background-color:var(--paper)}
+#search,select,.pick summary,#similar-close,#filters-done,.view-switch button,.similar-focus button,.tariff-preview nav a{border-radius:999px}
+.filter-drawer>summary,.hours-week summary{font-weight:500}
 
 .card.selected{box-shadow:inset 3px 0 var(--orange)}
 .card-photo,.popup-img{border-radius:4px}
@@ -23,6 +24,8 @@ nav a:hover{border-color:var(--text)}
 .links a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .links a:hover{text-decoration-color:currentColor}
 .marks button{border-color:var(--line);color:var(--text)}
+.marks .map-jump{border-color:var(--orange);color:var(--orange)}
+.marks .map-jump:hover{background:var(--soft);color:var(--orange)}
 
 #map{background:#e4ddcf}
 
@@ -35,6 +38,14 @@ nav a:hover{border-color:var(--text)}
 .card-heading>p.meta:first-of-type{order:-1;margin-bottom:4px}
 .place-name,.place-name .place-button{font-size:24px;line-height:1.1;font-weight:800;letter-spacing:-.04em}.place-name{margin:0 0 6px}
 .card p.text{font-size:15px}
-.marks{margin-top:14px}.marks button{height:34px;padding:0 14px}
-@media(max-width:760px){.card{padding:20px 16px 28px}}
+.marks{margin-top:14px}.marks button{height:34px;padding:0 12px}
+@media(max-width:760px){
+  .card{padding:20px 16px 28px}
+  .marks button{padding:0 11px}
+  .filter-drawer>summary,.list-count{background:var(--paper)}
+  .filter-drawer.has-filters>summary{color:var(--paper)}
+  .filter-drawer[open]>summary::after{background:rgba(41,36,38,.42)}
+  .filter-drawer[open] .filter-options{background:var(--paper);box-shadow:0 -8px 28px rgba(41,36,38,.2)}
+  #search:focus{border-color:var(--orange)}
+}
 .district-pin b{color:var(--orange)}
