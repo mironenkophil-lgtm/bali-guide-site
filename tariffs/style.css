@@ -178,8 +178,8 @@ body nav a{display:inline-flex;align-items:center;justify-content:center;min-wid
 body .marks{gap:8px;margin-top:16px}
 body .marks button{height:auto;min-height:var(--control-size);padding:8px 12px;font-size:14px;line-height:1.3}
 body .marks .similar-button{border-color:var(--line);color:var(--text)}
-body .marks .map-jump{border-color:var(--accent);background:var(--accent);color:var(--control-surface)}
-body .marks .map-jump:hover{background:var(--text);color:var(--control-surface)}
+body .marks .map-jump{border-color:var(--orange,#ed7127);background:var(--orange,#ed7127);color:#fff}
+body .marks .map-jump:hover{background:var(--orange,#ed7127);color:#fff}
 body .links{column-gap:16px;row-gap:0;margin-top:12px}
 body .links a{display:inline-flex;align-items:center;min-height:var(--control-size)}
 body .price{font-weight:600}
