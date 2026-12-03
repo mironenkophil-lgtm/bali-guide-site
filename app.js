@@ -510,5 +510,5 @@ document.addEventListener('click', event => {const button = event.target.closest
 $('map-view').addEventListener('click', () => view(true)); $('list-view').addEventListener('click', () => view(false));
 $('locate').addEventListener('click', locate);
 addEventListener('pagehide', stopLocation);
-if ('serviceWorker' in navigator && (!showcase || preview)) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && (!showcase || preview)) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 start().catch(error => {$('count').textContent = t('Ошибка загрузки'); $('cards').innerHTML = `<div class="empty"><strong>${escaped(error.message)}</strong>${t('Обновите страницу.')}</div>`;});
