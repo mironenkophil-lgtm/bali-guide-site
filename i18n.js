@@ -31,6 +31,7 @@ const messages = {
   "Ближе ко мне": "Nearest to me",
   "Сбросить всё": "Reset all",
   "Показать места": "Show places",
+  "Закрыть": "Close",
   "Подбор похожих мест": "Find similar places",
   "Похожие на «": "Similar to “",
   "»": "”",

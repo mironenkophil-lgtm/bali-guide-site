@@ -37,5 +37,12 @@ nav{align-items:center}#telegram{display:flex;padding:5px 8px}
 .place-name,.place-name .place-button{font-size:24px;line-height:1.1;font-weight:800;letter-spacing:-.04em}.place-name{margin:0 0 6px}
 .card p.text{font-size:15px}
 .marks{margin-top:14px}.marks button{height:34px;padding:0 14px}
-@media(max-width:760px){.card{padding:20px 16px 28px}}
+@media(max-width:760px){
+  .card{padding:20px 16px 28px}
+  .filter-drawer>summary,.list-count{background:var(--paper)}
+  .filter-drawer.has-filters>summary{color:var(--paper)}
+  .filter-drawer[open]>summary::after{background:rgba(41,36,38,.42)}
+  .filter-drawer[open] .filter-options{background:var(--paper);box-shadow:0 -8px 28px rgba(41,36,38,.2)}
+  #search:focus{border-color:var(--orange)}
+}
 .district-pin b{color:var(--orange)}

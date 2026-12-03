@@ -37,8 +37,9 @@
           <button id="similar-close" type="button" hidden><span aria-hidden="true">×</span> Сбросить похожие</button>
         </div>
         <details id="filter-drawer" class="filter-drawer">
-          <summary><span id="filter-label">Фильтры</span><span id="count" role="status" aria-live="polite">Загрузка…</span></summary>
+          <summary><svg class="filter-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span id="filter-label">Фильтры</span><span id="count" role="status" aria-live="polite">Загрузка…</span></summary>
           <div class="filter-options">
+            <div class="filter-sheet-head"><strong>Фильтры</strong><span id="mobile-count"></span><button id="filters-close-x" type="button" aria-label="Закрыть">×</button></div>
             <div class="selects">
               <div class="pick-field">Район<details id="area" class="pick"><summary>Все районы</summary><div class="pick-list"></div></details></div>
               <div class="pick-field">Категория<details id="category" class="pick"><summary>Все категории</summary><div class="pick-list"></div></details></div>
@@ -60,6 +61,7 @@
         </div>
         <p>Сначала тот же формат заведения, затем кухня и атмосфера</p>
       </section>
+      <p id="list-count" class="list-count"></p>
       <div id="cards" class="cards" aria-label="Найденные места"></div>
       <footer><span id="updated"></span></footer>
     </aside>

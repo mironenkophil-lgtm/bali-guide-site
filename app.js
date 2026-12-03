@@ -370,6 +370,9 @@ function renderList(now = baliTime()) {
     : state.visible;
   const pins = state.visible.filter(p => p.lat !== null).length;
   $('count').textContent = !state.similar && $('sort').value && !state.here ? t('Определяю местоположение…') : places(state.visible.length) + (pins < state.visible.length ? `, ${pins} ${t('на карте')}` : '');
+  if ($('list-count')) $('list-count').textContent = $('count').textContent;
+  if ($('mobile-count')) $('mobile-count').textContent = $('count').textContent;
+  if ($('filters-done')) $('filters-done').textContent = t('Показать места') + ' (' + state.visible.length + ')';
   $('cards').innerHTML = shown.length ? shown.map(p => card(p, now)).join('') : `<div class="empty"><strong>${t('Ничего не нашлось')}</strong>${state.similar ? t('Совпадений по описаниям нет. Выберите другой признак или сбросьте фильтры.') : $('mark').value ? t('Отметок пока нет: нажмите «Хочу» или «Был» в карточке.') : t('Измените запрос или сбросьте фильтры.')}</div>`;
 }
 // District and category filters: checkbox lists, one or several values; none checked means all.
@@ -393,6 +396,7 @@ function render() {
   $('sort-option').hidden = Boolean(source);
   const activeFilters = [areas.length, categories.length, mark, openNow].filter(Boolean).length;
   $('filter-label').textContent = activeFilters ? t('Фильтры') + ' (' + activeFilters + ')' : t('Фильтры');
+  $('filter-drawer').classList?.toggle('has-filters', activeFilters > 0);
   $('sort').disabled = Boolean(source);
   const matches = source ? similarPlaces(source, state.places, state.focus) : [];
   state.matches = new Map(matches.map(match => [match.place.id, match]));
@@ -496,6 +500,8 @@ $('similar-focus').addEventListener('click', event => {
   if (button) {state.focus = button.dataset.focus; render();}
 });
 $('filters-done').addEventListener('click', () => {$('filter-drawer').open = false; document.querySelector('.sidebar').scrollTop = 0; $('filter-drawer').querySelector('summary').focus();});
+$('filters-close-x')?.addEventListener('click', () => {$('filter-drawer').open = false; $('filter-drawer').querySelector('summary').focus();});
+document.addEventListener('keydown', event => {if (event.key === 'Escape' && $('filter-drawer').open) {$('filter-drawer').open = false; $('filter-drawer').querySelector('summary').focus();}});
 $('similar-close').addEventListener('click', () => {clearSimilar(); $('search').focus();});
 document.addEventListener('click', event => {const button = event.target.closest('[data-similar]'); if (button) chooseSimilar(button.dataset.similar);});
 // Mark buttons sit in cards and in map popups.
