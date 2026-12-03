@@ -870,13 +870,13 @@
     "e888b1208760": {
       "name": "Avocado Factory",
       "description": "Avocado-focused menu on Batu Mejan: toast, eggs Benedict, bowls, pancakes and smoothies.",
-      "recommendation": "For breakfast, try the Classic Benedict with avocado or Hummus & Avo Toast. The breakfast menu is served until 11:30.",
+      "recommendation": "Try the Avo Royal Croissant with poached eggs or an Avo Latte; breakfast runs until 11:30 am.",
       "note": "",
-      "address": "",
+      "address": "Jl. Batu Mejan Canggu, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
       "area": "Canggu",
       "category": "☕ Coffee and breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "ad01799f3ffb0a2410148b45adfba767d19a71907010adfc61a5362d5098a7e3"
+      "_sourceHash": "335fa8371076a5ee66971589797357d8e2dfbd3c2099ac044533a78f2ea46bb7"
     },
     "aba45a934da0": {
       "name": "Little Lima",
@@ -1057,13 +1057,13 @@
     "6a832586a77d": {
       "name": "Murmur",
       "description": "Two-storey restaurant with hookahs, open until 02:00.",
-      "recommendation": "Potato waffles. During the day people often come here to work with a laptop.",
+      "recommendation": "Build your own breakfast with eggs, salmon and avocado, or choose something sweet; laptop work is welcome.",
       "note": "",
-      "address": "",
+      "address": "Jl. Anggrek No.2, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu",
       "category": "🍽️ Restaurants",
-      "section": "Restaurants",
-      "_sourceHash": "f53c2c7162dc598bcc2593404266f7603c74014b8bc3b9c71f757896dac57828"
+      "section": "Breakfast and coffee",
+      "_sourceHash": "5d711f0097a0d8d4b0932950b014de5072b63bc01e9d0de33a9058ca95b8a033"
     },
     "4b2bd3b229c0": {
       "name": "Eden",
@@ -1761,13 +1761,13 @@
     "7980bfa06b6e": {
       "name": "Soda",
       "description": "Cafe on the road from Jimbaran.",
-      "recommendation": "",
+      "recommendation": "Try the cottage-cheese pancakes with mango preserve and lime-zest ice cream.",
       "note": "",
-      "address": "",
+      "address": "Jimbaran - Uluwatu, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80362, Indonesia",
       "area": "Ungasan",
       "category": "☕ Coffee and breakfast",
       "section": "Breakfast and coffee",
-      "_sourceHash": "f0088f75fa52cf7a0fe4be935492b6f268da647ce8ecb5962027fdbb1cf68fa3"
+      "_sourceHash": "c4f5bf1901666c379755412392822ddbeadacb24327cdffe057698f6457dd646"
     },
     "a433f1fbc296": {
       "name": "Overhead",
@@ -6234,6 +6234,50 @@
       "category": "🍽️ Restaurants",
       "section": "Restaurants and cafes",
       "_sourceHash": "32bd340709d205f20bf55ae7b20d446fe9c35460959afef380cbaadea9f5e9e1"
+    },
+    "5e6b6fe1abb3": {
+      "name": "Eggstra Breakfast Lab",
+      "description": "Small cafe in Canggu serving generous breakfasts, cottage-cheese pancakes and coffee.",
+      "recommendation": "Try the salmon croffle, shakshuka or Turkish breakfast; the room can feel cramped and noisy.",
+      "note": "",
+      "address": "JI, Jl. Canggu Padang Linjong No.78, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Canggu",
+      "category": "☕ Coffee and breakfast",
+      "section": "Breakfast and coffee",
+      "_sourceHash": "801e7578bc59f8934f961f321004711c7c8e2e1f469267c6e36708542d4dd056"
+    },
+    "4f2b7b93a5a6": {
+      "name": "Reina Jungla",
+      "description": "Bakery cafe amid Ubud greenery serving croissants, sandwiches and breakfast.",
+      "recommendation": "Try the bacon and sesame croissant or ricotta and avocado tartine.",
+      "note": "",
+      "address": "Jl. Tirta Tawar No.99, Petulu, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
+      "area": "Ubud",
+      "category": "☕ Coffee and breakfast",
+      "section": "Breakfast and coffee",
+      "_sourceHash": "8c4799513cec7bfa1c5c1cc527e6e358ef1fd744b999d50fc2f5fc55ee0cb2ba"
+    },
+    "522452b21d94": {
+      "name": "Smoothie Shop",
+      "description": "Cafe near Balangan serving smoothie bowls, breakfast and vegan dishes.",
+      "recommendation": "Try a smoothie bowl; Mango Tango may taste a little tart.",
+      "note": "",
+      "address": "Jl. Pantai Balangan No.7X, Jimbaran, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Ungasan",
+      "category": "☕ Coffee and breakfast",
+      "section": "Breakfast and coffee",
+      "_sourceHash": "2d7c7598e64cdd9dc4486768b2ddeae73aaee730014a19c57b8c575bbe482d8f"
+    },
+    "ce43d2b966d4": {
+      "name": "Papila Bingin",
+      "description": "Restaurant in Bingin serving Mediterranean food, breakfast and cottage-cheese pancakes.",
+      "recommendation": "Breakfast is served from 7 am to 3 pm; try the syrniki or pancakes.",
+      "note": "",
+      "address": "Jl. Ancak Sari, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Bingin",
+      "category": "🍽️ Restaurants",
+      "section": "Breakfast and coffee",
+      "_sourceHash": "ca3634d5a1aac59f2286ea71b61a6fd40219d28b112d104950fa435525eaf63f"
     }
   }
 }
