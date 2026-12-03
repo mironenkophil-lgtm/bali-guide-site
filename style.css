@@ -171,3 +171,26 @@ select:disabled{opacity:.55}
 /* Shared silhouettes match the Canvas pins in both themes. */
 .category-icon{display:inline-block;width:20px;height:20px;flex-shrink:0;vertical-align:middle;color:#292426}
 .card-placeholder .category-icon{width:40px;height:40px}
+
+/* Shared control sizing and hierarchy in the classic and warm themes. */
+:root{--control-size:44px;--control-surface:var(--paper,#fff)}
+body nav a{display:inline-flex;align-items:center;justify-content:center;min-width:var(--control-size);min-height:var(--control-size)}
+body .marks{gap:8px;margin-top:16px}
+body .marks button{height:auto;min-height:var(--control-size);padding:8px 12px;font-size:14px;line-height:1.3}
+body .marks .similar-button{border-color:var(--line);color:var(--text)}
+body .marks .map-jump{border-color:var(--accent);background:var(--accent);color:var(--control-surface)}
+body .marks .map-jump:hover{background:var(--text);color:var(--control-surface)}
+body .links{column-gap:16px;row-gap:0;margin-top:12px}
+body .links a{display:inline-flex;align-items:center;min-height:var(--control-size)}
+body .price{font-weight:600}
+body .pick-list label{min-height:var(--control-size);padding:4px 8px;border-radius:8px}
+body .pick-list label:has(input:checked){background:var(--soft);font-weight:600}
+body .marks button:focus-visible,body .filters :focus-visible{outline:2px solid var(--text);outline-offset:3px}
+@media(max-width:760px){
+  .filters #search{height:var(--control-size)}
+  body .filter-drawer>summary,#similar-close{min-height:var(--control-size);height:auto}
+  #filters-close-x{width:var(--control-size);height:var(--control-size)}
+  body .marks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  body .marks button{min-width:0}
+  .leaflet-popup-content .marks .similar-button{grid-column:1/-1}
+}
