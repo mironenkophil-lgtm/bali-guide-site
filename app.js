@@ -195,9 +195,10 @@ function km([lat1, lng1], [lat2, lng2]) {
 const distance = d => d < 1 ? Math.round(d * 100) * 10 + (english ? ' m' : ' м') : d.toLocaleString(english ? 'en-GB' : 'ru-RU', {maximumFractionDigits: d < 10 ? 1 : 0}) + (english ? ' km' : ' км');
 // Category without its leading emoji, district and, once the location is known, distance: «Рестораны · Убуд · 3,2 км».
 const meta = p => `<p class="meta">${escaped(label(p, 'category').replace(/^\S+\s+/, ''))} · ${escaped(p.district)}${state.here && p.lat !== null ? ' · ' + distance(km(state.here, [p.lat, p.lng])) : ''}</p>`;
-// One row under the links: «Хочу», «Был» (not in the showcase) and «Найти похожее».
-const markButtons = p => {
-  const row = (showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')) + similarButton(p);
+// One row under the links: «Хочу», «Был» (not in the showcase), «Найти похожее» and «На карте» (on cards with coordinates).
+const mapButton = p => p.lat !== null && p.lng !== null ? `<button class="map-jump" type="button" data-jump="${escaped(p.id)}">${t('На карте')}</button>` : '';
+const markButtons = (p, inPopup = false) => {
+  const row = (showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')) + similarButton(p) + (inPopup ? '' : mapButton(p));
   return row ? `<div class="marks">${row}</div>` : '';
 };
 // One shared Canvas; sprites cache the expensive emoji/font/shadow painting.
@@ -242,7 +243,7 @@ function photoCredit(p) {
   return `<details class="photo-credit"><summary aria-label="${t('Фото')}">©</summary><span>${t('Фото')}: <a href="${escaped(source)}" target="_blank" rel="noopener noreferrer">${escaped(p.imageSourceAuthor)}${title}</a>, <a href="${escaped(license)}" target="_blank" rel="noopener noreferrer">${escaped(p.imageLicense)}</a> · ${t('уменьшено и кадрировано при показе')}</span></details>`;
 }
 function popup(p) {
-  return `${p.image ? `<div class="photo-wrap"><img class="popup-img" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}">${photoCredit(p)}</div>` : ''}<h2>${escaped(label(p, 'name'))}</h2>${meta(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}<div class="links">${links(p, true)}</div>${markButtons(p)}`;
+  return `${p.image ? `<div class="photo-wrap"><img class="popup-img" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}">${photoCredit(p)}</div>` : ''}<h2>${escaped(label(p, 'name'))}</h2>${meta(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}<div class="links">${links(p, true)}</div>${markButtons(p, true)}`;
 }
 function card(p, now) {
   const photo = p.image ? `<img class="card-photo" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}" loading="lazy" decoding="async">` : `<div class="card-photo card-placeholder" aria-hidden="true">${escaped(p.emoji)}</div>`;
@@ -494,7 +495,7 @@ for (const id of ['area', 'category']) $(id).addEventListener('change', () => {p
 $('open-now')?.addEventListener('change', render);
 $('sort').addEventListener('change', () => {if ($('sort').value && !watchLocation()) $('sort').value = ''; renderList(); document.querySelector('.sidebar').scrollTop = 0;});
 $('reset').addEventListener('click', () => {$('filter-drawer').open = false;state.similar = null; state.focus = 'all'; $('search').value = ''; pick('area', []); pick('category', []); $('mark').value = ''; if ($('open-now')) $('open-now').checked = false; render();});
-$('cards').addEventListener('click', event => {const button = event.target.closest('[data-place]'); if (button) select(button.dataset.place);});
+$('cards').addEventListener('click', event => {const button = event.target.closest('[data-place],[data-jump]'); if (button) select(button.dataset.place || button.dataset.jump);});
 $('similar-focus').addEventListener('click', event => {
   const button = event.target.closest('[data-focus]');
   if (button) {state.focus = button.dataset.focus; render();}

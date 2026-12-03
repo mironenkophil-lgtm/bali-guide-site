@@ -24,6 +24,8 @@ nav{align-items:center}#telegram{display:flex;padding:5px 8px}
 .links a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .links a:hover{text-decoration-color:currentColor}
 .marks button{border-color:var(--line);color:var(--text)}
+.marks .map-jump{border-color:var(--orange);color:var(--orange)}
+.marks .map-jump:hover{background:var(--soft);color:var(--orange)}
 
 #map{background:#e4ddcf}
 

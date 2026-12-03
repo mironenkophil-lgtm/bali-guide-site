@@ -77,6 +77,7 @@ const messages = {
   "Был": "Visited",
   "Обновлено ": "Updated ",
   "на карте": "on the map",
+  "На карте": "On the map",
   "Ничего не нашлось": "No places found",
   "Браузер не даёт определить местоположение.": "Your browser cannot determine your location.",
   "Доступ к местоположению выключен в настройках браузера.": "Location access is disabled in your browser settings.",
