@@ -1,14 +1,15 @@
 'use strict';
 // Offline copy of the map. The first visit saves the page, the data and every photo;
 // map tiles are saved as they are viewed (no bulk download, per the tile servers' rules).
-const PAGE = 'page-v47', PHOTOS = 'photos-v2', TILES = 'tiles-v3', MAX_TILES = 2000;
-const FILES = ['./', 'style.css?v=45', 'theme.css?v=45', 'vendor/inter-tight-cyrillic.woff2', 'vendor/inter-tight-latin.woff2', 'app.js', 'i18n.js', 'places.json', 'places.en.json', 'vendor/leaflet.css', 'vendor/leaflet.js', 'vendor/MarkerCluster.css', 'vendor/leaflet.markercluster.js', 'vendor/maplibre-gl.css', 'vendor/maplibre-gl.js', 'vendor/leaflet-maplibre-gl.js', 'vendor/map-style.json'];
+const PAGE = 'page-v202612031400', PHOTOS = 'photos-v3', TILES = 'tiles-v3', MAX_TILES = 2000;
+const FILES = ['./', 'style.css?v=46', 'theme.css?v=46', 'vendor/inter-tight-cyrillic.woff2', 'vendor/inter-tight-latin.woff2', 'app.js', 'i18n.js', 'places.json', 'places.en.json', 'vendor/leaflet.css', 'vendor/leaflet.js', 'vendor/MarkerCluster.css', 'vendor/leaflet.markercluster.js', 'vendor/maplibre-gl.css', 'vendor/maplibre-gl.js', 'vendor/leaflet-maplibre-gl.js', 'vendor/map-style.json'];
 
 addEventListener('install', event => event.waitUntil((async () => {
   await (await caches.open(PAGE)).addAll(FILES.map(file => new Request(file, {cache: 'no-cache'})));
   const data = await (await caches.match('places.json')).json();
   const photos = await caches.open(PHOTOS);
-  await Promise.allSettled(data.places.filter(p => p.image).map(p => photos.add(p.image)));
+  const allPhotos = [...new Set(data.places.flatMap(p => Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : [])))];
+  await Promise.allSettled(allPhotos.map(src => photos.add(src)));
   await skipWaiting();
 })()));
 

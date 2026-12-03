@@ -18,7 +18,9 @@ nav{align-items:center}#telegram{display:flex;padding:5px 8px}
 .filter-drawer>summary,.hours-week summary{font-weight:500}
 
 .card.selected{box-shadow:inset 3px 0 var(--orange)}
-.card-photo,.popup-img{border-radius:4px}
+.card-photo,.popup-img,.photo-carousel{border-radius:4px}
+.card .photo-wrap{width:100%}
+.carousel-dots{bottom:8px;gap:6px;padding:4px 7px}
 .place-name,.leaflet-popup-content h2{font-weight:700;letter-spacing:-.03em}
 .place-button:hover{color:var(--orange)}
 .links a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}

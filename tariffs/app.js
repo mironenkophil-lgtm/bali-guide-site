@@ -271,7 +271,31 @@ const markButtons = (p, inPopup = false) => {
   const row = (showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')) + similarButton(p) + (inPopup ? '' : mapButton(p));
   return row ? `<div class="marks">${row}</div>` : '';
 };
-// One shared Canvas; sprites cache the expensive emoji/font/shadow painting.
+// Solid wayfinding silhouettes: one geometry for Canvas pins and SVG UI icons.
+// Local paths avoid platform emoji fonts, image downloads and async marker redraws.
+const categoryIcons = {
+  '☕': 'M3 5H18V8H20A3 3 0 0 1 20 14H18A6 6 0 0 1 6 14H3ZM18 10V12H20A1 1 0 0 0 20 10ZM2 19H21V21H2Z',
+  '🍽️': 'M3 2H5V7H6V2H8V7H9V2H11V8L8 11V22H5V11L3 8ZM17 2H21V22H18V14H15V8Z',
+  '🏨': 'M2 5H5V12H22V22H19V18H5V22H2ZM6 10V6H11V10ZM13 6H21V10H13Z',
+  '🍸': 'M2 3H22L14 13V19H19V22H5V19H10V13ZM7 6L12 12L17 6Z',
+  '💆': 'M12 2C8 6 8 10 12 14C16 10 16 6 12 2ZM2 7C2 15 5 19 11 20C10 13 7 9 2 7ZM22 7C17 9 14 13 13 20C19 19 22 15 22 7ZM2 18C3 22 8 23 12 22C16 23 21 22 22 18L18 20L12 21L6 20Z',
+  '🛍️': 'M7 7V6A5 5 0 0 1 17 6V7H21L22 22H2L3 7ZM10 7H14V6A2 2 0 0 0 10 6Z',
+  '🛕': 'M12 1L18 5H15V7L21 11H17V13L23 17H20V22H14V18H10V22H4V17H1L7 13V11H3L9 7V5H6Z',
+  '🥐': 'M2 10L6 14L3 17L1 15ZM4 6L9 5L8 14L6 13L3 9ZM10 4H14L16 13L12 16L8 13ZM15 5L20 6L21 9L18 13L16 14ZM22 10L23 15L21 17L18 14Z',
+  '💧': 'M3 2H21V5H18V17H15V5H13V20H10V5H8V17H5V5H3ZM3 20H8V22H3ZM15 20H21V22H15Z',
+  '🏖️': 'M11 1H13V3C18 3 21 6 22 10H13V16H11V10H2C3 6 6 3 11 3ZM2 18Q5 16 8 18T14 18T20 18L22 19V22L20 21Q17 19 14 21T8 21T2 21Z',
+  '🧘': 'M15 4A3 3 0 1 1 9 4A3 3 0 1 1 15 4ZM10 8H14L16 13L21 15L20 18L14 15L12 12L10 15L4 18L3 15L8 13ZM10 17L12 18L14 17L21 19V22H3V19Z',
+  '🌄': 'M21 5A3 3 0 1 1 15 5A3 3 0 1 1 21 5ZM1 22L9 6L15 17L18 12L24 22ZM7 14H11L9 10Z',
+  '🎯': 'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM19 12A7 7 0 1 0 5 12A7 7 0 1 0 19 12ZM16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12Z',
+  '🌊': 'M2 12C8 12 6 3 14 3C19 3 22 7 22 11H18C19 6 13 6 13 10C13 13 17 14 22 13V17C18 18 15 17 12 16C8 14 7 17 2 17ZM2 20Q5 18 8 20T14 20T20 20L22 21V24L20 23Q17 21 14 23T8 23T2 23Z',
+  '🎾': 'M20 3C24 7 20 14 16 15L12 15L9 19L6 16L10 13V9C11 4 16 0 20 3ZM18 5C16 3 11 9 13 12C16 15 22 8 18 5ZM5 17L8 20L5 23L2 20Z',
+  '🍔': 'M2 10C2 0 22 0 22 10ZM1 12H23V15H1ZM2 17H22V19C22 23 2 23 2 19Z'
+};
+const fallbackIcon = 'M12 1A8 8 0 0 0 4 9C4 15 12 23 12 23S20 15 20 9A8 8 0 0 0 12 1ZM15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9Z';
+const categorySymbol = category => category.split(/\s/)[0];
+const iconPath = category => categoryIcons[categorySymbol(category)] || fallbackIcon;
+const categoryIcon = category => `<svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="${iconPath(category)}"/></svg>`;
+// One shared Canvas; cache vector sprites instead of painting every visible pin.
 // CircleMarker keeps Leaflet hit testing, tooltips and popups; the list provides keyboard access.
 function emojiRenderer() {
   // Radius includes the shadow so partial redraws also erase the old shadow.
@@ -279,24 +303,26 @@ function emojiRenderer() {
     _updatePath() {this._renderer._updateEmoji(this);},
     _containsPoint(point) {return this._point.distanceTo(point) <= 16;}
   });
-  const sprites = new Map(), scale = Math.max(2, window.devicePixelRatio || 1);
+  const sprites = new Map(), paths = new Map(), scale = Math.max(2, window.devicePixelRatio || 1);
   return new (L.Canvas.extend({
     marker(p) {return new EmojiMarker([p.lat, p.lng], {renderer: this, place: p, radius: 20, stroke: false, fill: false, bubblingMouseEvents: false});},
     _updateEmoji(layer) {
       if (!this._drawing || layer._empty()) return;
       const p = layer.options.place, mark = showcase ? '' : marks[p.id] || '';
-      const key = p.emoji + ':' + mark;
+      const shape = iconPath(p.category), key = shape + ':' + mark;
       if (!sprites.has(key)) {
         const sprite = document.createElement('canvas');
         sprite.width = sprite.height = 40 * scale;
         const ctx = sprite.getContext('2d');
         ctx.scale(scale, scale);
-        ctx.shadowColor = '#0003'; ctx.shadowBlur = 4; ctx.shadowOffsetY = 1;
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(20, 20, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowColor = '#29242626'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1;
+        ctx.fillStyle = '#f9f7f3'; ctx.beginPath(); ctx.arc(20, 20, 16, 0, Math.PI * 2); ctx.fill();
         ctx.shadowColor = 'transparent';
-        if (mark === 'want') {ctx.strokeStyle = '#e8590c'; ctx.lineWidth = 2; ctx.stroke();}
-        ctx.font = '18px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#222'; ctx.fillText(p.emoji, 20, 21);
+        ctx.strokeStyle = mark === 'want' ? '#ed7127' : '#29242633';
+        ctx.lineWidth = mark === 'want' ? 2 : 1; ctx.stroke();
+        if (!paths.has(shape)) paths.set(shape, new Path2D(shape));
+        ctx.translate(10, 10); ctx.scale(20 / 24, 20 / 24);
+        ctx.fillStyle = '#292426'; ctx.fill(paths.get(shape), 'evenodd');
         sprites.set(key, sprite);
       }
       this._ctx.save();
@@ -306,18 +332,34 @@ function emojiRenderer() {
     }
   }))({padding: 0.2});
 }
+function placePhotos(p) {
+  const list = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
+  return list.slice(0, 3);
+}
 function photoCredit(p) {
   const source = safeLink(p.imageReferenceUrl), license = safeLink(p.imageLicenseUrl);
   if (!p.image || !p.imageSourceAuthor || !p.imageLicense || !source || !license) return '';
   const title = p.imageSourceTitle ? ` («${escaped(p.imageSourceTitle)}»)` : '';
   return `<details class="photo-credit"><summary aria-label="${t('Фото')}">©</summary><span>${t('Фото')}: <a href="${escaped(source)}" target="_blank" rel="noopener noreferrer">${escaped(p.imageSourceAuthor)}${title}</a>, <a href="${escaped(license)}" target="_blank" rel="noopener noreferrer">${escaped(p.imageLicense)}</a> · ${t('уменьшено и кадрировано при показе')}</span></details>`;
 }
+function photoGallery(p, imgClass, lazy = true) {
+  const photos = placePhotos(p);
+  if (!photos.length) return '';
+  const name = label(p, 'name');
+  const attrs = lazy ? ' loading="lazy" decoding="async"' : '';
+  if (photos.length === 1) {
+    return `<div class="photo-wrap"><img class="${imgClass}" src="${escaped(photos[0])}" alt="${escaped(name)}"${attrs}>${photoCredit(p)}</div>`;
+  }
+  const slides = photos.map((src, i) => `<img class="${imgClass} carousel-slide" src="${escaped(src)}" alt="${escaped(name)} (${i + 1}/${photos.length})"${attrs} draggable="false">`).join('');
+  const dots = photos.map((_, i) => `<button type="button" class="carousel-dot${i === 0 ? ' is-active' : ''}" data-slide="${i}" aria-label="${t('Фото')} ${i + 1}" aria-pressed="${i === 0}"></button>`).join('');
+  return `<div class="photo-wrap"><div class="photo-carousel" role="region" aria-roledescription="carousel" aria-label="${escaped(name)}" tabindex="0"><div class="photo-track">${slides}</div><div class="carousel-dots" role="group" aria-label="${t('Фото')}">${dots}</div></div>${photoCredit(p)}</div>`;
+}
 function popup(p) {
-  return `${p.image ? `<div class="photo-wrap"><img class="popup-img" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}">${photoCredit(p)}</div>` : ''}<h2>${escaped(label(p, 'name'))}</h2>${meta(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}<div class="links">${links(p, true)}</div>${markButtons(p, true)}`;
+  return `${photoGallery(p, 'popup-img', false)}<h2>${escaped(label(p, 'name'))}</h2>${meta(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}<div class="links">${links(p, true)}</div>${markButtons(p, true)}`;
 }
 function card(p, now) {
-  const photo = p.image ? `<img class="card-photo" src="${escaped(p.image)}" alt="${escaped(label(p, 'name'))}" loading="lazy" decoding="async">` : `<div class="card-photo card-placeholder" aria-hidden="true">${escaped(p.emoji)}</div>`;
-  return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"><div class="card-top"><div class="photo-wrap">${photo}${photoCredit(p)}</div><div class="card-heading"><h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>${meta(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}<div class="links">${links(p)}</div>${markButtons(p)}</div></div></article>`;
+  const media = photoGallery(p, 'card-photo', true) || `<div class="photo-wrap"><div class="card-photo card-placeholder" aria-hidden="true">${categoryIcon(p.category)}</div></div>`;
+  return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"><div class="card-top">${media}<div class="card-heading"><h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>${meta(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}<div class="links">${links(p)}</div>${markButtons(p)}</div></div></article>`;
 }
 // One grouping for the map, the list, the downloads and the bot (operator 30.11): build.py sets `area` to the nearest
 // district from districts.py and orders the places by district. Below the pin zoom the map shows one bubble per
@@ -507,6 +549,29 @@ function render() {
   if (!state.visible.some(p => p.id === state.selected)) {state.selected = null; url.searchParams.delete('place');}
   history.replaceState(null, '', url);
 }
+// Only bounded diagnostic codes leave the browser; Telegram credentials stay on the server.
+function reportMapProblem(provider, code) {
+  const endpoint = document.querySelector('meta[name="bali-map-alert"]')?.content;
+  if (!endpoint) return;
+  fetch(endpoint, {method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
+    headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({provider, code})}).catch(() => {});
+}
+function monitorMapTiles(base, gl) {
+  let errors = [], reportedAt = -Infinity;
+  base.on(gl ? 'error' : 'tileerror', event => {
+    const now = Date.now();
+    errors = errors.filter(at => now - at < 30000); errors.push(now);
+    if (errors.length < 3 || now - reportedAt < 900000) return;
+    reportedAt = now;
+    const error = event.error, status = Number(error?.status);
+    const code = !navigator.onLine ? 'offline' : status >= 400 && status <= 599 ? 'http-' + status
+      : /webgl|context/i.test(error?.message || '') ? 'webgl'
+      : /network|fetch|load|ajax/i.test(error?.message || '') ? 'network' : 'unknown';
+    reportMapProblem(gl ? 'vector' : 'raster', code);
+  });
+  base.on(gl ? 'idle' : 'load', () => {errors = [];});
+}
+
 async function start() {
   const response = await fetch(datasetPath + 'places.json', {cache: 'no-cache'});
   if (!response.ok) throw new Error(t('Не удалось загрузить подборку'));
@@ -520,7 +585,7 @@ async function start() {
   // Keep the area filter options in canonical geographic district order.
   state.places.forEach(p => {p.district = label(p, 'area');});
   $('updated').textContent = t('Обновлено ') + new Date(data.updated + 'T12:00:00').toLocaleDateString(english ? 'en-GB' : 'ru-RU');
-  const boxes = (id, items) => {$(id).querySelector('.pick-list').innerHTML = items.map(([value, text]) => `<label><input type="checkbox" value="${escaped(value)}"> ${escaped(text)}</label>`).join('');};
+  const boxes = (id, items) => {$(id).querySelector('.pick-list').innerHTML = items.map(([value, text]) => `<label><input type="checkbox" value="${escaped(value)}"> ${id === 'category' ? categoryIcon(value) + ' ' + escaped(text.replace(/^\S+\s+/, '')) : escaped(text)}</label>`).join('');};
   boxes('area', [...new Set(state.places.map(p => p.district).filter(Boolean))].sort((a, b) => districtRank(a) - districtRank(b)).map(name => [name, name]));
   boxes('category', [...new Set(state.places.map(p => p.category))].map(value => [value, label(state.places.find(p => p.category === value), 'category')]));
   const params = new URLSearchParams(location.search); const savedPlace = params.get('place');
@@ -552,12 +617,9 @@ async function start() {
     state.map.on('zoomend', drawDistricts);
     // Closed points have no names, IDs, popups or filterable attributes.
     L.layerGroup(state.lockedPlaces.map(p => L.circleMarker([p.lat, p.lng], {radius: 4, color: '#777', weight: 1, fillColor: '#999', fillOpacity: 0.65, interactive: false}))).addTo(state.map);
-    let tileErrors = 0;
-    const base = gl ? tiles.getMaplibreMap() : tiles;
-    base.on(gl ? 'error' : 'tileerror', () => {if (++tileErrors >= 3) {$('map-status').hidden = false; $('map-status').textContent = t('Подложка карты не загрузилась. Места есть в списке.');}});
-    base.on(gl ? 'idle' : 'load', () => {if (!tileErrors) $('map-status').hidden = true;});
+    monitorMapTiles(gl ? tiles.getMaplibreMap() : tiles, gl);
     new ResizeObserver(() => state.map.invalidateSize()).observe($('map-panel'));
-  } else {$('map-status').hidden = false; $('map-status').textContent = t('Карта недоступна. Места есть в списке.');}
+  } else {reportMapProblem('library', 'unavailable');}
   const similar = premium && state.places.find(p => p.id === params.get('similar') && dining(p));
   state.similar = similar?.id || null;
   state.focus = ['all', ...Object.keys(similarityTraits)].includes(params.get('focus')) ? params.get('focus') : 'all';
@@ -584,4 +646,82 @@ $('map-view').addEventListener('click', () => view(true)); $('list-view').addEve
 $('locate').addEventListener('click', locate);
 addEventListener('pagehide', stopLocation);
 if ('serviceWorker' in navigator && (!showcase || preview)) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
+// Instagram-like photo carousel: scroll-snap swipe, bottom indicator dots, keyboard arrows and mouse drag.
+function syncCarouselDots(track) {
+  const carousel = track?.closest('.photo-carousel');
+  if (!carousel) return;
+  const dots = [...carousel.querySelectorAll('.carousel-dot')];
+  const width = track.clientWidth;
+  if (!dots.length || !width) return;
+  const index = Math.max(0, Math.min(dots.length - 1, Math.round(track.scrollLeft / width)));
+  dots.forEach((dot, i) => {
+    const active = i === index;
+    dot.classList.toggle('is-active', active);
+    dot.setAttribute('aria-pressed', String(active));
+  });
+}
+function goCarouselSlide(carousel, index) {
+  const track = carousel?.querySelector('.photo-track');
+  const dots = carousel ? [...carousel.querySelectorAll('.carousel-dot')] : [];
+  if (!track || !dots.length) return;
+  const target = Math.max(0, Math.min(dots.length - 1, index));
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  track.scrollTo({left: target * track.clientWidth, behavior});
+  dots.forEach((dot, i) => {
+    const active = i === target;
+    dot.classList.toggle('is-active', active);
+    dot.setAttribute('aria-pressed', String(active));
+  });
+}
+document.addEventListener('scroll', event => {
+  if (event.target?.classList?.contains('photo-track')) syncCarouselDots(event.target);
+}, true);
+document.addEventListener('click', event => {
+  const dot = event.target.closest('.carousel-dot');
+  if (!dot) return;
+  event.stopPropagation();
+  goCarouselSlide(dot.closest('.photo-carousel'), Number(dot.dataset.slide));
+});
+document.addEventListener('keydown', event => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  const carousel = document.activeElement?.closest?.('.photo-carousel');
+  if (!carousel) return;
+  const track = carousel.querySelector('.photo-track');
+  const width = track?.clientWidth || 0;
+  if (!width) return;
+  event.preventDefault();
+  const current = Math.round(track.scrollLeft / width);
+  goCarouselSlide(carousel, current + (event.key === 'ArrowRight' ? 1 : -1));
+});
+// Prevent Leaflet from panning the map when swiping a popup carousel, and support desktop mouse drag.
+let dragCarousel = null;
+document.addEventListener('touchstart', event => {
+  if (event.target.closest('.leaflet-popup-content .photo-carousel')) event.stopPropagation();
+}, {passive: true});
+document.addEventListener('pointerdown', event => {
+  const track = event.target.closest('.photo-track');
+  if (!track) return;
+  if (track.closest('.leaflet-popup-content')) event.stopPropagation();
+  if (event.pointerType !== 'mouse' || event.button !== 0) return;
+  dragCarousel = {track, startX: event.clientX, startScroll: track.scrollLeft, moved: false};
+  track.style.scrollSnapType = 'none';
+});
+document.addEventListener('pointermove', event => {
+  if (!dragCarousel) return;
+  const dx = event.clientX - dragCarousel.startX;
+  if (Math.abs(dx) > 4) dragCarousel.moved = true;
+  dragCarousel.track.scrollLeft = dragCarousel.startScroll - dx;
+});
+function endCarouselDrag() {
+  if (!dragCarousel) return;
+  const {track, moved} = dragCarousel;
+  dragCarousel = null;
+  track.style.scrollSnapType = '';
+  if (moved && track.clientWidth) {
+    const index = Math.round(track.scrollLeft / track.clientWidth);
+    goCarouselSlide(track.closest('.photo-carousel'), index);
+  }
+}
+document.addEventListener('pointerup', endCarouselDrag);
+document.addEventListener('pointercancel', endCarouselDrag);
 start().catch(error => {$('count').textContent = t('Ошибка загрузки'); $('cards').innerHTML = `<div class="empty"><strong>${escaped(error.message)}</strong>${t('Обновите страницу.')}</div>`;});
