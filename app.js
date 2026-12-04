@@ -366,8 +366,9 @@ function card(p, now) {
 // district, drawn as a map-style caps label over the place count; labels that would overlap on screen merge.
 const pinZoom = 15;
 // Shows district bubbles when zoomed out and the place pins from the pin zoom on.
+// A picked category shows its pins at every zoom, without bubbles or clusters (operator 04.12).
 function drawDistricts() {
-  const map = state.map, zoom = map.getZoom(), pins = zoom >= pinZoom;
+  const map = state.map, zoom = map.getZoom(), pins = state.pins === state.flatPins || zoom >= pinZoom;
   state.districts.clearLayers();
   if (pins !== map.hasLayer(state.pins)) pins ? state.pins.addTo(map) : state.pins.remove();
   if (pins) return;
@@ -522,6 +523,8 @@ function render() {
     && words.every(word => fold([p.name, p.description, p.recommendation, p.district, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
   renderList(now);
   if (state.map) {
+    const group = categories.length ? state.flatPins : state.clusterPins;
+    if (state.pins !== group) {state.pins.clearLayers(); state.pins.remove(); state.markers.clear(); state.pins = group;}
     const wanted = new Set(state.visible.filter(p => p.lat !== null).map(p => p.id));
     const removed = [...state.markers].filter(([id]) => !wanted.has(id));
     state.pins.removeLayers(removed.map(([, marker]) => marker));
@@ -612,7 +615,9 @@ async function start() {
       : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, crossOrigin: true, attribution: osm})).addTo(state.map);
     state.emojiCanvas = emojiRenderer();
     // Pins appear one by one from pinZoom (only those in view, via markercluster); zoomed out, drawDistricts shows district bubbles instead.
-    state.pins = L.markerClusterGroup({animate: false, disableClusteringAtZoom: pinZoom, chunkedLoading: true});
+    state.pins = state.clusterPins = L.markerClusterGroup({animate: false, disableClusteringAtZoom: pinZoom, chunkedLoading: true});
+    // Same API with clustering off from zoom 1, used while a category is picked.
+    state.flatPins = L.markerClusterGroup({animate: false, disableClusteringAtZoom: 1, chunkedLoading: true});
     state.districts = L.layerGroup().addTo(state.map);
     state.map.on('zoomend', drawDistricts);
     // Closed points have no names, IDs, popups or filterable attributes.
