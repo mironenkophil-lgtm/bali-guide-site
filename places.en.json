@@ -1406,17 +1406,6 @@
       "section": "Bakeries and coffee shops",
       "_sourceHash": "0dfb8d9214d892e101a666a4981fb554c4e6237dda9b8fd03e8fad0ab199c398"
     },
-    "4beaeaeed111": {
-      "name": "Potato Head Beach Club",
-      "description": "Beach club in Seminyak.",
-      "recommendation": "Come at sunset.",
-      "note": "",
-      "address": "",
-      "area": "Seminyak",
-      "category": "🏖️ Beach clubs and pools",
-      "section": "Restaurants and sunset",
-      "_sourceHash": "72f031e0af99764fb2d848c0d2eca296082c7c37a6fd3f450687be6d9af750b1"
-    },
     "6fd34f9fdf45": {
       "name": "Younghee Bali",
       "description": "Japanese cuisine at Lebak Sari: gyukatsu and rice dishes.",
@@ -3353,17 +3342,6 @@
       "section": "Restaurants",
       "_sourceHash": "ab878f10ec63c26d59c32e0771a73695f6298201df3f0efae49402103d7d0df6"
     },
-    "f8eed79c6151": {
-      "name": "Spa at Desa Potato Head Bali",
-      "description": "Spa at Desa Potato Head hotel with flower baths and massage.",
-      "recommendation": "A session costs more than in salons outside the resort.",
-      "note": "",
-      "address": "Jl. Petitenget No.51B, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
-      "area": "Seminyak",
-      "category": "💆 Spas, massage and saunas",
-      "section": "Spas, massage and bathhouses",
-      "_sourceHash": "78c78225326b9759a5d61fec496d047bc8fc17a84451c23784dbaa45e1944093"
-    },
     "f528426b7aaf": {
       "name": "W Bali - Seminyak",
       "description": "Marriott beach hotel in Petitenget with pools and a spa.",
@@ -4144,28 +4122,6 @@
       "category": "🛍️ Shops",
       "section": "Shops",
       "_sourceHash": "f4cfcab1407be3af261699f3c7a7f17df0a7a68e8fdb2c0dd03936c4fcdb36da"
-    },
-    "6551c5902c59": {
-      "name": "Circle Store at Desa Potato Head",
-      "description": "Store at Desa Potato Head with clothing and small home items from the club's collections.",
-      "recommendation": "",
-      "note": "",
-      "address": "Jl. Petitenget No.51B, Kerobokan Kelod, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
-      "area": "Seminyak",
-      "category": "🛍️ Shops",
-      "section": "Shops",
-      "_sourceHash": "a5a0c3de2a025d8ff66c9d44934d17f0e888306cb5c29d232a67ee14cc6806f5"
-    },
-    "984c23823304": {
-      "name": "Klymax Discotheque",
-      "description": "Underground nightclub in the Desa Potato Head complex with light design.",
-      "recommendation": "",
-      "note": "",
-      "address": "Desa Potato Head Bali, Jl. Petitenget No.51B, Seminyak, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
-      "area": "Seminyak",
-      "category": "🍸 Bars",
-      "section": "Bars",
-      "_sourceHash": "cfa132385178417a720fb3e025166169ceeb31a0677d9ed91c55a5b0866db9a1"
     },
     "9420ca8eae2b": {
       "name": "Oemah Etnik (OE) Flagship Store - Bali",
