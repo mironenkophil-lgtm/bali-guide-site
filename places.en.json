@@ -440,14 +440,14 @@
     },
     "4659a1507063": {
       "name": "Zest",
-      "description": "Plant-based restaurant in Penestanan.",
+      "description": "Hillside plant-based restaurant in Penestanan with an open timber hall around a giant tree, a terrace, and jungle views.",
       "recommendation": "For breakfast - Bali Jungle Porridge with red rice, coconut water and fruit; the menu is completely vegan.",
       "note": "",
       "address": "Jl. Penestanan No.7, Sayan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571",
       "area": "Ubud",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "b56003a9743b5136ea996b26a500d83264be14716f61dc036ea32f84157d2650"
+      "_sourceHash": "b96d75900d9b711bc12a63678ba533b7c7d9f4312a835e09f5b33a1176c4abda"
     },
     "25daf193a04e": {
       "name": "Akar Ubud by K Club",
@@ -815,13 +815,13 @@
     "cf4291a6ee17": {
       "name": "Shelter",
       "description": "Contemporary restaurant in Pererenan with wood-fired cooking, Middle Eastern and Mediterranean flavours, and art-filled interiors.",
-      "recommendation": "The dining room has no air conditioning.",
-      "note": "",
+      "recommendation": "Come for dinner by the open wood-fired kitchen; booking a table ahead is recommended.",
+      "note": "There is no air conditioning in the dining room.",
       "address": "",
       "area": "Pererenan",
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
-      "_sourceHash": "a164d269155c4921d8a6ea41d8e20cf8892ffcf641b9d02dfb729fb5520e2539"
+      "_sourceHash": "2c7bf16ba5483fc6bd4d40f9bbe32b7f71432451dacb1354435d2641e66a6dd1"
     },
     "f0532918a99e": {
       "name": "MEIMEI",
