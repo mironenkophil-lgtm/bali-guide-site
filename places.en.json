@@ -14,7 +14,7 @@
     "editorialReview": {
       "date": "2026-11-26",
       "reviewer": "AI agent",
-      "placeCount": 344,
+      "placeCount": 632,
       "sourceSha256": "5b2bb4b4e2cb3c57b38b3b11fba3de9104368805c8157b54e74c33e9d34264be",
       "scope": "All current names, descriptions, recommendations, notes, addresses and display labels compared with the Russian dataset. Translation review only; no new verification of venue facts or professional human copy-editing."
     }
@@ -6894,6 +6894,83 @@
       "category": "🌄 Nature and viewpoints",
       "section": "Nature and viewpoints",
       "_sourceHash": "1f444dc9aeae07508e6add05ea5e485ded809fb3b43b7f54d83df0b907056aea"
+    },
+    "13aace4edbca": {
+      "name": "AMA by Ours",
+      "description": "Two-storey white-arched restaurant on Labuansait serving all-day breakfast, wood-fired pizza and grill dishes with farm-to-table produce from Ours Farm.",
+      "recommendation": "Try sharing dips with flatbread, souvlaki or wood-fired grill mains; Monday evenings feature all-you-can-eat pizza and pasta.",
+      "note": "",
+      "address": "Jl. Labuansait No.315, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Uluwatu",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "b39aaefeca895a59a3a76791003027fd34f1014e1938e146b306735a56bb46cb"
+    },
+    "a6abda525a31": {
+      "name": "Fresco Cafe Bali",
+      "description": "Bright cafe and all-day restaurant on Jalan Padma in Legian serving brunch from 8 am alongside bowls, pasta and dinner until 10 pm.",
+      "recommendation": "Stop by after a morning Kuta surf session for sourdough toast, bowls or coffee; evening dinner offers steaks, ribs and Indonesian classics.",
+      "note": "",
+      "address": "Jl. Padma, Legian, Kec. Kuta, Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Legian",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "b87814e7a6231c2ae7973ee41b538c74d275ce2b8545d2f651ee4b8607f0873c"
+    },
+    "4fa6fee17532": {
+      "name": "nüde cafe Berawa",
+      "description": "Two-level all-day cafe and bistro on Jalan Pantai Berawa serving brunch until 5 pm, burgers, smoothies and a dinner menu from 6 pm.",
+      "recommendation": "Stop by for eggs benedict, shakshuka, smoothie bowls or specialty coffee, or stay later for dinner and cocktails.",
+      "note": "",
+      "address": "Jl. Pantai Berawa No.86, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Berawa",
+      "category": "☕ Coffee and breakfast",
+      "section": "Coffee and breakfast",
+      "_sourceHash": "83ba01c5b77607273ebf644df5de85abaf2066d2e62d233d21fb2313bb0eaee1"
+    },
+    "9ea4dea60939": {
+      "name": "MILU By Nook",
+      "description": "Airy open-air restaurant in Berawa overlooking rice paddies, serving brunch, Western fusion dishes and Indonesian classics.",
+      "recommendation": "Visit for brunch overlooking the paddies or dinner with poke bowls, pasta and Balinese crispy duck.",
+      "note": "",
+      "address": "Jl. Pantai Berawa No. 90 XO, Canggu, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Berawa",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "c6a95a119500e392bae9379bea1d79aef36657b1bd2c5a69896e740ccfbe8412"
+    },
+    "b6998548330e": {
+      "name": "LENNY’S Espresso & Smoothie Bar Pererenan",
+      "description": "Minimalist espresso and refined-sugar-free protein smoothie bar on Jalan Pantai Pererenan next to the former On pop-up.",
+      "recommendation": "Try signature high-protein blends such as Acai Blend, Mango Passion or Marrochino.",
+      "note": "",
+      "address": "Jl. Pantai Pererenan No.155, Pererenan, Kec. Mengwi, Kabupaten Badung, Bali 80351, Indonesia",
+      "area": "Pererenan",
+      "category": "☕ Coffee and breakfast",
+      "section": "Coffee and breakfast",
+      "_sourceHash": "973ef068fbf8600de1bc2a05e004909777f8c1cdb8141a78613bd397825a9525"
+    },
+    "cf5fcd653b93": {
+      "name": "Windy Sun Surf School",
+      "description": "Surf school and camp by Kuta Beach offering theory sessions, beginner beach-break lessons and post-session photo analysis.",
+      "recommendation": "Group 3-hour beginner lessons start around 750,000-900,000 Rp on windysun.surf, including equipment, rash guard, insurance and photos.",
+      "note": "",
+      "address": "Jl. Benesari No.1, Kuta, Kec. Kuta, Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Legian",
+      "category": "🎾 Sports",
+      "section": "Sport",
+      "_sourceHash": "7dad21350bf526ca2131183d9bcc532b319b8a87fca6dd2ac98bfdcd4539874e"
+    },
+    "34d2d2609c8f": {
+      "name": "Dragon Tea Temple",
+      "description": "Ceremonial tea sanctuary by Zest Ubud hosting artisanal Asian tea tastings, tea school workshops and sound meditations.",
+      "recommendation": "Check Linktree/Megatix schedules for morning ceremonies and workshops; non-exclusive table tastings for 1-4 guests start at 1,500,000 Rp.",
+      "note": "",
+      "address": "Jl. Penestanan Kelod No.77, Sayan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
+      "area": "Ubud",
+      "category": "🧘 Yoga and retreats",
+      "section": "Yoga and retreats",
+      "_sourceHash": "b72b268c1091c1e666a0b202268c0d7208351fe519574a44df9166f8d289bda6"
     }
   }
 }
