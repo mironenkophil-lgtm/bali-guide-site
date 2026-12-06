@@ -6707,6 +6707,193 @@
       "category": "💆 Spas, massage and saunas",
       "section": "Spas, massage and bathhouses",
       "_sourceHash": "ca01880ecfa43f5358ed3b11a6bc6c50a5c3004481f8e9c7c9bf39458a86c69a"
+    },
+    "b9b51abe56ce": {
+      "name": "U. Massage Uluwatu",
+      "description": "Massage salon on Labuansait offering manicures and pedicures.",
+      "recommendation": "Try a massage; manicures and pedicures are also available.",
+      "note": "",
+      "address": "Jl. Labuansait No.157, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Bingin",
+      "category": "💆 Spas, massage, saunas",
+      "section": "Spas, massage, saunas",
+      "_sourceHash": "0360247ce448a554dcf62df2f9ee92635db39b4148fcfb8bc8e79eeeeaca1f87"
+    },
+    "e750badc43e1": {
+      "name": "LOLITAS Cantina Mexicana",
+      "description": "Mexican cantina with arched windows overlooking the ocean.",
+      "recommendation": "Reserve a window table for sunset; try tacos and a margarita.",
+      "note": "",
+      "address": "Uluwatu, Jl. Pantai Suluban Jl. Labuansait, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Uluwatu",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "73c70ad39e49dee0596c3192ac08c1619f19ea5eb3d3e6a2a208ec0b6a8c07b0"
+    },
+    "eec11b2965b6": {
+      "name": "Sushimi Uluwatu",
+      "description": "Japanese restaurant with a sushi train, wooden dining room and paper lanterns.",
+      "recommendation": "Try salmon poke and miso soup; check the price of each plate colour on the sushi train.",
+      "note": "",
+      "address": "Jl. Labuansait, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Uluwatu",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "ba92f8fde97db0bf5f49ca4392d22bfb52dc7a53e50dcb28e6fd2b936bd37f1c"
+    },
+    "f34a6517fbf2": {
+      "name": "Dellavenda Leather Uluwatu",
+      "description": "Leather footwear, bags and clothing shop on Mamo street.",
+      "recommendation": "Browse leather boots and custom-made options.",
+      "note": "",
+      "address": "Jl. Mamo No.201, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Uluwatu",
+      "category": "🛍️ Shops",
+      "section": "Shops",
+      "_sourceHash": "39fbb33b85e20c327f87fdae07ed4c1e267de27a87532ee8156ebbb5919abf10"
+    },
+    "da65bbbef72d": {
+      "name": "Ulu Petanu Waterfall",
+      "description": "Waterfall near Kedisan with a stairway, green grounds and fish ponds.",
+      "recommendation": "Bring cash for admission and allow time to walk around the ponds.",
+      "note": "",
+      "address": "Jl. Raya Bayad, Kedisan, Kec. Tegallalang, Kabupaten Gianyar, Bali 80561, Indonesia",
+      "area": "Tampaksiring",
+      "category": "💧 Waterfalls",
+      "section": "Waterfalls",
+      "_sourceHash": "b0ecd2d32cf721cc1fc56fb302eedbcd4f6fd07fa5f769db6b49ce2412fbf621"
+    },
+    "81e8bca53185": {
+      "name": "Blue Lagoon Beach",
+      "description": "Small cove near Padangbai with clear water and coral for snorkelling.",
+      "recommendation": "Bring cash and plan to return in daylight; check local snorkelling conditions.",
+      "note": "",
+      "address": "FGC7+365, Jl. Bloo Lagoon, Padangbai, Kec. Manggis, Kabupaten Karangasem, Bali 80871, Indonesia",
+      "area": "Sidemen",
+      "category": "🌊 Beaches",
+      "section": "Beaches",
+      "_sourceHash": "777d274629b9b73f188518309f4b0f45d892cc7f38c0f3b82454b6bbe21aa8ba"
+    },
+    "7c16a5484005": {
+      "name": "Samadi Bali",
+      "description": "Yoga centre on Padang Linjong offering Ashtanga, other practices and a Sunday market.",
+      "recommendation": "Look at Mysore classes for regular practice; combine a Sunday visit with the market.",
+      "note": "",
+      "address": "Jl. Canggu Padang Linjong No.39, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Canggu",
+      "category": "🧘 Yoga and retreats",
+      "section": "Yoga and retreats",
+      "_sourceHash": "083d19185e1e3625c91645de26639c5a4e9ceb7971adf00235eb1d2f675fb12f"
+    },
+    "8e023636a12a": {
+      "name": "Moana Fish Eatery",
+      "description": "Polynesian restaurant serving fish and seafood in an open dining area under a thatched roof.",
+      "recommendation": "Consider poke or grilled fish for lunch; check breakfast serving times before visiting.",
+      "note": "",
+      "address": "Jl. Pantai Batu Bolong No.28, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Canggu",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "63b330c9b47ba12b06ab21c72833dc967915b16211e7c10324da38ce49aeca85"
+    },
+    "bcf1f10eec7e": {
+      "name": "MAJA Studio",
+      "description": "Studio at MAJA on Batu Bolong offering yoga, Pilates and barre.",
+      "recommendation": "Check class length and intensity before booking: the vinyasa session shown in the trip was short and gentle.",
+      "note": "",
+      "address": "Jl. Pantai Batu Bolong No.39C, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Canggu",
+      "category": "🧘 Yoga and retreats",
+      "section": "Yoga and retreats",
+      "_sourceHash": "d82a04cdb25c87b36dedabe94954909025ac6ecb9b77fd7f463a32de14495957"
+    },
+    "4b26e3eb4394": {
+      "name": "La Tribu Bali",
+      "description": "Yoga and movement studio in a green part of Bingin.",
+      "recommendation": "Try a Pilates class.",
+      "note": "",
+      "address": "Jl. Buana Sari Gg. Pirta, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Bingin",
+      "category": "🧘 Yoga and retreats",
+      "section": "Yoga and retreats",
+      "_sourceHash": "5287c0b41fecd765e2bd27275312e1a096ea2a5258e4c85402fab08dc905587f"
+    },
+    "7a58f3054d0a": {
+      "name": "Island Foods Uluwatu",
+      "description": "Grocery shop on Labuansait with neatly arranged wooden shelves.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Labuansait No.54, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80363, Indonesia",
+      "area": "Bingin",
+      "category": "🛍️ Shops",
+      "section": "Shops",
+      "_sourceHash": "2b77f7c372c92d218c921ddab5d3d49ae7345175d841a0f0c0ef2d79f59f4eaf"
+    },
+    "2ca1e809e15a": {
+      "name": "Deus Ex Machina Uluwatu Bingin",
+      "description": "Deus clothing and accessories shop at Labuansait No.99.",
+      "recommendation": "Browse caps and T-shirts.",
+      "note": "",
+      "address": "Jl. Labuansait No.99, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Bingin",
+      "category": "🛍️ Shops",
+      "section": "Shops",
+      "_sourceHash": "0a73925b92599b2b9f362e294b710eff2be2c5069e73a75a16ea1e8623aaf0df"
+    },
+    "d35df9bf1bd1": {
+      "name": "Von Dutch Uluwatu",
+      "description": "Von Dutch clothing and accessories shop with a 2000s aesthetic.",
+      "recommendation": "Browse T-shirts and caps with a 2000s aesthetic.",
+      "note": "",
+      "address": "Jl. Labuansait No.99, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Bingin",
+      "category": "🛍️ Shops",
+      "section": "Shops",
+      "_sourceHash": "89b8f32abae0b2143a38ffb63df55b0a8ac47664b212f5788b4c7b2cd304ea74"
+    },
+    "96398e20f970": {
+      "name": "beachwalk Shopping Center",
+      "description": "Open-air shopping centre by Kuta Beach with international stores and green walkways.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Pantai Kuta, Kuta, Kec. Kuta, Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Kuta",
+      "category": "🛍️ Shops",
+      "section": "Shops",
+      "_sourceHash": "0ebee6a297ce7c05bfdf3955073477efb633d29c52de827bf44abcb62f3fbdc3"
+    },
+    "56571261a925": {
+      "name": "Nyang Nyang Beach",
+      "description": "Long beach below tall green cliffs on the southern Bukit peninsula.",
+      "recommendation": "Come for a walk at sunset.",
+      "note": "",
+      "address": "Jl. Raya Uluwatu Pecatu, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali, Indonesia",
+      "area": "Uluwatu",
+      "category": "🌊 Beaches",
+      "section": "Beaches",
+      "_sourceHash": "1c1aeae66adab1700c6d920b6421cd2c30cb8ad164c717f63a73607e48f4e4ec"
+    },
+    "a56d9562e660": {
+      "name": "KARMAFREE Surf Shop & Cafe",
+      "description": "Cafe and shop offering breakfast, coffee, matcha and surf clothing.",
+      "recommendation": "Try matcha; breakfast options include toast with eggs or tofu.",
+      "note": "",
+      "address": "Pantai Suluban St, Pecatu, Bali, Badung Regency, Bali 80361, Indonesia",
+      "area": "Uluwatu",
+      "category": "☕ Coffee and breakfast",
+      "section": "Coffee and breakfast",
+      "_sourceHash": "a10b874926dff5ba8d69f3651398d999a406a5a286e305e79470e5a1331ad357"
+    },
+    "38298bde760f": {
+      "name": "Mount Batur",
+      "description": "Mount Batur volcano with a summit hike and sunrise views over the lake.",
+      "recommendation": "Take the summit hike for sunrise.",
+      "note": "",
+      "address": "South Batur, Kintamani, Bangli Regency, Bali, Indonesia",
+      "area": "Kintamani",
+      "category": "🌄 Nature and viewpoints",
+      "section": "Nature and viewpoints",
+      "_sourceHash": "1f444dc9aeae07508e6add05ea5e485ded809fb3b43b7f54d83df0b907056aea"
     }
   }
 }
