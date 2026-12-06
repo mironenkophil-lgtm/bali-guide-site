@@ -5751,17 +5751,6 @@
       "section": "Breakfast and coffee",
       "_sourceHash": "ca3634d5a1aac59f2286ea71b61a6fd40219d28b112d104950fa435525eaf63f"
     },
-    "eda2463cbed9": {
-      "name": "Jamu Traditional Spa, Kuta",
-      "description": "Spa at AlamKulKul Hotel near Kuta Beach, Indonesian massages.",
-      "recommendation": "Book in advance.",
-      "note": "",
-      "address": "Jl. Pantai Kuta, Legian, Kec. Kuta, Kabupaten Badung, Bali 80361",
-      "area": "Legian",
-      "category": "💆 Spas, massage and saunas",
-      "section": "Spas, massage and bathhouses",
-      "_sourceHash": "5dceb4c95eee60b997c343274ce8d0070451d7ab7c3f23396483080c845dee91"
-    },
     "15a8e2f67e05": {
       "name": "Jungle Padel Ubud",
       "description": "Padel club at Raya Laplapan.",
@@ -5772,17 +5761,6 @@
       "category": "🎾 Sports",
       "section": "Sport",
       "_sourceHash": "166b502e4c500f787518866c3c987acb914a1b2445bd65f78d352b2a3864b77d"
-    },
-    "9867d4dc61f8": {
-      "name": "Bali Buda Bukit",
-      "description": "Health food cafe, bakery and grocery store in Ungasan.",
-      "recommendation": "Try the Banana Passion Fruit Stack - banana bread with peanut butter, fruit and passion fruit.",
-      "note": "",
-      "address": "Jalan Raya Uluwatu Pecatu No.104, Ungasan, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
-      "area": "Ungasan",
-      "category": "☕ Coffee and breakfast",
-      "section": "Coffee and breakfast",
-      "_sourceHash": "f468cf30925662d2fc004f2a965d2775e2ebefd250a14fc95324be0767d12266"
     },
     "8712dffdc9de": {
       "name": "Copenhagen Bakery Pererenan",
@@ -5871,61 +5849,6 @@
       "category": "☕ Coffee and breakfast",
       "section": "Coffee and breakfast",
       "_sourceHash": "cda41e236dc00c4ef15becb9d4b4ee5538440b1a80cea9415bf18487fdb00f95"
-    },
-    "a206ee068519": {
-      "name": "Bali Buda Ubud",
-      "description": "Flagship organic cafe and zero-waste health food store at the corner of Jl. Raya Ubud and Jl. Jembawan.",
-      "recommendation": "Try the cassava pancakes, nourish bowls and homemade gluten-free or whole-grain bread.",
-      "note": "",
-      "address": "F7R6+PR8, Jalan Raya Ubud, Next To Ganesha Book Shop, Padang Tegal Kaja, Jl. Jembawan No.2, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
-      "area": "Ubud",
-      "category": "☕ Coffee and breakfast",
-      "section": "Coffee and breakfast",
-      "_sourceHash": "a94816e5dcac26d5c797481bb99dd9a690b4267cf893a68bb83ed47c4c8520ce"
-    },
-    "1a7a3ce69dd9": {
-      "name": "Bali Buda Canggu",
-      "description": "Two-level eco-store and health food cafe in Canggu offering breakfasts, bowls and gluten-free baked goods.",
-      "recommendation": "Have a bowl or organic breakfast, and pick up bulk pantry goods downstairs with your own containers.",
-      "note": "",
-      "address": "Jl. Pantai Batu Mejan No.67A, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
-      "area": "Canggu",
-      "category": "☕ Coffee and breakfast",
-      "section": "Coffee and breakfast",
-      "_sourceHash": "cfd52b19b850d6e30420ff0446bfecf01e3ac6cb77fab13bcf726d7770f77774"
-    },
-    "85957897b2ca": {
-      "name": "Bali Buda Kerobokan",
-      "description": "Relaxed neighborhood cafe and natural food market in Kerobokan with organic dishes and vegan bakery items.",
-      "recommendation": "Good option for breakfast and working at wooden tables; offers smoothies, bowls and gluten-free desserts.",
-      "note": "",
-      "address": "Jl. Banjar Anyar No.24, Kerobokan, Kuta Utara, Badung Regency, Bali 80361, Indonesia",
-      "area": "Umalas",
-      "category": "☕ Coffee and breakfast",
-      "section": "Coffee and breakfast",
-      "_sourceHash": "f1208c4b87a370ad3cbd01eebb6434e13860a5c925a5a94df069a40ecb117ff0"
-    },
-    "e18303e66d54": {
-      "name": "Bali Buda Abasan",
-      "description": "Quiet eco-store and cafe in Singapadu between Denpasar and Ubud with wholesome breakfasts and organic groceries.",
-      "recommendation": "Stop by for a healthy breakfast, fresh-pressed juice or Indonesian dishes in a peaceful countryside setting.",
-      "note": "",
-      "address": "Jl. Raya Singapadu No.99, Singapadu Tengah, Kec. Sukawati, Kabupaten Gianyar, Bali 80582, Indonesia",
-      "area": "Ubud",
-      "category": "☕ Coffee and breakfast",
-      "section": "Coffee and breakfast",
-      "_sourceHash": "a9ac81ee49bd7d02c0c564bd94f7b93b03203aca157fcb109d2935de98e47fb2"
-    },
-    "0bebb345c39d": {
-      "name": "Bali Buda Renon",
-      "description": "Compact city cafe and natural food shop in Renon, Denpasar, with breakfasts, bowls and baked goods.",
-      "recommendation": "Drop in for breakfast from 8:00, a nourish bowl, gluten-free pastries and package-free groceries.",
-      "note": "",
-      "address": "Jl. Raya Puputan No.108, Sumerta Kelod, Kec. Denpasar Tim., Kota Denpasar, Bali 80234, Indonesia",
-      "area": "Denpasar",
-      "category": "☕ Coffee and breakfast",
-      "section": "Coffee and breakfast",
-      "_sourceHash": "bbc4abc6ddd4013675738bbb815d5cb3aed25ce703e6b2a905a1de15c3533a51"
     },
     "d516abd8cdc3": {
       "name": "BGS Dreamland",
@@ -6718,39 +6641,6 @@
       "category": "💆 Spas, massage and saunas",
       "section": "Spas, massage and bathhouses",
       "_sourceHash": "b7a98e014aefd614b7698180f2614a72ea452e6bd7231d36a48da8ed0bea15aa"
-    },
-    "6c32e9943565": {
-      "name": "Jamu Spa Nusa Dua",
-      "description": "Flagship spa and school of traditional Indonesian healing in Nusa Dua offering Balinese and Javanese massages, lulur scrubs and boreh wraps.",
-      "recommendation": "Choose the traditional Javanese Lulur scrub or warming Boreh spice wrap; closed on Sundays.",
-      "note": "",
-      "address": "Jl. Raya Siligita I No.1, Benoa, Nusa Dua, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
-      "area": "Nusa Dua",
-      "category": "💆 Spas, massage and saunas",
-      "section": "Spas, massage and bathhouses",
-      "_sourceHash": "ea93a5d76a532cf3191ececd4fefe92ab7204a9058d0b0cec067a83f911f3d13"
-    },
-    "82867f0a456b": {
-      "name": "Jamu Kenran Spa",
-      "description": "Jungle-side spa pavilions overlooking the Kenderan Valley at Kenran Resort north of Ubud with herbal rituals, onsen and sauna.",
-      "recommendation": "Booking a spa treatment includes access to the onsen jacuzzi, sauna and steam room.",
-      "note": "",
-      "address": "Kenderan, Tegallalang, Gianyar Regency, Bali 80552, Indonesia",
-      "area": "Ubud",
-      "category": "💆 Spas, massage and saunas",
-      "section": "Spas, massage and bathhouses",
-      "_sourceHash": "0a6c6c8707e6cd5b0c0c86b891347cacec7d3832ec89913a51219f11cf754a5d"
-    },
-    "bf4e0002f497": {
-      "name": "Jamu by the Sea",
-      "description": "Oceanfront spa at AlamCandi Dive Resort in Candidasa offering traditional Indonesian massages and fresh-herb body care by the sea.",
-      "recommendation": "Book between 11:00 and 17:00 for a traditional Balinese massage or herbal oceanfront ritual.",
-      "note": "",
-      "address": "Candidasa, Jl. Raya Candidasa, Sengkidu, Kec. Karangasem, Kabupaten Karangasem, Bali 80811, Indonesia",
-      "area": "Karangasem",
-      "category": "💆 Spas, massage and saunas",
-      "section": "Spas, massage and bathhouses",
-      "_sourceHash": "564cc81967ae2dc3ea02e88f2bf0e2b4e06a48d9f0a5f79931c1d95dd7d6edb2"
     },
     "784a0881c9a4": {
       "name": "Jaens Spa Center Ubud",

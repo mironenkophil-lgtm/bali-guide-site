@@ -253,8 +253,20 @@ function priceInfo(p) {
   const range = p.googlePriceRange && safeLink(p.googlePriceSourceUrl) ? shortRp(p.googlePriceRange) : m && safeLink(m.sourceUrl) ? menuRange(m) : '';
   return range ? `<p class="text price">${escaped(range)} ${t('на человека')}</p>` : '';
 }
-// Premium menu link: the official menu, or the menu the estimate was read from.
-const menuLink = p => premium ? [p.menuUrl, p.menuPriceEstimate?.sourceUrl].map(safeLink).find(Boolean) || null : null;
+// Premium menu link: the official menu, the estimate source, or for dining places with none, a Google menu search.
+const menuLink = p => {
+  if (!premium) return null;
+  const raw = [p.menuUrl, p.menuPriceEstimate?.sourceUrl].filter(v => v !== undefined && v !== null && v !== '');
+  if (raw.length) return raw.map(safeLink).find(Boolean) || null;
+  if (!dining(p)) return null;
+  const rawDistrict = p.district || '';
+  const half = DISTRICT_ORDER.length / 2;
+  const idx = DISTRICT_ORDER.indexOf(rawDistrict);
+  const area = idx >= 0 && idx < half ? DISTRICT_ORDER[idx + half] : rawDistrict;
+  const name = english ? label(p, 'name') : p.name;
+  const parts = [name, area && !fold(name).includes(fold(area)) ? area : '', 'Bali menu'].filter(Boolean);
+  return `https://www.google.com/search?q=${encodeURIComponent(parts.join(' '))}`;
+};
 // Shared body text of a card and a map popup.
 const details = p => `<p class="text">${escaped(label(p, 'description'))}</p>${priceInfo(p)}${p.recommendation ? `<p class="text tip">${escaped(label(p, 'recommendation'))}</p>` : ''}${p.note ? `<p class="text note">${escaped(label(p, 'note'))}</p>` : ''}`;
 // Straight-line distance in km; Google's drive times on Bali run low, so no travel time is shown.
