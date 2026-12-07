@@ -1,7 +1,7 @@
 'use strict';
 // Offline copy of the map. The first visit saves the page, the data and every photo;
 // map tiles are saved as they are viewed (no bulk download, per the tile servers' rules).
-const PAGE = 'tariff-page-v20261207-penida-1', PHOTOS = 'tariff-photos-v2', TILES = 'tariff-tiles-v1', MAX_TILES = 2000;
+const PAGE = 'tariff-page-v10', PHOTOS = 'tariff-photos-v2', TILES = 'tariff-tiles-v1', MAX_TILES = 2000;
 const FILES = ['./', 'style.css?v=48', 'theme.css?v=46', 'vendor/inter-tight-cyrillic.woff2', 'vendor/inter-tight-latin.woff2', 'app.js', 'i18n.js', 'tariff-preview.js', 'showcase/places.json', 'showcase/places.en.json', 'standard/places.json', 'standard/places.en.json', 'premium/places.json', 'premium/places.en.json', 'vendor/leaflet.css', 'vendor/leaflet.js', 'vendor/MarkerCluster.css', 'vendor/leaflet.markercluster.js', 'vendor/maplibre-gl.css', 'vendor/maplibre-gl.js', 'vendor/leaflet-maplibre-gl.js', 'vendor/map-style.json'];
 
 addEventListener('install', event => event.waitUntil((async () => {

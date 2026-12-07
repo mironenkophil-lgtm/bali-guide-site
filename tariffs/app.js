@@ -4,7 +4,7 @@ const premium = !['showcase', 'standard'].includes(document.body.dataset?.access
 const preview = document.body.dataset?.preview === 'tariffs';
 const datasetPath = preview ? document.body.dataset.access + '/' : '';
 const $ = id => document.getElementById(id);
-const state = {places: [], lockedPlaces: [], youtubeChannels: {}, visible: [], selected: null, similar: null, focus: 'all', matches: new Map(), map: null, pins: null, markers: new Map(), markerCache: new Map(), here: null, sortedAt: null, watch: null, follow: false, location: null};
+const state = {places: [], lockedPlaces: [], youtubeChannels: {}, visible: [], selected: null, similar: null, focus: 'all', matches: new Map(), map: null, pins: null, markers: new Map(), markerGroups: new Map(), markerCache: new Map(), here: null, sortedAt: null, watch: null, follow: false, location: null};
 let searchTimer;
 // «Хочу» и «Был» live only in this browser: {placeId: 'want' | 'been'}.
 const MARKS_KEY = preview ? 'bali-preview-marks' : 'bali-marks';
@@ -395,13 +395,15 @@ function card(p, now) {
 // district from districts.py and orders the places by district. Below the pin zoom the map shows one bubble per
 // district, drawn as a map-style caps label over the place count; labels that would overlap on screen merge.
 const pinZoom = 15;
-const ungrouped = p => p.area === 'Нуса-Пенида' || p.district === 'Nusa Penida';
+const ungrouped = p => p.area === 'Нуса-Пенида' || p.district === 'Нуса-Пенида' || p.district === 'Nusa Penida';
 // Shows district bubbles when zoomed out and the place pins from the pin zoom on.
-// Nusa Penida always has separate pins (operator 07.12). A picked category shows its pins at every zoom, without bubbles or clusters (operator 04.12).
+// A picked category or Nusa Penida (5 places) shows its pins at every zoom, without bubbles or clusters (operator 04.12 / 07.12).
 function drawDistricts() {
   const map = state.map, zoom = map.getZoom(), pins = state.pins === state.flatPins || zoom >= pinZoom;
   state.districts.clearLayers();
   if (pins !== map.hasLayer(state.pins)) pins ? state.pins.addTo(map) : state.pins.remove();
+  if (state.pins === state.flatPins && map.hasLayer(state.clusterPins)) state.clusterPins.remove();
+  if (!map.hasLayer(state.flatPins)) state.flatPins.addTo(map);
   if (pins) return;
   const groups = new Map();
   state.visible.forEach(p => {if (p.lat === null || ungrouped(p)) return; const name = p.district; if (!groups.has(name)) groups.set(name, {names: [name], places: []}); groups.get(name).places.push(p);});
@@ -498,7 +500,7 @@ function select(id, fromMap = false) {
   // Revealing the map must not start a competing fitBounds animation over this selection.
   if (matchMedia('(max-width:760px)').matches) view(true, false);
   const marker = state.markers.get(id);
-  if (state.map && marker) requestAnimationFrame(() => {state.map.setView([p.lat, p.lng], pinZoom, {animate: false}); if (state.map.hasLayer(marker)) marker.openPopup(); else state.pins.zoomToShowLayer(marker, () => marker.openPopup());});
+  if (state.map && marker) requestAnimationFrame(() => {state.map.setView([p.lat, p.lng], pinZoom, {animate: false}); if (state.map.hasLayer(marker)) marker.openPopup(); else (state.markerGroups.get(id) || state.pins).zoomToShowLayer(marker, () => marker.openPopup());});
 }
 function setMark(id, mark) {
   if (showcase) return;
@@ -556,14 +558,19 @@ function render() {
     && words.every(word => fold([p.name, p.description, p.recommendation, p.district, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
   renderList(now);
   if (state.map) {
-    const group = categories.length ? state.flatPins : state.clusterPins;
-    if (state.pins !== group) {state.pins.clearLayers(); state.pins.remove(); state.penidaPins.clearLayers(); state.markers.clear(); state.pins = group;}
-    const wanted = new Set(state.visible.filter(p => p.lat !== null).map(p => p.id));
-    const removed = [...state.markers].filter(([id]) => !wanted.has(id));
-    state.pins.removeLayers(removed.map(([, marker]) => marker).filter(marker => !state.penidaPins.hasLayer(marker)));
-    removed.forEach(([, marker]) => state.penidaPins.removeLayer(marker));
-    removed.forEach(([id]) => state.markers.delete(id));
-    const added = [];
+    const allFlat = Boolean(categories.length);
+    state.pins = allFlat ? state.flatPins : state.clusterPins;
+    const targetGroup = p => (allFlat || ungrouped(p)) ? state.flatPins : state.clusterPins;
+    const wanted = new Map(state.visible.filter(p => p.lat !== null).map(p => [p.id, targetGroup(p)]));
+    const removed = new Map([[state.clusterPins, []], [state.flatPins, []]]);
+    const added = new Map([[state.clusterPins, []], [state.flatPins, []]]);
+    for (const [id, marker] of [...state.markers]) {
+      const currentGroup = state.markerGroups.get(id), nextGroup = wanted.get(id);
+      if (currentGroup === nextGroup) continue;
+      removed.get(currentGroup).push(marker);
+      if (!nextGroup) {state.markers.delete(id); state.markerGroups.delete(id);}
+      else {state.markerGroups.set(id, nextGroup); added.get(nextGroup).push(marker);}
+    }
     state.visible.filter(p => p.lat !== null && !state.markers.has(p.id)).forEach(p => {
       let marker = state.markerCache.get(p.id);
       if (!marker) {
@@ -575,10 +582,11 @@ function render() {
         marker.on('click', () => select(p.id, true));
         state.markerCache.set(p.id, marker);
       }
-      state.markers.set(p.id, marker);
-      if (ungrouped(p)) state.penidaPins.addLayer(marker); else added.push(marker);
+      const group = wanted.get(p.id);
+      state.markers.set(p.id, marker); state.markerGroups.set(p.id, group); added.get(group).push(marker);
     });
-    state.pins.addLayers(added);
+    for (const [group, list] of removed) if (list.length) group.removeLayers(list);
+    for (const [group, list] of added) if (list.length) group.addLayers(list);
     fit(); drawDistricts();
   }
   const url = new URL(location.href);
@@ -663,9 +671,8 @@ async function start() {
     state.emojiCanvas = emojiRenderer();
     // Pins appear one by one from pinZoom (only those in view, via markercluster); zoomed out, drawDistricts shows district bubbles instead.
     state.pins = state.clusterPins = L.markerClusterGroup({animate: false, disableClusteringAtZoom: pinZoom, chunkedLoading: true});
-    // Same API with clustering off from zoom 1, used while a category is picked.
+    // Same API with clustering off from zoom 1, used while a category is picked and for Nusa Penida.
     state.flatPins = L.markerClusterGroup({animate: false, disableClusteringAtZoom: 1, chunkedLoading: true});
-    state.penidaPins = L.layerGroup().addTo(state.map);
     state.districts = L.layerGroup().addTo(state.map);
     state.map.on('zoomend', drawDistricts);
     // Closed points have no names, IDs, popups or filterable attributes.

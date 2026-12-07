@@ -7213,6 +7213,193 @@
       "category": "🏨 Hotels and villas",
       "section": "Hotels & Villas",
       "_sourceHash": "909f8a02f4f9fa2d3dc13173c5cf03dc80728aad0231472435ded61a21e2b467"
+    },
+    "59ec4e73d7c1": {
+      "name": "CrossFit Ubud",
+      "description": "CrossFit and functional training gym in Lodtunduh.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Anak Agung Gede Rai, Lodtunduh, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
+      "area": "Ubud",
+      "category": "🎾 Sports",
+      "section": "Spas, bathhouses and sports",
+      "_sourceHash": "605a25e770c5552aaad14c4c416962331b1e08d4e3c3d74afc5d9a8d6de47bbc"
+    },
+    "7da9a5e2a9d1": {
+      "name": "FINNS Beach Club",
+      "description": "Beach club on Berawa with pools, bars and DJs.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Pantai Berawa No.99, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Berawa",
+      "category": "🍸 Bars",
+      "section": "Beach clubs and sunset",
+      "_sourceHash": "1d973dd05842a78baee8aac37d3d3a4f4e784fb62bc887c32e8afe2c9913b743"
+    },
+    "59a90b133921": {
+      "name": "Puppy Yoga Bali",
+      "description": "Yoga sessions with rescued dogs at Anginsepoi hotel.",
+      "recommendation": "",
+      "note": "",
+      "address": "Anginsepoi hotel, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Pererenan",
+      "category": "🎾 Sports",
+      "section": "Spas, bathhouses and sports",
+      "_sourceHash": "9cf0ea189608f4c19599786b16ac5b8d97af3c46731cd34be4781601deb952e8"
+    },
+    "42a41da4abec": {
+      "name": "Nirvana Life Fitness and Wellness Club",
+      "description": "Fitness club with training studios and a recovery area in Canggu.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Pantai Berawa No.8, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Canggu",
+      "category": "🎾 Sports",
+      "section": "Spas, bathhouses and sports",
+      "_sourceHash": "d7b812bb024b0dc4fb57838fa9d13061c9cc991cc963b2660e8394dc2a06dfda"
+    },
+    "39bb2c2da334": {
+      "name": "Papi Sapi Bali - Neighbourhood Grill",
+      "description": "Grill restaurant with a meat display, steaks sold by weight, burgers and sides.",
+      "recommendation": "Choose your meat from the display and add sides and sauces.",
+      "note": "",
+      "address": "Jl. Labuansait, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Bingin",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "15a4b0284fe8de529799f1eaf86815f8ab0c45340c41ec834c965e9c6e208b59"
+    },
+    "96a98754e40a": {
+      "name": "Alchemy Yoga and Meditation Center Uluwatu",
+      "description": "Bamboo yoga, meditation and breathwork centre in Bingin.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Pantai Bingin No.9, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80363, Indonesia",
+      "area": "Bingin",
+      "category": "🎾 Sports",
+      "section": "Spas, bathhouses and sports",
+      "_sourceHash": "3a44bcbbbba93e2c86db32c615fd0b80ed3cc2d43a5f636446f625928d8fd307"
+    },
+    "a11ffa4b62b6": {
+      "name": "Balangan Beach",
+      "description": "Sandy beach below cliffs on the west side of the Bukit, popular with surfers.",
+      "recommendation": "",
+      "note": "",
+      "address": "Kuta Selatan, Badung, Bali, Indonesia",
+      "area": "Bingin",
+      "category": "🌊 Beaches",
+      "section": "Beaches",
+      "_sourceHash": "cd7b9e10846b77e097703131d50febc707e8a30b5d34de6020a8a1b1f8c4cd0f"
+    },
+    "dd9059124dce": {
+      "name": "The Raja Lima",
+      "description": "Clifftop hotel with individual villas near Diamond Beach and Rumah Pohon.",
+      "recommendation": "",
+      "note": "",
+      "address": "Unnamed Road, Jl Raja Lima Pelilit, Pejukutan, Nusa Penida, Klungkung Regency, Bali 80771, Indonesia",
+      "area": "Nusa Penida",
+      "category": "🏨 Hotels and villas",
+      "section": "Hotels & Villas",
+      "_sourceHash": "838ac6615e9653195f0ef9771fe0d4c7762c9e66b89d21285431aa47ad8e75e0"
+    },
+    "997a3dbc28fe": {
+      "name": "PENIDA COLADA Beach Bar",
+      "description": "Beachfront cafe and restaurant serving breakfast with views across the strait in Ped.",
+      "recommendation": "",
+      "note": "",
+      "address": "8GF6+PQ8, Jl. Ped-Buyuk, Ped, Kec. Nusa Penida, Kabupaten Klungkung, Bali 80771, Indonesia",
+      "area": "Lembongan",
+      "category": "☕ Coffee and breakfast",
+      "section": "Restaurants and cafes",
+      "_sourceHash": "ef55ca79465bf1f81bad8e5da37c83485b722a9e483fcc5f48898e71193ab167"
+    },
+    "6736952229ba": {
+      "name": "The Chill Penida",
+      "description": "Seafront restaurant and bar with an infinity pool and open terrace in Batununggul.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Batumulapan, Batununggul, Kec. Nusa Penida, Kabupaten Klungkung, Bali 80771, Indonesia",
+      "area": "Nusa Penida",
+      "category": "🍸 Bars",
+      "section": "Beach clubs and sunset",
+      "_sourceHash": "e864bee6677e05d892a3a3e59b0730aa6f2ed122e3e255f0f32946266994d405"
+    },
+    "fcbbc18461ef": {
+      "name": "Crystal Bay Nusa Penida",
+      "description": "Beach in a sheltered bay on Nusa Penida’s west coast with a small islet offshore.",
+      "recommendation": "",
+      "note": "",
+      "address": "Bali, Indonesia",
+      "area": "Lembongan",
+      "category": "🌊 Beaches",
+      "section": "Beaches",
+      "_sourceHash": "bc01bee88681aaa985592499df5c3e7a8dc50a9ee19086eed5765a5c4e973937"
+    },
+    "40173b7119ba": {
+      "name": "K Gym",
+      "description": "Simple gym in Jungutbatu with free weights and cardio.",
+      "recommendation": "",
+      "note": "",
+      "address": "\n8C9W+659 Lembongan island, Jungutbatu, Nusa Penida, Klungkung Regency, Bali 80771, Indonesia",
+      "area": "Lembongan",
+      "category": "🎾 Sports",
+      "section": "Sport",
+      "_sourceHash": "eb81ca32fe6e1f52c8fde88e1e9cce2ee60c699e0f0f4d8f9defba6bbdf057c9"
+    },
+    "8d4660809937": {
+      "name": "The Beach Shack",
+      "description": "Beachfront cafe in Jungutbatu: coffee by day, dinner and cocktails at night, music in the evening.",
+      "recommendation": "",
+      "note": "",
+      "address": "\nnusa lembongan, beach, Jungutbatu, Kec. Nusa Penida, Kabupaten Klungkung, Bali 80771, Indonesia",
+      "area": "Lembongan",
+      "category": "☕ Coffee and breakfast",
+      "section": "Coffee and breakfast",
+      "_sourceHash": "29dde58bacc1af4aff49f9a640212af0ae73f712c9dca8237063327a507d4218"
+    },
+    "56a5aae1c052": {
+      "name": "Manta Point",
+      "description": "Manta snorkelling site off Nusa Penida, boats run from Lembongan and Penida.",
+      "recommendation": "A boat from Lembongan costs IDR 150–300k, about two hours.",
+      "note": "",
+      "address": "\nBatukandik, Nusa Penida, Kota Denpasar, Bali 80771, Indonesia",
+      "area": "Nusa Penida",
+      "category": "🎯 Activities",
+      "section": "Entertainment",
+      "_sourceHash": "01e34217d697539142cc35421429f3dcde7594c9af19ba25e41f24b1470cf12e"
+    },
+    "5aa66354275c": {
+      "name": "Secret Beach",
+      "description": "Small beach on the west side of Nusa Ceningan with rocks and clear water.",
+      "recommendation": "",
+      "note": "",
+      "address": "\nJalan secret beach, nusa ceningan, Lembongan, Kec. Nusa Penida, Kabupaten Klungkung, Bali 80771, Indonesia",
+      "area": "Lembongan",
+      "category": "🌊 Beaches",
+      "section": "Beaches",
+      "_sourceHash": "e24e2c99f9bf7eca8a5c3b11f78bdbd92d9695450f8a4ed38c5c889a2bba59ae"
+    },
+    "d9d8885372d3": {
+      "name": "Jungutbatu Beach",
+      "description": "Lembongan's main white-sand beach with boats and a view of Mount Agung.",
+      "recommendation": "Surf taxis leave from here to the reef breaks and a floating bar pontoon.",
+      "note": "",
+      "address": "\nGg. Nusa Indah, Jungutbatu, Kec. Nusa Penida, Kabupaten Klungkung, Bali 80771, Indonesia",
+      "area": "Lembongan",
+      "category": "🌊 Beaches",
+      "section": "Beaches",
+      "_sourceHash": "6dfb1ccdfa759dd99a611f2843dc0017288bc3f8de9fd7e8f279aa2fa050e51e"
+    },
+    "70116ef45881": {
+      "name": "Warung Makan Teges",
+      "description": "Balinese warung in Peliatan: nasi campur from a buffet counter.",
+      "recommendation": "",
+      "note": "",
+      "address": "\nF7FC+FFG, Jl. Cok Rai Pudak, Peliatan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
+      "area": "Ubud",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "8daf190396def6a68325ed630e064ef39a8082a0407fe5365614b3dc373b99ad"
     }
   }
 }
