@@ -7400,6 +7400,215 @@
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
       "_sourceHash": "8daf190396def6a68325ed630e064ef39a8082a0407fe5365614b3dc373b99ad"
+    },
+    "c8520a556660": {
+      "name": "Casa Curandera Bali",
+      "description": "Colombian-Italian restaurant serving arepas beside rice fields.",
+      "recommendation": "Try the arepas and bone-broth hot chocolate.",
+      "note": "",
+      "address": "Jl. Katik Lantang, Singakerta, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
+      "area": "Ubud",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "1373766086db3bea32ba63074e6a8641f3c6dc571ab5edef2e7c5f322f512cdc"
+    },
+    "2abf9203cb4b": {
+      "name": "Waroeng Bernadette, Ubud",
+      "description": "Indonesian restaurant in Penestanan serving rendang and traditional meat dishes.",
+      "recommendation": "Try the beef rendang.",
+      "note": "",
+      "address": "Jl. Penestanan, Sayan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80517, Indonesia",
+      "area": "Ubud",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "ae8f70c99b76768c112982b7ee5af13387a327f8d2fce1ae7c34bd0e488f1947"
+    },
+    "ba560320ab0f": {
+      "name": "Warung Makan Bahagia Pengosekan Nasi Campur",
+      "description": "Warung in Pengosekan serving nasi campur and prepared Balinese dishes.",
+      "recommendation": "",
+      "note": "",
+      "address": "Peliatan, Ubud, Gianyar Regency, Bali 80571, Indonesia",
+      "area": "Ubud",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "d32bc666df489816ff6ba7bf286c5006ee51a3bcf3dd5958c59c82c5fe1841e4"
+    },
+    "b50ba166a158": {
+      "name": "Warung Pulau Kelapa Indonesian Cuisine",
+      "description": "Indonesian restaurant with open wooden dining pavilions and a garden.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Raya Sanggingan Jl. Raya Lungsiakan, Kedewatan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80561, Indonesia",
+      "area": "Ubud",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "3b45b348c50dedeafe45af6d31460e294d86449ee477d9f761bec6e46c073311"
+    },
+    "72fe1437a3bd": {
+      "name": "VIDA Healthy Organic Restaurant Canggu",
+      "description": "Cafe on Batu Bolong serving organic dishes and breakfasts in a Balinese courtyard.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Pantai Batu Bolong No.38A, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
+      "area": "Canggu",
+      "category": "☕ Coffee and breakfast",
+      "section": "Restaurants and cafes",
+      "_sourceHash": "4dbfb9a2e4fd0df467effba5060bce0978fb265da50aec0f272b82f0ef8c77e6"
+    },
+    "28b9891edac3": {
+      "name": "Old Man's",
+      "description": "Bar and beer garden beside Batu Bolong Beach with evening parties.",
+      "recommendation": "",
+      "note": "",
+      "address": "old man's, Jl. Pantai Batu Bolong No.117X, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351, Indonesia",
+      "area": "Canggu",
+      "category": "🍸 Bars",
+      "section": "Bars",
+      "_sourceHash": "df4c091544eb98a61e69152d8fabe4e15eecf2a8bd04fe006b1fe5b31fb23f14"
+    },
+    "69067671867d": {
+      "name": "El Kabron",
+      "description": "Clifftop beach club with a pool, DJs and Spanish cuisine.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Pantai Cemongkak, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Bingin",
+      "category": "🍸 Bars",
+      "section": "Beach clubs and sunset",
+      "_sourceHash": "780fbbb24ef1e60578b634e4ad33bc9e48218edd57fb2b47d6d47a77a529fc80"
+    },
+    "634b5dfef2f4": {
+      "name": "Coco Penida Restaurant & Bar",
+      "description": "Beachfront restaurant and bar in Ped with an open seaside terrace.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jalan Ped - Buyuk, Ped, Kec. Nusa Penida, Kabupaten Klungkung, Bali 80771, Indonesia",
+      "area": "Lembongan",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "76e51ec0eb35fad63ea986585558d9d7e3063909260e74d147e2f2b9fbfaa08a"
+    },
+    "0b5ec24a312a": {
+      "name": "Secret Penida Restaurant & Bar",
+      "description": "Beachfront cafe and restaurant in Ped serving breakfast with views of Mount Agung.",
+      "recommendation": "",
+      "note": "",
+      "address": "8GCG+X98, Ped, Nusa Penida, Klungkung Regency, Bali 80771, Indonesia",
+      "area": "Nusa Penida",
+      "category": "☕ Coffee and breakfast",
+      "section": "Restaurants and cafes",
+      "_sourceHash": "cb0b6c7c43448f53926b3175b7a5d8d4cca12a5d9773f485830236636089f713"
+    },
+    "ff6b753874db": {
+      "name": "Cactus Beach Club & Restaurant",
+      "description": "Beach club with a pool, garden and restaurant on Nusa Penida’s east coast.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jl. Batu Nunggal-Suana, Batununggul, Kec. Nusa Penida, Kabupaten Klungkung, Bali 80771, Indonesia",
+      "area": "Nusa Penida",
+      "category": "🍸 Bars",
+      "section": "Beach clubs and sunset",
+      "_sourceHash": "39b55f018d86739581040f64a442ca6ff2a19237388d3d824410aa4097d97dd4"
+    },
+    "d5c9064df8ee": {
+      "name": "Kima Bay Restaurant & Bar",
+      "description": "Restaurant in a tropical garden on the road to Crystal Bay.",
+      "recommendation": "",
+      "note": "",
+      "address": "7FQ9+55M, Jalan Crystal Bay, Sakti, Kec. Nusa Penida, Kabupaten Klungkung, Bali 80771, Indonesia",
+      "area": "Lembongan",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "ddf5e852df5082ffcb6ee301926df76f8c9f4ec362124af1c8759054397e0e73"
+    },
+    "47a1144cd45a": {
+      "name": "Warung Nyoman Surgi (Kedai & Cafe Kuta'pang)",
+      "description": "Indonesian warung in Kutapang serving grilled dishes with evening karaoke.",
+      "recommendation": "Try the grilled chicken; arrive later in the evening for karaoke.",
+      "note": "",
+      "address": "Banjar Kutapang, Batununggul, Nusa Penida, Klungkung Regency, Bali 80771, Indonesia",
+      "area": "Nusa Penida",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "99db1fa09ec24a5164cbce5150f375acddf1b340bb4e762cda52fd5f2d3de400"
+    },
+    "372be7dbadba": {
+      "name": "The General",
+      "description": "Modern coffee shop in Jungutbatu with street-side seating.",
+      "recommendation": "",
+      "note": "",
+      "address": "\n8CGX+FMJ, Jl. Jungutbatu, Jungutbatu, Kec. Nusa Penida, Kabupaten Klungkung, Bali 80771, Indonesia",
+      "area": "Lembongan",
+      "category": "☕ Coffee and breakfast",
+      "section": "Coffee and breakfast",
+      "_sourceHash": "7718eda0e7a78ebe7e3cf576732b2ee773ee6d258eb21b79e1acf5a8c3d8e899"
+    },
+    "c7ad9435436b": {
+      "name": "Let's Bake",
+      "description": "Bakery and coffee shop in Jungutbatu with pastries, popular with laptop workers.",
+      "recommendation": "",
+      "note": "",
+      "address": "\nJl. Jungutbatu, Nusa, Lembongan, Kec. Nusa Penida, Kabupaten Klungkung, Bali 80771, Indonesia",
+      "area": "Lembongan",
+      "category": "🥐 Bakeries and sweets",
+      "section": "Bakeries and sweets",
+      "_sourceHash": "5911b4d131b0148f99b62a190037515f8356ae94291c08615cec2d8e87eeb71c"
+    },
+    "99134f4f5cf5": {
+      "name": "Bonzer Street Cafe",
+      "description": "Cafe in Jungutbatu with breakfasts, coffee and a green courtyard.",
+      "recommendation": "",
+      "note": "",
+      "address": "\nJungutbatu Beach, Nusa Penida, Klungkung Regency, Bali 80771, Indonesia",
+      "area": "Lembongan",
+      "category": "☕ Coffee and breakfast",
+      "section": "Coffee and breakfast",
+      "_sourceHash": "8e879dc310226746d7224502db53f0bc66f9f07dd5b6c2624276585446af81de"
+    },
+    "4f2f3a820124": {
+      "name": "Dapur Kecil Lembongan",
+      "description": "Indonesian eatery in Jungutbatu: nasi campur where you pick dishes from the counter.",
+      "recommendation": "",
+      "note": "",
+      "address": "\nJl. Jungutbatu, Nusa, Lembongan, Kec. Nusa Penida, Kabupaten Klungkung, Bali 80771, Indonesia",
+      "area": "Lembongan",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "86e5c868ed0f11dad91b8c9dde2faa31328909e13a7fe5f777e788f2d43a2128"
+    },
+    "5ef94772b948": {
+      "name": "oishii bar & grill",
+      "description": "Japanese restaurant on the west side of Lembongan with sushi and grill.",
+      "recommendation": "",
+      "note": "",
+      "address": "\nLembongan, Nusa Penida, Klungkung Regency, Bali 80771, Indonesia",
+      "area": "Lembongan",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "7fcfcc6d35dfa36aadeb110102fbfe8b7b9b8acf0137736b326a7ebbe27bae69"
+    },
+    "2b14dc619a5b": {
+      "name": "Curry Traders Restaurant and Bar",
+      "description": "Indian restaurant and bar in Jungutbatu with a modern take.",
+      "recommendation": "",
+      "note": "",
+      "address": "\nJl. Jungutbatu, Jungutbatu, Kec. Nusa Penida, Kabupaten Klungkung, Bali 80771, Indonesia",
+      "area": "Lembongan",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "17d661f7a11c7d1269c66526d5babc01b62441e6a7a55688d8aaf487115fd6b7"
+    },
+    "9c21c6dd1da6": {
+      "name": "Nisi - House of Mediterranean",
+      "description": "Greek-Mediterranean restaurant on Jungutbatu main street with a salad bar and air conditioning.",
+      "recommendation": "",
+      "note": "",
+      "address": "\nNusa Lembongan, Jl. Jungutbatu, Jungutbatu, Nusa Penida, Klungkung Regency, Bali 80711, Indonesia",
+      "area": "Lembongan",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "44f8936af31518d75ac8e91ce7e5da68e13ed6dd3408c923ce16aa00dd3f523f"
     }
   }
 }
