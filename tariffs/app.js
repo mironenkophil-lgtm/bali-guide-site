@@ -4,7 +4,7 @@ const premium = !['showcase', 'standard'].includes(document.body.dataset?.access
 const preview = document.body.dataset?.preview === 'tariffs';
 const datasetPath = preview ? document.body.dataset.access + '/' : '';
 const $ = id => document.getElementById(id);
-const state = {places: [], lockedPlaces: [], visible: [], selected: null, similar: null, focus: 'all', matches: new Map(), map: null, pins: null, markers: new Map(), markerCache: new Map(), here: null, sortedAt: null, watch: null, follow: false, location: null};
+const state = {places: [], lockedPlaces: [], youtubeChannels: {}, visible: [], selected: null, similar: null, focus: 'all', matches: new Map(), map: null, pins: null, markers: new Map(), markerCache: new Map(), here: null, sortedAt: null, watch: null, follow: false, location: null};
 let searchTimer;
 // «Хочу» и «Был» live only in this browser: {placeId: 'want' | 'been'}.
 const MARKS_KEY = preview ? 'bali-preview-marks' : 'bali-marks';
@@ -150,6 +150,7 @@ function chooseSimilar(id) {
   state.focus = 'all';
   for (const id of ['search', 'mark', 'sort']) $(id).value = '';
   pick('area', []); pick('category', []);
+  if ($('blogger')) pick('blogger', []);
   if ($('open-now')) $('open-now').checked = false;
   $('filter-drawer').open = false;
   render(); view(false);
@@ -167,6 +168,23 @@ const places = n => english ? n + (n === 1 ? ' place' : ' places') : n + ' ' + (
 const safeLink = value => {try {const u = new URL(value); return u.protocol === 'https:' ? u.href : null;} catch {return null;}};
 // Button text for a source link: the site it opens.
 const sourceLabel = url => /youtu\.?be/.test(url) ? 'YouTube' : /goo\.gl|google\./.test(url) ? 'Google Maps' : 'Instagram';
+const youtubeId = url => {
+  try {
+    const u = new URL(url);
+    if (u.hostname === 'youtu.be') return u.pathname.slice(1).split('/')[0] || null;
+    if (!/(^|\.)youtube\.com$/.test(u.hostname)) return null;
+    return u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed|live)\/([^/?]+)/)?.[1] ?? null);
+  } catch {return null;}
+};
+const placeBloggers = (p, channels = state.youtubeChannels) => {
+  if (!premium || !Array.isArray(p.sourceUrls)) return [];
+  const names = new Set();
+  for (const url of p.sourceUrls) {
+    const id = youtubeId(url), name = id && channels[id];
+    if (name) names.add(name);
+  }
+  return [...names];
+};
 function links(p, popup = false) {
   let html = '';
   if (safeLink(p.mapUrl)) html += `<a href="${escaped(p.mapUrl)}" target="_blank" rel="noopener noreferrer">Google Maps</a>`;
@@ -504,17 +522,18 @@ function renderList(now = baliTime()) {
   if ($('filters-done')) $('filters-done').textContent = t('Показать места') + ' (' + state.visible.length + ')';
   $('cards').innerHTML = shown.length ? shown.map(p => card(p, now)).join('') : `<div class="empty"><strong>${t('Ничего не нашлось')}</strong>${state.similar ? t('Совпадений по описаниям нет. Выберите другой признак или сбросьте фильтры.') : $('mark').value ? t('Отметок пока нет: нажмите «Хочу» или «Был» в карточке.') : t('Измените запрос или сбросьте фильтры.')}</div>`;
 }
-// District and category filters: checkbox lists, one or several values; none checked means all.
+// District, category and blogger filters: checkbox lists, one or several values; none checked means all.
+const pickDefaults = {area: 'Все районы', category: 'Все категории', blogger: 'Все блогеры'};
 const picked = id => [...$(id).querySelectorAll('input:checked')].map(box => box.value);
 function pick(id, values) {
   $(id).querySelectorAll('input').forEach(box => {box.checked = values.includes(box.value);});
   const names = [...$(id).querySelectorAll('input:checked')].map(box => box.parentElement.textContent.trim());
-  $(id).querySelector('summary').textContent = !names.length ? t(id === 'area' ? 'Все районы' : 'Все категории') : names[0] + (names.length > 1 ? ' +' + (names.length - 1) : '');
+  $(id).querySelector('summary').textContent = !names.length ? t(pickDefaults[id]) : names[0] + (names.length > 1 ? ' +' + (names.length - 1) : '');
 }
 function render() {
   clearTimeout(searchTimer);
   const words = fold($('search').value).trim().split(/\s+/).filter(Boolean);
-  const areas = picked('area'), categories = picked('category'), mark = $('mark').value;
+  const areas = picked('area'), categories = picked('category'), bloggers = premium && $('blogger') ? picked('blogger') : [], mark = $('mark').value;
   const openNow = !showcase && $('open-now')?.checked;
   const now = baliTime();
   const source = state.places.find(p => p.id === state.similar);
@@ -523,14 +542,15 @@ function render() {
   $('similar-name').textContent = source ? label(source, 'name') : '';
   document.querySelectorAll('[data-focus]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.focus === state.focus)));
   $('sort-option').hidden = Boolean(source);
-  const activeFilters = [areas.length, categories.length, mark, openNow].filter(Boolean).length;
+  const activeFilters = [areas.length, categories.length, bloggers.length, mark, openNow].filter(Boolean).length;
   $('filter-label').textContent = activeFilters ? t('Фильтры') + ' (' + activeFilters + ')' : t('Фильтры');
   $('filter-drawer').classList?.toggle('has-filters', activeFilters > 0);
   $('sort').disabled = Boolean(source);
   const matches = source ? similarPlaces(source, state.places, state.focus) : [];
   state.matches = new Map(matches.map(match => [match.place.id, match]));
   const candidates = source ? matches.map(match => match.place) : state.places;
-  state.visible = candidates.filter(p => (!areas.length || areas.includes(p.district)) && (!categories.length || categories.includes(p.category)) && (!mark || marks[p.id] === mark)
+  state.visible = candidates.filter(p => (!areas.length || areas.includes(p.district)) && (!categories.length || categories.includes(p.category))
+    && (!bloggers.length || bloggers.some(name => p.bloggers?.includes(name))) && (!mark || marks[p.id] === mark)
     && (!openNow || (p.hours && openingStatus(p.hours, now).open))
     && words.every(word => fold([p.name, p.description, p.recommendation, p.district, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
   renderList(now);
@@ -559,7 +579,7 @@ function render() {
     fit(); drawDistricts();
   }
   const url = new URL(location.href);
-  for (const [key, values] of [['area', areas], ['type', categories]]) {url.searchParams.delete(key); values.forEach(value => url.searchParams.append(key, value));}
+  for (const [key, values] of [['area', areas], ['type', categories], ['blogger', bloggers]]) {url.searchParams.delete(key); values.forEach(value => url.searchParams.append(key, value));}
   for (const [key, value] of [['mark', mark], ['q', $('search').value], ['open', openNow ? '1' : ''], ['similar', state.similar || ''], ['focus', state.similar && state.focus !== 'all' ? state.focus : '']]) {if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);}
   if (!state.visible.some(p => p.id === state.selected)) {state.selected = null; url.searchParams.delete('place');}
   history.replaceState(null, '', url);
@@ -597,12 +617,23 @@ async function start() {
     $('showcase-status').textContent = t('Открыто ') + places(state.places.length) + t(' · Серые точки — места в платной карте. Поиск и фильтры работают по открытым карточкам.');
   }
   if (english) {const response = await fetch(datasetPath + 'places.en.json', {cache: 'no-cache'}); if (!response.ok) throw new Error('Could not load English translations'); translations = await response.json();}
+  state.youtubeChannels = premium && data.youtubeChannels && typeof data.youtubeChannels === 'object' ? data.youtubeChannels : {};
   // Keep the area filter options in canonical geographic district order.
-  state.places.forEach(p => {p.district = label(p, 'area');});
+  const bloggerCounts = new Map();
+  state.places.forEach(p => {
+    p.district = label(p, 'area');
+    p.bloggers = placeBloggers(p);
+    p.bloggers.forEach(name => bloggerCounts.set(name, (bloggerCounts.get(name) || 0) + 1));
+  });
+  const bloggers = [...bloggerCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name);
   $('updated').textContent = t('Обновлено ') + new Date(data.updated + 'T12:00:00').toLocaleDateString(english ? 'en-GB' : 'ru-RU');
   const boxes = (id, items) => {$(id).querySelector('.pick-list').innerHTML = items.map(([value, text]) => `<label><input type="checkbox" value="${escaped(value)}"> ${id === 'category' ? categoryIcon(value) + ' ' + escaped(text.replace(/^\S+\s+/, '')) : escaped(text)}</label>`).join('');};
   boxes('area', [...new Set(state.places.map(p => p.district).filter(Boolean))].sort((a, b) => districtRank(a) - districtRank(b)).map(name => [name, name]));
   boxes('category', [...new Set(state.places.map(p => p.category))].map(value => [value, label(state.places.find(p => p.category === value), 'category')]));
+  if ($('blogger-option') && $('blogger')) {
+    $('blogger-option').hidden = !bloggers.length;
+    if (bloggers.length) boxes('blogger', bloggers.map(name => [name, name]));
+  }
   const params = new URLSearchParams(location.search); const savedPlace = params.get('place');
   $('search').value = params.get('q') || '';
   const openOption = $('open-now-option'), openFilter = $('open-now');
@@ -611,6 +642,7 @@ async function start() {
     openFilter.checked = !openOption.hidden && params.get('open') === '1';
   }
   pick('area', params.getAll('area')); pick('category', params.getAll('type'));
+  if ($('blogger')) pick('blogger', bloggers.length ? params.getAll('blogger') : []);
   if (!showcase && [...$('mark').options].some(o => o.value === params.get('mark'))) $('mark').value = params.get('mark');
   if (typeof L !== 'undefined') {
     state.map = L.map('map', {zoomControl: false, scrollWheelZoom: true, maxZoom: 19}).setView([-8.52, 115.18], 10);
@@ -643,10 +675,10 @@ async function start() {
   render(); if (savedPlace) select(savedPlace);
 }
 $('search').addEventListener('input', () => {clearTimeout(searchTimer); searchTimer = setTimeout(clearSimilar, 160);});
-for (const id of ['area', 'category']) $(id).addEventListener('change', () => {pick(id, picked(id)); render();}); $('mark').addEventListener('change', render);
+for (const id of ['area', 'category', 'blogger']) $(id)?.addEventListener('change', () => {pick(id, picked(id)); render();}); $('mark').addEventListener('change', render);
 $('open-now')?.addEventListener('change', render);
 $('sort').addEventListener('change', () => {if ($('sort').value === 'near' && !watchLocation()) $('sort').value = ''; renderList(); document.querySelector('.sidebar').scrollTop = 0;});
-$('reset').addEventListener('click', () => {$('filter-drawer').open = false;state.similar = null; state.focus = 'all'; $('search').value = ''; pick('area', []); pick('category', []); $('mark').value = ''; $('sort').value = ''; if ($('open-now')) $('open-now').checked = false; render();});
+$('reset').addEventListener('click', () => {$('filter-drawer').open = false;state.similar = null; state.focus = 'all'; $('search').value = ''; pick('area', []); pick('category', []); if ($('blogger')) pick('blogger', []); $('mark').value = ''; $('sort').value = ''; if ($('open-now')) $('open-now').checked = false; render();});
 $('cards').addEventListener('click', event => {const button = event.target.closest('[data-place],[data-jump]'); if (button) select(button.dataset.place || button.dataset.jump);});
 $('similar-focus').addEventListener('click', event => {
   const button = event.target.closest('[data-focus]');

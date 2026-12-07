@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=47">
+  <link rel="stylesheet" href="style.css?v=48">
   <link id="theme" rel="stylesheet" href="theme.css?v=46">
   <!-- Прежний белый вид: ?theme=classic, тёплый: ?theme=warm; выбор запоминается в браузере. -->
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
@@ -48,6 +48,7 @@
               <div class="pick-field">Категория<details id="category" class="pick"><summary>Все категории</summary><div class="pick-list"></div></details></div>
               <label>Отметки<select id="mark"><option value="">Все отметки</option><option value="want">Хочу сходить</option><option value="been">Уже был</option></select></label>
               <label id="sort-option">Порядок<select id="sort"><option value="">По умолчанию</option><option value="area">По районам</option><option value="near">Ближе ко мне</option></select></label>
+              <div id="blogger-option" class="pick-field" hidden>Блогер (YouTube)<details id="blogger" class="pick"><summary>Все блогеры</summary><div class="pick-list"></div></details></div>
             </div>
             <div id="open-now-option" hidden><label><input id="open-now" type="checkbox"> Открыто сейчас</label></div>
             <div class="filter-actions"><button id="reset" type="button">Сбросить всё</button><button id="filters-done" type="button">Показать места</button></div>

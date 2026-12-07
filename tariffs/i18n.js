@@ -22,6 +22,8 @@ const messages = {
   "Все районы": "All areas",
   "Категория": "Category",
   "Все категории": "All categories",
+  "Блогер (YouTube)": "YouTube blogger",
+  "Все блогеры": "All bloggers",
   "Отметки": "Saved places",
   "Все отметки": "All places",
   "Хочу сходить": "Want to go",
