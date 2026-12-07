@@ -6971,6 +6971,248 @@
       "category": "🧘 Yoga and retreats",
       "section": "Yoga and retreats",
       "_sourceHash": "b72b268c1091c1e666a0b202268c0d7208351fe519574a44df9166f8d289bda6"
+    },
+    "8690c4910caf": {
+      "name": "The Cashew Tree",
+      "description": "Garden cafe near Bingin with breakfasts, salads, smoothie bowls and all-day dishes.",
+      "recommendation": "Kiana highlights their smoothie and lunch bowls; live music on select evenings.",
+      "note": "",
+      "address": "Jl. Pantai Bingin No.9, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
+      "area": "Bingin",
+      "category": "☕ Coffee and breakfast",
+      "section": "Coffee & Breakfast",
+      "_sourceHash": "e0ee2cf3bde5212e07b56bbeca4829344f45d319eab22e60be1ca243bad5f013"
+    },
+    "8f6f897c1e2f": {
+      "name": "Ulu Fishmarket Uluwatu",
+      "description": "Seafood grill and sushi restaurant near Padang Padang serving grilled catch, rolls, tacos and cocktails.",
+      "recommendation": "Try the grilled fresh catch plates; reserve ahead for dinner.",
+      "note": "",
+      "address": "Jl. Labuansait No.10, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
+      "area": "Uluwatu",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "19148a2300ca65033e42394b74295c98377b3c3049686f83d4c52dd9682d9a8b"
+    },
+    "ce817026926e": {
+      "name": "The Loft",
+      "description": "Popular all-day eatery on Jalan Labuansait in Bingin serving protein waffles, sourdough breakfasts, salads and specialty coffee.",
+      "recommendation": "Go-to spot for protein waffles, poached egg breakfasts and laptop mornings.",
+      "note": "",
+      "address": "Jl. Labuansait No.52, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
+      "area": "Bingin",
+      "category": "☕ Coffee and breakfast",
+      "section": "Coffee & Breakfast",
+      "_sourceHash": "d59ee31deab012425459d25dfd2bf96c133d899c3a4b7bb609bc688dc21f4ac7"
+    },
+    "4e7a83f8afef": {
+      "name": "Warung Local",
+      "description": "Clean open-air warung in Pecatu serving build-your-own Nasi Campur plates, nasi goreng, breakfasts, juices and coffee.",
+      "recommendation": "Great everyday Nasi Campur packages (Wayan, Made, Nyoman) with transparent menu pricing.",
+      "note": "",
+      "address": "Jl. Labuansait No.10A, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
+      "area": "Bingin",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "f2a6c44f7f0843c38c5369418bb74cebd4206b8d68e7acd29e22518fb0d31a59"
+    },
+    "3b5542703ac8": {
+      "name": "Ocean Lane - Seseh",
+      "description": "Coastal pastel-blue coffee window near Seseh Beach serving specialty cold-foam coffees, ceremonial matcha, bagels and acai.",
+      "recommendation": "Grab iced matcha/coffee or acai before walking down to Seseh Beach.",
+      "note": "",
+      "address": "Jl. Pantai Seseh, Cemagi, Kec. Mengwi, Kabupaten Badung, Bali 80351",
+      "area": "Pererenan",
+      "category": "☕ Coffee and breakfast",
+      "section": "Coffee & Breakfast",
+      "_sourceHash": "588fa8beee8301d3e13a0bbf60a0faa3bdeb252499ee50961546908ea2484fcd"
+    },
+    "74b0d9bc4399": {
+      "name": "Lapoint Surf Camp Bali",
+      "description": "Established surf camp near Echo Beach in Canggu offering daily surf coaching, video feedback, yoga, pool and camp rooms.",
+      "recommendation": "Structured beginner coaching with early morning sessions and on-site yoga.",
+      "note": "",
+      "address": "Jl. Pantai Batu Mejan No.47, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361",
+      "area": "Canggu",
+      "category": "🎾 Sports",
+      "section": "Sports",
+      "_sourceHash": "bb34bdf032642bd26fe0ffc668a7d2a6139a40f94a3f847b78b84994e6398d49"
+    },
+    "0874ae36feb7": {
+      "name": "Mantra Wellness Bali",
+      "description": "Recovery & wellness hub in Padang Padang featuring bamboo pilates/movement shala, cold plunges, saunas and garden pool.",
+      "recommendation": "Popular for mat/reformer movement classes followed by sauna and ice bath recovery.",
+      "note": "",
+      "address": "Jl. Umpeng Sari, Padang Padang, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
+      "area": "Bingin",
+      "category": "💆 Spas, massage, saunas",
+      "section": "Spa, Bathhouses & Sports",
+      "_sourceHash": "1a2659cf2f1d4b6c2b2ab3397f265673d5126999e1fa19bf2978c3b9f8534c88"
+    },
+    "ea4c11f4109b": {
+      "name": "Unilo Beauty Bali",
+      "description": "Minimalist sunlit beauty and nail salon in Bingin known for clean manicures, pedicures and brow/lash treatments.",
+      "recommendation": "Clean manicure/pedicure studio right in Bingin.",
+      "note": "",
+      "address": "Jl. Bangbang Metuug, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
+      "area": "Bingin",
+      "category": "💆 Spas, massage, saunas",
+      "section": "Massage & Beauty",
+      "_sourceHash": "304d9626eee13eba0daeb6fd925559fb632f7a872b4534f5ef99e6804f429952"
+    },
+    "92cef91401ef": {
+      "name": "Summer B - Pilates - Seseh",
+      "description": "Warm minimalist mat Pilates studio on Jalan Pantai Seseh featuring signature arched mirrors.",
+      "recommendation": "Popular morning mat Pilates classes; check schedule early as classes run mornings only.",
+      "note": "",
+      "address": "Jl. Pantai Seseh No.28b, Cemagi, Kec. Mengwi, Kabupaten Badung, Bali 80351",
+      "area": "Pererenan",
+      "category": "🎾 Sports",
+      "section": "Sports",
+      "_sourceHash": "867b011c29379c7027d9cea610f8c3b757f6df1a597ac09b34be8baeec9d35e3"
+    },
+    "0753827689fa": {
+      "name": "MODE MARKET - Jl. Seseh",
+      "description": "Modern organic grocery market and coffee counter on Jalan Pantai Seseh with fresh produce, pantry goods and baked items.",
+      "recommendation": "Handy neighborhood market in Seseh for fresh produce, groceries and a quick coffee.",
+      "note": "",
+      "address": "Jl. Pantai Seseh, Cemagi, Kec. Mengwi, Kabupaten Badung, Bali 80351",
+      "area": "Pererenan",
+      "category": "🛍️ Shops",
+      "section": "Shops",
+      "_sourceHash": "c45d599de0eca58db23fe6531cdfe1ad0d00ff6541444a650c1c9385aca25424"
+    },
+    "525fff950f05": {
+      "name": "Bingin Beach",
+      "description": "Scenic cliff-backed sandy cove in Pecatu known for turquoise tide pools, reef surf breaks and sunset walks.",
+      "recommendation": "Best around mid-to-high tide or sunset; accessed via cliff steps.",
+      "note": "",
+      "address": "Pecatu, South Kuta, Badung Regency, Bali",
+      "area": "Bingin",
+      "category": "🌊 Beaches",
+      "section": "Beaches",
+      "_sourceHash": "130c56badde81bc7f69805866f8c8fb60f422370159e3da397346564897b598d"
+    },
+    "6d250b42811b": {
+      "name": "Seseh Beach",
+      "description": "Quiet volcanic black-sand beach in Seseh/Cemagi lined by a beachfront Pura temple and long coastal walking stretches.",
+      "recommendation": "A much calmer alternative to crowded Canggu beaches, especially pleasant at morning walk or sunset.",
+      "note": "",
+      "address": "Cemagi, Kec. Mengwi, Kabupaten Badung, Bali 80351",
+      "area": "Pererenan",
+      "category": "🌊 Beaches",
+      "section": "Beaches",
+      "_sourceHash": "dd8d2671dc943d5c2b4444ea757a8e24ea71c67f50138535ffa86b17e9c72867"
+    },
+    "64275a5b0e58": {
+      "name": "Liyer Spirit House",
+      "description": "Historic Balinese healer compound (of 'Eat, Pray, Love' fame) in Mas near Ubud offering traditional palm-reading sessions and tranquil garden grounds.",
+      "recommendation": "Visit early in the morning for traditional consultations or to explore the carved compound.",
+      "note": "",
+      "address": "Jl. Pengosekan, Mas, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571",
+      "area": "Ubud",
+      "category": "🛕 Temples, museums and art",
+      "section": "Temples, Museums & Art",
+      "_sourceHash": "ee202401be0585f4ef33399b48fbc71558274366bb253c68069a59a2f4370ab7"
+    },
+    "acbb7e24f571": {
+      "name": "NOUR Uluwatu",
+      "description": "Minimalist Mediterranean-inspired boutique hotel and pool villas in Pecatu, Uluwatu.",
+      "recommendation": "Kiana highlights Nour Uluwatu for its serene, minimalist aesthetic and quiet mornings.",
+      "note": "",
+      "address": "Gg. Pucuk No.12, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
+      "area": "Uluwatu",
+      "category": "🏨 Hotels and villas",
+      "section": "Hotels & Villas",
+      "_sourceHash": "6bddd347c1644f41b305d9ca0840d7e3647672448e50609a25504ac02c4f9f4e"
+    },
+    "046be25fa912": {
+      "name": "Mira Hotel & Recovery Bingin",
+      "description": "Modern boutique hotel in Bingin featuring recovery pool, sauna/ice baths, quiet courtyard rooms and on-site Mira Cafe.",
+      "recommendation": "Combines clean boutique rooms with recovery facilities and a dedicated cafe on site.",
+      "note": "",
+      "address": "Jl. Bangbang Metuug, Bingin, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
+      "area": "Bingin",
+      "category": "🏨 Hotels and villas",
+      "section": "Hotels & Villas",
+      "_sourceHash": "905ff7818860b7349371a54a769762a00592072340f78749cebbf5b0f54f69a5"
+    },
+    "beedaecada2e": {
+      "name": "Lokalé Resorts and Villas Bali",
+      "description": "Boutique resort in Pererenan featuring lagoon pool, palm-lined loungers and vaulted timber-roof suites.",
+      "recommendation": "Peaceful resort base tucked away in upper Pererenan.",
+      "note": "",
+      "address": "Jl. Jantuk Angsa No.47C, Pererenan, Kec. Mengwi, Kabupaten Badung, Bali 80351",
+      "area": "Pererenan",
+      "category": "🏨 Hotels and villas",
+      "section": "Hotels & Villas",
+      "_sourceHash": "29ebde7d679803887f25cc68a748746e5f4e6a49a037a022f7f77fc7f9729bc4"
+    },
+    "137beb83b7af": {
+      "name": "The Open House Bali Hotel",
+      "description": "Boutique tropical-chic hotel and restaurant tucked steps from Jimbaran Beach with a lush central pool.",
+      "recommendation": "Relaxed garden pool oasis steps from Jimbaran Bay.",
+      "note": "",
+      "address": "Jl. Pemelisan Agung No.25, Jimbaran, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
+      "area": "Jimbaran",
+      "category": "🏨 Hotels and villas",
+      "section": "Hotels & Villas",
+      "_sourceHash": "0f3c5259646f851d9df3b555816c591d502eb6bbaf098777752cea22b684665f"
+    },
+    "0c46b81acae7": {
+      "name": "Kayu Mama Resort & Spa",
+      "description": "Intimate resort of restored wooden joglo villas set among tropical gardens in Pecatu with pool and on-site spa.",
+      "recommendation": "Quiet tropical retreat compound suited for slow mornings and wellness stays.",
+      "note": "",
+      "address": "Jl. Bukal Sari, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
+      "area": "Bingin",
+      "category": "🏨 Hotels and villas",
+      "section": "Hotels & Villas",
+      "_sourceHash": "7f08a4ce9f425355489a46341cff5676c4aa98ab3462583c72badd2db208ccd7"
+    },
+    "b6c7c166bdea": {
+      "name": "Tierra Villa 1 Uluwatu",
+      "description": "Bright modern Mediterranean-style pool villa tucked along Gang Pangkung in Pecatu, Uluwatu.",
+      "recommendation": "Photogenic modern courtyard villa for quiet stays in Uluwatu.",
+      "note": "",
+      "address": "Gg. Pangkung No.2, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
+      "area": "Uluwatu",
+      "category": "🏨 Hotels and villas",
+      "section": "Hotels & Villas",
+      "_sourceHash": "8970e457736d85580bdebd83c2da7d76be07a84cf3bf26517a3becabf7a6ce47"
+    },
+    "0a8c6dae0192": {
+      "name": "Melali Bingin",
+      "description": "Boutique tropical villa retreat on a quiet Bingin lane with long lap pool, open timber lounge and canopy suites.",
+      "recommendation": "Quiet oasis right off Bingin lanes with bright open living spaces and lap pool.",
+      "note": "",
+      "address": "Jl. Buana Sari Gang Melali, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
+      "area": "Bingin",
+      "category": "🏨 Hotels and villas",
+      "section": "Hotels & Villas",
+      "_sourceHash": "67869f7dd05ca84515d59bc39a37edbbc4fecc27ecca4b1c4a707870d111904d"
+    },
+    "50129ca75ad3": {
+      "name": "Despacito Loft by Bukit Vista",
+      "description": "Sunlit boutique lofts and courtyard pool located directly along Jalan Labuansait near Padang Padang.",
+      "recommendation": "Convenient Labuansait base within walking distance of cafes and Padang Padang.",
+      "note": "",
+      "address": "Jl. Labuansait No.83, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
+      "area": "Bingin",
+      "category": "🏨 Hotels and villas",
+      "section": "Hotels & Villas",
+      "_sourceHash": "f10995f3cf4b358457f62f8ca2b3c01c9e97b142d99a777004fdde6dc6fa2a6d"
+    },
+    "5638ad4e35e4": {
+      "name": "The Bali Dream Villa & Resort Echo Beach Canggu",
+      "description": "Resort in Pererenan close to Echo Beach featuring lush garden pool and classic Balinese canopy bedrooms.",
+      "recommendation": "Traditional resort base nestled between Pererenan rice fields and Echo Beach.",
+      "note": "",
+      "address": "Jl. Dalem Lingsir, Pererenan, Kec. Mengwi, Kabupaten Badung, Bali 80361",
+      "area": "Canggu",
+      "category": "🏨 Hotels and villas",
+      "section": "Hotels & Villas",
+      "_sourceHash": "909f8a02f4f9fa2d3dc13173c5cf03dc80728aad0231472435ded61a21e2b467"
     }
   }
 }
