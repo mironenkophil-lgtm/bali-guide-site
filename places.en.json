@@ -7609,6 +7609,50 @@
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
       "_sourceHash": "44f8936af31518d75ac8e91ce7e5da68e13ed6dd3408c923ce16aa00dd3f523f"
+    },
+    "aa8cfe12a252": {
+      "name": "NARA Spa & Recovery",
+      "description": "Spa and recovery space on Jalan Pantai Cemongkak with a pool, saunas, and hot and cold plunge pools.",
+      "recommendation": "Midday recovery pass with pool, saunas, and plunge pools (12:30–16:00) costs 300k IDR per person; showers are available on site.",
+      "note": "",
+      "address": "Jl. Pantai Cemongkak, Pecatu, Kecamatan Kuta Selatan, Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Bingin",
+      "category": "💆 Spas, massage and saunas",
+      "section": "Spas, massage and bathhouses",
+      "_sourceHash": "f784d9666dff82bc4507439b92f8192bf64aeb9e17ac334d482472ae5978cb3f"
+    },
+    "e8f8c186314e": {
+      "name": "PETRA Bingin",
+      "description": "Clifftop restaurant above Bingin Beach with open-fire cooking and lawn seating overlooking the ocean.",
+      "recommendation": "For dinner: pomelo salad and pork belly from the open-fire kitchen.",
+      "note": "",
+      "address": "Jl. Petra Bingin No.1, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361, Indonesia",
+      "area": "Bingin",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "175bf9c0d53778b896a32ef9eb882792954d464457a6ac04a44448973eb9a896"
+    },
+    "d5e7ebb33845": {
+      "name": "MOLO Restaurant & Bar",
+      "description": "Beachfront restaurant on a wooden terrace at Matahari Terbit, serving pizza, pasta and Indonesian dishes.",
+      "recommendation": "",
+      "note": "",
+      "address": "Jalan Sanur Beach Street Walk Pertokoan, Jl. Matahari Terbit No.1, Sanur Kaja, Denpasar Selatan, Denpasar City, Bali 80227, Indonesia",
+      "area": "Sanur",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "95d23e4b0547296e3c9287a0e86fddb7aa6d07173125162362c2292f861ad00e"
+    },
+    "893663f28fb8": {
+      "name": "Soléa Rooftop Restaurant",
+      "description": "Mediterranean restaurant on the rooftop of Bali Beach Hotel, with panoramic windows and a terrace above the ocean.",
+      "recommendation": "The menu includes seafood paella and the Parmesan-infused Garden of Eden cocktail.",
+      "note": "",
+      "address": "Jl. Hang Tuah, Sanur Kaja, Sanur, Denpasar Selatan, Kota Denpasar, Bali 80227, Indonesia",
+      "area": "Sanur",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "b0552be53f670515003519592a91c094eae508b6be1a9e933f05ed965b509277"
     }
   }
 }
