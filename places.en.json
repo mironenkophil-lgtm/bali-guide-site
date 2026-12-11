@@ -4644,12 +4644,12 @@
       "name": "Indiana Kenanga",
       "description": "Boutique hotel with a restaurant by Jungutbatu beach and a sea view.",
       "recommendation": "Great for a quiet beachfront stay on Jungutbatu with on-site spa treatments and seaside dining.",
-      "note": "Per the Google Maps listing, check-in from 14:00, check-out until 12:00.",
+      "note": "Per the Google Maps listing, check-in from 14:00, check-out until 12:00. The hours shown are for reception.",
       "address": "Jl. Pantai Jungut Batu No. 56, Desa Jungut Batu, Nusa Lembongan, Jungutbatu, Kec. Klungkung, Kabupaten Klungkung, Bali 80771, Indonesia",
       "area": "Lembongan",
       "category": "🏨 Hotels and villas",
       "section": "Hotels and villas",
-      "_sourceHash": "e906efa6feba8444599b0b420ecb7ecfdf2ae72f468cbae47f30737677574baa"
+      "_sourceHash": "992aeeb11e92d59309d6c8ad0acd50d92db1c43d221de8601529a3bc5f64200e"
     },
     "ffe8b6e192d1": {
       "name": "Mû Bali Boutique Resort & Villas",
@@ -6800,12 +6800,12 @@
       "name": "MAJA Studio",
       "description": "Studio at MAJA on Batu Bolong offering yoga, Pilates and barre.",
       "recommendation": "Check class length and intensity before booking: the vinyasa session shown in the trip was short and gentle.",
-      "note": "",
+      "note": "Classes: Mon–Sat at 07:45, 09:00 and 10:15; Sun at 08:30, 09:30 and 11:00.",
       "address": "Jl. Pantai Batu Bolong No.39C, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80361, Indonesia",
       "area": "Canggu",
       "category": "🧘 Yoga and retreats",
       "section": "Yoga and retreats",
-      "_sourceHash": "d82a04cdb25c87b36dedabe94954909025ac6ecb9b77fd7f463a32de14495957"
+      "_sourceHash": "147837751aeca56a67613bf0777c72154a4910d4572dbea28090f96072026145"
     },
     "4b26e3eb4394": {
       "name": "La Tribu Bali",
@@ -7108,12 +7108,12 @@
       "name": "Liyer Spirit House",
       "description": "Historic Balinese healer compound (of 'Eat, Pray, Love' fame) in Mas near Ubud offering traditional palm-reading sessions and tranquil garden grounds.",
       "recommendation": "Visit early in the morning for traditional consultations or to explore the carved compound.",
-      "note": "",
+      "note": "The hours shown are for reception.",
       "address": "Jl. Pengosekan, Mas, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571",
       "area": "Ubud",
       "category": "🛕 Temples, museums and art",
       "section": "Temples, Museums & Art",
-      "_sourceHash": "ee202401be0585f4ef33399b48fbc71558274366bb253c68069a59a2f4370ab7"
+      "_sourceHash": "285f46c5b450dbcebe5ab2b7e2ca4e121a30db7b730f1d5bccf83793925404ce"
     },
     "acbb7e24f571": {
       "name": "NOUR Uluwatu",
@@ -7130,12 +7130,12 @@
       "name": "Mira Hotel & Recovery Bingin",
       "description": "Modern boutique hotel in Bingin featuring recovery pool, sauna/ice baths, quiet courtyard rooms and on-site Mira Cafe.",
       "recommendation": "Combines clean boutique rooms with recovery facilities and a dedicated cafe on site.",
-      "note": "",
+      "note": "The hours shown are for reception.",
       "address": "Jl. Bangbang Metuug, Bingin, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
       "area": "Bingin",
       "category": "🏨 Hotels and villas",
       "section": "Hotels & Villas",
-      "_sourceHash": "905ff7818860b7349371a54a769762a00592072340f78749cebbf5b0f54f69a5"
+      "_sourceHash": "279b3cb3dae459dd9fef632d83b5378c73c33483464912f96af3f013f7a0b133"
     },
     "beedaecada2e": {
       "name": "Lokalé Resorts and Villas Bali",
@@ -7152,23 +7152,23 @@
       "name": "The Open House Bali Hotel",
       "description": "Boutique tropical-chic hotel and restaurant tucked steps from Jimbaran Beach with a lush central pool.",
       "recommendation": "Relaxed garden pool oasis steps from Jimbaran Bay.",
-      "note": "",
+      "note": "The hours shown are for reception.",
       "address": "Jl. Pemelisan Agung No.25, Jimbaran, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
       "area": "Jimbaran",
       "category": "🏨 Hotels and villas",
       "section": "Hotels & Villas",
-      "_sourceHash": "0f3c5259646f851d9df3b555816c591d502eb6bbaf098777752cea22b684665f"
+      "_sourceHash": "8353e975803aee51461b86d85b5ba68bbf4bf429212e8481d9957e90b09bf329"
     },
     "0c46b81acae7": {
       "name": "Kayu Mama Resort & Spa",
       "description": "Intimate resort of restored wooden joglo villas set among tropical gardens in Pecatu with pool and on-site spa.",
       "recommendation": "Quiet tropical retreat compound suited for slow mornings and wellness stays.",
-      "note": "",
+      "note": "The hours shown are for reception.",
       "address": "Jl. Bukal Sari, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
       "area": "Bingin",
       "category": "🏨 Hotels and villas",
       "section": "Hotels & Villas",
-      "_sourceHash": "7f08a4ce9f425355489a46341cff5676c4aa98ab3462583c72badd2db208ccd7"
+      "_sourceHash": "837c8a6e866562992d94e3571e313a69080db37fd0c2f29b2e657b22f4b9cd41"
     },
     "b6c7c166bdea": {
       "name": "Tierra Villa 1 Uluwatu",
@@ -7196,23 +7196,23 @@
       "name": "Despacito Loft by Bukit Vista",
       "description": "Sunlit boutique lofts and courtyard pool located directly along Jalan Labuansait near Padang Padang.",
       "recommendation": "Convenient Labuansait base within walking distance of cafes and Padang Padang.",
-      "note": "",
+      "note": "The hours shown are for reception.",
       "address": "Jl. Labuansait No.83, Pecatu, Kec. Kuta Sel., Kabupaten Badung, Bali 80361",
       "area": "Bingin",
       "category": "🏨 Hotels and villas",
       "section": "Hotels & Villas",
-      "_sourceHash": "f10995f3cf4b358457f62f8ca2b3c01c9e97b142d99a777004fdde6dc6fa2a6d"
+      "_sourceHash": "17d5b42a7610c0a6b7e87a6f00aef9ff264ee03360bab1256bffbc5f752e66df"
     },
     "5638ad4e35e4": {
       "name": "The Bali Dream Villa & Resort Echo Beach Canggu",
       "description": "Resort in Pererenan close to Echo Beach featuring lush garden pool and classic Balinese canopy bedrooms.",
       "recommendation": "Traditional resort base nestled between Pererenan rice fields and Echo Beach.",
-      "note": "",
+      "note": "The hours shown are for reception.",
       "address": "Jl. Dalem Lingsir, Pererenan, Kec. Mengwi, Kabupaten Badung, Bali 80361",
       "area": "Canggu",
       "category": "🏨 Hotels and villas",
       "section": "Hotels & Villas",
-      "_sourceHash": "909f8a02f4f9fa2d3dc13173c5cf03dc80728aad0231472435ded61a21e2b467"
+      "_sourceHash": "555ddd79b3cfa477f2262aafa09819f4d3b646dc84ade41200a7492d9ffc6099"
     },
     "59ec4e73d7c1": {
       "name": "CrossFit Ubud",
@@ -7295,12 +7295,12 @@
       "name": "The Raja Lima",
       "description": "Clifftop hotel with individual villas near Diamond Beach and Rumah Pohon.",
       "recommendation": "",
-      "note": "",
+      "note": "The hours shown are for reception.",
       "address": "Unnamed Road, Jl Raja Lima Pelilit, Pejukutan, Nusa Penida, Klungkung Regency, Bali 80771, Indonesia",
       "area": "Nusa Penida",
       "category": "🏨 Hotels and villas",
       "section": "Hotels & Villas",
-      "_sourceHash": "838ac6615e9653195f0ef9771fe0d4c7762c9e66b89d21285431aa47ad8e75e0"
+      "_sourceHash": "f0d99c1a5d92602d1bdb60c1a7a7aa93224f14b04ccfedf322b71028408e43d3"
     },
     "997a3dbc28fe": {
       "name": "PENIDA COLADA Beach Bar",
