@@ -7653,6 +7653,39 @@
       "category": "🍽️ Restaurants",
       "section": "Restaurants",
       "_sourceHash": "b0552be53f670515003519592a91c094eae508b6be1a9e933f05ed965b509277"
+    },
+    "9ccdc25b67b1": {
+      "name": "Rayjin Ubud",
+      "description": "Japanese restaurant on Hanoman with an open teppanyaki kitchen downstairs and a sushi bar upstairs.",
+      "recommendation": "Beef Truffle Don and the salmon roll; the team can help arrange a birthday surprise.",
+      "note": "",
+      "address": "No. 10Y, Jl. Hanoman, Ubud, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
+      "area": "Ubud",
+      "category": "🍽️ Restaurants",
+      "section": "Restaurants",
+      "_sourceHash": "d58015de00f5a1e6cb57bd6306667919e56872cb04afcdf16ad9c0f1bebbe625"
+    },
+    "694da03aeb68": {
+      "name": "Rumah Purnama",
+      "description": "Restored Balinese home with three bedrooms, a small pool and views of the green Campuhan hills.",
+      "recommendation": "",
+      "note": "",
+      "address": "F7X3+X6M, Jl. Raya Sanggingan, Sayan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
+      "area": "Ubud",
+      "category": "🏨 Hotels and villas",
+      "section": "Hotels and villas",
+      "_sourceHash": "2c396c1ec314b5b84dff09f5a1b5f4d7d5ce608aec17af54ee52f881000a130f"
+    },
+    "07e57c855312": {
+      "name": "Ambar Ubud Bar",
+      "description": "Open-air cocktail bar at Mandapa with valley views, Japanese dishes and live jazz.",
+      "recommendation": "Come for sunset and live jazz; dry tempura has drawn criticism.",
+      "note": "",
+      "address": "Jl. Raya Kedewatan, Kedewatan, Kecamatan Ubud, Kabupaten Gianyar, Bali 80571, Indonesia",
+      "area": "Ubud",
+      "category": "🍸 Bars",
+      "section": "Bars",
+      "_sourceHash": "82e0b5b7391740062cd6efc89db25794661209582303a2d85db539be13f6f800"
     }
   }
 }
