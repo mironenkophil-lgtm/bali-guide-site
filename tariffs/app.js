@@ -395,16 +395,20 @@ function card(p, now) {
 // district from districts.py and orders the places by district. Below the pin zoom the map shows one bubble per
 // district, drawn as a map-style caps label over the place count; labels that would overlap on screen merge.
 const pinZoom = 15;
-const ungrouped = p => p.area === 'Нуса-Пенида' || p.district === 'Nusa Penida';
+const islandPinZoom = 11;
+const island = p => ['Лембонган', 'Нуса-Пенида'].includes(p.area) || ['Lembongan', 'Nusa Penida'].includes(p.district);
 // Shows district bubbles when zoomed out and the place pins from the pin zoom on.
-// Nusa Penida always has separate pins (operator 07.12). A picked category shows its pins at every zoom, without bubbles or clusters (operator 04.12).
+// Both islands collapse in the overview and show every pin from zoom 11 (operator 12.12).
+// A picked category shows its pins at every zoom, without bubbles or clusters (operator 04.12).
 function drawDistricts() {
   const map = state.map, zoom = map.getZoom(), pins = state.pins === state.flatPins || zoom >= pinZoom;
+  const islandPins = pins || zoom >= islandPinZoom;
   state.districts.clearLayers();
+  if (islandPins !== map.hasLayer(state.islandPins)) islandPins ? state.islandPins.addTo(map) : state.islandPins.remove();
   if (pins !== map.hasLayer(state.pins)) pins ? state.pins.addTo(map) : state.pins.remove();
   if (pins) return;
   const groups = new Map();
-  state.visible.forEach(p => {if (p.lat === null || ungrouped(p)) return; const name = p.district; if (!groups.has(name)) groups.set(name, {names: [name], places: []}); groups.get(name).places.push(p);});
+  state.visible.forEach(p => {if (p.lat === null || (islandPins && island(p))) return; const name = p.district; if (!groups.has(name)) groups.set(name, {names: [name], places: []}); groups.get(name).places.push(p);});
   // A merged bubble is named after its biggest district; the title lists all of them.
   const text = g => g.names[0];
   // Caps label over its count, about 10 px per letter and two lines tall.
@@ -419,10 +423,10 @@ function drawDistricts() {
   bubbles.forEach(b => {
     L.marker(b.at, {icon: L.divIcon({className: 'district-pin', html: `<span>${text(b)}</span><b>${b.places.length}</b>`, iconSize: null}), title: b.names.join(', ')})
       .on('click', () => {
-        // All districts open together at the pin zoom (operator 30.11: mixed labels and pins looked broken).
+        // Mainland districts open at pinZoom; islands reveal all pins at islandPinZoom.
         // A district opens on its place nearest the label, so a spread one (Jatiluwih) never lands on empty fields;
         // merged bubbles zoom in and split into districts.
-        if (b.names.length === 1) return map.setView(b.places.map(p => L.latLng(p.lat, p.lng)).sort((x, y) => x.distanceTo(b.at) - y.distanceTo(b.at))[0], pinZoom);
+        if (b.names.length === 1) return map.setView(b.places.map(p => L.latLng(p.lat, p.lng)).sort((x, y) => x.distanceTo(b.at) - y.distanceTo(b.at))[0], b.places.every(island) ? islandPinZoom : pinZoom);
         const bounds = L.latLngBounds(b.places.map(p => [p.lat, p.lng]));
         map.setView(bounds.getCenter(), Math.min(16, Math.max(map.getBoundsZoom(bounds.pad(0.15)), zoom + 2)));
       }).addTo(state.districts);
@@ -557,11 +561,11 @@ function render() {
   renderList(now);
   if (state.map) {
     const group = categories.length ? state.flatPins : state.clusterPins;
-    if (state.pins !== group) {state.pins.clearLayers(); state.pins.remove(); state.penidaPins.clearLayers(); state.markers.clear(); state.pins = group;}
+    if (state.pins !== group) {state.pins.clearLayers(); state.pins.remove(); state.islandPins.clearLayers(); state.markers.clear(); state.pins = group;}
     const wanted = new Set(state.visible.filter(p => p.lat !== null).map(p => p.id));
     const removed = [...state.markers].filter(([id]) => !wanted.has(id));
-    state.pins.removeLayers(removed.map(([, marker]) => marker).filter(marker => !state.penidaPins.hasLayer(marker)));
-    removed.forEach(([, marker]) => state.penidaPins.removeLayer(marker));
+    state.pins.removeLayers(removed.map(([, marker]) => marker).filter(marker => !state.islandPins.hasLayer(marker)));
+    removed.forEach(([, marker]) => state.islandPins.removeLayer(marker));
     removed.forEach(([id]) => state.markers.delete(id));
     const added = [];
     state.visible.filter(p => p.lat !== null && !state.markers.has(p.id)).forEach(p => {
@@ -576,7 +580,7 @@ function render() {
         state.markerCache.set(p.id, marker);
       }
       state.markers.set(p.id, marker);
-      if (ungrouped(p)) state.penidaPins.addLayer(marker); else added.push(marker);
+      if (island(p)) state.islandPins.addLayer(marker); else added.push(marker);
     });
     state.pins.addLayers(added);
     fit(); drawDistricts();
@@ -665,7 +669,7 @@ async function start() {
     state.pins = state.clusterPins = L.markerClusterGroup({animate: false, disableClusteringAtZoom: pinZoom, chunkedLoading: true});
     // Same API with clustering off from zoom 1, used while a category is picked.
     state.flatPins = L.markerClusterGroup({animate: false, disableClusteringAtZoom: 1, chunkedLoading: true});
-    state.penidaPins = L.layerGroup().addTo(state.map);
+    state.islandPins = L.layerGroup();
     state.districts = L.layerGroup().addTo(state.map);
     state.map.on('zoomend', drawDistricts);
     // Closed points have no names, IDs, popups or filterable attributes.
