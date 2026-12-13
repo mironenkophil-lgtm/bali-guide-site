@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title data-en="Bali Guide — Search">Bali Guide — Поиск мест</title>
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="falls.css">
+  <script defer src="guide.js"></script>
+  <script defer src="falls.js"></script>
+</head>
+<body>
+  <div class="scene"><img alt="" data-photo="falls" src="falls-1920.webp" srcset="falls-960.webp 960w, falls-1920.webp 1920w" fetchpriority="high"></div>
+  <div class="shade"></div>
+  <header>
+    <div class="brand"><svg aria-hidden="true"><use href="icons.svg#sun"/></svg>Bali Guide</div>
+    <a class="lang" href="?lang=en" lang="en" aria-label="Switch to English">EN</a>
+  </header>
+  <main>
+    <h1 data-en="Where to in Bali?">Куда на Бали?</h1>
+    <p data-en="Find a waterfall near Ubud or a spot for breakfast by the ocean. See photos, prices and tips before you set off.">Найдите водопад рядом с Убудом или место для завтрака у океана. В карточках — фото, цены и советы.</p>
+    <form action="../" role="search">
+      <svg aria-hidden="true"><use href="icons.svg#search"/></svg>
+      <input type="hidden" name="view" value="list">
+      <input type="search" name="q" placeholder="Район, название или блюдо" aria-label="Поиск мест" data-label="Search places" autocomplete="off">
+      <button aria-label="Найти в списке" data-label="Search the list"><svg aria-hidden="true"><use href="icons.svg#arrow"/></svg></button>
+    </form>
+    <div class="actions">
+      <a class="map" href="../"><svg aria-hidden="true"><use href="icons.svg#map"/></svg><span data-en="Map">Карта</span></a>
+      <a class="list" href="../?view=list"><svg aria-hidden="true"><use href="icons.svg#list"/></svg><span data-en="List">Список</span></a>
+    </div>
+  </main>
+  <footer>
+    <a class="place" href="../?place=e4a46f172a10"><svg aria-hidden="true"><use href="icons.svg#pin"/></svg><span>Sekumpul</span><svg aria-hidden="true"><use href="icons.svg#arrow"/></svg></a>
+    <button id="focus" aria-pressed="false"><span data-en="Explore photo">Рассмотреть фото</span><svg aria-hidden="true"><use href="icons.svg#expand"/></svg></button>
+  </footer>
+</body>
+</html>

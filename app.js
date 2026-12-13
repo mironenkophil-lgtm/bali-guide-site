@@ -439,6 +439,12 @@ function fit() {
 }
 function view(mapMode, fitPlaces = true) {
   document.body.classList.toggle('list-mode', !mapMode);
+  if (state.catalog) {
+    const url = new URL(location.href);
+    if (mapMode) url.searchParams.delete('view');
+    else {url.searchParams.set('view', 'list'); url.searchParams.delete('place');}
+    history.replaceState(null, '', url);
+  }
   $('map-view').classList.toggle('active', mapMode);
   $('list-view').classList.toggle('active', !mapMode);
   $('map-view').setAttribute('aria-pressed', String(mapMode));
@@ -500,7 +506,7 @@ function select(id, fromMap = false) {
   if (fromMap) {if (matchMedia('(min-width:761px)').matches) element?.scrollIntoView({block: 'nearest'}); return;}
   if (p.lat === null) return;
   // Revealing the map must not start a competing fitBounds animation over this selection.
-  if (matchMedia('(max-width:760px)').matches) view(true, false);
+  if (matchMedia('(max-width:760px)').matches || state.catalog) view(true, false);
   const marker = state.markers.get(id);
   if (state.map && marker) requestAnimationFrame(() => {state.map.setView([p.lat, p.lng], pinZoom, {animate: false}); if (state.map.hasLayer(marker)) marker.openPopup(); else state.pins.zoomToShowLayer(marker, () => marker.openPopup());});
 }
@@ -680,6 +686,11 @@ async function start() {
   const similar = premium && state.places.find(p => p.id === params.get('similar') && dining(p));
   state.similar = similar?.id || null;
   state.focus = ['all', ...Object.keys(similarityTraits)].includes(params.get('focus')) ? params.get('focus') : 'all';
+  state.catalog = params.get('view') === 'list';
+  if (state.catalog) {
+    document.body.classList.add('catalog');
+    view(false);
+  }
   render(); if (savedPlace) select(savedPlace);
 }
 $('search').addEventListener('input', () => {clearTimeout(searchTimer); searchTimer = setTimeout(clearSimilar, 160);});

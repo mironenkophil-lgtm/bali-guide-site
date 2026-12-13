@@ -1,0 +1,41 @@
+:root{--lime:#d9ff91;--x:50%;--y:35%}
+.shade{background:linear-gradient(#011a1790,transparent 28%,#011e1980 59%,#0314109e),radial-gradient(circle 30vmax at var(--x) var(--y),transparent,#0116115c);transition:opacity .45s}
+.scene img{object-position:center 45%;transform-origin:var(--x) var(--y);transition:transform .65s,transform-origin .45s ease-out}
+main{text-align:center;margin:auto;max-width:900px;padding:clamp(60px,19vh,230px) 0 42px;text-shadow:0 2px 22px #001e18b3}
+h1{font-size:clamp(54px,7vw,114px);font-weight:680;letter-spacing:-.033em;line-height:1;text-wrap:balance}
+p{font-size:clamp(17px,1.35vw,22px);max-width:29em;margin:22px auto 34px;text-wrap:balance}
+form{display:flex;align-items:center;gap:14px;color:#0f3628;background:#fff;padding:7px 7px 7px 23px;border-radius:60px;width:min(530px,100%);margin:auto}
+form:focus-within{box-shadow:0 0 0 4px var(--lime)}
+input{padding:0;min-width:0;flex:1;background:none;border:none;height:46px;font-size:17px}
+input:focus{outline:none}
+input::placeholder{color:#566a61}
+form button{height:50px;width:50px;background:var(--lime);border-radius:100%}
+form button:hover{background:#aee56b}
+.actions{margin-top:19px;justify-content:center;gap:0}
+.actions a,.actions .map{height:46px;border:0;border-radius:0;background:none;color:white;backdrop-filter:none;flex:none;padding:0 23px}
+.actions a:hover,.actions .map:hover{color:var(--lime);background:none}
+.actions::before{content:'';height:19px;width:1px;background:#fff8;order:1}
+.actions .list{order:2}
+#focus{font-weight:550;font-size:15px;gap:14px}
+#focus:hover,.brand svg{color:var(--lime)}
+header,main{transition:opacity .3s}
+.explore main,.explore header{opacity:0;pointer-events:none}
+.explore .shade{opacity:0}
+.explore .scene img{transform:scale(1.65)}
+.explore footer{background:#04261ed6;border-radius:28px;padding:0 17px}
+@media(max-width:600px){
+  main{padding:19svh 0 30px;width:100%}
+  h1{font-size:12.5vw}
+  p{margin:18px auto 26px;font-size:16px}
+  form{padding:5px 5px 5px 16px;gap:9px}
+  input{font-size:16px}
+  form button{height:44px;width:44px}
+  #focus{font-size:14px;gap:8px}
+}
+@media(max-width:360px){
+  form>svg{display:none}
+  .explore footer{padding:0 9px}
+}
+@media(max-height:550px){main{padding:20px 0}}
+@media(max-height:680px){main{padding:36px 0 24px}}
+.explore{touch-action:pinch-zoom}

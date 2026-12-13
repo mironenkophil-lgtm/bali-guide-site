@@ -79,6 +79,18 @@ footer{font-size:13px;color:var(--muted);padding:16px 20px 32px}
 .user-location{filter:drop-shadow(0 1px 3px #123a5260)}#location-status{bottom:88px}
 .view-switch{display:none}
 
+/* A direct list link opens the catalogue. Ordinary desktop visits keep the split map. */
+@media(min-width:761px){
+  .catalog.list-mode main{grid-template-columns:100%}
+  .catalog.list-mode .sidebar{border:0;padding-inline:max(0px, (100% - 1320px)/2)}
+  .catalog.list-mode .map-panel{display:none}
+  .catalog.list-mode .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(370px,100%),1fr))}
+  .catalog.list-mode .card{min-width:0;max-width:480px}
+  .catalog .view-switch{display:flex;position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:1002}
+  .catalog .view-switch button{min-height:44px;padding:0 24px;border:0;background:none}
+  .catalog .view-switch .active{background:var(--accent);color:white}
+}
+
 @media(max-width:760px){
   header{height:48px;padding:0 14px}
   main{display:flex;flex-direction:column;flex:1;min-height:0;height:auto}
