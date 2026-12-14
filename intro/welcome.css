@@ -55,3 +55,40 @@ main svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1
   nav{gap:8px}
   p{font-size:15px}
 }
+
+/* Only the self-hosted showcase includes the offer and seller details. */
+main:has(.welcome-contacts){
+  grid-template-rows:1fr auto auto;
+  padding-bottom:max(2vh,env(safe-area-inset-bottom));
+}
+main:has(.welcome-contacts)::before{
+  background:linear-gradient(145deg,#001f33cf,transparent 58%),linear-gradient(transparent 55%,#011c2ce6);
+}
+.welcome-offer{
+  display:flex;align-items:center;gap:14px;margin-top:12px;font-size:clamp(16px,1.3vw,20px);
+}
+#welcome-plans{min-width:0;min-height:44px;background:#052433b3}
+#welcome-plans:hover{background:#fbfaf6;color:#093340;text-shadow:none}
+.welcome-contacts{
+  grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;
+  margin-top:clamp(10px,2.4vh,24px);font-size:14px;line-height:1.35;font-weight:450;
+}
+.welcome-contacts a{
+  padding:0;min-width:0;min-height:36px;border:0;border-radius:0;background:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;text-decoration:underline;text-underline-offset:3px;
+}
+.welcome-contacts a:hover{color:white;text-decoration-thickness:2px}
+.welcome-contacts span{margin-left:auto;text-wrap:balance}
+@media(max-aspect-ratio:9/10),(max-width:600px) and (orientation:portrait),(max-width:480px){
+  main:has(.welcome-contacts){grid-template-rows:1fr auto auto auto;row-gap:12px}
+  main:has(.welcome-contacts)::before{
+    background:linear-gradient(#052a4acc,transparent 48%,transparent 55%,#011826f5);
+  }
+  .welcome-offer,.welcome-contacts{justify-content:center}
+  .welcome-contacts{margin:0;text-align:center;column-gap:14px}
+  .welcome-contacts span{width:100%;margin:0;font-size:13px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .welcome-contacts{margin:0;gap:0 12px;font-size:13px}
+  .welcome-offer{margin:0}
+}
