@@ -1047,7 +1047,7 @@ function computeDistrictZooms(list) {
   byDistrict.forEach((info, name) => {
     const spreadKm = km([info.minLat, info.minLng], [info.maxLat, info.maxLng]);
     const openZoom = info.count >= denseDistrictCount ? pinZoom
-      : info.count <= 20 && spreadKm >= 12 ? 11
+      : spreadKm >= 12 ? 11
       : spreadKm >= 7 || info.count <= 6 ? 12
       : 13;
     districtZooms.set(name, openZoom);
