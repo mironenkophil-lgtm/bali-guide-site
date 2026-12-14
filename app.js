@@ -6,7 +6,7 @@ const premium = !['showcase', 'standard'].includes(document.body.dataset?.access
 const preview = document.body.dataset?.preview === 'tariffs';
 const datasetPath = preview ? document.body.dataset.access + '/' : '';
 const $ = id => document.getElementById(id);
-const state = {places: [], lockedPlaces: [], youtubeChannels: {}, visible: [], selected: null, similar: null, focus: 'all', matches: new Map(), map: null, pins: null, markers: new Map(), markerCache: new Map(), here: null, sortedAt: null, watch: null, follow: false, location: null, bounds: null, userViewport: false, programmaticDepth: 0, programmaticMoves: 0, autoPanning: false, lastAreas: '', pendingMarks: null, pendingTrip: null};
+const state = {places: [], lockedPlaces: [], youtubeChannels: {}, instagramAuthors: {}, visible: [], selected: null, similar: null, focus: 'all', matches: new Map(), map: null, pins: null, markers: new Map(), markerCache: new Map(), here: null, sortedAt: null, watch: null, follow: false, location: null, bounds: null, userViewport: false, programmaticDepth: 0, programmaticMoves: 0, autoPanning: false, lastAreas: '', pendingMarks: null, pendingTrip: null};
 let searchTimer;
 // «Хочу» и «Был» live only in this browser: {placeId: 'want' | 'been'}.
 const MARKS_KEY = preview ? 'bali-preview-marks' : 'bali-marks';
@@ -199,12 +199,18 @@ function clearSimilar() {
 // «1 место», «3 места», «25 мест».
 const places = n => english ? n + (n === 1 ? ' place' : ' places') : n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'место' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'места' : 'мест');
 const safeLink = value => {try {const u = new URL(value); return u.protocol === 'https:' ? u.href : null;} catch {return null;}};
-// Button text for a source link: the site it opens.
+// Button text for a source link: «Влог @канал», «Пост @автор» or the site it opens.
 function sourceLabel(url) {
   const host = new URL(url).hostname;
   if (host === 'www.corner.inc') return 'Corner';
-  if (/(^|\.)instagram\.com$/.test(host)) return 'Instagram';
-  if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return 'YouTube';
+  if (/(^|\.)instagram\.com$/.test(host)) {
+    const author = state.instagramAuthors[new URL(url).pathname.match(/^\/(?:p|reel)\/([^/]+)/)?.[1]];
+    return author ? t('Пост') + ' @' + author : 'Instagram';
+  }
+  if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) {
+    const channel = state.youtubeChannels[youtubeId(url)];
+    return channel ? t('Влог') + ' ' + (channel.match(/\((@[^)]+)\)$/)?.[1] || channel) : 'YouTube';
+  }
   if (/(^|\.)(google\.com|goo\.gl)$/.test(host)) return 'Google Maps';
   return host;
 }
@@ -1646,6 +1652,7 @@ async function start() {
   if ($('premium-teaser')) $('premium-teaser').hidden = !standardTier;
   if (english) {const response = await fetch(datasetPath + 'places.en.json', {cache: 'no-cache'}); if (!response.ok) throw new Error('Could not load English translations'); translations = await response.json();}
   state.youtubeChannels = premium && data.youtubeChannels && typeof data.youtubeChannels === 'object' ? data.youtubeChannels : {};
+  state.instagramAuthors = premium && data.instagramAuthors && typeof data.instagramAuthors === 'object' ? data.instagramAuthors : {};
   // Keep the area filter options in canonical geographic district order.
   const bloggerCounts = new Map();
   const atmosphereCounts = new Map();

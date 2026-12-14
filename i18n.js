@@ -76,6 +76,8 @@ const messages = {
   "Общее: ": "In common: ",
   "Маршрут": "Directions",
   "Сайт": "Website",
+  "Влог": "Vlog",
+  "Пост": "Post",
   "Фото": "Photo",
   "Предыдущее фото": "Previous photo",
   "Следующее фото": "Next photo",
