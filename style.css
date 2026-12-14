@@ -107,7 +107,7 @@ footer{font-size:13px;color:var(--muted);padding:16px 20px 32px}
   main{display:flex;flex-direction:column;flex:1;min-height:0;height:auto}
   .card{padding-left:16px;padding-right:16px}
   body:not(.list-mode) .sidebar{display:contents}
-  body:not(.list-mode) .sidebar>*:not(.filters){display:none}
+  body:not(.list-mode) .sidebar>*:not(.filters,.showcase-status){display:none}
   body:not(.list-mode) .filters{flex:none;order:1}
   body:not(.list-mode) .map-panel{flex:1;min-height:0;height:auto;order:2}
   body.list-mode .sidebar{display:block;flex:1;min-height:0;height:auto;border-right:0;overflow-y:auto;padding-bottom:0;overscroll-behavior-y:contain}
@@ -278,7 +278,15 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 @media(max-width:760px){
   .marks-import-banner{flex:1 0 100%;margin-top:2px}
 }
-.showcase-status{margin:0;padding:12px 16px;background:#f3f3f0;color:#444;font-size:14px;line-height:1.45}
+.showcase-status{margin:0;padding:9px 14px;background:var(--soft);color:var(--text);font-size:14px;line-height:1.35}
+@media(max-width:760px){
+  .showcase-status{flex:none;padding:6px 12px;font-size:13px}
+}
+@media(max-width:359px){
+  body[data-access="showcase"] header{padding:0 8px}
+  body[data-access="showcase"] h1{font-size:18px}
+  body[data-access="showcase"] nav{gap:3px}
+}
 .district-pin{display:flex;flex-direction:column;align-items:center;width:max-content;translate:-50% -50%;color:#4a4341;font-size:11.5px;font-weight:700;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;cursor:pointer;text-shadow:0 0 1px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff}
 .district-pin b{letter-spacing:0;font-size:12.5px;color:#222}
 

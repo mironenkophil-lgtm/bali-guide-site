@@ -410,7 +410,10 @@ function lockedPopup(p) {
   const cat = p?.category ? t(p.category).replace(/^\S+\s+/, '') : '';
   const area = lockedDistrict(p?.district || p?.area || '');
   const metaLine = [cat, area].filter(Boolean).join(' · ');
-  return `<div class="locked-popup"><h2>${escaped(metaLine || t('Место в полной карте'))}</h2><p class="text">${escaped(t('Полная карточка с названием, фото, ценами, часами работы и ссылкой на Google Maps доступна в полной версии карты.'))}</p><div class="links"><a class="locked-cta" href="${escaped(telegramUrl('showcase'))}" target="_blank" rel="noopener noreferrer">${escaped(t('Открыть в боте'))}</a></div></div>`;
+  const target = $('plans')?.getAttribute?.('href');
+  const action = target ? t('Сравнить тарифы') : t('Открыть в боте');
+  const detail = t('Название, фото и маршрут в Google Maps есть в обоих тарифах. Цены есть у части мест в Премиуме.');
+  return `<div class="locked-popup"><h2>${escaped(metaLine || t('Место в полной карте'))}</h2><p class="text">${escaped(detail)}</p><div class="links"><a class="locked-cta" href="${escaped(target || telegramUrl('showcase'))}" target="_blank" rel="noopener noreferrer">${escaped(action)}</a></div></div>`;
 }
 function encodeMarks(obj = marks) {
   const want = [], been = [];
@@ -1474,7 +1477,7 @@ async function start() {
   state.lockedPlaces = showcase ? data.lockedPlaces || [] : [];
   if (showcase) {
     $('mark-label').hidden = true;
-    $('showcase-status').textContent = t('Открыто ') + places(state.places.length) + t(' · Серые точки — места в платной карте. Поиск и фильтры работают по открытым карточкам.');
+    $('showcase-status').textContent = t('Открыто ') + places(state.places.length) + t(' из ') + (state.places.length + state.lockedPlaces.length) + t('. Серые точки — в обоих тарифах. Поиск и фильтры — по открытым местам.');
   } else {
     if ($('marks-transfer')) $('marks-transfer').hidden = false;
     if ($('marks-to-trip')) $('marks-to-trip').hidden = false;
@@ -1574,7 +1577,7 @@ async function start() {
     });
     state.map.on('click', () => {if (isMobileSheet()) closePlaceSheet();});
     state.map.getContainer?.()?.addEventListener('wheel', () => {state.autoPanning = false;}, {passive: true});
-    // Interactive showcase dots open a non-spoiler teaser popup with a Telegram bot CTA.
+    // Interactive showcase dots open a teaser with a link to the plans or the bot on static previews.
     L.layerGroup(state.lockedPlaces.map(p => {
       const dot = L.circleMarker([p.lat, p.lng], {radius: 4, color: '#777', weight: 1, fillColor: '#999', fillOpacity: 0.65, interactive: true});
       dot.bindPopup?.(() => lockedPopup(p), {maxWidth: 260});
