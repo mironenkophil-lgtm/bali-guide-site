@@ -132,9 +132,9 @@
     <link rel="stylesheet" href="intro/welcome.css">
     <main>
       <picture>
-        <source media="(max-aspect-ratio:9/10)" srcset="intro/mobile.webp">
-        <source id="large-screen" media="(min-width:1921px), (min-height:1081px), (min-width:1536px) and (min-resolution:1.25dppx), (min-width:1280px) and (min-resolution:1.5dppx), (min-width:961px) and (min-resolution:2dppx)" srcset="intro/wide-uhd.webp">
-        <img src="intro/wide.webp" alt="" fetchpriority="high">
+        <source media="(max-aspect-ratio:9/10)" srcset="intro/mobile.webp?v=2">
+        <source id="large-screen" media="(min-width:1921px), (min-height:1081px), (min-width:1536px) and (min-resolution:1.25dppx), (min-width:1280px) and (min-resolution:1.5dppx), (min-width:961px) and (min-resolution:2dppx)" srcset="intro/wide-uhd.webp?v=2">
+        <img src="intro/wide.webp?v=2" alt="" fetchpriority="high">
       </picture>
       <video id="flight" muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
       <div class="brand"><svg aria-hidden="true"><use href="#icon-sun"/></svg>Bali Guide</div>
@@ -185,6 +185,19 @@
       location.hash || [...entryParams.keys()].some(key => !['lang', 'src', 'video'].includes(key) && !key.startsWith('utm_'));
     const screenContent = document.importNode(direct ? guide : document.getElementById('welcome').content, true);
     if (!direct) {
+      // Choose before attaching the template so the still never starts a video download.
+      const videoMode = entryParams.get('video');
+      const connection = navigator.connection;
+      const slow = ['slow-2g', '2g', '3g'].includes(connection?.effectiveType);
+      let baliTime = false;
+      try {
+        baliTime = Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Makassar';
+      } catch {} // Some privacy settings hide the device time zone.
+      if (videoMode === '0' || (videoMode !== '1' && (baliTime || slow || connection?.saveData))) {
+        screenContent.querySelector('#flight').remove();
+        screenContent.querySelector('script[src^="intro/welcome.js"]').remove();
+      }
+
       // Rotate once per visit, before the first paint. Never interrupt a reader.
       const stories = screenContent.querySelectorAll('hgroup');
       const key = 'bali-guide-intro';
