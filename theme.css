@@ -7,25 +7,25 @@
   font-family:'Inter Tight',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.01em;background:var(--paper)}
 :focus-visible{outline-color:var(--orange)}
 
-header,.filters,.view-switch,#locate,.leaflet-popup-content-wrapper,.leaflet-popup-tip,.photo-credit span,.search-area,.marks-dialog,.marks-import-banner-actions button,.marks-dialog-actions button,#marks-import-input{background:var(--paper)}
+header,.filters,.view-switch,#locate,.leaflet-popup-content-wrapper,.leaflet-popup-tip,.photo-credit span,.search-area,.marks-dialog,.marks-import-banner-actions button,.marks-dialog-actions button,#marks-import-input,.place-sheet,.trip-dialog,.trip-stop-controls button,.trip-secondary-actions button{background:var(--paper)}
 h1{font-size:22px}
 nav{gap:6px}nav a{padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:500;color:var(--text)}
 nav a:hover{border-color:var(--text)}
 nav{align-items:center}#telegram{display:flex;padding:5px 8px}
 
-#search,select,.marks button,.similar-focus button{background-color:var(--paper)}
+#search,select,.marks button,.marks .bot-link,.similar-focus button{background-color:var(--paper)}
 #search,select,#similar-close,#filters-done,.view-switch button,.similar-focus button,.tariff-preview nav a{border-radius:999px}
 .hours-week summary{font-weight:500}
 
 .card.selected{box-shadow:inset 3px 0 var(--orange)}
-.card-photo,.popup-img,.photo-carousel{border-radius:4px}
+.card-photo,.popup-img,.sheet-img,.photo-carousel{border-radius:4px}
 .card .photo-wrap{width:100%}
 .carousel-dots{bottom:8px;gap:6px;padding:4px 7px}
-.place-name,.leaflet-popup-content h2{font-weight:700;letter-spacing:-.03em}
+.place-name,.leaflet-popup-content h2,.place-sheet h2{font-weight:700;letter-spacing:-.03em}
 .place-button:hover{color:var(--orange)}
 .links a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .links a:hover{text-decoration-color:currentColor}
-.marks button{border-color:var(--line);color:var(--text)}
+.marks button,.marks .bot-link{border-color:var(--line);color:var(--text)}
 .marks .map-jump{border-color:var(--orange);color:var(--orange)}
 .marks .map-jump:hover{background:var(--soft);color:var(--orange)}
 
@@ -40,10 +40,10 @@ nav{align-items:center}#telegram{display:flex;padding:5px 8px}
 .card-heading>p.meta:first-of-type{order:-1;margin-bottom:4px}
 .place-name,.place-name .place-button{font-size:24px;line-height:1.1;font-weight:800;letter-spacing:-.04em}.place-name{margin:0 0 6px}
 .card p.text{font-size:15px}
-.marks{margin-top:14px}.marks button{height:34px;padding:0 12px}
+.marks{margin-top:14px}.marks button,.marks .bot-link{height:34px;min-height:34px;padding:0 12px}
 @media(max-width:760px){
   .card{padding:20px 16px 28px}
-  .marks button{padding:0 11px}
+  .marks button,.marks .bot-link{min-height:var(--control-size);height:auto;padding:8px 11px}
   #search:focus{border-color:var(--orange)}
 }
 .district-pin b{color:var(--orange)}

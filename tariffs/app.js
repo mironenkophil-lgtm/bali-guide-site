@@ -1,14 +1,19 @@
 'use strict';
 const showcase = document.body.dataset?.access === 'showcase';
+const standardTier = document.body.dataset?.access === 'standard';
 const premium = !['showcase', 'standard'].includes(document.body.dataset?.access);
 const preview = document.body.dataset?.preview === 'tariffs';
 const datasetPath = preview ? document.body.dataset.access + '/' : '';
 const $ = id => document.getElementById(id);
-const state = {places: [], lockedPlaces: [], youtubeChannels: {}, visible: [], selected: null, similar: null, focus: 'all', matches: new Map(), map: null, pins: null, markers: new Map(), markerCache: new Map(), here: null, sortedAt: null, watch: null, follow: false, location: null, bounds: null, lastBounds: null, userViewport: false, programmaticDepth: 0, programmaticMoves: 0, autoPanning: false, lastAreas: '', pendingMarks: null};
+const state = {places: [], lockedPlaces: [], youtubeChannels: {}, visible: [], selected: null, similar: null, focus: 'all', matches: new Map(), map: null, pins: null, markers: new Map(), markerCache: new Map(), here: null, sortedAt: null, watch: null, follow: false, location: null, bounds: null, lastBounds: null, userViewport: false, programmaticDepth: 0, programmaticMoves: 0, autoPanning: false, lastAreas: '', pendingMarks: null, pendingTrip: null};
 let searchTimer;
 // «Хочу» и «Был» live only in this browser: {placeId: 'want' | 'been'}.
 const MARKS_KEY = preview ? 'bali-preview-marks' : 'bali-marks';
 const marks = (() => {try {if (showcase) return {}; return JSON.parse(localStorage.getItem(MARKS_KEY)) || {};} catch {return {};}})();
+const sessionTripMatch = (typeof location !== 'undefined' ? (location.pathname || '') : '').match(/^\/map\/([^/]+)(?:\/|$)/);
+const TRIP_KEY = preview ? 'bali-preview-trip' : sessionTripMatch ? `bali-trip-${sessionTripMatch[1]}` : 'bali-trip';
+const MAX_TRIP_STOPS = 8;
+let tripIds = (() => {try {if (showcase || typeof localStorage === 'undefined') return []; const raw = JSON.parse(localStorage.getItem(TRIP_KEY)); return Array.isArray(raw) ? raw.filter(id => typeof id === 'string').slice(0, MAX_TRIP_STOPS) : [];} catch {return [];}})();
 const escaped = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label = (p, field) => english ? translations.places[p.id][field] : p[field];
 const fold = value => String(value).toLocaleLowerCase('ru').replace(/ё/g, 'е');
@@ -322,11 +327,14 @@ function km([lat1, lng1], [lat2, lng2]) {
 const distance = d => d < 1 ? Math.round(d * 100) * 10 + (english ? ' m' : ' м') : d.toLocaleString(english ? 'en-GB' : 'ru-RU', {maximumFractionDigits: d < 10 ? 1 : 0}) + (english ? ' km' : ' км');
 // Category without its leading emoji, district and, once the location is known, distance: «Рестораны · Убуд · 3,2 км».
 const meta = p => `<p class="meta">${escaped(label(p, 'category').replace(/^\S+\s+/, ''))} · ${escaped(p.district)}${state.here && p.lat !== null ? ' · ' + distance(km(state.here, [p.lat, p.lng])) : ''}</p>`;
-// One row under the links: «Хочу», «Был» (not in the showcase), «Найти похожее», «Скопировать ссылку» and «На карте» (on cards with coordinates).
+// One row under the links: «Хочу», «Был» (not in the showcase), «+ В маршрут», «Найти похожее», «В боте», «Скопировать ссылку» and «На карте» (on cards with coordinates).
 const mapButton = p => p.lat !== null && p.lng !== null ? `<button class="map-jump" type="button" data-jump="${escaped(p.id)}">${t('На карте')}</button>` : '';
 const copyButton = p => `<button class="copy-link-button" type="button" data-copy-link="${escaped(p.id)}">${t('Скопировать ссылку')}</button>`;
+const inTrip = id => tripIds.includes(id);
+const tripButton = p => !showcase && p.lat !== null && p.lng !== null ? `<button class="trip-toggle" type="button" data-trip="${escaped(p.id)}" aria-pressed="${inTrip(p.id)}">${t(inTrip(p.id) ? '✓ В маршруте' : '+ В маршрут')}</button>` : '';
+const botPlaceLink = p => premium ? `<a class="bot-link" data-bot-place="${escaped(p.id)}" href="https://t.me/bali_reels_map_bot?start=place_${escaped(p.id)}" target="_blank" rel="noopener noreferrer">${t('В боте')}</a>` : '';
 const markButtons = (p, inPopup = false) => {
-  const row = (showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')) + similarButton(p) + copyButton(p) + (inPopup ? '' : mapButton(p));
+  const row = (showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')) + tripButton(p) + similarButton(p) + botPlaceLink(p) + copyButton(p) + (inPopup ? '' : mapButton(p));
   return row ? `<div class="marks">${row}</div>` : '';
 };
 function sanitizeStart(value) {
@@ -693,6 +701,321 @@ function photoGallery(p, imgClass, lazy = true) {
 function popup(p) {
   return `${photoGallery(p, 'popup-img', false)}<h2>${escaped(label(p, 'name'))}</h2>${meta(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}<div class="links">${links(p, true)}</div>${markButtons(p, true)}`;
 }
+function openingBadge(p, now = baliTime()) {
+  if (!p.hours || !Object.keys(p.hours).length) return '';
+  const {open, until, allDay, next, tomorrow} = openingStatus(p.hours, now);
+  if (open) {
+    const text = allDay ? t('Открыто') : t('Открыто до ') + clockTime(until);
+    return `<span class="sheet-badge status-badge is-open">${escaped(text)}</span>`;
+  }
+  if (open === false) {
+    const text = next === undefined ? t('Закрыто') : t(tomorrow ? 'Закрыто, откроется завтра в ' : 'Закрыто, откроется в ') + clockTime(next);
+    return `<span class="sheet-badge status-badge is-closed">${escaped(text)}</span>`;
+  }
+  return '';
+}
+function placeSheetHtml(p, now = baliTime()) {
+  const catText = label(p, 'category').replace(/^\S+\s+/, '');
+  const distText = state.here && p.lat !== null ? distance(km(state.here, [p.lat, p.lng])) : '';
+  const badges = `<div class="sheet-badges"><span class="sheet-badge">${categoryIcon(p.category)} ${escaped(catText)} · ${escaped(p.district)}</span>${distText ? `<span class="sheet-badge">${escaped(distText)}</span>` : ''}${openingBadge(p, now)}</div>`;
+  return `${photoGallery(p, 'sheet-img', false)}${badges}<h2 id="place-sheet-title">${escaped(label(p, 'name'))}</h2>${hoursInfo(p, now)}${details(p)}${similarityReason(p)}<div class="links">${links(p, false)}</div>${markButtons(p, true)}`;
+}
+const isMobileSheet = () => typeof matchMedia === 'function' && matchMedia('(max-width:760px)').matches;
+let sheetPrevFocus = null;
+function setSheetBackgroundInert(inert) {
+  for (const el of document.querySelectorAll('header, main, .view-switch, #trip-fab')) {
+    el.inert = inert;
+    if (inert) el.setAttribute?.('aria-hidden', 'true');
+    else el.removeAttribute?.('aria-hidden');
+  }
+}
+function focusableIn(container) {
+  const selector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  return [...container.querySelectorAll(selector)].filter(el => {
+    if (el.hidden || el.closest('[hidden]')) return false;
+    const style = typeof getComputedStyle === 'function' ? getComputedStyle(el) : null;
+    return !style || (style.display !== 'none' && style.visibility !== 'hidden');
+  });
+}
+function openPlaceSheet(p) {
+  const sheet = $('place-sheet'), backdrop = $('place-sheet-backdrop'), body = $('place-sheet-body');
+  if (!sheet || !body || !p) return;
+  if (sheet.hidden) {
+    sheetPrevFocus = document.activeElement instanceof HTMLElement && !sheet.contains(document.activeElement)
+      ? document.activeElement
+      : null;
+  }
+  body.innerHTML = placeSheetHtml(p);
+  body.scrollTop = 0;
+  if (sheet.dataset) sheet.dataset.placeId = p.id;
+  if (sheet.style) {sheet.style.transform = ''; sheet.style.transition = '';}
+  if (backdrop) backdrop.hidden = false;
+  sheet.hidden = false;
+  setSheetBackgroundInert(true);
+  requestAnimationFrame(() => sheet.classList?.add?.('is-open'));
+  sheet.focus?.({preventScroll: true});
+}
+function closePlaceSheet(clearSelection = true) {
+  const sheet = $('place-sheet'), backdrop = $('place-sheet-backdrop');
+  if (!sheet || sheet.hidden) return;
+  sheet.classList?.remove?.('is-open');
+  sheet.hidden = true;
+  if (sheet.style) {sheet.style.transform = ''; sheet.style.transition = '';}
+  if (sheet.dataset) delete sheet.dataset.placeId;
+  if (backdrop) backdrop.hidden = true;
+  setSheetBackgroundInert(false);
+  if (clearSelection && state.selected) {
+    state.selected = null;
+    document.querySelectorAll('.card.selected').forEach(c => c.classList.remove('selected'));
+    if (typeof location !== 'undefined' && typeof history !== 'undefined') {
+      const url = new URL(location.href);
+      url.searchParams.delete('place');
+      history.replaceState(null, '', url);
+    }
+  }
+  const restore = sheetPrevFocus;
+  sheetPrevFocus = null;
+  if (restore?.isConnected && !restore.closest('#place-sheet')) {
+    restore.focus?.({preventScroll: true});
+  }
+}
+const TRIP_STAY_HOURS = {'🍽️ Рестораны': 1.5, '💆 Спа, массаж, бани': 2, '🏖️ Бич-клубы и бассейны': 3, '💧 Водопады': 1.5};
+const tripStayHours = p => TRIP_STAY_HOURS[p.category] ?? 1;
+const tripDriveMinutes = (fromPoint, toPlace) => Math.round(km(fromPoint, [toPlace.lat, toPlace.lng]) / 20 * 60 + 10);
+function saveTrip() {
+  if (showcase) return;
+  try {if (typeof localStorage !== 'undefined') localStorage.setItem(TRIP_KEY, JSON.stringify(tripIds));} catch {}
+}
+function tripPlaces(ids = tripIds) {
+  return ids.map(id => state.places.find(p => p.id === id && p.lat !== null && p.lng !== null)).filter(Boolean);
+}
+function orderTripNearestNeighbor(ids = tripIds) {
+  const items = tripPlaces(ids);
+  if (items.length <= 1) return items.map(p => p.id);
+  const remaining = [...items];
+  const ordered = [];
+  let currentPoint = state.here;
+  if (!currentPoint) {
+    const first = remaining.shift();
+    ordered.push(first);
+    currentPoint = [first.lat, first.lng];
+  }
+  while (remaining.length) {
+    let bestIdx = 0, bestDist = Infinity;
+    for (let i = 0; i < remaining.length; i++) {
+      const d = km(currentPoint, [remaining[i].lat, remaining[i].lng]);
+      if (d < bestDist) {bestDist = d; bestIdx = i;}
+    }
+    const [next] = remaining.splice(bestIdx, 1);
+    ordered.push(next);
+    currentPoint = [next.lat, next.lng];
+  }
+  return ordered.map(p => p.id);
+}
+function tripGoogleMapsUrl(stops = tripPlaces()) {
+  if (!stops.length) return '#';
+  const url = new URL('https://www.google.com/maps/dir/');
+  url.searchParams.set('api', '1');
+  if (stops.length === 1) {
+    url.searchParams.set('destination', `${stops[0].lat},${stops[0].lng}`);
+    return url.href;
+  }
+  url.searchParams.set('origin', `${stops[0].lat},${stops[0].lng}`);
+  url.searchParams.set('destination', `${stops[stops.length - 1].lat},${stops[stops.length - 1].lng}`);
+  if (stops.length > 2) url.searchParams.set('waypoints', stops.slice(1, -1).map(p => `${p.lat},${p.lng}`).join('|'));
+  return url.href;
+}
+function tripShareUrl() {
+  const stops = tripPlaces();
+  if (!stops.length) return '';
+  const url = new URL(shareBaseUrl());
+  if (english) url.searchParams.set('lang', 'en');
+  if (preview) url.searchParams.set('tier', document.body.dataset.access);
+  url.searchParams.set('trip', stops.map(p => p.id).join(','));
+  return url.href;
+}
+let tripToastTimer;
+function showTripMessage(msg) {
+  const filterDlg = $('filter-drawer');
+  const filterStatus = $('marks-trip-status');
+  if (filterDlg?.open && filterStatus) {
+    filterStatus.textContent = msg;
+    filterStatus.hidden = false;
+    return;
+  }
+  const status = $('trip-status');
+  const dlg = $('trip-dialog');
+  if (dlg?.open && status) {
+    status.textContent = msg;
+    status.hidden = false;
+    return;
+  }
+  const toast = $('trip-toast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.hidden = false;
+  clearTimeout(tripToastTimer);
+  tripToastTimer = setTimeout(() => {toast.hidden = true;}, 2400);
+}
+const tripStopCount = n => english
+  ? `${n} ${n === 1 ? 'stop' : 'stops'}`
+  : `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'место' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'места' : 'мест'}`;
+function renderTripImportBanner() {
+  const banner = $('trip-import-banner');
+  if (!banner) return;
+  const pending = state.pendingTrip;
+  if (!pending?.length || showcase) {
+    banner.hidden = true;
+    banner.innerHTML = '';
+    return;
+  }
+  const msg = english
+    ? `Shared trip received (${tripStopCount(pending.length)})`
+    : `Получен маршрут из ссылки (${tripStopCount(pending.length)})`;
+  banner.innerHTML = `<p>${escaped(msg)}</p><div class="trip-import-banner-actions"><button type="button" class="primary" data-trip-import="replace">${escaped(t('Заменить мой'))}</button><button type="button" data-trip-import="merge">${escaped(t('Объединить'))}</button><button type="button" data-trip-import="keep">${escaped(t('Оставить мой'))}</button></div>`;
+  banner.hidden = false;
+}
+function checkIncomingTrip() {
+  const url = new URL(location.href);
+  const rawTrip = url.searchParams.get('trip');
+  if (rawTrip === null) return;
+  url.searchParams.delete('trip');
+  history.replaceState(null, '', url);
+  if (showcase) return;
+  const validIds = [];
+  for (const rawId of rawTrip.split(',')) {
+    const id = rawId.trim();
+    if (id && !validIds.includes(id) && state.places.some(p => p.id === id && p.lat !== null && p.lng !== null)) {
+      validIds.push(id);
+      if (validIds.length >= MAX_TRIP_STOPS) break;
+    }
+  }
+  if (!validIds.length) return;
+  const existingIds = tripPlaces(tripIds).map(p => p.id);
+  const identical = existingIds.length === validIds.length && existingIds.every((id, i) => id === validIds[i]);
+  if (!existingIds.length || identical) {
+    tripIds = validIds;
+    saveTrip();
+    return;
+  }
+  state.pendingTrip = validIds;
+}
+function renderTripDialog() {
+  const stopsEl = $('trip-stops'), summaryEl = $('trip-dialog-summary'), gmaps = $('trip-gmaps'), legsEl = $('trip-gmaps-legs');
+  if (!stopsEl || !summaryEl || !gmaps) return;
+  renderTripImportBanner();
+  const stops = tripPlaces();
+  const locale = english ? 'en-GB' : 'ru-RU';
+  if (!stops.length) {
+    summaryEl.textContent = '';
+    stopsEl.innerHTML = `<p class="trip-empty">${escaped(t('Добавьте места кнопкой «+ В маршрут» или соберите из «Хочу».'))}</p>`;
+    gmaps.href = '#';
+    gmaps.setAttribute('aria-disabled', 'true');
+    if (legsEl) {legsEl.hidden = true; legsEl.innerHTML = '';}
+    if ($('trip-share')) $('trip-share').disabled = true;
+    if ($('trip-clear')) $('trip-clear').disabled = true;
+    return;
+  }
+  let totalDriveMin = 0, totalStay = 0;
+  stopsEl.innerHTML = stops.map((stop, i) => {
+    const driveMin = i === 0 ? (state.here ? tripDriveMinutes(state.here, stop) : 0) : tripDriveMinutes([stops[i - 1].lat, stops[i - 1].lng], stop);
+    const stay = tripStayHours(stop);
+    totalDriveMin += driveMin;
+    totalStay += stay;
+    const stayText = `${stay.toLocaleString(locale, {maximumFractionDigits: 1})} ${t('ч на месте')}`;
+    const timing = i === 0
+      ? (state.here ? `~${driveMin} ${t('мин от вас')} · ${stayText}` : `${t('Старт')} · ${stayText}`)
+      : `~${driveMin} ${t('мин в пути')} · ${stayText}`;
+    const cat = label(stop, 'category').replace(/^\S+\s+/, '');
+    return `<div class="trip-stop" data-trip-id="${escaped(stop.id)}"><span class="trip-stop-num">${i + 1}</span><div class="trip-stop-info"><div class="trip-stop-name">${escaped(label(stop, 'name'))}</div><div class="trip-stop-meta">${escaped(cat)} · ${escaped(stop.district)}</div><div class="trip-stop-timing">${escaped(timing)}</div></div><div class="trip-stop-controls"><button type="button" data-trip-move="-1" data-index="${i}" aria-label="${escaped(t('Вверх'))}"${i === 0 ? ' disabled' : ''}>↑</button><button type="button" data-trip-move="1" data-index="${i}" aria-label="${escaped(t('Вниз'))}"${i === stops.length - 1 ? ' disabled' : ''}>↓</button><button type="button" data-trip-remove="${escaped(stop.id)}" aria-label="${escaped(t('Убрать'))}">×</button></div></div>`;
+  }).join('');
+  const totalHours = (totalDriveMin / 60) + totalStay;
+  const driveSummary = totalDriveMin ? ` · ~${totalDriveMin} ${t('мин в пути')}` : '';
+  summaryEl.textContent = `${places(stops.length)}${driveSummary} · ~${totalHours.toLocaleString(locale, {maximumFractionDigits: 1})} ${t('ч всего')}`;
+  gmaps.href = tripGoogleMapsUrl(stops);
+  gmaps.removeAttribute('aria-disabled');
+  if (legsEl) {
+    if (stops.length > 5) {
+      const leg1Url = tripGoogleMapsUrl(stops.slice(0, 5));
+      const leg2Url = tripGoogleMapsUrl(stops.slice(4));
+      const legLabel = t('Часть');
+      legsEl.innerHTML = `<p class="trip-gmaps-legs-note">${escaped(t('На телефоне Google Maps открывает до 5 точек за раз (3 промежуточные). Откройте по частям:'))}</p><div class="trip-gmaps-legs-links"><a class="trip-gmaps-leg-btn" href="${escaped(leg1Url)}" target="_blank" rel="noopener noreferrer">${escaped(`${legLabel} 1 (1–5)`)}</a><a class="trip-gmaps-leg-btn" href="${escaped(leg2Url)}" target="_blank" rel="noopener noreferrer">${escaped(`${legLabel} 2 (5–${stops.length})`)}</a></div>`;
+      legsEl.hidden = false;
+    } else {
+      legsEl.hidden = true;
+      legsEl.innerHTML = '';
+    }
+  }
+  if ($('trip-share')) $('trip-share').disabled = false;
+  if ($('trip-clear')) $('trip-clear').disabled = false;
+}
+function syncTripUI() {
+  const validStops = tripPlaces();
+  tripIds = validStops.map(p => p.id);
+  document.querySelectorAll('[data-trip]').forEach(btn => {
+    const active = inTrip(btn.dataset.trip);
+    btn.setAttribute('aria-pressed', String(active));
+    btn.textContent = t(active ? '✓ В маршруте' : '+ В маршрут');
+  });
+  const fab = $('trip-fab'), countEl = $('trip-fab-count');
+  if (fab && countEl) {
+    fab.hidden = showcase || !validStops.length;
+    countEl.textContent = String(validStops.length);
+    fab.setAttribute('aria-label', `${t('Маршрут дня')} (${validStops.length})`);
+  }
+  if ($('trip-dialog')?.open) renderTripDialog();
+}
+function openTripDialog() {
+  const dlg = $('trip-dialog');
+  if (!dlg || showcase) return;
+  if ($('trip-status')) $('trip-status').hidden = true;
+  renderTripDialog();
+  if (typeof dlg.showModal === 'function') dlg.showModal();
+}
+function toggleTripPlace(id) {
+  if (showcase) return;
+  const p = state.places.find(place => place.id === id && place.lat !== null && place.lng !== null);
+  if (!p) return;
+  if (tripIds.includes(id)) {
+    tripIds = tripIds.filter(item => item !== id);
+  } else {
+    if (tripIds.length >= MAX_TRIP_STOPS) {
+      showTripMessage(t('Максимум 8 мест в маршруте.'));
+      return;
+    }
+    tripIds = orderTripNearestNeighbor([...tripIds, id]);
+  }
+  saveTrip();
+  syncTripUI();
+}
+function buildTripFromWant(openAfter = false) {
+  if (showcase) return;
+  const candidates = state.visible.filter(p => marks[p.id] === 'want' && p.lat !== null && p.lng !== null);
+  if (!candidates.length) {
+    showTripMessage(t('Нет мест с отметкой «Хочу» в текущем списке.'));
+    return;
+  }
+  const merged = [...tripIds.filter(id => state.places.some(p => p.id === id && p.lat !== null && p.lng !== null))];
+  for (const p of candidates) {
+    if (merged.length >= MAX_TRIP_STOPS) break;
+    if (!merged.includes(p.id)) merged.push(p.id);
+  }
+  if (merged.length === tripIds.length && tripIds.length >= MAX_TRIP_STOPS) {
+    showTripMessage(t('Максимум 8 мест в маршруте.'));
+    return;
+  }
+  if ($('marks-trip-status')) {
+    $('marks-trip-status').hidden = true;
+    $('marks-trip-status').textContent = '';
+  }
+  tripIds = orderTripNearestNeighbor(merged);
+  saveTrip();
+  syncTripUI();
+  if (openAfter) {
+    if ($('filter-drawer')?.open) $('filter-drawer').close();
+    openTripDialog();
+  }
+}
 function card(p, now) {
   const media = photoGallery(p, 'card-photo', true) || `<div class="photo-wrap"><div class="card-photo card-placeholder" aria-hidden="true">${categoryIcon(p.category)}</div></div>`;
   return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"><div class="card-top">${media}<div class="card-heading"><h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>${meta(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}<div class="links">${links(p)}</div>${markButtons(p)}</div></div></article>`;
@@ -771,6 +1094,7 @@ function fit() {
 }
 function view(mapMode, fitPlaces = true) {
   document.body.classList.toggle('list-mode', !mapMode);
+  if (!mapMode) closePlaceSheet(false);
   if (state.catalog) {
     const url = new URL(location.href);
     if (mapMode) url.searchParams.set('view', 'map');
@@ -815,6 +1139,7 @@ function found({coords}) {
   locationStatus('');
   // Re-sort only after a real move, not on every GPS jitter.
   if (!state.sortedAt || km(state.sortedAt, state.here) > 0.2) {state.sortedAt = state.here; renderList();}
+  if ($('trip-dialog')?.open) renderTripDialog();
 }
 function lost(error) {
   stopLocation();
@@ -837,16 +1162,21 @@ function select(id, fromMap = false) {
   if (element) element.classList.add('selected');
   const url = new URL(location.href); url.searchParams.set('place', id); history.replaceState(null, '', url);
   if (matchMedia('(min-width:761px)').matches) element?.scrollIntoView({block: 'nearest'});
-  if (fromMap) return;
+  if (fromMap) {
+    if (isMobileSheet()) openPlaceSheet(p);
+    return;
+  }
   if (p.lat === null) return;
   // Revealing the map must not start a competing fitBounds animation over this selection.
-  if (matchMedia('(max-width:760px)').matches || state.catalog) view(true, false);
+  if (isMobileSheet() || state.catalog) view(true, false);
   const marker = state.markers.get(id);
   if (state.map && marker) requestAnimationFrame(() => {
     runProgrammaticMove(() => {
       state.map.invalidateSize?.();
       state.map.setView([p.lat, p.lng], pinZoom, {animate: false});
-      if (state.map.hasLayer(marker)) marker.openPopup(); else state.pins.zoomToShowLayer(marker, () => marker.openPopup());
+      if (isMobileSheet()) openPlaceSheet(p);
+      else if (state.map.hasLayer(marker)) marker.openPopup();
+      else state.pins.zoomToShowLayer(marker, () => marker.openPopup());
     });
     state.lastBounds = state.map.getBounds?.() || state.lastBounds;
     if ($('search-area')) $('search-area').hidden = true;
@@ -910,6 +1240,10 @@ function openFilters(mode, trigger) {
   dialog.dataset.mode = mode;
   $('filter-title').textContent = t({area: 'Район', category: 'Категория', all: 'Все фильтры'}[mode]);
   $('reset').textContent = t(mode === 'all' ? 'Сбросить всё' : 'Сбросить');
+  if ($('marks-trip-status')) {
+    $('marks-trip-status').hidden = true;
+    $('marks-trip-status').textContent = '';
+  }
   $('area-search').value = '';
   showAreas(mode === 'area');
   showAtmospheres(false);
@@ -1015,6 +1349,13 @@ function render(options = {}) {
           layer.getPopup().options.maxHeight = Math.max(80, state.map.getSize().y - 100);
           return popup(p);
         }, {maxWidth: 310, offset: [0, -16]});
+        const origOpenPopup = marker.openPopup?.bind(marker);
+        if (origOpenPopup) {
+          marker.openPopup = function (...args) {
+            if (isMobileSheet()) {openPlaceSheet(p); return this;}
+            return origOpenPopup(...args);
+          };
+        }
         marker.on('click', () => select(p.id, true));
         state.markerCache.set(p.id, marker);
       }
@@ -1072,9 +1413,11 @@ async function start() {
     $('showcase-status').textContent = t('Открыто ') + places(state.places.length) + t(' · Серые точки — места в платной карте. Поиск и фильтры работают по открытым карточкам.');
   } else {
     if ($('marks-transfer')) $('marks-transfer').hidden = false;
+    if ($('marks-to-trip')) $('marks-to-trip').hidden = false;
     if ($('footer-marks-transfer')) $('footer-marks-transfer').hidden = false;
     updateMarksDialogSummary();
   }
+  if ($('premium-teaser')) $('premium-teaser').hidden = !standardTier;
   if (english) {const response = await fetch(datasetPath + 'places.en.json', {cache: 'no-cache'}); if (!response.ok) throw new Error('Could not load English translations'); translations = await response.json();}
   state.youtubeChannels = premium && data.youtubeChannels && typeof data.youtubeChannels === 'object' ? data.youtubeChannels : {};
   // Keep the area filter options in canonical geographic district order.
@@ -1165,6 +1508,7 @@ async function start() {
       state.userViewport = true;
       updateSearchAreaButton();
     });
+    state.map.on('click', () => {if (isMobileSheet()) closePlaceSheet();});
     state.map.getContainer?.()?.addEventListener('wheel', () => {state.autoPanning = false;}, {passive: true});
     // Interactive showcase dots open a non-spoiler teaser popup with a Telegram bot CTA.
     L.layerGroup(state.lockedPlaces.map(p => {
@@ -1183,6 +1527,8 @@ async function start() {
     }
   } else {reportMapProblem('library', 'unavailable');}
   checkIncomingMarks();
+  checkIncomingTrip();
+  if (!showcase) syncTripUI();
   const similar = premium && state.places.find(p => p.id === params.get('similar') && dining(p));
   state.similar = similar?.id || null;
   state.focus = ['all', ...Object.keys(similarityTraits)].includes(params.get('focus')) ? params.get('focus') : 'all';
@@ -1197,6 +1543,7 @@ async function start() {
     state.lastBounds = state.map.getBounds?.() || state.bounds;
   }
   if (hasSavedPlace) select(savedPlace);
+  if (!showcase && state.pendingTrip) openTripDialog();
 }
 $('search').addEventListener('input', () => {clearTimeout(searchTimer); searchTimer = setTimeout(clearSimilar, 160);});
 $('area')?.addEventListener('change', () => {state.bounds = null; render({fit: true});});
@@ -1319,6 +1666,157 @@ $('map-view').addEventListener('click', () => view(true)); $('list-view').addEve
 $('locate').addEventListener('click', locate);
 addEventListener('pagehide', stopLocation);
 if ('serviceWorker' in navigator && (!showcase || preview)) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
+// Mobile bottom sheet controls, swipe-down dismiss, and Day Trip Planner events.
+$('place-sheet-close')?.addEventListener('click', () => closePlaceSheet());
+$('place-sheet-backdrop')?.addEventListener('click', () => closePlaceSheet());
+if (typeof matchMedia === 'function') {
+  const mobileQuery = matchMedia('(max-width:760px)');
+  mobileQuery.addEventListener?.('change', event => {
+    if (!event.matches) {
+      const id = $('place-sheet')?.dataset.placeId;
+      closePlaceSheet(false);
+      if (id) state.markers.get(id)?.openPopup();
+    } else if (state.selected && state.markers.get(state.selected)?.isPopupOpen?.()) {
+      const p = state.places.find(place => place.id === state.selected);
+      state.markers.get(state.selected).closePopup();
+      if (p) openPlaceSheet(p);
+    }
+  });
+}
+(() => {
+  const sheet = $('place-sheet'), body = $('place-sheet-body');
+  if (!sheet || !body) return;
+  let drag = null;
+  sheet.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1 || sheet.hidden) return;
+    const onGrab = Boolean(event.target.closest('.place-sheet-grab'));
+    if (!onGrab && (body.scrollTop > 0 || event.target.closest('.photo-track'))) return;
+    const touch = event.touches[0];
+    drag = {startX: touch.clientX, startY: touch.clientY, dy: 0, locked: onGrab};
+  }, {passive: true});
+  sheet.addEventListener('touchmove', event => {
+    if (!drag || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    const dx = touch.clientX - drag.startX;
+    const dy = touch.clientY - drag.startY;
+    if (!drag.locked) {
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 6) {drag = null; return;}
+      if (dy > 6) drag.locked = true;
+      else return;
+    }
+    if (dy <= 0) {drag.dy = 0; sheet.style.transform = ''; return;}
+    drag.dy = dy;
+    sheet.style.transition = 'none';
+    sheet.style.transform = `translateY(${dy}px)`;
+  }, {passive: true});
+  const finishSheetDrag = () => {
+    if (!drag) return;
+    const shouldClose = drag.dy > 80;
+    drag = null;
+    sheet.style.transition = '';
+    if (shouldClose) closePlaceSheet();
+    else sheet.style.transform = '';
+  };
+  sheet.addEventListener('touchend', finishSheetDrag, {passive: true});
+  sheet.addEventListener('touchcancel', finishSheetDrag, {passive: true});
+})();
+document.addEventListener('keydown', event => {
+  const sheet = $('place-sheet');
+  if (!sheet || sheet.hidden || document.querySelector('dialog[open]')) return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closePlaceSheet();
+    return;
+  }
+  if (event.key === 'Tab') {
+    const items = focusableIn(sheet);
+    if (!items.length) {
+      event.preventDefault();
+      sheet.focus?.({preventScroll: true});
+      return;
+    }
+    const first = items[0], last = items[items.length - 1];
+    const active = document.activeElement;
+    if (active === sheet || !sheet.contains(active)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus({preventScroll: true});
+    } else if (event.shiftKey && active === first) {
+      event.preventDefault();
+      last.focus({preventScroll: true});
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus({preventScroll: true});
+    }
+  }
+});
+document.addEventListener('click', event => {
+  const btn = event.target.closest('[data-trip]');
+  if (btn) toggleTripPlace(btn.dataset.trip);
+});
+$('trip-import-banner')?.addEventListener('click', event => {
+  const btn = event.target.closest('[data-trip-import]');
+  if (!btn || !state.pendingTrip) return;
+  const action = btn.dataset.tripImport;
+  if (action === 'replace') {
+    tripIds = [...state.pendingTrip];
+    state.pendingTrip = null;
+    saveTrip();
+    syncTripUI();
+    renderTripDialog();
+  } else if (action === 'merge') {
+    const merged = [];
+    for (const id of [...tripIds, ...state.pendingTrip]) {
+      if (!merged.includes(id) && state.places.some(p => p.id === id && p.lat !== null && p.lng !== null)) {
+        merged.push(id);
+        if (merged.length >= MAX_TRIP_STOPS) break;
+      }
+    }
+    tripIds = merged;
+    state.pendingTrip = null;
+    saveTrip();
+    syncTripUI();
+    renderTripDialog();
+  } else if (action === 'keep') {
+    state.pendingTrip = null;
+    renderTripDialog();
+  }
+});
+$('trip-fab')?.addEventListener('click', openTripDialog);
+$('marks-to-trip')?.addEventListener('click', () => buildTripFromWant(true));
+$('trip-from-want')?.addEventListener('click', () => buildTripFromWant(false));
+$('trip-dialog-close')?.addEventListener('click', () => $('trip-dialog')?.close());
+$('trip-dialog')?.addEventListener('click', event => {if (event.target === $('trip-dialog')) $('trip-dialog').close();});
+$('trip-clear')?.addEventListener('click', () => {
+  tripIds = [];
+  saveTrip();
+  syncTripUI();
+});
+$('trip-share')?.addEventListener('click', async () => {
+  const url = tripShareUrl();
+  if (!url) return;
+  if (await copyText(url) && $('trip-status')) {
+    $('trip-status').textContent = t('Скопировано');
+    $('trip-status').hidden = false;
+  }
+});
+$('trip-stops')?.addEventListener('click', event => {
+  const move = event.target.closest('[data-trip-move]');
+  if (move) {
+    const idx = Number(move.dataset.index), delta = Number(move.dataset.tripMove), next = idx + delta;
+    if (idx >= 0 && next >= 0 && next < tripIds.length) {
+      [tripIds[idx], tripIds[next]] = [tripIds[next], tripIds[idx]];
+      saveTrip();
+      syncTripUI();
+    }
+    return;
+  }
+  const remove = event.target.closest('[data-trip-remove]');
+  if (remove) {
+    tripIds = tripIds.filter(id => id !== remove.dataset.tripRemove);
+    saveTrip();
+    syncTripUI();
+  }
+});
 // Instagram-like photo carousel: scroll-snap swipe, dots, navigation buttons, keyboard and mouse drag.
 function syncCarouselControls(track) {
   const carousel = track?.closest('.photo-carousel');
@@ -1372,12 +1870,12 @@ document.addEventListener('keydown', event => {
 // Prevent Leaflet from panning the map when swiping a popup carousel, and support desktop mouse drag.
 let dragCarousel = null;
 document.addEventListener('touchstart', event => {
-  if (event.target.closest('.leaflet-popup-content .photo-carousel')) event.stopPropagation();
+  if (event.target.closest('.leaflet-popup-content .photo-carousel, .place-sheet .photo-carousel')) event.stopPropagation();
 }, {passive: true});
 document.addEventListener('pointerdown', event => {
   const track = event.target.closest('.photo-track');
   if (!track) return;
-  if (track.closest('.leaflet-popup-content')) event.stopPropagation();
+  if (track.closest('.leaflet-popup-content, .place-sheet')) event.stopPropagation();
   if (event.pointerType !== 'mouse' || event.button !== 0) return;
   dragCarousel = {track, startX: event.clientX, startScroll: track.scrollLeft, moved: false};
   track.style.scrollSnapType = 'none';

@@ -2,7 +2,7 @@
 // Offline copy of the map. Install caches only the lightweight app shell;
 // photos and map tiles are cached lazily on demand with bounded storage.
 const PAGE = 'tariff-page-v11', PHOTOS = 'tariff-photos-v2', TILES = 'tariff-tiles-v1', MAX_PHOTOS = 120, MAX_TILES = 2000;
-const FILES = ['./', 'index.html', 'style.css?v=52', 'theme.css?v=48', 'vendor/inter-tight-cyrillic.woff2', 'vendor/inter-tight-latin.woff2', 'app.js', 'i18n.js', 'tariff-preview.js', 'showcase/places.json', 'showcase/places.en.json', 'standard/places.json', 'standard/places.en.json', 'premium/places.json', 'premium/places.en.json', 'vendor/leaflet.css', 'vendor/leaflet.js', 'vendor/MarkerCluster.css', 'vendor/leaflet.markercluster.js', 'vendor/maplibre-gl.css', 'vendor/maplibre-gl.js', 'vendor/leaflet-maplibre-gl.js', 'vendor/map-style.json'];
+const FILES = ['./', 'index.html', 'style.css?v=54', 'theme.css?v=49', 'vendor/inter-tight-cyrillic.woff2', 'vendor/inter-tight-latin.woff2', 'app.js', 'i18n.js', 'tariff-preview.js', 'showcase/places.json', 'showcase/places.en.json', 'standard/places.json', 'standard/places.en.json', 'premium/places.json', 'premium/places.en.json', 'vendor/leaflet.css', 'vendor/leaflet.js', 'vendor/MarkerCluster.css', 'vendor/leaflet.markercluster.js', 'vendor/maplibre-gl.css', 'vendor/maplibre-gl.js', 'vendor/leaflet-maplibre-gl.js', 'vendor/map-style.json'];
 const OPTIONAL_FILES = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 addEventListener('install', event => event.waitUntil((async () => {

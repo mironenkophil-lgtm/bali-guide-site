@@ -7,6 +7,12 @@
   <meta name="theme-color" content="#f9f7f3">
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="Места на Бали из сохранённых рилсов: карта, фото и маршруты.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Бали — места из рилсов">
+  <meta property="og:description" content="Места на Бали из сохранённых рилсов: карта, фото и маршруты.">
+  <meta property="og:image" content="https://mironenkophil-lgtm.github.io/bali-guide-site/intro/wide.webp">
+  <meta property="og:url" content="https://mironenkophil-lgtm.github.io/bali-guide-site/">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Бали — места из рилсов</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌴%3C/text%3E%3C/svg%3E">
   <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
@@ -25,8 +31,8 @@
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=52">
-  <link id="theme" rel="stylesheet" href="theme.css?v=48">
+  <link rel="stylesheet" href="style.css?v=54">
+  <link id="theme" rel="stylesheet" href="theme.css?v=49">
   <!-- Прежний белый вид: ?theme=classic, тёплый: ?theme=warm; выбор запоминается в браузере. -->
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
   <script defer src="vendor/leaflet.js"></script>
@@ -96,6 +102,8 @@
                 <label><input type="radio" name="saved" value="been">Уже был</label>
               </div>
               <button id="marks-transfer" class="marks-transfer-btn" type="button" hidden>Поделиться / импорт отметок</button>
+              <button id="marks-to-trip" class="marks-transfer-btn" type="button" hidden>Собрать маршрут из «Хочу»</button>
+              <p id="marks-trip-status" class="marks-trip-status" role="status" hidden></p>
             </section>
             <section id="atmosphere-option" hidden>
               <h3>Атмосфера</h3>
@@ -105,6 +113,11 @@
             <section id="blogger-option" hidden>
               <h3>Блогер (YouTube)</h3>
               <div id="blogger"><div class="pick-list"></div></div>
+            </section>
+            <section id="premium-teaser" class="premium-teaser" aria-label="Премиум-возможности" hidden>
+              <h3>Больше возможностей в Премиуме</h3>
+              <p>Фильтры по цене и атмосфере, подборки YouTube-блогеров, «Найти похожее», оригиналы рилсов, AI-консьерж и экспорт в KML доступны в Премиум-версии.</p>
+              <a class="premium-teaser-link" href="https://t.me/bali_reels_map_bot?start=upgrade_standard" target="_blank" rel="noopener noreferrer">Перейти на Премиум</a>
             </section>
           </div>
           <div class="filter-actions">
@@ -134,6 +147,39 @@
     </section>
   </main>
   <div class="view-switch" role="group" aria-label="Режим просмотра"><button id="map-view" class="active" aria-pressed="true" type="button"><svg aria-hidden="true"><use href="#icon-map"/></svg>Карта</button><button id="list-view" aria-pressed="false" type="button"><svg aria-hidden="true"><use href="#icon-list"/></svg>Список</button></div>
+  <button id="trip-fab" class="trip-fab" type="button" hidden aria-haspopup="dialog" aria-controls="trip-dialog">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+    <span id="trip-fab-label">Маршрут дня</span>
+    <span id="trip-fab-count" class="trip-fab-count">0</span>
+  </button>
+  <div id="trip-toast" class="trip-toast" role="status" hidden></div>
+  <div id="place-sheet-backdrop" class="place-sheet-backdrop" hidden></div>
+  <section id="place-sheet" class="place-sheet" role="dialog" aria-modal="true" aria-labelledby="place-sheet-title" hidden tabindex="-1">
+    <div class="place-sheet-grab" aria-hidden="true"><span></span></div>
+    <button id="place-sheet-close" class="place-sheet-close" type="button" aria-label="Закрыть">×</button>
+    <div id="place-sheet-body" class="place-sheet-body"></div>
+  </section>
+  <dialog id="trip-dialog" class="trip-dialog" aria-labelledby="trip-dialog-title">
+    <div class="trip-dialog-head">
+      <div>
+        <h2 id="trip-dialog-title">Маршрут дня</h2>
+        <p id="trip-dialog-summary" class="trip-dialog-summary"></p>
+      </div>
+      <button id="trip-dialog-close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div id="trip-import-banner" class="trip-import-banner" role="region" hidden></div>
+    <div id="trip-stops" class="trip-stops"></div>
+    <p id="trip-status" class="trip-status" role="status" hidden></p>
+    <div class="trip-dialog-actions">
+      <a id="trip-gmaps" class="trip-gmaps-btn" href="#" target="_blank" rel="noopener noreferrer">Открыть маршрут в Google Maps</a>
+      <div id="trip-gmaps-legs" class="trip-gmaps-legs" hidden></div>
+      <div class="trip-secondary-actions">
+        <button id="trip-from-want" type="button">Собрать из «Хочу»</button>
+        <button id="trip-share" type="button">Поделиться маршрутом</button>
+        <button id="trip-clear" type="button">Очистить</button>
+      </div>
+    </div>
+  </dialog>
   <dialog id="marks-dialog" class="marks-dialog" aria-labelledby="marks-dialog-title">
     <div class="marks-dialog-head">
       <h2 id="marks-dialog-title">Экспорт и импорт отметок</h2>
