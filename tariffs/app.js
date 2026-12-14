@@ -17,7 +17,7 @@ let tripIds = (() => {try {if (showcase || typeof localStorage === 'undefined') 
 const escaped = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label = (p, field) => english ? translations.places[p.id][field] : p[field];
 const fold = value => String(value).toLocaleLowerCase('ru').replace(/ё/g, 'е');
-const DISTRICT_ORDER = ['Чангу','Берава','Переренан','Сесех','Умалас','Керобокан','Семиньяк','Легиан','Кута','Денпасар','Санур','Джимбаран','Бингин','Улувату','Унгасан','Нуса-Дуа','Убуд','Тегаллаланг','Тампаксиринг','Танах-Лот','Балиан','Джатилувих','Бедугул','Кинтамани','Сидемен','Карангасем','Лембонган','Нуса-Пенида','Canggu','Berawa','Pererenan','Seseh','Umalas','Kerobokan','Seminyak','Legian','Kuta','Denpasar','Sanur','Jimbaran','Bingin','Uluwatu','Ungasan','Nusa Dua','Ubud','Tegallalang','Tampaksiring','Tanah Lot','Balian','Jatiluwih','Bedugul','Kintamani','Sidemen','Karangasem','Lembongan','Nusa Penida'];
+const DISTRICT_ORDER = ['Чангу','Берава','Переренан','Сесех','Умалас','Керобокан','Семиньяк','Легиан','Кута','Денпасар','Санур','Джимбаран','Бингин','Улувату','Унгасан','Нуса-Дуа','Убуд','Тегаллаланг','Тампаксиринг','Танах-Лот','Балиан','Джатилувих','Бедугул','Ловина','Кинтамани','Сидемен','Карангасем','Лембонган','Нуса-Пенида','Canggu','Berawa','Pererenan','Seseh','Umalas','Kerobokan','Seminyak','Legian','Kuta','Denpasar','Sanur','Jimbaran','Bingin','Uluwatu','Ungasan','Nusa Dua','Ubud','Tegallalang','Tampaksiring','Tanah Lot','Balian','Jatiluwih','Bedugul','Lovina','Kintamani','Sidemen','Karangasem','Lembongan','Nusa Penida'];
 const districtRank = name => {const idx = DISTRICT_ORDER.indexOf(name); return idx === -1 ? DISTRICT_ORDER.length : idx;};
 function canonicalArea(name) {
   const half = DISTRICT_ORDER.length / 2;
@@ -1071,8 +1071,13 @@ function sparseViewportOpen(zoom, bounds) {
     if (districtOpenZoom(p.district) >= pinZoom) dense++;
     else sparseCounts.set(p.district, (sparseCounts.get(p.district) || 0) + 1);
   }
-  if (dense > 5 || dense * 3 >= inView.length) return false;
+  if (dense * 3 >= inView.length) return false;
   const entries = [...sparseCounts.entries()];
+  // When one sparse district accounts for most visible places, use its zoom.
+  // A few points from neighbouring districts should not hide Bedugul or Sidemen.
+  const dominant = entries.find(([, count]) => count > inView.length / 2);
+  if (dominant) return zoom >= districtOpenZoom(dominant[0]);
+  if (dense > 5) return false;
   const major = entries.filter(([, count]) => count >= 2);
   const relevant = major.length ? major : entries;
   if (!relevant.length) return false;
@@ -1122,8 +1127,8 @@ function drawDistricts(event) {
   }
   // A merged bubble is named after its biggest district; the title lists all of them.
   const text = g => g.names[0];
-  // Caps label over its count, about 10 px per letter and two lines tall.
-  const overlap = (a, b) => Math.abs(a.point.x - b.point.x) < (32 + 10 * (text(a).length + text(b).length)) / 2 && Math.abs(a.point.y - b.point.y) < 34;
+  // Caps label over its count. Two lines at 1.2 × (11.5 + 12.5) px plus 3 px of clearance.
+  const overlap = (a, b) => Math.abs(a.point.x - b.point.x) < (32 + 10 * (text(a).length + text(b).length)) / 2 && Math.abs(a.point.y - b.point.y) < 32;
   const bubbles = [...groups.values()].sort((a, b) => b.places.length - a.places.length);
   bubbles.forEach(g => {g.at = [g.places.reduce((s, p) => s + p.lat, 0) / g.places.length, g.places.reduce((s, p) => s + p.lng, 0) / g.places.length]; g.point = map.latLngToLayerPoint(g.at);});
   // A merged label grows, so repeat until no two bubbles overlap; the bigger district keeps its spot.

@@ -251,7 +251,7 @@ const districtRu = {
   Kerobokan: 'Керобокан', Seminyak: 'Семиньяк', Legian: 'Легиан', Kuta: 'Кута', Denpasar: 'Денпасар',
   Sanur: 'Санур', Jimbaran: 'Джимбаран', Bingin: 'Бингин', Uluwatu: 'Улувату', Ungasan: 'Унгасан',
   'Nusa Dua': 'Нуса-Дуа', Ubud: 'Убуд', Tegallalang: 'Тегаллаланг', Tampaksiring: 'Тампаксиринг',
-  'Tanah Lot': 'Танах-Лот', Balian: 'Балиан', Jatiluwih: 'Джатилувих', Bedugul: 'Бедугул',
+  'Tanah Lot': 'Танах-Лот', Balian: 'Балиан', Jatiluwih: 'Джатилувих', Bedugul: 'Бедугул', Lovina: 'Ловина',
   Kintamani: 'Кинтамани', Sidemen: 'Сидемен', Karangasem: 'Карангасем', Lembongan: 'Лембонган',
   'Nusa Penida': 'Нуса-Пенида'
 };
