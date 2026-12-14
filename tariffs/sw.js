@@ -10,7 +10,7 @@ addEventListener('install', event => event.waitUntil((async () => {
   if (PAGE.startsWith('page-')) {
     const cache = await caches.open(PAGE);
     await Promise.allSettled([
-      'intro/welcome.css', 'intro/welcome.js', 'intro/wide.webp', 'intro/mobile.webp',
+      'intro/welcome.css', 'intro/welcome.js?v=2', 'intro/wide.webp', 'intro/wide-hd.webp', 'intro/mobile.webp',
       'start/prata-cyrillic.woff2', 'start/prata-latin.woff2'
     ].map(file => cache.add(file)));
   }
@@ -60,7 +60,7 @@ async function latest(request) {
 
 addEventListener('fetch', event => {
   const {request} = event, url = new URL(request.url);
-  if (request.method !== 'GET' || request.destination === 'video' || url.pathname.endsWith('.mp4')) return;
+  if (request.method !== 'GET' || request.destination === 'video' || /\.(mp4|webm)$/.test(url.pathname)) return;
   // OpenFreeMap: tiles, fonts and icons sit under versioned addresses; its tile index (/planet) points to the latest version.
   if (url.hostname === 'tiles.openfreemap.org' && url.pathname === '/planet') event.respondWith(latest(request));
   else if (url.hostname === 'tile.openstreetmap.org' || url.hostname === 'tiles.openfreemap.org') event.respondWith(saved(request, TILES));

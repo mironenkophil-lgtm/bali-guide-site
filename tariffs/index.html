@@ -89,6 +89,7 @@
     <main>
       <picture>
         <source media="(max-aspect-ratio:9/10)" srcset="intro/mobile.webp">
+        <source id="large-screen" media="(min-width:1921px), (min-height:1081px), (min-width:1536px) and (min-resolution:1.25dppx), (min-width:1280px) and (min-resolution:1.5dppx), (min-width:961px) and (min-resolution:2dppx)" srcset="intro/wide-hd.webp">
         <img src="intro/wide.webp" alt="" fetchpriority="high">
       </picture>
       <video id="flight" muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
@@ -131,14 +132,14 @@
         <span data-en="The guide covers this island too.">Но в гайде есть места и на этом острове.</span>
       </small>
     </main>
-    <script src="intro/welcome.js"></script>
+    <script src="intro/welcome.js?v=2"></script>
   </template>
   <script>
     // Keep deep links and access-controlled builds on the guide. Only load the chosen screen.
     const entryParams = new URLSearchParams(location.search);
     const guide = document.getElementById('guide').content;
     const direct = document.body.dataset.access || guide.querySelector('script[src="tariff-preview.js"]') ||
-      location.hash || [...entryParams.keys()].some(key => !['lang', 'src'].includes(key) && !key.startsWith('utm_'));
+      location.hash || [...entryParams.keys()].some(key => !['lang', 'src', 'video'].includes(key) && !key.startsWith('utm_'));
     const screenContent = document.importNode(direct ? guide : document.getElementById('welcome').content, true);
     if (!direct) {
       // Rotate once per visit, before the first paint. Never interrupt a reader.
@@ -164,7 +165,7 @@
       }
       for (const link of screenContent.querySelectorAll('a')) {
         const url = new URL(link.href);
-        for (const [key, value] of entryParams) url.searchParams.append(key, value);
+        for (const [key, value] of entryParams) if (key !== 'video') url.searchParams.append(key, value);
         link.href = url.href;
       }
     }
