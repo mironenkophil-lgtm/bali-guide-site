@@ -122,10 +122,6 @@ footer{font-size:13px;color:var(--muted);padding:16px 20px 32px}
 }
 @media(prefers-reduced-motion:no-preference){.card{transition:background-color .15s}}
 
-.marks .similar-button{border-color:var(--accent);color:var(--accent)}
-.marks .similar-button:hover{background:var(--soft)}
-.marks .map-jump{border-color:var(--accent);color:var(--accent)}
-.marks .map-jump:hover{background:var(--soft);color:var(--accent)}
 .similar-panel{padding:12px 20px;border-bottom:1px solid var(--line);background:var(--soft)}
 .similar-panel[hidden]{display:none}
 .similar-title{display:flex;align-items:start;gap:8px;margin-bottom:10px;font-size:15px}
@@ -256,7 +252,6 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .marks-import-banner-actions{display:flex;flex-wrap:wrap;gap:6px}
 .marks-import-banner-actions button{min-height:34px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px}
 .marks-import-banner-actions button.primary{border-color:var(--accent);background:var(--accent);color:#fff}
-.marks .copy-link-button[data-copied="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
 .locked-popup h2{font-size:15px;margin:0 0 4px}
 .locked-popup .text{font-size:13.5px;color:var(--muted);margin:0}
 .locked-popup .locked-cta{display:inline-flex;align-items:center;justify-content:center;min-height:38px;margin-top:8px;padding:6px 14px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
@@ -299,9 +294,6 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 body nav a{display:inline-flex;align-items:center;justify-content:center;min-width:var(--control-size);min-height:var(--control-size)}
 body .marks{gap:8px;margin-top:16px}
 body .marks button{height:auto;min-height:var(--control-size);padding:8px 12px;font-size:14px;line-height:1.3}
-body .marks .similar-button{border-color:var(--line);color:var(--text)}
-body .marks .map-jump{border-color:var(--orange,#ed7127);background:var(--orange,#ed7127);color:#fff}
-body .marks .map-jump:hover{background:var(--orange,#ed7127);color:#fff}
 body .links{column-gap:16px;row-gap:0;margin-top:12px}
 body .links a{display:inline-flex;align-items:center;min-height:var(--control-size)}
 body .price{font-weight:600}
@@ -310,13 +302,9 @@ body .marks button:focus-visible,body .filters :focus-visible{outline:2px solid 
   .filters #search{height:var(--control-size)}
   #similar-close{min-height:var(--control-size);height:auto}
   body .marks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  body .marks button,body .marks .bot-link{min-width:0}
-  .leaflet-popup-content .marks .similar-button{grid-column:1/-1}
-  .marks .map-jump{grid-column:1/-1}
+  body .marks button{min-width:0}
 }
 
-.marks .bot-link{display:inline-flex;align-items:center;justify-content:center;min-height:var(--control-size);padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;line-height:1.3;color:var(--muted);text-decoration:none}
-.marks .bot-link:hover{color:var(--text)}
 .marks .trip-toggle[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
 
 /* Mobile bottom sheet for map pin selection */
@@ -456,4 +444,46 @@ body[data-collection="breakfast"] .showcase-status{padding:10px 16px;text-wrap:p
 }
 @media(max-width:359px){
   body[data-collection="breakfast"] h1 svg{display:none}
+}
+
+/* Shared actions for the catalog, map popup and phone sheet. */
+.card-heading{flex:1;display:flex;flex-direction:column}
+.place-title{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.place-title h2{min-width:0;overflow-wrap:anywhere}
+.place-title .bookmark,.options-head button,.place-more{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--text)}
+.place-title .bookmark{margin:-9px -10px -5px 0}
+.bookmark svg{width:24px;height:24px}
+.bookmark[aria-pressed=true] svg{fill:currentColor;color:var(--orange,var(--accent))}
+.place-actions{container-type:inline-size;display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:16px;flex-wrap:wrap}
+.place-actions>a,.place-options a{color:var(--text);text-decoration:none}
+.place-actions>a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 13px;border:1px solid currentColor;border-radius:999px;font-size:14px;font-weight:550;white-space:nowrap}
+.place-more{margin-left:auto}
+.place-more svg{width:21px;height:21px}
+@container (max-width:365px){
+  .place-actions>a{gap:4px;padding-inline:9px;font-size:13px}
+  .place-actions>a svg{width:16px;height:16px}
+}
+@container (max-width:324px){
+  .place-actions>a{padding-inline:8px;font-size:12px}
+  .place-actions>a svg{display:none}
+}
+.place-options{width:min(336px,calc(100vw - 24px));max-height:80vh;max-height:80dvh;overflow-y:auto;overscroll-behavior:contain;color:var(--text);background:var(--paper,#fff);border:1px solid var(--line);border-radius:18px;padding:0 10px 10px;box-shadow:0 14px 42px #0002;font:inherit;font-size:16px}
+.place-options::backdrop{background:rgba(32,26,23,.32)}
+.options-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;background:inherit;padding:6px 0 6px 12px;border-bottom:1px solid var(--line);margin-bottom:4px;overflow-wrap:anywhere}
+.options-head button{font-size:24px}
+.options-links{border-block:1px solid var(--line);padding-block:4px;margin-block:4px}
+.place-options a,.place-options>button{display:flex;align-items:center;justify-content:space-between;min-height:44px;width:100%;padding:8px 12px;background:none;border:0;border-radius:9px;text-align:left;color:var(--text);scroll-margin-top:70px}
+.place-options a::after{content:"↗";color:var(--muted)}
+.place-options [data-mark][aria-pressed=true]::after{content:"✓"}
+.place-options [aria-pressed=true],.place-options [data-copied=true]{font-weight:650;background:var(--soft)}
+@media(hover:hover){
+  .place-actions>a:hover{background:var(--text);color:var(--paper,#fff);border-color:var(--text)}
+  .place-more:hover,.bookmark:hover,.place-options button:hover,.place-options a:hover{background:var(--soft)}
+}
+@media(min-width:761px){
+  .list-mode .card-top{height:100%}
+}
+@media(max-width:760px){
+  .place-options{margin:auto auto 0;width:100%;max-width:none;border-radius:20px 20px 0 0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .place-options a,.place-options>button{min-height:48px}
 }

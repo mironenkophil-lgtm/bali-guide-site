@@ -200,7 +200,13 @@ function clearSimilar() {
 const places = n => english ? n + (n === 1 ? ' place' : ' places') : n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'место' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'места' : 'мест');
 const safeLink = value => {try {const u = new URL(value); return u.protocol === 'https:' ? u.href : null;} catch {return null;}};
 // Button text for a source link: the site it opens.
-const sourceLabel = url => /youtu\.?be/.test(url) ? 'YouTube' : /goo\.gl|google\./.test(url) ? 'Google Maps' : 'Instagram';
+function sourceLabel(url) {
+  const host = new URL(url).hostname;
+  if (/(^|\.)instagram\.com$/.test(host)) return 'Instagram';
+  if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return 'YouTube';
+  if (/(^|\.)(google\.com|goo\.gl)$/.test(host)) return 'Google Maps';
+  return host;
+}
 const youtubeId = url => {
   try {
     const u = new URL(url);
@@ -218,20 +224,6 @@ const placeBloggers = (p, channels = state.youtubeChannels) => {
   }
   return [...names];
 };
-function links(p, popup = false) {
-  let html = '';
-  if (safeLink(p.mapUrl)) html += `<a href="${escaped(p.mapUrl)}" target="_blank" rel="noopener noreferrer">Google Maps</a>`;
-  if (p.lat !== null && p.lng !== null) html += `<a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener noreferrer">${t('Маршрут')}</a>`;
-  if (menuLink(p)) html += `<a href="${escaped(menuLink(p))}" target="_blank" rel="noopener noreferrer">${t('Меню')}</a>`;
-  if (safeLink(p.reserveUrl)) html += `<a href="${escaped(p.reserveUrl)}" target="_blank" rel="noopener noreferrer">${t('Забронировать')}</a>`;
-  const sources = !premium ? [] : (popup ? (p.sourceUrls || []).slice(0, 1) : (p.sourceUrls || []));
-  const labels = sources.map(sourceLabel);
-  sources.forEach((url, i) => {
-    const same = labels.filter(l => l === labels[i]).length, n = labels.slice(0, i + 1).filter(l => l === labels[i]).length;
-    if (safeLink(url)) html += `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${labels[i]}${same > 1 ? ' ' + n : ''}</a>`;
-  });
-  return html;
-}
 
 const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const weekdayLabels = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
@@ -328,17 +320,54 @@ function km([lat1, lng1], [lat2, lng2]) {
 const distance = d => d < 1 ? Math.round(d * 100) * 10 + (english ? ' m' : ' м') : d.toLocaleString(english ? 'en-GB' : 'ru-RU', {maximumFractionDigits: d < 10 ? 1 : 0}) + (english ? ' km' : ' км');
 // Category without its leading emoji, district and, once the location is known, distance: «Рестораны · Убуд · 3,2 км».
 const meta = p => `<p class="meta">${escaped(label(p, 'category').replace(/^\S+\s+/, ''))} · ${escaped(p.district)}${state.here && p.lat !== null ? ' · ' + distance(km(state.here, [p.lat, p.lng])) : ''}</p>`;
-// One row under the links: «Хочу», «Был» (not in the showcase), «+ В маршрут», «Найти похожее», «В боте», «Скопировать ссылку» and «На карте» (on cards with coordinates).
 const mapButton = p => p.lat !== null && p.lng !== null ? `<button class="map-jump" type="button" data-jump="${escaped(p.id)}">${t('На карте')}</button>` : '';
 const copyButton = p => `<button class="copy-link-button" type="button" data-copy-link="${escaped(p.id)}">${t('Скопировать ссылку')}</button>`;
 const inTrip = id => tripIds.includes(id);
 const tripButton = p => !showcase && p.lat !== null && p.lng !== null ? `<button class="trip-toggle" type="button" data-trip="${escaped(p.id)}" aria-pressed="${inTrip(p.id)}">${t(inTrip(p.id) ? '✓ В маршруте' : '+ В маршрут')}</button>` : '';
 const botPlaceLink = p => premium ? `<a class="bot-link" data-bot-place="${escaped(p.id)}" href="https://t.me/bali_reels_map_bot?start=place_${escaped(p.id)}" target="_blank" rel="noopener noreferrer">${t('В боте')}</a>` : '';
-const savedButtons = p => showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('');
-const markButtons = (p, inPopup = false) => {
-  const row = savedButtons(p) + tripButton(p) + similarButton(p) + botPlaceLink(p) + copyButton(p) + (inPopup ? '' : mapButton(p));
-  return row ? `<div class="marks">${row}</div>` : '';
+function markButton(p, mark, bookmark = false) {
+  if (showcase) return '';
+  const text = t(mark === 'want' ? 'Хочу' : 'Был');
+  const attrs = bookmark ? ` class="bookmark" title="${text}" aria-label="${text}"` : '';
+  return `<button type="button"${attrs} data-mark="${mark}" data-id="${escaped(p.id)}" aria-pressed="${marks[p.id] === mark}">${bookmark ? actionIcons.bookmark : text}</button>`;
+}
+const actionIcon = paths => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const actionIcons = {
+  bookmark: actionIcon('<path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5-7 5Z"/>'),
+  directions: actionIcon('<path d="M5 19 19 5M6 5h13v13"/>'),
+  instagram: actionIcon('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".55" fill="currentColor"/>'),
+  website: actionIcon('<path d="M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M11 13 21 3m-7 0h7v7"/>'),
+  more: actionIcon('<path d="M4 12h.01M12 12h.01M20 12h.01" stroke-width="4"/>')
 };
+function placeTitle(p, heading) {
+  return `<div class="place-title">${heading}${markButton(p, 'want', true)}</div>`;
+}
+function placeActions(p, onMap = false) {
+  const sources = premium ? [...new Set((p.sourceUrls || []).map(safeLink).filter(Boolean))] : [];
+  const profile = premium && safeLink(p.instagramUrl);
+  const instagram = profile || sources.find(url => sourceLabel(url) === 'Instagram');
+  const directions = p.lat != null && p.lng != null ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}` : null;
+  const link = (url, text, icon = '') => url ? `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${icon}${escaped(text)}</a>` : '';
+  const primary = link(directions, t('Маршрут'), actionIcons.directions)
+    + link(instagram, 'Instagram', actionIcons.instagram) + link(safeLink(p.websiteUrl), t('Сайт'), actionIcons.website);
+  const labels = sources.map(sourceLabel);
+  const videos = sources.map((url, i) => {
+    if (url === instagram) return '';
+    const name = labels[i], number = labels.slice(0, i + 1).filter(l => l === name).length;
+    return link(url, name + (labels.indexOf(name) !== labels.lastIndexOf(name) ? ' ' + number : ''));
+  }).join('');
+  const actions = (onMap ? '' : mapButton(p)) + tripButton(p) + markButton(p, 'been') + similarButton(p);
+  const links = link(safeLink(p.mapUrl), 'Google Maps') + link(menuLink(p), t('Меню'))
+    + link(safeLink(p.reserveUrl), t('Забронировать')) + videos;
+  const name = escaped(label(p, 'name'));
+  return `<div class="place-actions">${primary}
+    <button class="place-more" type="button" aria-haspopup="dialog" aria-label="${t('Ещё')} · ${name}">${actionIcons.more}</button>
+    <dialog class="place-options" aria-label="${name}">
+      <div class="options-head"><strong>${name}</strong><button type="button" aria-label="${t('Закрыть')}">×</button></div>
+      ${actions}${links ? `<div class="options-links">${links}</div>` : ''}
+      ${botPlaceLink(p)}${copyButton(p)}
+    </dialog></div>`;
+}
 function sanitizeStart(value) {
   return String(value || '').trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
 }
@@ -708,7 +737,7 @@ function photoGallery(p, imgClass, lazy = true) {
   return `<div class="photo-wrap"><div class="photo-carousel" role="region" aria-roledescription="carousel" aria-label="${escaped(name)}" tabindex="0"><div class="photo-track">${slides}</div>${arrows}<div class="carousel-dots" role="group" aria-label="${t('Фото')}">${dots}</div></div>${photoCredit(p)}</div>`;
 }
 function popup(p) {
-  return `${photoGallery(p, 'popup-img', false)}<h2>${escaped(label(p, 'name'))}</h2>${meta(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}<div class="links">${links(p, true)}</div>${markButtons(p, true)}`;
+  return `${photoGallery(p, 'popup-img', false)}${placeTitle(p, `<h2>${escaped(label(p, 'name'))}</h2>`)}${meta(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}${placeActions(p, true)}`;
 }
 function openingBadge(p, now = baliTime()) {
   if (!p.hours || !Object.keys(p.hours).length) return '';
@@ -727,7 +756,7 @@ function placeSheetHtml(p, now = baliTime()) {
   const catText = label(p, 'category').replace(/^\S+\s+/, '');
   const distText = state.here && p.lat !== null ? distance(km(state.here, [p.lat, p.lng])) : '';
   const badges = `<div class="sheet-badges"><span class="sheet-badge">${categoryIcon(p.category)} ${escaped(catText)} · ${escaped(p.district)}</span>${distText ? `<span class="sheet-badge">${escaped(distText)}</span>` : ''}${openingBadge(p, now)}</div>`;
-  return `${photoGallery(p, 'sheet-img', false)}${badges}<h2 id="place-sheet-title">${escaped(label(p, 'name'))}</h2>${hoursInfo(p, now)}${details(p)}${similarityReason(p)}<div class="links">${links(p, false)}</div>${markButtons(p, true)}`;
+  return `${photoGallery(p, 'sheet-img', false)}${badges}${placeTitle(p, `<h2 id="place-sheet-title">${escaped(label(p, 'name'))}</h2>`)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}${placeActions(p, true)}`;
 }
 const isMobileSheet = () => typeof matchMedia === 'function' && matchMedia('(max-width:760px)').matches;
 let sheetPrevFocus = null;
@@ -741,7 +770,7 @@ function setSheetBackgroundInert(inert) {
 function focusableIn(container) {
   const selector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
   return [...container.querySelectorAll(selector)].filter(el => {
-    if (el.hidden || el.closest('[hidden]')) return false;
+    if (el.hidden || el.closest('[hidden],dialog:not([open])')) return false;
     const style = typeof getComputedStyle === 'function' ? getComputedStyle(el) : null;
     return !style || (style.display !== 'none' && style.visibility !== 'hidden');
   });
@@ -767,6 +796,7 @@ function openPlaceSheet(p) {
 function closePlaceSheet(clearSelection = true) {
   const sheet = $('place-sheet'), backdrop = $('place-sheet-backdrop');
   if (!sheet || sheet.hidden) return;
+  sheet.querySelector('.place-options[open]')?.close();
   sheet.classList?.remove?.('is-open');
   sheet.hidden = true;
   if (sheet.style) {sheet.style.transform = ''; sheet.style.transition = '';}
@@ -1031,7 +1061,7 @@ function buildTripFromWant(openAfter = false) {
 }
 function card(p, now) {
   const media = photoGallery(p, 'card-photo', true) || `<div class="photo-wrap"><div class="card-photo card-placeholder" aria-hidden="true">${categoryIcon(p.category)}</div></div>`;
-  return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"><div class="card-top">${media}<div class="card-heading"><h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>${meta(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}<div class="links">${links(p)}</div>${markButtons(p)}</div></div></article>`;
+  return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"><div class="card-top">${media}<div class="card-heading">${placeTitle(p, `<h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>`)}${meta(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}${placeActions(p)}</div></div></article>`;
 }
 // One grouping for the map, the list, the downloads and the bot (operator 30.11): build.py sets `area` to the nearest
 // district from districts.py and orders the places by district. Below the pin zoom the map shows one bubble per
@@ -1180,13 +1210,13 @@ function renderSaved() {
     button.textContent = t(key === 'want' ? 'Хочу' : key === 'been' ? 'Был' : 'Все') + ' ' + count;
   }
   const shown = saved.filter(p => !filter || marks[p.id] === filter);
-  const empty = saved.length ? t('Здесь появятся места с выбранной отметкой.') : t('Отметок пока нет: нажмите «Хочу» или «Был» в карточке.');
+  const empty = saved.length ? t('Здесь появятся места с выбранной отметкой.') : t('Сохраните место закладкой или выберите «Был» в меню «Ещё».');
   $('saved-list').innerHTML = shown.length ? shown.map(p => {
     const photo = placePhotos(p)[0];
     const thumb = photo ? `<div class="photo-wrap"><img src="${escaped(photo)}" alt="" loading="lazy">${photoCredit(p)}</div>` : categoryIcon(p.category);
     return `<article class="saved-row">${thumb}<div><p>${escaped(p.district)} · ${escaped(label(p, 'category').replace(/^\S+\s+/, ''))}</p>
       <h3><button class="place-button" type="button" data-saved-place="${escaped(p.id)}">${escaped(label(p, 'name'))}</button></h3>
-      <div class="marks">${savedButtons(p)}${tripButton(p)}</div></div></article>`;
+      <div class="marks">${markButton(p, 'want')}${markButton(p, 'been')}${tripButton(p)}</div></div></article>`;
   }).join('') : `<div class="empty"><p>${empty}</p><button class="pill" data-browse type="button">${t('Выбрать места')}</button></div>`;
 }
 
@@ -1339,7 +1369,7 @@ function renderList(now = baliTime()) {
   const pins = state.visible.filter(p => p.lat !== null).length;
   $('count').textContent = places(state.visible.length) + (pins < state.visible.length ? `, ${pins} ${t('на карте')}` : '');
   $('filters-done').textContent = t('Показать') + ' ' + places(state.visible.length);
-  $('cards').innerHTML = shown.length ? shown.map(p => card(p, now)).join('') : `<div class="empty"><strong>${t('Ничего не нашлось')}</strong>${state.similar ? t('Совпадений по описаниям нет. Выберите другой признак или сбросьте фильтры.') : selectedMark() ? t('Отметок пока нет: нажмите «Хочу» или «Был» в карточке.') : t('Измените запрос или сбросьте фильтры.')}</div>`;
+  $('cards').innerHTML = shown.length ? shown.map(p => card(p, now)).join('') : `<div class="empty"><strong>${t('Ничего не нашлось')}</strong>${state.similar ? t('Совпадений по описаниям нет. Выберите другой признак или сбросьте фильтры.') : selectedMark() ? t('Сохраните место закладкой или выберите «Был» в меню «Ещё».') : t('Измените запрос или сбросьте фильтры.')}</div>`;
 }
 // The two shortcuts and the full dialog share the same inputs and apply changes live.
 const picked = id => [...$(id).querySelectorAll('input:checked')].map(box => box.value);
@@ -1719,6 +1749,23 @@ $('active-filters')?.addEventListener('click', event => {
   else if (['area', 'category', 'blogger', 'price', 'atmosphere'].includes(clear)) pick(clear, picked(clear).filter(v => v !== value));
   render();
 });
+// A modal keeps long action lists clear of the scrolling Leaflet popup and mobile sheet.
+document.addEventListener('click', event => {
+  const more = event.target.closest('.place-more');
+  if (more) {
+    const menu = more.nextElementSibling;
+    menu.showModal();
+    menu.scrollTop = 0;
+    return;
+  }
+  const menu = event.target.closest('.place-options');
+  if (!menu || event.target.closest('[data-copy-link]')) return;
+  if (event.target === menu) {
+    const r = menu.getBoundingClientRect();
+    if (event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom) return;
+  } else if (!event.target.closest('button,a')) return;
+  menu.close();
+}, true);
 $('cards').addEventListener('click', event => {const button = event.target.closest('[data-place],[data-jump]'); if (button) select(button.dataset.place || button.dataset.jump);});
 $('similar-focus').addEventListener('click', event => {
   const button = event.target.closest('[data-focus]');
@@ -1882,7 +1929,7 @@ if (typeof matchMedia === 'function') {
   if (!sheet || !body) return;
   let drag = null;
   sheet.addEventListener('touchstart', event => {
-    if (event.touches.length !== 1 || sheet.hidden) return;
+    if (event.touches.length !== 1 || sheet.hidden || event.target.closest('.place-options')) return;
     const onGrab = Boolean(event.target.closest('.place-sheet-grab'));
     if (!onGrab && (body.scrollTop > 0 || event.target.closest('.photo-track'))) return;
     const touch = event.touches[0];
