@@ -162,12 +162,12 @@
       img,video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--crop);z-index:-2;pointer-events:none}
       img{z-index:-3}
       video{opacity:0}
-      .pending-style > :is(header,hgroup,nav,small){visibility:hidden}
+      .pending-style > :is(header,nav,small){visibility:hidden}
       @media(max-aspect-ratio:9/10){main{--crop:42% 42%;background-image:url("data:image/webp;base64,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")}}
       @media(min-aspect-ratio:9/10) and (max-aspect-ratio:5/4){main{--crop:42% center}}
       @media(min-aspect-ratio:2/1){main{--crop:50% 11%}}
     </style>
-    <link rel="stylesheet" href="intro/welcome.css?v=3">
+    <link rel="stylesheet" href="intro/welcome.css?v=4">
     <main>
       <picture>
         <source media="(max-aspect-ratio:9/10)" srcset="intro/mobile.webp?v=2">
@@ -176,44 +176,20 @@
       </picture>
       <video id="flight" muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
       <header>
-        <div class="brand"><svg aria-hidden="true"><use href="#icon-sun"/></svg>Bali Guide</div>
+        <svg class="sun" aria-hidden="true"><use href="#icon-sun"/></svg>
+        <hgroup>
+          <h1>Bali Guide</h1>
+          <p id="place-count" data-en="698 places in Bali and on nearby islands">698 мест на Бали и соседних островах</p>
+        </hgroup>
         <a id="language" href="?lang=en" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
       </header>
-      <hgroup>
-        <h1 data-en="Bali">Бали</h1>
-        <p data-en="We mapped the places we found on Reels. Pick a breakfast spot in Canggu or a waterfall near Ubud.">На этой карте мы собрали места из рилсов. Посмотри, где позавтракать в Чангу или к какому водопаду съездить из Убуда.</p>
-      </hgroup>
-      <hgroup>
-        <h1 data-en="Still time for dinner?">Успеем на ужин?</h1>
-        <p data-en="Check when the restaurant closes and how much to budget per person.">Посмотри, во сколько закрывается ресторан и сколько примерно стоит ужин на одного.</p>
-      </hgroup>
-      <hgroup>
-        <h1 data-en="Follow a creator">Маршрут блогера</h1>
-        <p data-en="Want to retrace a trip you saw on YouTube? Choose the creator in the filters to see the places they visited.">Хочешь повторить поездку любимого блогера? Выбери его имя в фильтрах, и на карте останутся места из его видео.</p>
-      </hgroup>
-      <hgroup>
-        <h1 data-en="Coffee nearby">Кофе рядом</h1>
-        <p data-en="Filter for cafés and sort by distance to see which one is closest.">Выбери кофейни и отсортируй список по расстоянию. Сразу увидишь, до какой ближе всего.</p>
-      </hgroup>
-      <hgroup>
-        <h1 data-en="Tomorrow’s plans">Планы на завтра</h1>
-        <p data-en="Save a beach and a couple of cafés with &quot;Want to go&quot;. Check the map to see where to stop along the way.">Отметь пляж и пару кафе кнопкой «Хочу». На карте будет видно, куда удобно заехать по пути.</p>
-      </hgroup>
-      <hgroup>
-        <h1 data-en="Fully booked?">Все столики заняты?</h1>
-        <p data-en="Tap &quot;Find similar&quot; on the restaurant’s page to find another spot with similar food or atmosphere.">Нажми «Найти похожее» в карточке ресторана. Можно подобрать другой по кухне или атмосфере.</p>
-      </hgroup>
-      <hgroup>
-        <h1 data-en="A day in Ubud">День в Убуде</h1>
-        <p data-en="Have breakfast overlooking the rice fields at Pison, then get directions to Kanto Lampo waterfall.">В Pison попроси столик у рисовых полей. После завтрака проложи маршрут к водопаду Канто Лампо.</p>
-      </hgroup>
       <nav aria-label="Bali Guide">
         <a class="map" href="?view=map"><svg aria-hidden="true"><use href="#icon-map"/></svg><span data-en="Map">Карта</span></a>
         <a class="list" href="?view=list"><svg aria-hidden="true"><use href="#icon-list"/></svg><span data-en="List">Список</span></a>
       </nav>
       <small>
-        <span data-en="By the way, that’s Nusa Penida, just off Bali.">Кстати, в кадре не Бали, а Нуса-Пенида.</span>
-        <span data-en="The guide covers this island too.">Но в гайде есть места и на этом острове.</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+        <span data-en="Kelingking, Nusa Penida">Келингкинг, Нуса-Пенида</span>
       </small>
     </main>
     <script src="intro/welcome.js?v=6"></script>
@@ -242,21 +218,6 @@
         screenContent.querySelector('script[src^="intro/welcome.js"]').remove();
       }
 
-      // Rotate once per visit, before the first paint. Never interrupt a reader.
-      const stories = screenContent.querySelectorAll('hgroup');
-      const key = 'bali-guide-intro';
-      let current = 0;
-      try {
-        const saved = Number(localStorage.getItem(key));
-        if (Number.isSafeInteger(saved) && saved >= 0) current = saved % stories.length;
-        localStorage.setItem(key, String((current + 1) % stories.length));
-      } catch {
-        current = Math.floor(Math.random() * stories.length);
-      }
-      stories.forEach((story, index) => {
-        if (index !== current) story.remove();
-      });
-      if (current) stories[current].classList.add('feature');
       document.title = 'Bali Guide';
       document.querySelector('meta[name="theme-color"]').content = '#0b3847';
       const language = screenContent.querySelector('#language');
@@ -280,7 +241,7 @@
         language.setAttribute('aria-label', english ? 'Переключить на русский' : 'Switch to English');
       }
       renderLanguage();
-      // Translate the current story without restarting the background video.
+      // Translate the welcome screen without restarting the background video.
       language.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
         history.replaceState(history.state, '', language.href);

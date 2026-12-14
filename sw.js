@@ -1,7 +1,7 @@
 'use strict';
 // Offline copy of the map. Install caches only the lightweight app shell;
 // photos and map tiles are cached lazily on demand with bounded storage.
-const PAGE = 'page-v20261214-playback', PHOTOS = 'photos-v4', TILES = 'tiles-v3', MAX_PHOTOS = 120, MAX_TILES = 2000;
+const PAGE = 'page-v20261214-intro-edges', PHOTOS = 'photos-v4', TILES = 'tiles-v3', MAX_PHOTOS = 120, MAX_TILES = 2000;
 const FILES = ['./', 'index.html', 'style.css?v=52', 'theme.css?v=48', 'vendor/inter-tight-cyrillic.woff2', 'vendor/inter-tight-latin.woff2', 'app.js', 'i18n.js', 'places.json', 'places.en.json', 'vendor/leaflet.css', 'vendor/leaflet.js', 'vendor/MarkerCluster.css', 'vendor/leaflet.markercluster.js', 'vendor/maplibre-gl.css', 'vendor/maplibre-gl.js', 'vendor/leaflet-maplibre-gl.js', 'vendor/map-style.json'];
 const OPTIONAL_FILES = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
@@ -16,7 +16,7 @@ addEventListener('install', event => event.waitUntil((async () => {
   if (PAGE.startsWith('page-')) {
     const cache = await caches.open(PAGE);
     await Promise.allSettled([
-      'intro/welcome.css?v=3', 'intro/welcome.js?v=6', 'intro/wide.webp?v=3', 'intro/wide-uhd.webp?v=3', 'intro/mobile.webp?v=2',
+      'intro/welcome.css?v=4', 'intro/welcome.js?v=6', 'intro/wide.webp?v=3', 'intro/wide-uhd.webp?v=3', 'intro/mobile.webp?v=2',
       'start/prata-cyrillic.woff2', 'start/prata-latin.woff2'
     ].map(file => cache.add(file)));
   }
