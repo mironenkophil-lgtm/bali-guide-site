@@ -429,7 +429,9 @@ function photoGallery(p, imgClass, lazy = true) {
   }
   const slides = photos.map((src, i) => `<img class="${imgClass} carousel-slide" src="${escaped(src)}" alt="${escaped(name)} (${i + 1}/${photos.length})"${attrs} draggable="false">`).join('');
   const dots = photos.map((_, i) => `<button type="button" class="carousel-dot${i === 0 ? ' is-active' : ''}" data-slide="${i}" aria-label="${t('Фото')} ${i + 1}" aria-pressed="${i === 0}"></button>`).join('');
-  return `<div class="photo-wrap"><div class="photo-carousel" role="region" aria-roledescription="carousel" aria-label="${escaped(name)}" tabindex="0"><div class="photo-track">${slides}</div><div class="carousel-dots" role="group" aria-label="${t('Фото')}">${dots}</div></div>${photoCredit(p)}</div>`;
+  const arrows = `<button type="button" class="carousel-arrow carousel-prev" data-slide="0" aria-label="${t('Предыдущее фото')}" hidden></button>
+    <button type="button" class="carousel-arrow carousel-next" data-slide="1" aria-label="${t('Следующее фото')}"></button>`;
+  return `<div class="photo-wrap"><div class="photo-carousel" role="region" aria-roledescription="carousel" aria-label="${escaped(name)}" tabindex="0"><div class="photo-track">${slides}</div>${arrows}<div class="carousel-dots" role="group" aria-label="${t('Фото')}">${dots}</div></div>${photoCredit(p)}</div>`;
 }
 function popup(p) {
   return `${photoGallery(p, 'popup-img', false)}<h2>${escaped(label(p, 'name'))}</h2>${meta(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}<div class="links">${links(p, true)}</div>${markButtons(p, true)}`;
@@ -752,8 +754,8 @@ $('map-view').addEventListener('click', () => view(true)); $('list-view').addEve
 $('locate').addEventListener('click', locate);
 addEventListener('pagehide', stopLocation);
 if ('serviceWorker' in navigator && (!showcase || preview)) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
-// Instagram-like photo carousel: scroll-snap swipe, bottom indicator dots, keyboard arrows and mouse drag.
-function syncCarouselDots(track) {
+// Instagram-like photo carousel: scroll-snap swipe, dots, navigation buttons, keyboard and mouse drag.
+function syncCarouselControls(track) {
   const carousel = track?.closest('.photo-carousel');
   if (!carousel) return;
   const dots = [...carousel.querySelectorAll('.carousel-dot')];
@@ -765,28 +767,31 @@ function syncCarouselDots(track) {
     dot.classList.toggle('is-active', active);
     dot.setAttribute('aria-pressed', String(active));
   });
+  const prev = carousel.querySelector('.carousel-prev');
+  const next = carousel.querySelector('.carousel-next');
+  prev.dataset.slide = index - 1;
+  next.dataset.slide = index + 1;
+  prev.hidden = index === 0;
+  next.hidden = index === dots.length - 1;
+  if ((prev.hidden && document.activeElement === prev) || (next.hidden && document.activeElement === next)) {
+    carousel.focus({preventScroll: true});
+  }
 }
 function goCarouselSlide(carousel, index) {
   const track = carousel?.querySelector('.photo-track');
-  const dots = carousel ? [...carousel.querySelectorAll('.carousel-dot')] : [];
-  if (!track || !dots.length) return;
-  const target = Math.max(0, Math.min(dots.length - 1, index));
+  if (!track) return;
+  const target = Math.max(0, Math.min(track.children.length - 1, index));
   const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   track.scrollTo({left: target * track.clientWidth, behavior});
-  dots.forEach((dot, i) => {
-    const active = i === target;
-    dot.classList.toggle('is-active', active);
-    dot.setAttribute('aria-pressed', String(active));
-  });
 }
 document.addEventListener('scroll', event => {
-  if (event.target?.classList?.contains('photo-track')) syncCarouselDots(event.target);
+  if (event.target?.classList?.contains('photo-track')) syncCarouselControls(event.target);
 }, true);
 document.addEventListener('click', event => {
-  const dot = event.target.closest('.carousel-dot');
-  if (!dot) return;
+  const control = event.target.closest('.carousel-dot, .carousel-arrow');
+  if (!control) return;
   event.stopPropagation();
-  goCarouselSlide(dot.closest('.photo-carousel'), Number(dot.dataset.slide));
+  goCarouselSlide(control.closest('.photo-carousel'), Number(control.dataset.slide));
 });
 document.addEventListener('keydown', event => {
   if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;

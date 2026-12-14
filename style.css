@@ -61,6 +61,14 @@ footer{font-size:13px;color:var(--muted);padding:16px 20px 32px}
 .photo-track:active{cursor:grabbing}
 .photo-track::-webkit-scrollbar{display:none}
 .carousel-slide{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;user-select:none;-webkit-user-drag:none}
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);width:min(28px,30%);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:var(--text);box-shadow:0 1px 5px rgba(0,0,0,.24)}
+.carousel-arrow::before{content:'';position:absolute;inset:-8px;border-radius:50%}
+.carousel-arrow::after{content:'';display:block;width:25%;aspect-ratio:1;margin:auto;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-12%) rotate(45deg)}
+.carousel-prev{left:min(12px,6%)}
+.carousel-prev::after{transform:translateX(12%) rotate(-135deg)}
+.carousel-next{right:min(12px,6%)}
+.carousel-arrow:hover,.carousel-arrow:focus-visible{background:#fff}
+.carousel-arrow:focus-visible{outline:2px solid var(--text);box-shadow:0 0 0 5px #fff}
 .carousel-dots{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:3px 6px;border-radius:999px;background:rgba(0,0,0,.3);z-index:2}
 .carousel-dot{position:relative;width:6px;height:6px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.52);transition:transform .15s,background-color .15s}
 .carousel-dot::after{content:'';position:absolute;inset:-6px}

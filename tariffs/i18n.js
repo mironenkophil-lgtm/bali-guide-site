@@ -55,6 +55,8 @@ const messages = {
   "Общее: ": "In common: ",
   "Маршрут": "Directions",
   "Фото": "Photo",
+  "Предыдущее фото": "Previous photo",
+  "Следующее фото": "Next photo",
   "уменьшено и кадрировано при показе": "resized and cropped for display",
   "Забронировать": "Reserve",
   "Открыто сейчас": "Open now",
