@@ -185,7 +185,7 @@ function chooseSimilar(id) {
   state.focus = 'all';
   clearFilters();
   $('sort').value = '';
-  render(); view(false);
+  navigate('list'); render();
   document.querySelector('.sidebar').scrollTop = 0;
   document.querySelector('[data-focus="all"]').focus();
 }
@@ -333,8 +333,9 @@ const copyButton = p => `<button class="copy-link-button" type="button" data-cop
 const inTrip = id => tripIds.includes(id);
 const tripButton = p => !showcase && p.lat !== null && p.lng !== null ? `<button class="trip-toggle" type="button" data-trip="${escaped(p.id)}" aria-pressed="${inTrip(p.id)}">${t(inTrip(p.id) ? '✓ В маршруте' : '+ В маршрут')}</button>` : '';
 const botPlaceLink = p => premium ? `<a class="bot-link" data-bot-place="${escaped(p.id)}" href="https://t.me/bali_reels_map_bot?start=place_${escaped(p.id)}" target="_blank" rel="noopener noreferrer">${t('В боте')}</a>` : '';
+const savedButtons = p => showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('');
 const markButtons = (p, inPopup = false) => {
-  const row = (showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')) + tripButton(p) + similarButton(p) + botPlaceLink(p) + copyButton(p) + (inPopup ? '' : mapButton(p));
+  const row = savedButtons(p) + tripButton(p) + similarButton(p) + botPlaceLink(p) + copyButton(p) + (inPopup ? '' : mapButton(p));
   return row ? `<div class="marks">${row}</div>` : '';
 };
 function sanitizeStart(value) {
@@ -523,6 +524,7 @@ function applyImportedMarks(parsedMap, mode = 'merge') {
   document.querySelectorAll('[data-mark]').forEach(b => b.setAttribute('aria-pressed', String(marks[b.dataset.id] === b.dataset.mark)));
   for (const id of redrawIds) state.markers.get(id)?.redraw();
   if (selectedMark()) render();
+  if (state.view === 'saved') renderSaved();
   updateMarksDialogSummary();
   return changed;
 }
@@ -909,6 +911,8 @@ function renderTripDialog() {
   renderTripImportBanner();
   const stops = tripPlaces();
   const locale = english ? 'en-GB' : 'ru-RU';
+  $('trip-dialog').classList.toggle('empty-trip', !stops.length);
+  $('trip-browse').hidden = !!stops.length;
   if (!stops.length) {
     summaryEl.textContent = '';
     stopsEl.innerHTML = `<p class="trip-empty">${escaped(t('Добавьте места кнопкой «+ В маршрут» или соберите из «Хочу».'))}</p>`;
@@ -962,9 +966,10 @@ function syncTripUI() {
   });
   const fab = $('trip-fab'), countEl = $('trip-fab-count');
   if (fab && countEl) {
-    fab.hidden = showcase || !validStops.length;
-    countEl.textContent = String(validStops.length);
-    fab.setAttribute('aria-label', `${t('Маршрут дня')} (${validStops.length})`);
+    fab.hidden = showcase;
+    countEl.hidden = !validStops.length;
+    countEl.textContent = validStops.length ? String(validStops.length) : '';
+    fab.setAttribute('aria-label', (english ? 'Trip' : 'Маршрут') + (validStops.length ? ' (' + validStops.length + ')' : ''));
   }
   if ($('trip-dialog')?.open) renderTripDialog();
 }
@@ -993,7 +998,8 @@ function toggleTripPlace(id) {
 }
 function buildTripFromWant(openAfter = false) {
   if (showcase) return;
-  const candidates = state.visible.filter(p => marks[p.id] === 'want' && p.lat !== null && p.lng !== null);
+  const source = state.view === 'trip' ? state.places : state.visible;
+  const candidates = source.filter(p => marks[p.id] === 'want' && p.lat !== null && p.lng !== null);
   if (!candidates.length) {
     showTripMessage(t('Нет мест с отметкой «Хочу» в текущем списке.'));
     return;
@@ -1160,20 +1166,79 @@ function fit() {
     runProgrammaticMove(() => state.map.fitBounds(coords, {padding: [55, 55], maxZoom: 14, animate: false}));
   }
 }
-function view(mapMode, fitPlaces = true) {
-  document.body.classList.toggle('list-mode', !mapMode);
-  if (!mapMode) closePlaceSheet(false);
-  if (state.catalog) {
-    const url = new URL(location.href);
-    if (mapMode) url.searchParams.set('view', 'map');
-    else {url.searchParams.set('view', 'list'); url.searchParams.delete('place');}
-    history.replaceState(null, '', url);
+function renderSaved() {
+  const saved = state.places.filter(p => ['want', 'been'].includes(marks[p.id]));
+  const filter = state.savedFilter || '';
+  for (const button of document.querySelectorAll('[data-saved]')) {
+    const key = button.dataset.saved;
+    const count = key ? saved.filter(p => marks[p.id] === key).length : saved.length;
+    button.setAttribute('aria-pressed', String(key === filter));
+    button.textContent = t(key === 'want' ? 'Хочу' : key === 'been' ? 'Был' : 'Все') + ' ' + count;
   }
-  $('map-view').classList.toggle('active', mapMode);
-  $('list-view').classList.toggle('active', !mapMode);
-  $('map-view').setAttribute('aria-pressed', String(mapMode));
-  $('list-view').setAttribute('aria-pressed', String(!mapMode));
-  if (mapMode && state.map) requestAnimationFrame(() => {runProgrammaticMove(() => state.map.invalidateSize()); if (fitPlaces && !state.follow && !state.userViewport && !state.bounds) fit();});
+  const shown = saved.filter(p => !filter || marks[p.id] === filter);
+  const empty = saved.length ? t('Здесь появятся места с выбранной отметкой.') : t('Отметок пока нет: нажмите «Хочу» или «Был» в карточке.');
+  $('saved-list').innerHTML = shown.length ? shown.map(p => {
+    const photo = placePhotos(p)[0];
+    const thumb = photo ? `<div class="photo-wrap"><img src="${escaped(photo)}" alt="" loading="lazy">${photoCredit(p)}</div>` : categoryIcon(p.category);
+    return `<article class="saved-row">${thumb}<div><p>${escaped(p.district)} · ${escaped(label(p, 'category').replace(/^\S+\s+/, ''))}</p>
+      <h3><button class="place-button" type="button" data-saved-place="${escaped(p.id)}">${escaped(label(p, 'name'))}</button></h3>
+      <div class="marks">${savedButtons(p)}${tripButton(p)}</div></div></article>`;
+  }).join('') : `<div class="empty"><p>${empty}</p><button class="pill" data-browse type="button">${t('Выбрать места')}</button></div>`;
+}
+
+function showView(name, fitPlaces = true) {
+  const trip = $('trip-dialog');
+  if (state.view === 'trip' && name !== 'trip') trip.close();
+  state.view = name;
+  const personal = name === 'saved' || name === 'trip';
+  document.body.classList.toggle('personal', personal);
+  document.body.classList.toggle('list-mode', name === 'list');
+  if (name !== 'map') {
+    closePlaceSheet(false);
+    state.map?.closePopup();
+  }
+  $('saved-panel').hidden = name !== 'saved';
+  if (name === 'saved') renderSaved();
+  if (name === 'trip') {
+    $('trip-status').hidden = true;
+    renderTripDialog();
+    // In the tab, the planner leaves the navigation available. Imports still use a modal.
+    if (!trip.open) trip.show();
+  }
+  for (const button of document.querySelectorAll('.view-switch button')) {
+    const active = name === button.dataset.view;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  }
+  if (name === 'map' && state.map) requestAnimationFrame(() => {
+    runProgrammaticMove(() => state.map.invalidateSize());
+    if (fitPlaces && !state.follow && !state.userViewport && !state.bounds) fit();
+  });
+}
+
+function navigate(name, place = null) {
+  if (showcase && ['saved', 'trip'].includes(name)) return;
+  if (name === state.view && !place) return;
+  const url = new URL(location.href);
+  url.searchParams.set('view', name);
+  if (place) url.searchParams.set('place', place);
+  else url.searchParams.delete('place');
+  const previous = {scroll: document.querySelector('.sidebar').scrollTop, savedScroll: $('saved-panel').scrollTop};
+  if (state.view === 'map' && state.map) {
+    previous.center = state.map.getCenter();
+    previous.zoom = state.map.getZoom();
+  }
+  history.replaceState(previous, '', location.href);
+  history.pushState(null, '', url);
+  state.selected = null;
+  document.querySelectorAll('.card.selected').forEach(c => c.classList.remove('selected'));
+  showView(name, !place);
+}
+
+function guideView(params) {
+  const name = params.get('view');
+  if (!showcase && ['saved', 'trip'].includes(name)) return name;
+  return name === 'list' ? 'list' : 'map';
 }
 function locationStatus(message) {
   $('location-status').hidden = !message;
@@ -1224,6 +1289,7 @@ function locate() {
 function select(id, fromMap = false) {
   const p = state.visible.find(place => place.id === id);
   if (!p) return;
+  if (!fromMap && state.view !== 'map' && p.lat !== null) navigate('map', id);
   state.selected = id;
   document.querySelectorAll('.card.selected').forEach(c => c.classList.remove('selected'));
   const element = $('place-' + id);
@@ -1236,9 +1302,9 @@ function select(id, fromMap = false) {
   }
   if (p.lat === null) return;
   // Revealing the map must not start a competing fitBounds animation over this selection.
-  if (isMobileSheet() || state.catalog) view(true, false);
   const marker = state.markers.get(id);
   if (state.map && marker) requestAnimationFrame(() => {
+    if (state.selected !== id || state.view !== 'map') return;
     runProgrammaticMove(() => {
       state.map.invalidateSize?.();
       state.map.setView([p.lat, p.lng], pinZoom, {animate: false});
@@ -1257,6 +1323,7 @@ function setMark(id, mark) {
   if (p) state.markers.get(id)?.redraw();
   updateMarksDialogSummary();
   if (selectedMark()) render();
+  if (state.view === 'saved') renderSaved();
 }
 function renderList(now = baliTime()) {
   const sortBy = !state.similar ? $('sort').value : '';
@@ -1469,6 +1536,33 @@ function monitorMapTiles(base, gl) {
   base.on(gl ? 'idle' : 'load', () => {errors = [];});
 }
 
+function restoreFilters(params) {
+  $('search').value = params.get('q') || '';
+  const openOption = $('open-now-option'), openFilter = $('open-now');
+  if (openOption && openFilter && !showcase) {
+    openOption.hidden = !state.places.some(p => p.hours && Object.keys(p.hours).length);
+    openFilter.checked = !openOption.hidden && params.get('open') === '1';
+  }
+  pick('area', params.getAll('area').map(displayArea)); pick('category', params.getAll('type'));
+  if ($('price')) pick('price', premium ? params.getAll('price') : []);
+  if ($('atmosphere')) pick('atmosphere', premium ? params.getAll('atmosphere') : []);
+  if ($('blogger')) pick('blogger', premium ? params.getAll('blogger') : []);
+  const savedMark = params.get('mark');
+  pick('mark', [!showcase && ['want', 'been'].includes(savedMark) ? savedMark : '']);
+  const similar = premium && state.places.find(p => p.id === params.get('similar') && dining(p));
+  state.similar = similar?.id || null;
+  state.focus = ['all', ...Object.keys(similarityTraits)].includes(params.get('focus')) ? params.get('focus') : 'all';
+  state.bounds = null;
+  // Existing shared links can still carry an area filter, removable via its chip.
+  const rawBounds = params.get('bounds');
+  if (rawBounds && typeof L !== 'undefined' && typeof L.latLngBounds === 'function') {
+    const nums = rawBounds.split(',').map(Number);
+    if (nums.length === 4 && nums.every(Number.isFinite)) {
+      state.bounds = L.latLngBounds([nums[0], nums[1]], [nums[2], nums[3]]);
+    }
+  }
+}
+
 async function start() {
   applyTelegramSource();
   const response = await fetch(datasetPath + 'places.json', {cache: 'no-cache'});
@@ -1479,6 +1573,8 @@ async function start() {
     $('mark-label').hidden = true;
     $('showcase-status').textContent = t('Открыто ') + places(state.places.length) + t(' из ') + (state.places.length + state.lockedPlaces.length) + t('. Серые точки — в обоих тарифах. Поиск и фильтры — по открытым местам.');
   } else {
+    $('saved-view').hidden = false;
+    $('trip-fab-label').textContent = english ? 'Trip' : 'Маршрут';
     if ($('marks-transfer')) $('marks-transfer').hidden = false;
     if ($('marks-to-trip')) $('marks-to-trip').hidden = false;
     if ($('footer-marks-transfer')) $('footer-marks-transfer').hidden = false;
@@ -1530,18 +1626,6 @@ async function start() {
     if (bloggers.length) boxes('blogger', bloggers.map(name => [name, name]));
   }
   const params = new URLSearchParams(location.search); const savedPlace = params.get('place');
-  $('search').value = params.get('q') || '';
-  const openOption = $('open-now-option'), openFilter = $('open-now');
-  if (openOption && openFilter && !showcase) {
-    openOption.hidden = !state.places.some(p => p.hours && Object.keys(p.hours).length);
-    openFilter.checked = !openOption.hidden && params.get('open') === '1';
-  }
-  pick('area', params.getAll('area').map(displayArea)); pick('category', params.getAll('type'));
-  if ($('price')) pick('price', premium ? params.getAll('price') : []);
-  if ($('atmosphere')) pick('atmosphere', atmospheres.length ? params.getAll('atmosphere') : []);
-  if ($('blogger')) pick('blogger', bloggers.length ? params.getAll('blogger') : []);
-  const savedMark = params.get('mark');
-  if (!showcase && ['want', 'been'].includes(savedMark)) pick('mark', [savedMark]);
   if (typeof L !== 'undefined') {
     state.map = L.map('map', {zoomControl: false, scrollWheelZoom: true, maxZoom: 19}).setView([-8.52, 115.18], 10);
     // Map credit: no Leaflet flag; the sources stay (OSM/OpenMapTiles require them) but fold into an «i» that opens on tap.
@@ -1585,32 +1669,22 @@ async function start() {
     })).addTo(state.map);
     monitorMapTiles(gl ? tiles.getMaplibreMap() : tiles, gl);
     new ResizeObserver(() => runProgrammaticMove(() => state.map.invalidateSize())).observe($('map-panel'));
-    // Existing shared links can still carry an area filter, removable via its chip.
-    const rawBounds = params.get('bounds');
-    if (rawBounds && typeof L.latLngBounds === 'function') {
-      const nums = rawBounds.split(',').map(Number);
-      if (nums.length === 4 && nums.every(Number.isFinite)) {
-        state.bounds = L.latLngBounds([nums[0], nums[1]], [nums[2], nums[3]]);
-      }
-    }
   } else {reportMapProblem('library', 'unavailable');}
   checkIncomingMarks();
   checkIncomingTrip();
   if (!showcase) syncTripUI();
-  const similar = premium && state.places.find(p => p.id === params.get('similar') && dining(p));
-  state.similar = similar?.id || null;
-  state.focus = ['all', ...Object.keys(similarityTraits)].includes(params.get('focus')) ? params.get('focus') : 'all';
-  const initialView = params.get('view');
-  state.catalog = initialView === 'map' || initialView === 'list';
-  if (state.catalog) document.body.classList.add('catalog');
-  if (initialView === 'list') view(false);
+  restoreFilters(params);
+  document.body.classList?.add('catalog');
+  const initialView = savedPlace ? 'map' : guideView(params);
+  state.view = 'map';
+  if (initialView !== 'map') showView(initialView);
   const hasSavedPlace = savedPlace && state.places.some(p => p.id === savedPlace);
   render({fit: !hasSavedPlace && !state.bounds});
   if (state.bounds && state.map) {
     runProgrammaticMove(() => state.map.fitBounds(state.bounds, {animate: false}));
   }
   if (hasSavedPlace) select(savedPlace);
-  if (!showcase && state.pendingTrip) openTripDialog();
+  if (!showcase && state.pendingTrip && initialView !== 'trip') openTripDialog();
 }
 $('search').addEventListener('input', () => {clearTimeout(searchTimer); searchTimer = setTimeout(clearSimilar, 160);});
 $('area')?.addEventListener('change', () => {state.bounds = null; render({fit: true});});
@@ -1722,7 +1796,52 @@ $('marks-import-banner')?.addEventListener('click', event => {
   state.pendingMarks = null;
   renderMarksImportBanner();
 });
-$('map-view').addEventListener('click', () => view(true)); $('list-view').addEventListener('click', () => view(false));
+document.querySelector('.view-switch').addEventListener('click', event => {
+  const button = event.target.closest('[data-view]');
+  if (button && state.view) navigate(button.dataset.view);
+});
+$('saved-filter').addEventListener('click', event => {
+  const button = event.target.closest('[data-saved]');
+  if (!button) return;
+  state.savedFilter = button.dataset.saved;
+  renderSaved();
+});
+$('saved-transfer').addEventListener('click', openMarksDialog);
+$('saved-list').addEventListener('click', event => {
+  if (event.target.closest('[data-browse]')) navigate('list');
+  const button = event.target.closest('[data-saved-place]');
+  if (!button) return;
+  const id = button.dataset.savedPlace;
+  navigate('map', id);
+  if (!state.visible.some(p => p.id === id)) resetAll();
+  select(id);
+});
+$('trip-browse').addEventListener('click', () => {
+  if (state.view !== 'trip') $('trip-dialog').close();
+  navigate('list');
+});
+addEventListener('popstate', event => {
+  if (!state.view) return;
+  const params = new URLSearchParams(location.search);
+  closePlaceSheet(false);
+  state.map?.closePopup();
+  state.selected = null;
+  restoreFilters(params);
+  showView(guideView(params), false);
+  render();
+  if (params.get('place')) select(params.get('place'));
+  else if (event.state?.center && state.map) {
+    runProgrammaticMove(() => {
+      state.map.invalidateSize();
+      state.map.setView(event.state.center, event.state.zoom, {animate: false});
+    });
+  }
+  if (event.state) {
+    history.replaceState(event.state, '', location.href);
+    document.querySelector('.sidebar').scrollTop = event.state.scroll;
+    $('saved-panel').scrollTop = event.state.savedScroll;
+  }
+});
 $('locate').addEventListener('click', locate);
 addEventListener('pagehide', stopLocation);
 if ('serviceWorker' in navigator && (!showcase || preview)) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
@@ -1841,11 +1960,10 @@ $('trip-import-banner')?.addEventListener('click', event => {
     renderTripDialog();
   }
 });
-$('trip-fab')?.addEventListener('click', openTripDialog);
 $('marks-to-trip')?.addEventListener('click', () => buildTripFromWant(true));
 $('trip-from-want')?.addEventListener('click', () => buildTripFromWant(false));
 $('trip-dialog-close')?.addEventListener('click', () => $('trip-dialog')?.close());
-$('trip-dialog')?.addEventListener('click', event => {if (event.target === $('trip-dialog')) $('trip-dialog').close();});
+$('trip-dialog')?.addEventListener('click', event => {if (event.target === $('trip-dialog') && state.view !== 'trip') $('trip-dialog').close();});
 $('trip-clear')?.addEventListener('click', () => {
   tripIds = [];
   saveTrip();

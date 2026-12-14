@@ -341,14 +341,52 @@ body .marks button:focus-visible,body .filters :focus-visible{outline:2px solid 
 .place-sheet h2{margin:0 0 6px;font-size:22px;line-height:1.15;letter-spacing:-.03em}
 .place-sheet p.text{margin:8px 0 0;font-size:14.5px}
 
-/* Day trip planner floating trigger and dialog */
-.trip-fab{position:fixed;right:74px;bottom:32px;z-index:1002;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.22)}
-.trip-fab[hidden]{display:none}
-.trip-fab-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.22);font-size:12.5px;font-variant-numeric:tabular-nums}
+/* Personal views share the same navigation as the map and list. */
+.view-switch button[hidden],.trip-gmaps-btn[hidden],.empty-trip :is(#trip-gmaps,#trip-clear,#trip-share){display:none}
+.view-switch button{position:relative;white-space:nowrap}
+#trip-fab-count:not([hidden]){display:grid;place-items:center;min-width:17px;height:17px;border-radius:20px;background:var(--orange,#ed7127);color:#191610;font-size:12px;font-weight:700}
+body.personal main{display:none}
+.personal-panel,.personal .trip-dialog[open]:not(:modal){position:static;width:min(100%,760px);max-width:100%;margin:0 auto;border:0;border-radius:0;box-shadow:none;background:transparent;height:calc(100dvh - 56px);max-height:none;overflow-y:auto;overscroll-behavior:contain}
+.saved-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:20px 18px 12px}
+.saved-head h2,.personal .trip-dialog-head h2{font-size:24px;letter-spacing:-.04em;margin:0}
+#saved-filter{display:flex;gap:6px;padding:0 18px 14px;border-bottom:1px solid var(--line)}
+#saved-filter button{background:transparent;border:1px solid var(--line);border-radius:24px;font-weight:550;padding:6px 15px;min-height:42px}
+#saved-filter [aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+.saved-row{display:grid;grid-template-columns:clamp(82px,24vw,156px) minmax(0,1fr);align-items:start;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.saved-row .photo-wrap{width:100%}
+.saved-row .photo-wrap img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.saved-row h3{margin:4px 0;font-size:19px;line-height:1.15;overflow-wrap:anywhere}
+.saved-row p{margin:0;font-size:13px;color:var(--muted)}
+.saved-row .marks{margin-top:10px;gap:6px}
+#saved-list .pill{display:inline-flex}
+.personal .trip-dialog:not(:modal) #trip-dialog-close{display:none}
+.personal .trip-dialog:not(:modal) .trip-stops{flex:0 0 auto;overflow:visible}
+.personal .trip-dialog:not(:modal) .trip-dialog-head{padding-top:20px}
+.personal .trip-dialog:not(:modal) .trip-stop{padding-block:16px}
+#trip-browse{border:none}
+@media(min-width:761px){
+  .catalog:not([data-access="showcase"]) .view-switch{gap:4px}
+  .catalog:not([data-access="showcase"]) .view-switch button{padding-inline:clamp(10px,1.3vw,23px)}
+}
+@media(min-width:761px) and (max-width:960px){
+  .catalog:not([data-access="showcase"]) .view-switch button{padding-inline:10px;font-size:14px;gap:5px}
+  .catalog:not([data-access="showcase"]) header{padding-inline:12px}
+}
+@media(max-width:760px){
+  body:not([data-access="showcase"]) .view-switch{gap:3px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  body:not([data-access="showcase"]) .view-switch button{min-width:0;flex-direction:column;gap:3px;padding:6px 0;border-radius:14px;font-size:clamp(12px,3.3vw,14px);line-height:1.2}
+  #trip-fab-count{position:absolute;top:1px;left:calc(50% + 6px)}
+  .personal-panel,.personal .trip-dialog[open]:not(:modal){flex:1;min-height:0;height:auto;order:1}
+  .view-switch{order:2}
+  #saved-filter button{flex:auto;font-size:14px;padding-inline:5px}
+  .saved-row{padding-inline:14px;gap:12px}
+  .saved-row .photo-wrap img{aspect-ratio:4/5}
+  .saved-row .marks button{padding-inline:6px}
+  .saved-row .trip-toggle{grid-column:1/-1}
+}
 .trip-toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:1200;padding:8px 16px;border-radius:999px;background:var(--text);color:#fff;font-size:13.5px;font-weight:550;box-shadow:0 4px 16px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center}
 .trip-toast[hidden]{display:none}
 @media(max-width:760px){
-  .trip-fab{left:14px;right:auto;bottom:calc(74px + env(safe-area-inset-bottom))}
   .trip-toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 }
 .trip-dialog{width:min(500px,calc(100vw - 24px));max-height:min(86dvh,760px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--control-surface,#fff);color:var(--text);box-shadow:0 16px 48px rgba(0,0,0,.24);overflow:hidden}
