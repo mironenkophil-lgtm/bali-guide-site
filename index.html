@@ -131,11 +131,10 @@
     <main>
       <picture>
         <source media="(max-aspect-ratio:9/10)" srcset="intro/mobile.webp">
-        <source id="large-screen" media="(min-width:1921px), (min-height:1081px), (min-width:1536px) and (min-resolution:1.25dppx), (min-width:1280px) and (min-resolution:1.5dppx), (min-width:961px) and (min-resolution:2dppx)" srcset="intro/wide-hd.webp">
+        <source id="large-screen" media="(min-width:1921px), (min-height:1081px), (min-width:1536px) and (min-resolution:1.25dppx), (min-width:1280px) and (min-resolution:1.5dppx), (min-width:961px) and (min-resolution:2dppx)" srcset="intro/wide-uhd.webp">
         <img src="intro/wide.webp" alt="" fetchpriority="high">
       </picture>
       <video id="flight" muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
-      <video id="surf" preload="auto" loop muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
       <div class="brand"><svg aria-hidden="true"><use href="#icon-sun"/></svg>Bali Guide</div>
       <hgroup>
         <h1 data-en="Bali">Бали</h1>
@@ -174,7 +173,7 @@
         <span data-en="The guide covers this island too.">Но в гайде есть места и на этом острове.</span>
       </small>
     </main>
-    <script src="intro/welcome.js?v=2"></script>
+    <script src="intro/welcome.js?v=3"></script>
   </template>
   <script>
     // Keep deep links and access-controlled builds on the guide. Only load the chosen screen.
