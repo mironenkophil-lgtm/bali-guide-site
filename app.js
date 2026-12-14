@@ -360,8 +360,8 @@ function placeTitle(p, heading) {
 }
 function placeActions(p, onMap = false) {
   const sources = premium ? [...new Set((p.sourceUrls || []).map(safeLink).filter(Boolean))] : [];
-  const profile = premium && safeLink(p.instagramUrl);
-  const instagram = profile || sources.find(url => sourceLabel(url) === 'Instagram');
+  // The button opens only the venue's own profile; bloggers' posts stay under «•••».
+  const instagram = premium && safeLink(p.instagramUrl);
   const directions = p.lat != null && p.lng != null ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}` : null;
   const link = (url, text, icon = '') => url ? `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${icon}${escaped(text)}</a>` : '';
   const primary = link(directions, t('Маршрут'), actionIcons.directions)
