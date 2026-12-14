@@ -11,6 +11,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌴%3C/text%3E%3C/svg%3E">
   <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
   <link rel="apple-touch-icon" href="icon-192.png">
+  <!-- Bound unsized icons even if the screen stylesheet is slow or unavailable. -->
+  <style>:where(svg[aria-hidden="true"]:not([width])){width:1em;height:1em}</style>
 </head>
 <body>
   <noscript><p>Для карты нужен JavaScript.</p></noscript>
@@ -247,6 +249,12 @@
         for (const [key, value] of entryParams) if (key !== 'video') url.searchParams.append(key, value);
         link.href = url.href;
       }
+    }
+    // Template stylesheets load asynchronously. Keep layout measurable for Leaflet.
+    const guideStyle = screenContent.querySelector('link[href^="style.css"]');
+    if (guideStyle) {
+      document.body.style.visibility = 'hidden';
+      guideStyle.onload = guideStyle.onerror = () => { document.body.style.visibility = ''; };
     }
     // Dynamically inserted scripts must keep the original dependency order.
     for (const script of screenContent.querySelectorAll('script[src]')) script.async = false;
