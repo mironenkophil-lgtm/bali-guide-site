@@ -246,7 +246,6 @@ if (english) {
       if (element.hasAttribute(attribute)) element.setAttribute(attribute, t(element.getAttribute(attribute)));
     }
   }
-  document.querySelector('h1 a').href = '?lang=en';
 }
 const districtRu = {
   Canggu: 'Чангу', Berawa: 'Берава', Pererenan: 'Переренан', Seseh: 'Сесех', Umalas: 'Умалас',

@@ -238,13 +238,25 @@
     <script src="intro/welcome.js?v=8"></script>
   </template>
   <script>
-    // Keep deep links and access-controlled builds on the guide. Only load the chosen screen.
+    // Access determines the dataset, not the initial screen. Keep shared links direct.
     const entryParams = new URLSearchParams(location.search);
     const guide = document.getElementById('guide').content;
-    const direct = document.body.dataset.access || guide.querySelector('script[src="tariff-preview.js"]') ||
-      location.hash || [...entryParams.keys()].some(key => !['lang', 'src', 'video'].includes(key) && !key.startsWith('utm_'));
+    const guideKeys = ['view', 'place', 'trip', 'marks', 'q', 'area', 'type', 'category', 'price',
+      'atmosphere', 'blogger', 'open', 'mark', 'similar', 'focus', 'bounds', 'sort'];
+    const direct = guideKeys.some(key => entryParams.has(key)) ||
+      new URLSearchParams(location.hash.slice(1)).has('marks');
     const screenContent = document.importNode(direct ? guide : document.getElementById('welcome').content, true);
-    if (!direct) {
+    function copyEntryParams(params, target) {
+      for (const [key, value] of params) {
+        if (['lang', 'tier', 'theme', 'src'].includes(key) || key.startsWith('utm_')) target.searchParams.append(key, value);
+      }
+    }
+    if (direct) {
+      const home = new URL(location.href);
+      home.search = home.hash = '';
+      copyEntryParams(entryParams, home);
+      screenContent.querySelector('h1 a').href = home.href;
+    } else {
       // Paint the scene immediately, then reveal the controls together in their final layout.
       const scene = screenContent.querySelector('main');
       const style = screenContent.querySelector('link[rel="stylesheet"]');
@@ -273,7 +285,7 @@
         for (const [node, russian] of labels) node.textContent = english ? node.dataset.en : russian;
         for (const [link, href] of destinations) {
           const target = new URL(href);
-          for (const [key, value] of url.searchParams) if (key !== 'video') target.searchParams.append(key, value);
+          copyEntryParams(url.searchParams, target);
           link.href = target.href;
         }
         if (english) url.searchParams.delete('lang');
