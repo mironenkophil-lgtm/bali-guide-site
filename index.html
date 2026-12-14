@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=56">
+  <link rel="stylesheet" href="style.css?v=57">
   <link id="theme" rel="stylesheet" href="theme.css?v=50">
   <!-- Прежний белый вид: ?theme=classic, тёплый: ?theme=warm; выбор запоминается в браузере. -->
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
@@ -79,6 +79,10 @@
             <button id="filters-close-x" type="button" aria-label="Закрыть" autofocus>×</button>
           </div>
           <div class="filter-options">
+            <section id="collection-option" hidden>
+              <h3>Подборки</h3>
+              <div id="collection"><div class="pick-list"></div></div>
+            </section>
             <section id="category" aria-label="Категория">
               <h3>Категория</h3>
               <div class="pick-list"></div>
@@ -259,7 +263,7 @@
     const entryParams = new URLSearchParams(location.search);
     const guide = document.getElementById('guide').content;
     const guideKeys = ['view', 'place', 'trip', 'marks', 'q', 'area', 'type', 'category', 'price',
-      'atmosphere', 'blogger', 'open', 'mark', 'similar', 'focus', 'bounds', 'sort'];
+      'atmosphere', 'collection', 'blogger', 'open', 'mark', 'similar', 'focus', 'bounds', 'sort'];
     const direct = !!document.body.dataset.collection || guideKeys.some(key => entryParams.has(key)) ||
       new URLSearchParams(location.hash.slice(1)).has('marks');
     const screenContent = document.importNode(direct ? guide : document.getElementById('welcome').content, true);

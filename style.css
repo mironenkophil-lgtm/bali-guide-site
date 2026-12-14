@@ -487,3 +487,11 @@ body[data-collection="breakfast"] .showcase-status{padding:10px 16px;text-wrap:p
   .place-options{margin:auto auto 0;width:100%;max-width:none;border-radius:20px 20px 0 0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
   .place-options a,.place-options>button{min-height:48px}
 }
+
+#collection small{font-size:12px;opacity:.8}
+.blogger-notes{margin-top:8px;line-height:1.45;font-size:14px;overflow-wrap:anywhere}
+.blogger-notes summary{cursor:pointer;font-weight:600;padding-block:10px}
+.blogger-notes ul{list-style:none;padding:0 0 0 12px;border-left:2px solid var(--line);margin:0 0 8px}
+.blogger-notes li+li{margin-top:12px}
+.blogger-notes a{color:var(--text);font-weight:600;text-underline-offset:3px}
+.blogger-notes p{margin:4px 0 0}

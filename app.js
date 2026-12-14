@@ -202,6 +202,7 @@ const safeLink = value => {try {const u = new URL(value); return u.protocol === 
 // Button text for a source link: the site it opens.
 function sourceLabel(url) {
   const host = new URL(url).hostname;
+  if (host === 'www.corner.inc') return 'Corner';
   if (/(^|\.)instagram\.com$/.test(host)) return 'Instagram';
   if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return 'YouTube';
   if (/(^|\.)(google\.com|goo\.gl)$/.test(host)) return 'Google Maps';
@@ -311,7 +312,16 @@ const menuLink = p => {
   return `https://www.google.com/search?q=${encodeURIComponent(parts.join(' '))}`;
 };
 // Shared body text of a card and a map popup.
-const details = p => `<p class="text">${escaped(label(p, 'description'))}</p>${priceInfo(p)}${p.recommendation ? `<p class="text tip">${escaped(label(p, 'recommendation'))}</p>` : ''}${p.note ? `<p class="text note">${escaped(label(p, 'note'))}</p>` : ''}`;
+function bloggerNotes(p) {
+  if (!premium || !p.bloggerNotes?.length) return '';
+  const notes = p.bloggerNotes.filter(note => safeLink(note.url)).map(note =>
+    `<li><a href="${escaped(note.url)}" target="_blank" rel="noopener noreferrer">${escaped(t(note.author))}</a>
+      <p>${escaped(english ? note.en : note.ru)}</p></li>`
+  );
+  if (!notes.length) return '';
+  return `<details class="blogger-notes"><summary>${t('Мнения блогеров')} (${notes.length})</summary><ul>${notes.join('')}</ul></details>`;
+}
+const details = p => `<p class="text">${escaped(label(p, 'description'))}</p>${priceInfo(p)}${p.recommendation ? `<p class="text tip">${escaped(label(p, 'recommendation'))}</p>` : ''}${p.note ? `<p class="text note">${escaped(label(p, 'note'))}</p>` : ''}${bloggerNotes(p)}`;
 // Straight-line distance in km; Google's drive times on Bali run low, so no travel time is shown.
 function km([lat1, lng1], [lat2, lng2]) {
   const r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lng2 - lng1) * r / 2) ** 2;
@@ -1426,7 +1436,11 @@ function categoryLabel(value) {
   const text = sample ? label(sample, 'category') : t(value);
   return text.replace(/^\S+\s+/, '');
 }
-function renderActiveFilters({q, areas, categories, prices, atmospheres, bloggers, mark, openNow, bounds}) {
+const collectionLabels = {
+  breakfast: 'Завтраки в Чангу', matcha: 'Где пить матчу', work: 'Кафе для работы',
+  date: 'Ужин вдвоём', family: 'С детьми'
+};
+function renderActiveFilters({q, areas, categories, prices, atmospheres, bloggers, collections, mark, openNow, bounds}) {
   const container = $('active-filters');
   if (!container) return;
   const chips = [];
@@ -1435,6 +1449,7 @@ function renderActiveFilters({q, areas, categories, prices, atmospheres, blogger
   categories.forEach(c => chips.push({kind: 'category', value: c, label: categoryLabel(c)}));
   prices.forEach(pr => chips.push({kind: 'price', value: pr, label: t(PRICE_LABELS[pr] || pr)}));
   atmospheres.forEach(at => chips.push({kind: 'atmosphere', value: at, label: t(at)}));
+  collections.forEach(value => chips.push({kind: 'collection', value, label: t(collectionLabels[value])}));
   bloggers.forEach(b => chips.push({kind: 'blogger', value: b, label: b}));
   if (mark) chips.push({kind: 'mark', value: '', label: t(mark === 'want' ? 'Хочу сходить' : 'Уже был')});
   if (openNow) chips.push({kind: 'open', value: '', label: t('Открыто сейчас')});
@@ -1451,7 +1466,7 @@ function renderActiveFilters({q, areas, categories, prices, atmospheres, blogger
 }
 function clearFilters() {
   $('search').value = '';
-  for (const id of ['area', 'category', 'blogger', 'price', 'atmosphere']) pick(id, []);
+  for (const id of ['area', 'category', 'collection', 'blogger', 'price', 'atmosphere']) pick(id, []);
   pick('mark', ['']);
   $('open-now').checked = false;
   state.bounds = null;
@@ -1476,6 +1491,7 @@ function render(options = {}) {
   const q = $('search').value.trim();
   const words = fold(q).split(/\s+/).filter(Boolean);
   const areas = picked('area'), categories = picked('category');
+  const collections = showcase ? [] : picked('collection');
   const bloggers = premium && $('blogger') ? picked('blogger') : [];
   const prices = premium && $('price') ? picked('price') : [];
   const atmospheres = premium && $('atmosphere') ? picked('atmosphere') : [];
@@ -1491,7 +1507,7 @@ function render(options = {}) {
   $('similar-name').textContent = source ? label(source, 'name') : '';
   document.querySelectorAll('[data-focus]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.focus === state.focus)));
   $('sort-option').hidden = Boolean(source);
-  const activeFilters = [areas.length, categories.length, bloggers.length, prices.length, atmospheres.length, mark, openNow, state.bounds].filter(Boolean).length;
+  const activeFilters = [areas.length, categories.length, collections.length, bloggers.length, prices.length, atmospheres.length, mark, openNow, state.bounds].filter(Boolean).length;
   $('filter-label').textContent = t('Все фильтры') + (activeFilters ? ' (' + activeFilters + ')' : '');
   $('all-filters').classList.toggle('has-filters', activeFilters > 0);
   $('quick-area').classList.toggle('has-filters', areas.length > 0);
@@ -1501,6 +1517,7 @@ function render(options = {}) {
   state.matches = new Map(matches.map(match => [match.place.id, match]));
   const candidates = source ? matches.map(match => match.place) : state.places;
   state.visible = candidates.filter(p => (!areas.length || areas.includes(p.district)) && (!categories.length || categories.includes(p.category))
+    && (!collections.length || collections.some(key => p.collections?.includes(key)))
     && (!bloggers.length || bloggers.some(name => p.bloggers?.includes(name)))
     && (!prices.length || prices.includes(priceBucket(p)))
     && (!atmospheres.length || atmospheres.some(tag => p.atmosphere?.includes(tag)))
@@ -1509,7 +1526,7 @@ function render(options = {}) {
     && (!state.bounds || (p.lat !== null && state.bounds.contains([p.lat, p.lng])))
     && words.every(word => fold([p.name, p.description, p.recommendation, p.district, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
   renderList(now);
-  renderActiveFilters({q, areas, categories, prices, atmospheres, bloggers, mark, openNow, bounds: state.bounds});
+  renderActiveFilters({q, areas, categories, prices, atmospheres, bloggers, collections, mark, openNow, bounds: state.bounds});
   if (state.map) {
     state.openDistrict = null;
     state.categoryPins = categories.length > 0;
@@ -1547,7 +1564,7 @@ function render(options = {}) {
     drawDistricts();
   }
   const url = new URL(location.href);
-  for (const [key, values] of [['area', areas.map(canonicalArea)], ['type', categories], ['blogger', bloggers], ['price', prices], ['atmosphere', atmospheres]]) {url.searchParams.delete(key); values.forEach(value => url.searchParams.append(key, value));}
+  for (const [key, values] of [['area', areas.map(canonicalArea)], ['type', categories], ['collection', collections], ['blogger', bloggers], ['price', prices], ['atmosphere', atmospheres]]) {url.searchParams.delete(key); values.forEach(value => url.searchParams.append(key, value));}
   for (const [key, value] of [['mark', mark], ['q', $('search').value], ['open', openNow ? '1' : ''], ['similar', state.similar || ''], ['focus', state.similar && state.focus !== 'all' ? state.focus : '']]) {if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);}
   if (state.bounds) {
     const b = state.bounds;
@@ -1589,6 +1606,7 @@ function restoreFilters(params) {
   pick('area', params.getAll('area').map(displayArea)); pick('category', params.getAll('type'));
   if ($('price')) pick('price', premium ? params.getAll('price') : []);
   if ($('atmosphere')) pick('atmosphere', premium ? params.getAll('atmosphere') : []);
+  pick('collection', showcase ? [] : params.getAll('collection'));
   if ($('blogger')) pick('blogger', premium ? params.getAll('blogger') : []);
   const savedMark = params.get('mark');
   pick('mark', [!showcase && ['want', 'been'].includes(savedMark) ? savedMark : '']);
@@ -1645,15 +1663,23 @@ async function start() {
   const atmospheres = [...atmosphereCounts.entries()].sort((a, b) => b[1] - a[1] || t(a[0]).localeCompare(t(b[0]))).map(([tag]) => tag);
   $('updated').textContent = t('Обновлено ') + new Date(data.updated + 'T12:00:00').toLocaleDateString(english ? 'en-GB' : 'ru-RU');
   function boxes(id, items) {
-    $(id).querySelector('.pick-list').innerHTML = items.map(([value, text]) => {
+    $(id).querySelector('.pick-list').innerHTML = items.map(([value, text, count]) => {
       let content = escaped(text);
       if (id === 'category') content = categoryIcon(value) + ' ' + content;
+      if (id === 'collection') content += ' <small>' + count + '</small>';
       if (id === 'blogger') content += ' <small>' + bloggerCounts.get(value) + '</small>';
       if (id === 'price') {
         content = content.replace(/^(\$+) \((.+)\)$/, '<strong>$1</strong>$2');
       }
       return `<label><input type="checkbox" value="${escaped(value)}"> ${content}</label>`;
     }).join('');
+  }
+  if (!showcase) {
+    const options = Object.entries(collectionLabels).map(([key, title]) =>
+      [key, t(title), state.places.filter(p => p.collections?.includes(key)).length]
+    ).filter(([, , count]) => count);
+    $('collection-option').hidden = !options.length;
+    boxes('collection', options);
   }
   boxes('area', [...new Set(state.places.map(p => p.district).filter(Boolean))].sort((a, b) => districtRank(a) - districtRank(b)).map(name => [name, name]));
   boxes('category', [...new Set(state.places.map(p => p.category))].map(value => [value, categoryLabel(value)]));
@@ -1733,7 +1759,7 @@ async function start() {
 }
 $('search').addEventListener('input', () => {clearTimeout(searchTimer); searchTimer = setTimeout(clearSimilar, 160);});
 $('area')?.addEventListener('change', () => {state.bounds = null; render({fit: true});});
-for (const id of ['category', 'blogger', 'price', 'atmosphere']) $(id)?.addEventListener('change', () => render());
+for (const id of ['category', 'collection', 'blogger', 'price', 'atmosphere']) $(id)?.addEventListener('change', () => render());
 $('mark').addEventListener('change', render);
 $('open-now')?.addEventListener('change', render);
 $('sort').addEventListener('change', () => {if ($('sort').value === 'near' && !watchLocation()) $('sort').value = ''; renderList(); document.querySelector('.sidebar').scrollTop = 0;});
@@ -1746,7 +1772,7 @@ $('active-filters')?.addEventListener('click', event => {
   else if (clear === 'mark') pick('mark', ['']);
   else if (clear === 'open' && $('open-now')) $('open-now').checked = false;
   else if (clear === 'bounds') state.bounds = null;
-  else if (['area', 'category', 'blogger', 'price', 'atmosphere'].includes(clear)) pick(clear, picked(clear).filter(v => v !== value));
+  else if (['area', 'category', 'collection', 'blogger', 'price', 'atmosphere'].includes(clear)) pick(clear, picked(clear).filter(v => v !== value));
   render();
 });
 // A modal keeps long action lists clear of the scrolling Leaflet popup and mobile sheet.

@@ -3,6 +3,14 @@
 const english = new URLSearchParams(location.search).get('lang') === 'en';
 let translations = {places: {}};
 const messages = {
+  "Подборки": "Collections",
+  "Катя Адушкина (@KatyaAdushkinaa)": "Katya Adushkina (@KatyaAdushkinaa)",
+  "Завтраки в Чангу": "Breakfast in Canggu",
+  "Где пить матчу": "Matcha spots",
+  "Кафе для работы": "Laptop-friendly cafés",
+  "Ужин вдвоём": "Date night",
+  "С детьми": "With kids",
+  "Мнения блогеров": "Blogger reviews",
   "9 мест для завтрака в Чангу. Серые точки — на полной карте.": "9 breakfast spots in Canggu. Grey dots are on the full map.",
   "Бесплатная витрина": "Free preview",
   "Открыто ": "Open: ",
