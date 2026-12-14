@@ -17,7 +17,9 @@ img{z-index:-3}
 video{opacity:0}
 video.playing{opacity:1}
 video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button{display:none!important}
-.brand{display:flex;align-items:center;gap:.36em;font-size:clamp(22px,1.9vw,32px);font-weight:680;letter-spacing:-.034em;margin-bottom:auto;text-shadow:0 1px 9px #001c3680}
+header{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:auto}
+#language{flex:none;min-width:52px;min-height:44px;padding:0 12px;font-size:15px;font-weight:680;background:#082634b3}
+.brand{display:flex;align-items:center;gap:.36em;font-size:clamp(22px,1.9vw,32px);font-weight:680;letter-spacing:-.034em;text-shadow:0 1px 9px #001c3680}
 .brand svg{width:1.5em;height:1.25em;filter:drop-shadow(0 1px 4px #001c365e)}
 hgroup{max-width:100%}
 h1,p,small{text-shadow:0 1px 6px #00182f80,0 1px 16px #00182f55}
@@ -30,7 +32,7 @@ a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-hei
 a:focus-visible{outline:3px solid white;outline-offset:4px}
 .map{background:#f9f7f3;color:#292426;border-color:transparent}
 main svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-@media(hover:hover){a:hover{background:#ece6da;color:#292426}}
+@media(hover:hover){a:hover,#language:hover{background:#ece6da;color:#292426}}
 @media(max-aspect-ratio:9/10){img,video{object-position:42% 42%}}
 @media(min-aspect-ratio:9/10) and (max-aspect-ratio:5/4){img,video{object-position:42% center}}
 @media(min-aspect-ratio:2/1){img,video{object-position:50% 11%}}

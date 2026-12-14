@@ -154,7 +154,7 @@
   </dialog>
   </template>
   <template id="welcome">
-    <link rel="stylesheet" href="intro/welcome.css">
+    <link rel="stylesheet" href="intro/welcome.css?v=2">
     <main>
       <picture>
         <source media="(max-aspect-ratio:9/10)" srcset="intro/mobile.webp?v=2">
@@ -162,7 +162,10 @@
         <img src="intro/wide.webp?v=2" alt="" fetchpriority="high">
       </picture>
       <video id="flight" muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
-      <div class="brand"><svg aria-hidden="true"><use href="#icon-sun"/></svg>Bali Guide</div>
+      <header>
+        <div class="brand"><svg aria-hidden="true"><use href="#icon-sun"/></svg>Bali Guide</div>
+        <a id="language" href="?lang=en" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+      </header>
       <hgroup>
         <h1 data-en="Bali">Бали</h1>
         <p data-en="We mapped the places we found on Reels. Pick a breakfast spot in Canggu or a waterfall near Ubud.">На этой карте мы собрали места из рилсов. Посмотри, где позавтракать в Чангу или к какому водопаду съездить из Убуда.</p>
@@ -240,15 +243,34 @@
       if (current) stories[current].classList.add('feature');
       document.title = 'Bali Guide';
       document.querySelector('meta[name="theme-color"]').content = '#0b3847';
-      if (entryParams.get('lang') === 'en') {
-        document.documentElement.lang = 'en';
-        screenContent.querySelectorAll('[data-en]').forEach(label => label.textContent = label.dataset.en);
+      const language = screenContent.querySelector('#language');
+      const labels = Array.from(screenContent.querySelectorAll('[data-en]'), node => [node, node.textContent]);
+      const destinations = Array.from(screenContent.querySelectorAll('nav a'), link => [link, link.href]);
+      function renderLanguage() {
+        const url = new URL(location.href);
+        const english = url.searchParams.get('lang') === 'en';
+        document.documentElement.lang = english ? 'en' : 'ru';
+        for (const [node, russian] of labels) node.textContent = english ? node.dataset.en : russian;
+        for (const [link, href] of destinations) {
+          const target = new URL(href);
+          for (const [key, value] of url.searchParams) if (key !== 'video') target.searchParams.append(key, value);
+          link.href = target.href;
+        }
+        if (english) url.searchParams.delete('lang');
+        else url.searchParams.set('lang', 'en');
+        language.href = url.href;
+        language.lang = language.hreflang = english ? 'ru' : 'en';
+        language.textContent = english ? 'RU' : 'EN';
+        language.setAttribute('aria-label', english ? 'Переключить на русский' : 'Switch to English');
       }
-      for (const link of screenContent.querySelectorAll('a')) {
-        const url = new URL(link.href);
-        for (const [key, value] of entryParams) if (key !== 'video') url.searchParams.append(key, value);
-        link.href = url.href;
-      }
+      renderLanguage();
+      // Translate the current story without restarting the background video.
+      language.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        history.replaceState(history.state, '', language.href);
+        event.preventDefault();
+        renderLanguage();
+      });
     }
     // Template stylesheets load asynchronously. Keep layout measurable for Leaflet.
     const guideStyle = screenContent.querySelector('link[href^="style.css"]');
