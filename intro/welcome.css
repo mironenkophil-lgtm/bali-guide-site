@@ -38,8 +38,9 @@ main svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;
   main::before{background:linear-gradient(0deg,#00162780,transparent 55%),linear-gradient(60deg,#00162752,transparent 54%)}
   h1{font-size:clamp(82px,24vw,140px)}
   .feature h1{font-size:clamp(37px,11.5vw,76px)}
-  small{margin-top:clamp(30px,6vh,72px)}
+  small{margin-top:clamp(22px,4vh,58px)}
 }
+@media(max-width:640px){small span{display:block}}
 @media(max-width:600px){
   main{padding: max(24px,env(safe-area-inset-top)) 6vw max(28px,env(safe-area-inset-bottom));font-size:16px}
   p{font-size:17px;margin:9px 0 24px}
