@@ -258,7 +258,7 @@
     const guide = document.getElementById('guide').content;
     const guideKeys = ['view', 'place', 'trip', 'marks', 'q', 'area', 'type', 'category', 'price',
       'atmosphere', 'blogger', 'open', 'mark', 'similar', 'focus', 'bounds', 'sort'];
-    const direct = guideKeys.some(key => entryParams.has(key)) ||
+    const direct = !!document.body.dataset.collection || guideKeys.some(key => entryParams.has(key)) ||
       new URLSearchParams(location.hash.slice(1)).has('marks');
     const screenContent = document.importNode(direct ? guide : document.getElementById('welcome').content, true);
     function copyEntryParams(params, target) {

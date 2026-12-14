@@ -3,6 +3,7 @@
 const english = new URLSearchParams(location.search).get('lang') === 'en';
 let translations = {places: {}};
 const messages = {
+  "9 мест для завтрака в Чангу. Серые точки — на полной карте.": "9 breakfast spots in Canggu. Grey dots are on the full map.",
   "Бесплатная витрина": "Free preview",
   "Открыто ": "Open: ",
   " из ": " of ",

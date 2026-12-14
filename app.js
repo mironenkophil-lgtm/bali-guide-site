@@ -1,5 +1,6 @@
 'use strict';
 const showcase = document.body.dataset?.access === 'showcase';
+const breakfast = showcase && document.body.dataset.collection === 'breakfast';
 const standardTier = document.body.dataset?.access === 'standard';
 const premium = !['showcase', 'standard'].includes(document.body.dataset?.access);
 const preview = document.body.dataset?.preview === 'tariffs';
@@ -408,6 +409,9 @@ function lockedDistrict(raw) {
   return idx >= 0 && idx < half ? DISTRICT_ORDER[idx + half] : raw;
 }
 function lockedPopup(p) {
+  if (breakfast) {
+    return `<div class="locked-popup"><h2>${t('Место в полной карте')}</h2><a class="locked-cta" href="${escaped($('plans').getAttribute('href'))}">${$('plans').textContent}</a></div>`;
+  }
   const cat = p?.category ? t(p.category).replace(/^\S+\s+/, '') : '';
   const area = lockedDistrict(p?.district || p?.area || '');
   const metaLine = [cat, area].filter(Boolean).join(' · ');
@@ -1117,7 +1121,7 @@ function drawDistricts(event) {
   const inNusa = typeof L.latLngBounds === 'function' && typeof map.getCenter === 'function' && L.latLngBounds(nusaBounds).contains(map.getCenter());
   const keepOpen = state.nusaPins && zoom >= Math.max(11, map.getBoundsZoom(nusaBounds));
   state.nusaPins = (closeUp || sparseOpen || !!keepOpen) && inNusa;
-  const pins = state.categoryPins || closeUp || sparseOpen || state.nusaPins;
+  const pins = breakfast || state.categoryPins || closeUp || sparseOpen || state.nusaPins;
   const focus = state.openDistrict;
   if (focus && (zoom < focus.zoom || !bounds.intersects(focus.bounds))) state.openDistrict = null;
   const expanded = pins ? null : state.openDistrict?.name;
@@ -1163,7 +1167,7 @@ function runProgrammaticMove(fn) {
 function fit() {
   const coords = state.visible.filter(p => p.lat !== null).map(p => [p.lat, p.lng]);
   if (state.map && coords.length) {
-    runProgrammaticMove(() => state.map.fitBounds(coords, {padding: [55, 55], maxZoom: 14, animate: false}));
+    runProgrammaticMove(() => state.map.fitBounds(coords, {padding: [55, 55], maxZoom: breakfast ? 16 : 14, animate: false}));
   }
 }
 function renderSaved() {
@@ -1428,6 +1432,15 @@ function resetAll() {
   state.userViewport = false;
   render({fit: true});
 }
+function breakfastMarker(p) {
+  // Angle the two neighbouring pins away from each other, keeping both tips on the exact coordinates.
+  const at = L.latLng(p.lat, p.lng);
+  const near = state.places.find(other => other !== p && at.distanceTo([other.lat, other.lng]) < 80);
+  const side = !near ? '' : near.lng < p.lng ? ' east' : ' west';
+  const icon = L.divIcon({className: 'breakfast-pin' + side, iconSize: [32, 32],
+    iconAnchor: [side === ' east' ? 0 : side ? 32 : 16, side ? 16 : 32], html: categoryIcon(p.category)});
+  return L.marker(at, {icon, title: label(p, 'name')});
+}
 function render(options = {}) {
   clearTimeout(searchTimer);
   const q = $('search').value.trim();
@@ -1478,7 +1491,7 @@ function render(options = {}) {
     state.visible.filter(p => p.lat !== null && !state.markers.has(p.id)).forEach(p => {
       let marker = state.markerCache.get(p.id);
       if (!marker) {
-        marker = state.emojiCanvas.marker(p).bindTooltip(escaped(label(p, 'name'))).bindPopup(layer => {
+        marker = (breakfast ? breakfastMarker(p) : state.emojiCanvas.marker(p)).bindTooltip(escaped(label(p, 'name'))).bindPopup(layer => {
           // Build on open to use current marks, distance and map dimensions.
           layer.getPopup().options.maxHeight = Math.max(80, state.map.getSize().y - 100);
           return popup(p);
@@ -1571,7 +1584,9 @@ async function start() {
   state.lockedPlaces = showcase ? data.lockedPlaces || [] : [];
   if (showcase) {
     $('mark-label').hidden = true;
-    $('showcase-status').textContent = t('Открыто ') + places(state.places.length) + t(' из ') + (state.places.length + state.lockedPlaces.length) + t('. Серые точки — в обоих тарифах. Поиск и фильтры — по открытым местам.');
+    $('showcase-status').textContent = breakfast
+      ? t('9 мест для завтрака в Чангу. Серые точки — на полной карте.')
+      : t('Открыто ') + places(state.places.length) + t(' из ') + (state.places.length + state.lockedPlaces.length) + t('. Серые точки — в обоих тарифах. Поиск и фильтры — по открытым местам.');
   } else {
     $('saved-view').hidden = false;
     $('trip-fab-label').textContent = english ? 'Trip' : 'Маршрут';
@@ -1663,7 +1678,7 @@ async function start() {
     state.map.getContainer?.()?.addEventListener('wheel', () => {state.autoPanning = false;}, {passive: true});
     // Interactive showcase dots open a teaser with a link to the plans or the bot on static previews.
     L.layerGroup(state.lockedPlaces.map(p => {
-      const dot = L.circleMarker([p.lat, p.lng], {radius: 4, color: '#777', weight: 1, fillColor: '#999', fillOpacity: 0.65, interactive: true});
+      const dot = L.circleMarker([p.lat, p.lng], {radius: breakfast ? 5 : 4, color: '#777', weight: 1, fillColor: '#999', fillOpacity: 0.65, interactive: true});
       dot.bindPopup?.(() => lockedPopup(p), {maxWidth: 260});
       return dot;
     })).addTo(state.map);
