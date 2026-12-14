@@ -1,7 +1,6 @@
 'use strict';
 
 const portrait = matchMedia('(max-aspect-ratio:9/10)');
-const largeScreen = matchMedia(document.getElementById('large-screen').media);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const flight = document.getElementById('flight');
 let requested = new URLSearchParams(location.search).get('video') === '1';
@@ -13,7 +12,7 @@ function canPlay() {
 
 // Each fragmented MP4 has a keyframe and a movie fragment (moof) at the
 // beginning of the last eight seconds. Save just those bytes for the loop.
-const surfOffset = {'wide-uhd.mp4': 51962475, 'wide.mp4': 18562067, 'mobile.mp4': 22922215};
+const surfOffset = {'wide.mp4': 18562067, 'mobile.mp4': 22922215};
 
 function streamShot(url, codec, offset) {
   const controller = new AbortController();
@@ -75,7 +74,7 @@ function loadShot() {
   flight.classList.remove('playing');
   const file = formats[0];
   const url = 'intro/' + file + (surfOffset[file] ? '?v=2' : '');
-  const codec = 'video/mp4; codecs="avc1.' + (file === 'wide-uhd.mp4' ? '640033' : '640028') + '"';
+  const codec = 'video/mp4; codecs="avc1.640028"';
   if (surfOffset[file] && window.MediaSource?.isTypeSupported(codec)) {
     stream = streamShot(url, codec, surfOffset[file]);
   } else {
@@ -94,9 +93,6 @@ function syncPlayback() {
   if (shot !== variant) {
     shot = variant;
     formats = [shot + '.mp4'];
-    if (shot === 'wide' && largeScreen.matches && !navigator.connection?.saveData) {
-      formats.unshift('wide-uhd.mp4');
-    }
     if (flight.canPlayType('video/webm; codecs="vp9"')) formats.push(shot + '.webm');
     loadShot();
   }
