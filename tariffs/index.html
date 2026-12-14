@@ -21,8 +21,8 @@
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=51">
-  <link id="theme" rel="stylesheet" href="theme.css?v=47">
+  <link rel="stylesheet" href="style.css?v=52">
+  <link id="theme" rel="stylesheet" href="theme.css?v=48">
   <!-- Прежний белый вид: ?theme=classic, тёплый: ?theme=warm; выбор запоминается в браузере. -->
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
   <script defer src="vendor/leaflet.js"></script>
@@ -42,25 +42,71 @@
   <main>
     <aside class="sidebar" aria-label="Поиск и места">
       <section class="filters" aria-label="Фильтры мест">
-        <div class="search-row">
-          <input id="search" type="search" placeholder="Поиск" aria-label="Поиск по названию и описанию" autocomplete="off">
-          <button id="similar-close" type="button" hidden><span aria-hidden="true">×</span> Сбросить похожие</button>
-        </div>
-        <details id="filter-drawer" class="filter-drawer">
-          <summary><svg class="filter-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span id="filter-label">Фильтры</span><span id="count" role="status" aria-live="polite">Загрузка…</span></summary>
-          <div class="filter-options">
-            <div class="filter-sheet-head"><strong>Фильтры</strong><span id="mobile-count"></span><button id="filters-close-x" type="button" aria-label="Закрыть">×</button></div>
-            <div class="selects">
-              <div class="pick-field">Район<details id="area" class="pick"><summary>Все районы</summary><div class="pick-list"></div></details></div>
-              <div class="pick-field">Категория<details id="category" class="pick"><summary>Все категории</summary><div class="pick-list"></div></details></div>
-              <label>Отметки<select id="mark"><option value="">Все отметки</option><option value="want">Хочу сходить</option><option value="been">Уже был</option></select></label>
-              <label id="sort-option">Порядок<select id="sort"><option value="">По умолчанию</option><option value="area">По районам</option><option value="near">Ближе ко мне</option></select></label>
-              <div id="blogger-option" class="pick-field" hidden>Блогер (YouTube)<details id="blogger" class="pick"><summary>Все блогеры</summary><div class="pick-list"></div></details></div>
-            </div>
-            <div id="open-now-option" hidden><label><input id="open-now" type="checkbox"> Открыто сейчас</label></div>
-            <div class="filter-actions"><button id="reset" type="button">Сбросить всё</button><button id="filters-done" type="button">Показать места</button></div>
+        <div class="filter-bar">
+          <div class="search-row">
+            <input id="search" type="search" placeholder="Поиск" aria-label="Поиск по названию и описанию" autocomplete="off">
+            <button id="similar-close" type="button" hidden><span aria-hidden="true">×</span> Сбросить похожие</button>
           </div>
-        </details>
+          <div class="quick-filters">
+            <button id="quick-category" class="pill picker" type="button" aria-haspopup="dialog" aria-controls="filter-drawer">Категория</button>
+            <button id="quick-area" class="pill picker" type="button" aria-haspopup="dialog" aria-controls="filter-drawer">Район</button>
+            <label id="open-now-option" class="pill" hidden><input id="open-now" type="checkbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Открыто сейчас</label>
+          </div>
+          <button id="all-filters" class="pill" type="button" aria-haspopup="dialog" aria-controls="filter-drawer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+            <span id="filter-label">Все фильтры</span>
+          </button>
+          <div class="result-tools">
+            <span id="count" role="status">Загрузка…</span>
+            <label id="sort-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></svg><select id="sort" aria-label="Порядок"><option value="">По умолчанию</option><option value="area">По районам</option><option value="near">Ближе ко мне</option></select></label>
+          </div>
+        </div>
+        <div id="active-filters" class="active-filters" aria-label="Активные фильтры" hidden></div>
+        <div id="location-status" hidden><span id="location-message" role="status"></span><button id="location-close" type="button" aria-label="Закрыть">×</button></div>
+        <dialog id="filter-drawer" aria-labelledby="filter-title">
+          <div class="filter-sheet-head">
+            <h2 id="filter-title">Все фильтры</h2>
+            <button id="filters-close-x" type="button" aria-label="Закрыть" autofocus>×</button>
+          </div>
+          <div class="filter-options">
+            <section id="category" aria-label="Категория">
+              <h3>Категория</h3>
+              <div class="pick-list"></div>
+            </section>
+            <section id="area-option" aria-label="Район">
+              <h3>Район</h3>
+              <input id="area-search" type="search" placeholder="Найти район" aria-label="Найти район" autocomplete="off">
+              <div id="area"><div class="pick-list"></div></div>
+              <p id="area-empty" role="status" hidden>Район не найден</p>
+              <button type="button" id="more-areas" class="show-more" aria-controls="area" aria-expanded="false" hidden>Все районы</button>
+            </section>
+            <section id="price-option" hidden>
+              <h3>Цена на человека, Rp</h3>
+              <div id="price"><div class="pick-list segments"></div></div>
+            </section>
+            <section id="mark-label" aria-label="Отметки">
+              <h3>Отметки</h3>
+              <div id="mark" class="pick-list segments">
+                <label><input type="radio" name="saved" value="" checked>Все</label>
+                <label><input type="radio" name="saved" value="want">Хочу сходить</label>
+                <label><input type="radio" name="saved" value="been">Уже был</label>
+              </div>
+            </section>
+            <section id="atmosphere-option" hidden>
+              <h3>Атмосфера</h3>
+              <div id="atmosphere"><div class="pick-list"></div></div>
+              <button type="button" id="more-atmospheres" class="show-more" aria-controls="atmosphere" aria-expanded="false" hidden>Ещё</button>
+            </section>
+            <section id="blogger-option" hidden>
+              <h3>Блогер (YouTube)</h3>
+              <div id="blogger"><div class="pick-list"></div></div>
+            </section>
+          </div>
+          <div class="filter-actions">
+            <button id="reset" type="button">Сбросить всё</button>
+            <button id="filters-done" type="button" aria-live="polite">Показать места</button>
+          </div>
+        </dialog>
       </section>
       <section id="similar-panel" class="similar-panel" aria-label="Подбор похожих мест" hidden>
         <div class="similar-title"><strong>Похожие на «<span id="similar-name"></span>»</strong></div>
@@ -72,14 +118,12 @@
         </div>
         <p>Сначала тот же формат заведения, затем кухня и атмосфера</p>
       </section>
-      <p id="list-count" class="list-count"></p>
       <div id="cards" class="cards" aria-label="Найденные места"></div>
       <footer><span id="updated"></span></footer>
     </aside>
     <section id="map-panel" class="map-panel" aria-label="Карта мест Бали">
       <div id="map"></div>
       <button id="locate" type="button" aria-label="Моё местоположение" title="Моё местоположение"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg></button>
-      <p id="location-status" class="map-status" role="status" hidden></p>
     </section>
   </main>
   <div class="view-switch" role="group" aria-label="Режим просмотра"><button id="map-view" class="active" aria-pressed="true" type="button"><svg aria-hidden="true"><use href="#icon-map"/></svg>Карта</button><button id="list-view" aria-pressed="false" type="button"><svg aria-hidden="true"><use href="#icon-list"/></svg>Список</button></div>

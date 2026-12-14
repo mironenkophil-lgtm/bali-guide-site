@@ -7,15 +7,15 @@
   font-family:'Inter Tight',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.01em;background:var(--paper)}
 :focus-visible{outline-color:var(--orange)}
 
-header,.filters,.view-switch,.map-status,#locate,.leaflet-popup-content-wrapper,.leaflet-popup-tip,.photo-credit span{background:var(--paper)}
+header,.filters,.view-switch,#locate,.leaflet-popup-content-wrapper,.leaflet-popup-tip,.photo-credit span{background:var(--paper)}
 h1{font-size:22px}
 nav{gap:6px}nav a{padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:500;color:var(--text)}
 nav a:hover{border-color:var(--text)}
 nav{align-items:center}#telegram{display:flex;padding:5px 8px}
 
-#search,select,.pick summary,.marks button,.similar-focus button{background-color:var(--paper)}
-#search,select,.pick summary,#similar-close,#filters-done,.view-switch button,.similar-focus button,.tariff-preview nav a{border-radius:999px}
-.filter-drawer>summary,.hours-week summary{font-weight:500}
+#search,select,.marks button,.similar-focus button{background-color:var(--paper)}
+#search,select,#similar-close,#filters-done,.view-switch button,.similar-focus button,.tariff-preview nav a{border-radius:999px}
+.hours-week summary{font-weight:500}
 
 .card.selected{box-shadow:inset 3px 0 var(--orange)}
 .card-photo,.popup-img,.photo-carousel{border-radius:4px}
@@ -44,10 +44,6 @@ nav{align-items:center}#telegram{display:flex;padding:5px 8px}
 @media(max-width:760px){
   .card{padding:20px 16px 28px}
   .marks button{padding:0 11px}
-  .filter-drawer>summary,.list-count{background:var(--paper)}
-  .filter-drawer.has-filters>summary{color:var(--paper)}
-  .filter-drawer[open]>summary::after{background:rgba(41,36,38,.42)}
-  .filter-drawer[open] .filter-options{background:var(--paper);box-shadow:0 -8px 28px rgba(41,36,38,.2)}
   #search:focus{border-color:var(--orange)}
 }
 .district-pin b{color:var(--orange)}

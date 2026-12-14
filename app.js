@@ -14,6 +14,12 @@ const label = (p, field) => english ? translations.places[p.id][field] : p[field
 const fold = value => String(value).toLocaleLowerCase('ru').replace(/ё/g, 'е');
 const DISTRICT_ORDER = ['Чангу','Берава','Переренан','Сесех','Умалас','Керобокан','Семиньяк','Легиан','Кута','Денпасар','Санур','Джимбаран','Бингин','Улувату','Унгасан','Нуса-Дуа','Убуд','Тегаллаланг','Тампаксиринг','Танах-Лот','Балиан','Джатилувих','Бедугул','Кинтамани','Сидемен','Карангасем','Лембонган','Нуса-Пенида','Canggu','Berawa','Pererenan','Seseh','Umalas','Kerobokan','Seminyak','Legian','Kuta','Denpasar','Sanur','Jimbaran','Bingin','Uluwatu','Ungasan','Nusa Dua','Ubud','Tegallalang','Tampaksiring','Tanah Lot','Balian','Jatiluwih','Bedugul','Kintamani','Sidemen','Karangasem','Lembongan','Nusa Penida'];
 const districtRank = name => {const idx = DISTRICT_ORDER.indexOf(name); return idx === -1 ? DISTRICT_ORDER.length : idx;};
+// DISTRICT_ORDER lists the same districts in Russian, then English. Keep shared links language-independent.
+function districtName(name, inEnglish) {
+  const offset = DISTRICT_ORDER.length / 2;
+  const index = DISTRICT_ORDER.indexOf(name);
+  return index < 0 ? name : DISTRICT_ORDER[index % offset + (inEnglish ? offset : 0)];
+}
 // Compare facts in each place's category/description/tip, verified price tier and curated atmosphere tags.
 const dining = p => /Кофе|Рестораны|Бич-клубы|Пекарни|Бары|Бургеры/.test(p.category);
 function priceRange(p) {
@@ -27,6 +33,19 @@ function priceRange(p) {
   }
   if (p.menuPriceEstimate) return {min: p.menuPriceEstimate.min, max: p.menuPriceEstimate.max};
   return null;
+}
+const PRICE_TIERS = [
+  ['low', '$ (до 150k)'],
+  ['mid', '$$ (150k–250k)'],
+  ['high', '$$$ (250k+)']
+];
+const PRICE_LABELS = Object.fromEntries(PRICE_TIERS);
+function priceBucket(p) {
+  const r = priceRange(p);
+  if (!r) return null;
+  if (r.max <= 150000) return 'low';
+  if (r.min >= 250000 || r.max === Infinity) return 'high';
+  return 'mid';
 }
 function diningFormat(p) {
   // Primary format is an eligibility rule, not another bonus for incidental menu words.
@@ -148,11 +167,8 @@ function chooseSimilar(id) {
   if (!premium || !source || !dining(source)) return;
   state.similar = id;
   state.focus = 'all';
-  for (const id of ['search', 'mark', 'sort']) $(id).value = '';
-  pick('area', []); pick('category', []);
-  if ($('blogger')) pick('blogger', []);
-  if ($('open-now')) $('open-now').checked = false;
-  $('filter-drawer').open = false;
+  clearFilters();
+  $('sort').value = '';
   render(); view(false);
   document.querySelector('.sidebar').scrollTop = 0;
   document.querySelector('[data-focus="all"]').focus();
@@ -496,7 +512,7 @@ function view(mapMode, fitPlaces = true) {
 }
 function locationStatus(message) {
   $('location-status').hidden = !message;
-  $('location-status').textContent = message;
+  $('location-message').textContent = message;
 }
 function stopLocation() {
   if (state.watch !== null) navigator.geolocation.clearWatch(state.watch);
@@ -509,6 +525,7 @@ function stopLocation() {
 function watchLocation() {
   if (state.watch !== null) return true;
   if (!window.isSecureContext || !navigator.geolocation) {locationStatus(t('Браузер не даёт определить местоположение.')); return false;}
+  locationStatus(t('Определяю местоположение…'));
   $('locate').setAttribute('aria-busy', 'true');
   state.watch = navigator.geolocation.watchPosition(found, lost, {enableHighAccuracy: true, maximumAge: 10000, timeout: 15000});
   return true;
@@ -530,7 +547,7 @@ function lost(error) {
   stopLocation();
   const message = error.code === 1 ? t('Доступ к местоположению выключен в настройках браузера.') : t('Не удалось определить местоположение.');
   locationStatus(message);
-  if ($('sort').value === 'near') {$('sort').value = ''; renderList(); $('count').textContent = message;}
+  if ($('sort').value === 'near') {$('sort').value = ''; renderList();}
 }
 function locate() {
   locationStatus('');
@@ -560,7 +577,7 @@ function setMark(id, mark) {
   document.querySelectorAll(`[data-mark][data-id="${id}"]`).forEach(b => b.setAttribute('aria-pressed', String(marks[id] === b.dataset.mark)));
   const p = state.places.find(place => place.id === id);
   if (p) state.markers.get(id)?.redraw();
-  if ($('mark').value) render();
+  if (selectedMark()) render();
 }
 function renderList(now = baliTime()) {
   const sortBy = !state.similar ? $('sort').value : '';
@@ -570,24 +587,103 @@ function renderList(now = baliTime()) {
       ? [...state.visible].sort((a, b) => districtRank(a.district) - districtRank(b.district))
       : state.visible;
   const pins = state.visible.filter(p => p.lat !== null).length;
-  $('count').textContent = sortBy === 'near' && !state.here ? t('Определяю местоположение…') : places(state.visible.length) + (pins < state.visible.length ? `, ${pins} ${t('на карте')}` : '');
-  if ($('list-count')) $('list-count').textContent = $('count').textContent;
-  if ($('mobile-count')) $('mobile-count').textContent = $('count').textContent;
-  if ($('filters-done')) $('filters-done').textContent = t('Показать места') + ' (' + state.visible.length + ')';
-  $('cards').innerHTML = shown.length ? shown.map(p => card(p, now)).join('') : `<div class="empty"><strong>${t('Ничего не нашлось')}</strong>${state.similar ? t('Совпадений по описаниям нет. Выберите другой признак или сбросьте фильтры.') : $('mark').value ? t('Отметок пока нет: нажмите «Хочу» или «Был» в карточке.') : t('Измените запрос или сбросьте фильтры.')}</div>`;
+  $('count').textContent = places(state.visible.length) + (pins < state.visible.length ? `, ${pins} ${t('на карте')}` : '');
+  $('filters-done').textContent = t('Показать') + ' ' + places(state.visible.length);
+  $('cards').innerHTML = shown.length ? shown.map(p => card(p, now)).join('') : `<div class="empty"><strong>${t('Ничего не нашлось')}</strong>${state.similar ? t('Совпадений по описаниям нет. Выберите другой признак или сбросьте фильтры.') : selectedMark() ? t('Отметок пока нет: нажмите «Хочу» или «Был» в карточке.') : t('Измените запрос или сбросьте фильтры.')}</div>`;
 }
-// District, category and blogger filters: checkbox lists, one or several values; none checked means all.
-const pickDefaults = {area: 'Все районы', category: 'Все категории', blogger: 'Все блогеры'};
+// The two shortcuts and the full dialog share the same inputs and apply changes live.
 const picked = id => [...$(id).querySelectorAll('input:checked')].map(box => box.value);
 function pick(id, values) {
   $(id).querySelectorAll('input').forEach(box => {box.checked = values.includes(box.value);});
-  const names = [...$(id).querySelectorAll('input:checked')].map(box => box.parentElement.textContent.trim());
-  $(id).querySelector('summary').textContent = !names.length ? t(pickDefaults[id]) : names[0] + (names.length > 1 ? ' +' + (names.length - 1) : '');
+}
+const selectedMark = () => picked('mark')[0] || '';
+const districtCounts = new Map();
+function updateChoices(id, button, limit, expanded, label, query = '') {
+  const options = [...$(id).querySelectorAll('input')];
+  // Shortlist the most represented districts, keeping their geographic order.
+  const shortlist = id === 'area' ? [...options].sort((a, b) => districtCounts.get(b.value) - districtCounts.get(a.value)) : options;
+  const featured = new Set(shortlist.slice(0, limit));
+  let matches = 0, hidden = 0;
+  for (const box of options) {
+    const matchesQuery = fold(box.value).includes(query);
+    if (matchesQuery) matches++;
+    const extra = !featured.has(box) && !box.checked;
+    if (extra) hidden++;
+    box.parentElement.hidden = query ? !matchesQuery : extra && !expanded;
+  }
+  button.hidden = Boolean(query) || !hidden || $('filter-drawer').dataset.mode !== 'all';
+  button.setAttribute('aria-expanded', String(expanded));
+  button.textContent = expanded ? t('Свернуть') : t(label) + ' (' + (id === 'area' ? options.length : hidden) + ')';
+  if (id === 'area') $('area-empty').hidden = matches > 0;
+}
+function showAreas(expanded) {
+  updateChoices('area', $('more-areas'), 10, expanded, 'Все районы', fold($('area-search').value.trim()));
+}
+function showAtmospheres(expanded) {
+  updateChoices('atmosphere', $('more-atmospheres'), 8, expanded, 'Ещё');
+}
+function openFilters(mode, trigger) {
+  const dialog = $('filter-drawer');
+  dialog.dataset.mode = mode;
+  $('filter-title').textContent = t({area: 'Район', category: 'Категория', all: 'Все фильтры'}[mode]);
+  $('reset').textContent = t(mode === 'all' ? 'Сбросить всё' : 'Сбросить');
+  $('area-search').value = '';
+  showAreas(mode === 'area');
+  showAtmospheres(false);
+  const rect = trigger.getBoundingClientRect();
+  dialog.style.setProperty('--anchor-x', rect.left + 'px');
+  dialog.style.setProperty('--anchor-y', rect.bottom + 8 + 'px');
+  dialog.showModal();
+  dialog.querySelector('.filter-options').scrollTop = 0;
+  if (mode === 'area' && matchMedia('(min-width:761px)').matches) $('area-search').focus();
+}
+function categoryLabel(value) {
+  const sample = state.places.find(p => p.category === value);
+  const text = sample ? label(sample, 'category') : t(value);
+  return text.replace(/^\S+\s+/, '');
+}
+function renderActiveFilters({q, areas, categories, prices, atmospheres, bloggers, mark, openNow}) {
+  const container = $('active-filters');
+  if (!container) return;
+  const chips = [];
+  if (q) chips.push({kind: 'search', value: '', label: `«${q}»`});
+  areas.forEach(a => chips.push({kind: 'area', value: a, label: a}));
+  categories.forEach(c => chips.push({kind: 'category', value: c, label: categoryLabel(c)}));
+  prices.forEach(pr => chips.push({kind: 'price', value: pr, label: t(PRICE_LABELS[pr] || pr)}));
+  atmospheres.forEach(at => chips.push({kind: 'atmosphere', value: at, label: t(at)}));
+  bloggers.forEach(b => chips.push({kind: 'blogger', value: b, label: b}));
+  if (mark) chips.push({kind: 'mark', value: '', label: t(mark === 'want' ? 'Хочу сходить' : 'Уже был')});
+  if (openNow) chips.push({kind: 'open', value: '', label: t('Открыто сейчас')});
+  if (!chips.length) {
+    container.innerHTML = '';
+    container.hidden = true;
+    return;
+  }
+  container.innerHTML = chips.map(chip =>
+    `<button type="button" class="filter-chip" data-clear="${escaped(chip.kind)}" data-value="${escaped(chip.value)}" aria-label="${escaped(t('Убрать фильтр') + ': ' + chip.label)}">${escaped(chip.label)} <span aria-hidden="true">×</span></button>`
+  ).join('') + `<button type="button" class="filter-chip filter-chip-reset" data-clear="all">${escaped(t('Сбросить всё'))}</button>`;
+  container.hidden = false;
+}
+function clearFilters() {
+  $('search').value = '';
+  for (const id of ['area', 'category', 'blogger', 'price', 'atmosphere']) pick(id, []);
+  pick('mark', ['']);
+  $('open-now').checked = false;
+}
+function resetAll() {
+  clearFilters();
+  state.similar = null; state.focus = 'all';
+  render();
 }
 function render() {
   clearTimeout(searchTimer);
-  const words = fold($('search').value).trim().split(/\s+/).filter(Boolean);
-  const areas = picked('area'), categories = picked('category'), bloggers = premium && $('blogger') ? picked('blogger') : [], mark = $('mark').value;
+  const q = $('search').value.trim();
+  const words = fold(q).split(/\s+/).filter(Boolean);
+  const areas = picked('area'), categories = picked('category');
+  const bloggers = premium && $('blogger') ? picked('blogger') : [];
+  const prices = premium && $('price') ? picked('price') : [];
+  const atmospheres = premium && $('atmosphere') ? picked('atmosphere') : [];
+  const mark = selectedMark();
   const openNow = !showcase && $('open-now')?.checked;
   const now = baliTime();
   const source = state.places.find(p => p.id === state.similar);
@@ -596,18 +692,24 @@ function render() {
   $('similar-name').textContent = source ? label(source, 'name') : '';
   document.querySelectorAll('[data-focus]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.focus === state.focus)));
   $('sort-option').hidden = Boolean(source);
-  const activeFilters = [areas.length, categories.length, bloggers.length, mark, openNow].filter(Boolean).length;
-  $('filter-label').textContent = activeFilters ? t('Фильтры') + ' (' + activeFilters + ')' : t('Фильтры');
-  $('filter-drawer').classList?.toggle('has-filters', activeFilters > 0);
+  const activeFilters = [areas.length, categories.length, bloggers.length, prices.length, atmospheres.length, mark, openNow].filter(Boolean).length;
+  $('filter-label').textContent = t('Все фильтры') + (activeFilters ? ' (' + activeFilters + ')' : '');
+  $('all-filters').classList.toggle('has-filters', activeFilters > 0);
+  $('quick-area').classList.toggle('has-filters', areas.length > 0);
+  $('quick-category').classList.toggle('has-filters', categories.length > 0);
   $('sort').disabled = Boolean(source);
   const matches = source ? similarPlaces(source, state.places, state.focus) : [];
   state.matches = new Map(matches.map(match => [match.place.id, match]));
   const candidates = source ? matches.map(match => match.place) : state.places;
   state.visible = candidates.filter(p => (!areas.length || areas.includes(p.district)) && (!categories.length || categories.includes(p.category))
-    && (!bloggers.length || bloggers.some(name => p.bloggers?.includes(name))) && (!mark || marks[p.id] === mark)
+    && (!bloggers.length || bloggers.some(name => p.bloggers?.includes(name)))
+    && (!prices.length || prices.includes(priceBucket(p)))
+    && (!atmospheres.length || atmospheres.some(tag => p.atmosphere?.includes(tag)))
+    && (!mark || marks[p.id] === mark)
     && (!openNow || (p.hours && openingStatus(p.hours, now).open))
     && words.every(word => fold([p.name, p.description, p.recommendation, p.district, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
   renderList(now);
+  renderActiveFilters({q, areas, categories, prices, atmospheres, bloggers, mark, openNow});
   if (state.map) {
     const group = categories.length ? state.flatPins : state.clusterPins;
     if (state.pins !== group) {state.pins.clearLayers(); state.pins.remove(); state.markers.clear(); state.pins = group;}
@@ -634,7 +736,7 @@ function render() {
     fit(); drawDistricts();
   }
   const url = new URL(location.href);
-  for (const [key, values] of [['area', areas], ['type', categories], ['blogger', bloggers]]) {url.searchParams.delete(key); values.forEach(value => url.searchParams.append(key, value));}
+  for (const [key, values] of [['area', areas.map(name => districtName(name, false))], ['type', categories], ['blogger', bloggers], ['price', prices], ['atmosphere', atmospheres]]) {url.searchParams.delete(key); values.forEach(value => url.searchParams.append(key, value));}
   for (const [key, value] of [['mark', mark], ['q', $('search').value], ['open', openNow ? '1' : ''], ['similar', state.similar || ''], ['focus', state.similar && state.focus !== 'all' ? state.focus : '']]) {if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);}
   if (!state.visible.some(p => p.id === state.selected)) {state.selected = null; url.searchParams.delete('place');}
   history.replaceState(null, '', url);
@@ -668,23 +770,48 @@ async function start() {
   const data = await response.json(); state.places = data.places;
   state.lockedPlaces = showcase ? data.lockedPlaces || [] : [];
   if (showcase) {
-    $('mark').closest('label').hidden = true;
+    $('mark-label').hidden = true;
     $('showcase-status').textContent = t('Открыто ') + places(state.places.length) + t(' · Серые точки — места в платной карте. Поиск и фильтры работают по открытым карточкам.');
   }
   if (english) {const response = await fetch(datasetPath + 'places.en.json', {cache: 'no-cache'}); if (!response.ok) throw new Error('Could not load English translations'); translations = await response.json();}
   state.youtubeChannels = premium && data.youtubeChannels && typeof data.youtubeChannels === 'object' ? data.youtubeChannels : {};
   // Keep the area filter options in canonical geographic district order.
   const bloggerCounts = new Map();
+  const atmosphereCounts = new Map();
   state.places.forEach(p => {
     p.district = label(p, 'area');
+    districtCounts.set(p.district, (districtCounts.get(p.district) || 0) + 1);
     p.bloggers = placeBloggers(p);
     p.bloggers.forEach(name => bloggerCounts.set(name, (bloggerCounts.get(name) || 0) + 1));
+    if (premium && Array.isArray(p.atmosphere)) {
+      p.atmosphere.forEach(tag => atmosphereCounts.set(tag, (atmosphereCounts.get(tag) || 0) + 1));
+    }
   });
   const bloggers = [...bloggerCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name);
+  const atmospheres = [...atmosphereCounts.entries()].sort((a, b) => b[1] - a[1] || t(a[0]).localeCompare(t(b[0]))).map(([tag]) => tag);
   $('updated').textContent = t('Обновлено ') + new Date(data.updated + 'T12:00:00').toLocaleDateString(english ? 'en-GB' : 'ru-RU');
-  const boxes = (id, items) => {$(id).querySelector('.pick-list').innerHTML = items.map(([value, text]) => `<label><input type="checkbox" value="${escaped(value)}"> ${id === 'category' ? categoryIcon(value) + ' ' + escaped(text.replace(/^\S+\s+/, '')) : escaped(text)}</label>`).join('');};
+  function boxes(id, items) {
+    $(id).querySelector('.pick-list').innerHTML = items.map(([value, text]) => {
+      let content = escaped(text);
+      if (id === 'category') content = categoryIcon(value) + ' ' + content;
+      if (id === 'blogger') content += ' <small>' + bloggerCounts.get(value) + '</small>';
+      if (id === 'price') {
+        content = content.replace(/^(\$+) \((.+)\)$/, '<strong>$1</strong>$2');
+      }
+      return `<label><input type="checkbox" value="${escaped(value)}"> ${content}</label>`;
+    }).join('');
+  }
   boxes('area', [...new Set(state.places.map(p => p.district).filter(Boolean))].sort((a, b) => districtRank(a) - districtRank(b)).map(name => [name, name]));
-  boxes('category', [...new Set(state.places.map(p => p.category))].map(value => [value, label(state.places.find(p => p.category === value), 'category')]));
+  boxes('category', [...new Set(state.places.map(p => p.category))].map(value => [value, categoryLabel(value)]));
+  if ($('price-option') && $('price')) {
+    const availablePrices = PRICE_TIERS.filter(([tier]) => premium && state.places.some(p => priceBucket(p) === tier));
+    $('price-option').hidden = !availablePrices.length;
+    if (availablePrices.length) boxes('price', availablePrices.map(([tier, lbl]) => [tier, t(lbl)]));
+  }
+  if ($('atmosphere-option') && $('atmosphere')) {
+    $('atmosphere-option').hidden = !atmospheres.length;
+    if (atmospheres.length) boxes('atmosphere', atmospheres.map(tag => [tag, t(tag)]));
+  }
   if ($('blogger-option') && $('blogger')) {
     $('blogger-option').hidden = !bloggers.length;
     if (bloggers.length) boxes('blogger', bloggers.map(name => [name, name]));
@@ -696,9 +823,12 @@ async function start() {
     openOption.hidden = !state.places.some(p => p.hours && Object.keys(p.hours).length);
     openFilter.checked = !openOption.hidden && params.get('open') === '1';
   }
-  pick('area', params.getAll('area')); pick('category', params.getAll('type'));
+  pick('area', params.getAll('area').map(name => districtName(name, english))); pick('category', params.getAll('type'));
+  if ($('price')) pick('price', premium ? params.getAll('price') : []);
+  if ($('atmosphere')) pick('atmosphere', atmospheres.length ? params.getAll('atmosphere') : []);
   if ($('blogger')) pick('blogger', bloggers.length ? params.getAll('blogger') : []);
-  if (!showcase && [...$('mark').options].some(o => o.value === params.get('mark'))) $('mark').value = params.get('mark');
+  const savedMark = params.get('mark');
+  if (!showcase && ['want', 'been'].includes(savedMark)) pick('mark', [savedMark]);
   if (typeof L !== 'undefined') {
     state.map = L.map('map', {zoomControl: false, scrollWheelZoom: true, maxZoom: 19}).setView([-8.52, 115.18], 10);
     // Map credit: no Leaflet flag; the sources stay (OSM/OpenMapTiles require them) but fold into an «i» that opens on tap.
@@ -734,18 +864,53 @@ async function start() {
   render(); if (savedPlace) select(savedPlace);
 }
 $('search').addEventListener('input', () => {clearTimeout(searchTimer); searchTimer = setTimeout(clearSimilar, 160);});
-for (const id of ['area', 'category', 'blogger']) $(id)?.addEventListener('change', () => {pick(id, picked(id)); render();}); $('mark').addEventListener('change', render);
+for (const id of ['area', 'category', 'blogger', 'price', 'atmosphere']) $(id)?.addEventListener('change', () => render());
+$('mark').addEventListener('change', render);
 $('open-now')?.addEventListener('change', render);
 $('sort').addEventListener('change', () => {if ($('sort').value === 'near' && !watchLocation()) $('sort').value = ''; renderList(); document.querySelector('.sidebar').scrollTop = 0;});
-$('reset').addEventListener('click', () => {$('filter-drawer').open = false;state.similar = null; state.focus = 'all'; $('search').value = ''; pick('area', []); pick('category', []); if ($('blogger')) pick('blogger', []); $('mark').value = ''; $('sort').value = ''; if ($('open-now')) $('open-now').checked = false; render();});
+$('active-filters')?.addEventListener('click', event => {
+  const chip = event.target.closest('[data-clear]');
+  if (!chip) return;
+  const {clear, value} = chip.dataset;
+  if (clear === 'all') return resetAll();
+  if (clear === 'search') $('search').value = '';
+  else if (clear === 'mark') pick('mark', ['']);
+  else if (clear === 'open' && $('open-now')) $('open-now').checked = false;
+  else if (['area', 'category', 'blogger', 'price', 'atmosphere'].includes(clear)) pick(clear, picked(clear).filter(v => v !== value));
+  render();
+});
 $('cards').addEventListener('click', event => {const button = event.target.closest('[data-place],[data-jump]'); if (button) select(button.dataset.place || button.dataset.jump);});
 $('similar-focus').addEventListener('click', event => {
   const button = event.target.closest('[data-focus]');
   if (button) {state.focus = button.dataset.focus; render();}
 });
-$('filters-done').addEventListener('click', () => {$('filter-drawer').open = false; document.querySelector('.sidebar').scrollTop = 0; $('filter-drawer').querySelector('summary').focus();});
-$('filters-close-x')?.addEventListener('click', () => {$('filter-drawer').open = false; $('filter-drawer').querySelector('summary').focus();});
-document.addEventListener('keydown', event => {if (event.key === 'Escape' && $('filter-drawer').open) {$('filter-drawer').open = false; $('filter-drawer').querySelector('summary').focus();}});
+for (const [id, mode] of [['quick-area', 'area'], ['quick-category', 'category'], ['all-filters', 'all']]) {
+  $(id).addEventListener('click', event => openFilters(mode, event.currentTarget));
+}
+$('area-search').addEventListener('input', () => showAreas($('more-areas').getAttribute('aria-expanded') === 'true'));
+$('more-areas').addEventListener('click', event => showAreas(event.currentTarget.getAttribute('aria-expanded') !== 'true'));
+$('more-atmospheres').addEventListener('click', event => showAtmospheres(event.currentTarget.getAttribute('aria-expanded') !== 'true'));
+$('reset').addEventListener('click', () => {
+  const mode = $('filter-drawer').dataset.mode;
+  if (mode === 'all') resetAll();
+  else {
+    pick(mode, []);
+    $(mode).dispatchEvent(new Event('change'));
+  }
+  $('area-search').value = '';
+  showAreas(mode === 'area');
+  showAtmospheres(false);
+  $('filter-drawer').querySelector('.filter-options').scrollTop = 0;
+});
+$('filters-done').addEventListener('click', () => {
+  $('filter-drawer').close();
+  document.querySelector('.sidebar').scrollTop = 0;
+});
+$('filters-close-x').addEventListener('click', () => $('filter-drawer').close());
+$('filter-drawer').addEventListener('click', event => {
+  if (event.target === event.currentTarget) event.currentTarget.close();
+});
+$('location-close').addEventListener('click', () => locationStatus(''));
 $('similar-close').addEventListener('click', () => {clearSimilar(); $('search').focus();});
 document.addEventListener('click', event => {const button = event.target.closest('[data-similar]'); if (button) chooseSimilar(button.dataset.similar);});
 // Mark buttons sit in cards and in map popups.
