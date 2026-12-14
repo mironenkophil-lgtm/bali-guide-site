@@ -5,15 +5,82 @@ const largeScreen = matchMedia(document.getElementById('large-screen').media);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const flight = document.getElementById('flight');
 let requested = new URLSearchParams(location.search).get('video') === '1';
-let shot, formats, startupTimer;
+let shot, formats, startupTimer, stream;
 
 function canPlay() {
   return !document.hidden && (requested || (!reduced.matches && !navigator.connection?.saveData));
 }
 
+// Each fragmented MP4 has a keyframe and a movie fragment (moof) at the
+// beginning of the last eight seconds. Save just those bytes for the loop.
+const surfOffset = {'wide-uhd.mp4': 51962475, 'wide.mp4': 18562067, 'mobile.mp4': 22922215};
+
+function streamShot(url, codec, offset) {
+  const controller = new AbortController();
+  const {signal} = controller;
+  const source = new MediaSource();
+  const objectURL = URL.createObjectURL(source);
+  signal.addEventListener('abort', () => URL.revokeObjectURL(objectURL));
+  source.addEventListener('sourceopen', async () => {
+    try {
+      const buffer = source.addSourceBuffer(codec);
+      const response = await fetch(url, {signal});
+      if (!response.ok) throw new Error('Video unavailable');
+      const reader = response.body.getReader();
+      const surf = [];
+      let position = 0;
+      while (!signal.aborted) {
+        const {value, done} = await reader.read();
+        if (done) break;
+        if (position + value.length > offset) surf.push(value.subarray(Math.max(0, offset - position)));
+        position += value.length;
+        buffer.appendBuffer(value);
+        await new Promise(resolve => buffer.addEventListener('updateend', resolve, {once: true}));
+      }
+      if (signal.aborted) return;
+      const loop = await new Blob(surf).arrayBuffer();
+      if (signal.aborted) return;
+      if (!loop.byteLength) throw new Error('Missing surf');
+      // Extend the timeline while several seconds are still buffered. Discard
+      // earlier frames so a tab left open never accumulates the whole visit.
+      function extend() {
+        if (buffer.updating || source.readyState !== 'open') return;
+        try {
+          const t = flight.currentTime;
+          if (buffer.buffered.length && buffer.buffered.start(0) < t - 10) {
+            buffer.remove(0, t - 3);
+          } else if (buffer.buffered.end(0) - t < 4) {
+            buffer.timestampOffset += 8;
+            buffer.appendBuffer(loop);
+          }
+        } catch { useNative(); }
+      }
+      buffer.addEventListener('updateend', extend, {signal});
+      flight.addEventListener('timeupdate', extend, {signal});
+      extend();
+    } catch { useNative(); }
+  }, {once: true, signal});
+  function useNative() {
+    if (signal.aborted) return;
+    controller.abort();
+    flight.src = url;
+    syncPlayback();
+  }
+  flight.src = objectURL;
+  return controller;
+}
+
 function loadShot() {
+  stream?.abort();
   flight.classList.remove('playing');
-  flight.src = 'intro/' + formats[0];
+  const file = formats[0];
+  const url = 'intro/' + file + (surfOffset[file] ? '?v=2' : '');
+  const codec = 'video/mp4; codecs="avc1.' + (file === 'wide-uhd.mp4' ? '640033' : '640028') + '"';
+  if (surfOffset[file] && window.MediaSource?.isTypeSupported(codec)) {
+    stream = streamShot(url, codec, surfOffset[file]);
+  } else {
+    flight.src = url;
+  }
   flight.defaultPlaybackRate = flight.playbackRate = shot === 'mobile' ? 1.12 : 1;
 }
 
