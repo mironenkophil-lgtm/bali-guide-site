@@ -5,7 +5,7 @@ const premium = !['showcase', 'standard'].includes(document.body.dataset?.access
 const preview = document.body.dataset?.preview === 'tariffs';
 const datasetPath = preview ? document.body.dataset.access + '/' : '';
 const $ = id => document.getElementById(id);
-const state = {places: [], lockedPlaces: [], youtubeChannels: {}, visible: [], selected: null, similar: null, focus: 'all', matches: new Map(), map: null, pins: null, markers: new Map(), markerCache: new Map(), here: null, sortedAt: null, watch: null, follow: false, location: null, bounds: null, lastBounds: null, userViewport: false, programmaticDepth: 0, programmaticMoves: 0, autoPanning: false, lastAreas: '', pendingMarks: null, pendingTrip: null};
+const state = {places: [], lockedPlaces: [], youtubeChannels: {}, visible: [], selected: null, similar: null, focus: 'all', matches: new Map(), map: null, pins: null, markers: new Map(), markerCache: new Map(), here: null, sortedAt: null, watch: null, follow: false, location: null, bounds: null, userViewport: false, programmaticDepth: 0, programmaticMoves: 0, autoPanning: false, lastAreas: '', pendingMarks: null, pendingTrip: null};
 let searchTimer;
 // «Хочу» и «Был» live only in this browser: {placeId: 'want' | 'been'}.
 const MARKS_KEY = preview ? 'bali-preview-marks' : 'bali-marks';
@@ -1054,10 +1054,6 @@ function computeDistrictZooms(list) {
   });
 }
 const districtOpenZoom = name => districtZooms.get(name) ?? pinZoom;
-function viewBoundsAt(center, zoom) {
-  const map = state.map, half = map.getSize().divideBy(2), point = map.project(center, zoom);
-  return L.latLngBounds(map.unproject(point.subtract(half), zoom), map.unproject(point.add(half), zoom));
-}
 function sparseViewportOpen(zoom, bounds) {
   if (zoom >= pinZoom) return true;
   if (zoom < sparseMinZoom || !bounds) return false;
@@ -1083,19 +1079,19 @@ function sparseViewportOpen(zoom, bounds) {
   const requiredZoom = Math.max(...relevant.map(([name]) => districtOpenZoom(name)));
   return zoom >= requiredZoom;
 }
-function districtClickTarget(bubble) {
-  const nearest = bubble.places.map(p => L.latLng(p.lat, p.lng)).sort((x, y) => x.distanceTo(bubble.at) - y.distanceTo(bubble.at))[0];
-  const openZoom = districtOpenZoom(bubble.names[0]);
-  if (openZoom >= pinZoom || typeof state.map.getSize !== 'function' || typeof state.map.project !== 'function') {
-    return {center: nearest, zoom: pinZoom};
+function openDistrict(bubble) {
+  const name = bubble.names[0], map = state.map;
+  if (districtOpenZoom(name) === pinZoom) {
+    // Anchor a dense district on a real place, even if its centre is empty.
+    const nearest = bubble.places.map(p => L.latLng(p.lat, p.lng)).sort((x, y) => x.distanceTo(bubble.at) - y.distanceTo(bubble.at))[0];
+    state.openDistrict = null;
+    return map.setView(nearest, pinZoom);
   }
+  // Fit the whole district even when neighbouring districts would normally keep the view grouped.
   const bounds = L.latLngBounds(bubble.places.map(p => [p.lat, p.lng]));
-  const center = bounds.getCenter();
-  const fitZoom = Math.min(pinZoom, Math.max(openZoom, state.map.getBoundsZoom(bounds.pad(0.15))));
-  for (let z = fitZoom; z < pinZoom; z++) {
-    if (sparseViewportOpen(z, viewBoundsAt(center, z))) return {center, zoom: z};
-  }
-  return {center: nearest, zoom: pinZoom};
+  const zoom = Math.min(pinZoom, map.getBoundsZoom(bounds, false, [48, 48]));
+  state.openDistrict = {name, bounds, zoom};
+  map.setView(bounds.getCenter(), zoom, {animate: false});
 }
 function drawDistricts(event) {
   const map = state.map, zoom = map.getZoom();
@@ -1108,13 +1104,22 @@ function drawDistricts(event) {
   const keepOpen = state.nusaPins && zoom >= Math.max(11, map.getBoundsZoom(nusaBounds));
   state.nusaPins = (closeUp || sparseOpen || !!keepOpen) && inNusa;
   const pins = state.categoryPins || closeUp || sparseOpen || state.nusaPins;
-  if (event?.type === 'moveend' && zoom === state.districtZoom && pins === map.hasLayer(state.pins)) return;
+  const focus = state.openDistrict;
+  if (focus && (zoom < focus.zoom || !bounds.intersects(focus.bounds))) state.openDistrict = null;
+  const expanded = pins ? null : state.openDistrict?.name;
+  if (event?.type === 'moveend' && zoom === state.districtZoom && expanded === state.expandedDistrict && pins === map.hasLayer(state.pins)) return;
   state.districtZoom = zoom;
+  state.expandedDistrict = expanded;
   state.districts.clearLayers();
   if (pins !== map.hasLayer(state.pins)) pins ? state.pins.addTo(map) : state.pins.remove();
   if (pins) return;
   const groups = new Map();
   state.visible.forEach(p => {if (p.lat === null) return; const name = p.district; if (!groups.has(name)) groups.set(name, {names: [name], places: []}); groups.get(name).places.push(p);});
+  // A busy neighbour stays grouped without forcing a tighter zoom on the chosen district.
+  if (groups.has(expanded)) {
+    for (const p of groups.get(expanded).places) state.districts.addLayer(state.markers.get(p.id));
+    groups.delete(expanded);
+  }
   // A merged bubble is named after its biggest district; the title lists all of them.
   const text = g => g.names[0];
   // Caps label over its count, about 10 px per letter and two lines tall.
@@ -1129,12 +1134,8 @@ function drawDistricts(event) {
   bubbles.forEach(b => {
     L.marker(b.at, {icon: L.divIcon({className: 'district-pin', html: `<span>${text(b)}</span><b>${b.places.length}</b>`, iconSize: null}), title: b.names.join(', ')})
       .on('click', () => {
-        // Sparse districts open to fit all their pins at once; dense hubs jump to pinZoom on their nearest place;
-        // merged bubbles zoom in and split into districts.
-        if (b.names.length === 1) {
-          const target = districtClickTarget(b);
-          return map.setView(target.center, target.zoom);
-        }
+        if (b.names.length === 1) return openDistrict(b);
+        state.openDistrict = null;
         const bounds = L.latLngBounds(b.places.map(p => [p.lat, p.lng]));
         map.setView(bounds.getCenter(), Math.min(16, Math.max(map.getBoundsZoom(bounds.pad(0.15)), zoom + 2)));
       }).addTo(state.districts);
@@ -1145,27 +1146,10 @@ function runProgrammaticMove(fn) {
   state.programmaticDepth++;
   try {fn();} finally {state.programmaticDepth--;}
 }
-function boundsChanged(a, b) {
-  if (!a || !b) return true;
-  const c1 = a.getCenter(), c2 = b.getCenter();
-  const spanLat = Math.max(1e-5, b.getNorth() - b.getSouth());
-  const spanLng = Math.max(1e-5, b.getEast() - b.getWest());
-  const dLat = Math.abs(c1.lat - c2.lat) / spanLat;
-  const dLng = Math.abs(c1.lng - c2.lng) / spanLng;
-  const zRatio = Math.max(spanLat / Math.max(1e-5, a.getNorth() - a.getSouth()), (a.getNorth() - a.getSouth()) / spanLat);
-  return dLat > 0.12 || dLng > 0.12 || zRatio > 1.25;
-}
-function updateSearchAreaButton() {
-  const btn = $('search-area');
-  if (!btn || !state.map || typeof state.map.getBounds !== 'function') return;
-  btn.hidden = !state.userViewport || !boundsChanged(state.map.getBounds(), state.lastBounds);
-}
 function fit() {
   const coords = state.visible.filter(p => p.lat !== null).map(p => [p.lat, p.lng]);
   if (state.map && coords.length) {
     runProgrammaticMove(() => state.map.fitBounds(coords, {padding: [55, 55], maxZoom: 14, animate: false}));
-    state.lastBounds = state.map.getBounds?.() || state.lastBounds;
-    if ($('search-area')) $('search-area').hidden = true;
   }
 }
 function view(mapMode, fitPlaces = true) {
@@ -1254,8 +1238,6 @@ function select(id, fromMap = false) {
       else if (state.map.hasLayer(marker)) marker.openPopup();
       else state.pins.zoomToShowLayer(marker, () => marker.openPopup());
     });
-    state.lastBounds = state.map.getBounds?.() || state.lastBounds;
-    if ($('search-area')) $('search-area').hidden = true;
   });
 }
 function setMark(id, mark) {
@@ -1411,6 +1393,7 @@ function render(options = {}) {
   renderList(now);
   renderActiveFilters({q, areas, categories, prices, atmospheres, bloggers, mark, openNow, bounds: state.bounds});
   if (state.map) {
+    state.openDistrict = null;
     state.categoryPins = categories.length > 0;
     const wanted = new Set(state.visible.filter(p => p.lat !== null).map(p => p.id));
     const removed = [...state.markers].filter(([id]) => !wanted.has(id));
@@ -1583,7 +1566,6 @@ async function start() {
       if (state.programmaticDepth > 0) return;
       if (state.autoPanning) {state.autoPanning = false; return;}
       state.userViewport = true;
-      updateSearchAreaButton();
     });
     state.map.on('click', () => {if (isMobileSheet()) closePlaceSheet();});
     state.map.getContainer?.()?.addEventListener('wheel', () => {state.autoPanning = false;}, {passive: true});
@@ -1595,6 +1577,7 @@ async function start() {
     })).addTo(state.map);
     monitorMapTiles(gl ? tiles.getMaplibreMap() : tiles, gl);
     new ResizeObserver(() => runProgrammaticMove(() => state.map.invalidateSize())).observe($('map-panel'));
+    // Existing shared links can still carry an area filter, removable via its chip.
     const rawBounds = params.get('bounds');
     if (rawBounds && typeof L.latLngBounds === 'function') {
       const nums = rawBounds.split(',').map(Number);
@@ -1617,7 +1600,6 @@ async function start() {
   render({fit: !hasSavedPlace && !state.bounds});
   if (state.bounds && state.map) {
     runProgrammaticMove(() => state.map.fitBounds(state.bounds, {animate: false}));
-    state.lastBounds = state.map.getBounds?.() || state.bounds;
   }
   if (hasSavedPlace) select(savedPlace);
   if (!showcase && state.pendingTrip) openTripDialog();
@@ -1628,13 +1610,6 @@ for (const id of ['category', 'blogger', 'price', 'atmosphere']) $(id)?.addEvent
 $('mark').addEventListener('change', render);
 $('open-now')?.addEventListener('change', render);
 $('sort').addEventListener('change', () => {if ($('sort').value === 'near' && !watchLocation()) $('sort').value = ''; renderList(); document.querySelector('.sidebar').scrollTop = 0;});
-$('search-area')?.addEventListener('click', () => {
-  if (!state.map || typeof state.map.getBounds !== 'function') return;
-  state.bounds = state.map.getBounds();
-  state.lastBounds = state.bounds;
-  $('search-area').hidden = true;
-  render();
-});
 $('active-filters')?.addEventListener('click', event => {
   const chip = event.target.closest('[data-clear]');
   if (!chip) return;
@@ -1643,7 +1618,7 @@ $('active-filters')?.addEventListener('click', event => {
   if (clear === 'search') $('search').value = '';
   else if (clear === 'mark') pick('mark', ['']);
   else if (clear === 'open' && $('open-now')) $('open-now').checked = false;
-  else if (clear === 'bounds') {state.bounds = null; updateSearchAreaButton();}
+  else if (clear === 'bounds') state.bounds = null;
   else if (['area', 'category', 'blogger', 'price', 'atmosphere'].includes(clear)) pick(clear, picked(clear).filter(v => v !== value));
   render();
 });

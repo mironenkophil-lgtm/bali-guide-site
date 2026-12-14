@@ -162,7 +162,6 @@ const messages = {
   "Активные фильтры": "Active filters",
   "Убрать фильтр": "Remove filter",
   "В этой области": "In this area",
-  "Искать в этой области": "Search in this area",
   "Скопировать ссылку": "Copy link",
   "Скопировано": "Copied",
   "Поделиться / импорт отметок": "Share / import saved places",
