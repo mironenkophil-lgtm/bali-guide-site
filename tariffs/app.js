@@ -1024,17 +1024,90 @@ function card(p, now) {
 // district from districts.py and orders the places by district. Below the pin zoom the map shows one bubble per
 // district, drawn as a map-style caps label over the place count; labels that would overlap on screen merge.
 const pinZoom = 15;
+const sparseMinZoom = 11;
+const sparseViewLimit = 35;
+const denseDistrictCount = 26;
 // Allow room around both coasts when panning between Penida and Lembongan.
 // Use plain coordinates here so the list still loads if Leaflet is unavailable.
 const nusaBounds = [[-8.82, 115.40], [-8.64, 115.65]];
+const districtZooms = new Map();
+function computeDistrictZooms(list) {
+  districtZooms.clear();
+  const byDistrict = new Map();
+  list.forEach(p => {
+    if (p.lat === null || !p.district) return;
+    let info = byDistrict.get(p.district);
+    if (!info) {info = {count: 0, minLat: p.lat, maxLat: p.lat, minLng: p.lng, maxLng: p.lng}; byDistrict.set(p.district, info);}
+    info.count++;
+    if (p.lat < info.minLat) info.minLat = p.lat;
+    if (p.lat > info.maxLat) info.maxLat = p.lat;
+    if (p.lng < info.minLng) info.minLng = p.lng;
+    if (p.lng > info.maxLng) info.maxLng = p.lng;
+  });
+  byDistrict.forEach((info, name) => {
+    const spreadKm = km([info.minLat, info.minLng], [info.maxLat, info.maxLng]);
+    const openZoom = info.count >= denseDistrictCount ? pinZoom
+      : info.count <= 20 && spreadKm >= 12 ? 11
+      : spreadKm >= 7 || info.count <= 6 ? 12
+      : 13;
+    districtZooms.set(name, openZoom);
+  });
+}
+const districtOpenZoom = name => districtZooms.get(name) ?? pinZoom;
+function viewBoundsAt(center, zoom) {
+  const map = state.map, half = map.getSize().divideBy(2), point = map.project(center, zoom);
+  return L.latLngBounds(map.unproject(point.subtract(half), zoom), map.unproject(point.add(half), zoom));
+}
+function sparseViewportOpen(zoom, bounds) {
+  if (zoom >= pinZoom) return true;
+  if (zoom < sparseMinZoom || !bounds) return false;
+  let inView = state.visible.filter(p => p.lat !== null && bounds.contains([p.lat, p.lng]));
+  if (!inView.length) {
+    if (zoom < 12 || typeof bounds.pad !== 'function') return false;
+    const padded = bounds.pad(0.5);
+    inView = state.visible.filter(p => p.lat !== null && padded.contains([p.lat, p.lng]));
+    if (!inView.length) return false;
+  }
+  if (inView.length > sparseViewLimit) return false;
+  let dense = 0;
+  const sparseCounts = new Map();
+  for (const p of inView) {
+    if (districtOpenZoom(p.district) >= pinZoom) dense++;
+    else sparseCounts.set(p.district, (sparseCounts.get(p.district) || 0) + 1);
+  }
+  if (dense > 5 || dense * 3 >= inView.length) return false;
+  const entries = [...sparseCounts.entries()];
+  const major = entries.filter(([, count]) => count >= 2);
+  const relevant = major.length ? major : entries;
+  if (!relevant.length) return false;
+  const requiredZoom = Math.max(...relevant.map(([name]) => districtOpenZoom(name)));
+  return zoom >= requiredZoom;
+}
+function districtClickTarget(bubble) {
+  const nearest = bubble.places.map(p => L.latLng(p.lat, p.lng)).sort((x, y) => x.distanceTo(bubble.at) - y.distanceTo(bubble.at))[0];
+  const openZoom = districtOpenZoom(bubble.names[0]);
+  if (openZoom >= pinZoom || typeof state.map.getSize !== 'function' || typeof state.map.project !== 'function') {
+    return {center: nearest, zoom: pinZoom};
+  }
+  const bounds = L.latLngBounds(bubble.places.map(p => [p.lat, p.lng]));
+  const center = bounds.getCenter();
+  const fitZoom = Math.min(pinZoom, Math.max(openZoom, state.map.getBoundsZoom(bounds.pad(0.15))));
+  for (let z = fitZoom; z < pinZoom; z++) {
+    if (sparseViewportOpen(z, viewBoundsAt(center, z))) return {center, zoom: z};
+  }
+  return {center: nearest, zoom: pinZoom};
+}
 function drawDistricts(event) {
   const map = state.map, zoom = map.getZoom();
-  // Enter at the usual pin zoom. Keep pins down to the view of both islands,
-  // then forget the visit on a wider overview or a pan away at the same zoom.
+  const bounds = typeof map.getBounds === 'function' ? map.getBounds() : null;
+  // Dense hubs open at pinZoom (15); sparse/spread districts open earlier once they dominate a quiet viewport.
+  // Keep island pins open down to the two-island overview until panning away or zooming out further.
   const closeUp = zoom >= pinZoom;
+  const sparseOpen = !closeUp && sparseViewportOpen(zoom, bounds);
+  const inNusa = typeof L.latLngBounds === 'function' && typeof map.getCenter === 'function' && L.latLngBounds(nusaBounds).contains(map.getCenter());
   const keepOpen = state.nusaPins && zoom >= Math.max(11, map.getBoundsZoom(nusaBounds));
-  state.nusaPins = (closeUp || !!keepOpen) && L.latLngBounds(nusaBounds).contains(map.getCenter());
-  const pins = state.categoryPins || closeUp || state.nusaPins;
+  state.nusaPins = (closeUp || sparseOpen || !!keepOpen) && inNusa;
+  const pins = state.categoryPins || closeUp || sparseOpen || state.nusaPins;
   if (event?.type === 'moveend' && zoom === state.districtZoom && pins === map.hasLayer(state.pins)) return;
   state.districtZoom = zoom;
   state.districts.clearLayers();
@@ -1056,9 +1129,12 @@ function drawDistricts(event) {
   bubbles.forEach(b => {
     L.marker(b.at, {icon: L.divIcon({className: 'district-pin', html: `<span>${text(b)}</span><b>${b.places.length}</b>`, iconSize: null}), title: b.names.join(', ')})
       .on('click', () => {
-        // A district opens on its place nearest the label, so a spread one (Jatiluwih) never lands on empty fields;
+        // Sparse districts open to fit all their pins at once; dense hubs jump to pinZoom on their nearest place;
         // merged bubbles zoom in and split into districts.
-        if (b.names.length === 1) return map.setView(b.places.map(p => L.latLng(p.lat, p.lng)).sort((x, y) => x.distanceTo(b.at) - y.distanceTo(b.at))[0], pinZoom);
+        if (b.names.length === 1) {
+          const target = districtClickTarget(b);
+          return map.setView(target.center, target.zoom);
+        }
         const bounds = L.latLngBounds(b.places.map(p => [p.lat, p.lng]));
         map.setView(bounds.getCenter(), Math.min(16, Math.max(map.getBoundsZoom(bounds.pad(0.15)), zoom + 2)));
       }).addTo(state.districts);
@@ -1432,6 +1508,7 @@ async function start() {
       p.atmosphere.forEach(tag => atmosphereCounts.set(tag, (atmosphereCounts.get(tag) || 0) + 1));
     }
   });
+  computeDistrictZooms(state.places);
   const bloggers = [...bloggerCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name);
   const atmospheres = [...atmosphereCounts.entries()].sort((a, b) => b[1] - a[1] || t(a[0]).localeCompare(t(b[0]))).map(([tag]) => tag);
   $('updated').textContent = t('Обновлено ') + new Date(data.updated + 'T12:00:00').toLocaleDateString(english ? 'en-GB' : 'ru-RU');
