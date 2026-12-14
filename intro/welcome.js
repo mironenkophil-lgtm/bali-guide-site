@@ -10,9 +10,11 @@ function canPlay() {
   return !document.hidden && (requested || (!reduced.matches && !navigator.connection?.saveData));
 }
 
-// Each fragmented MP4 has a keyframe and a movie fragment (moof) at the
-// beginning of the last eight seconds. Save just those bytes for the loop.
-const surfOffset = {'wide.mp4': 18562067, 'mobile.mp4': 22922215};
+// Byte offsets of the keyframe-aligned MP4 moof or WebM Cluster that starts the surf.
+const surfOffset = {
+  'wide.mp4': 19844302, 'mobile.mp4': 22922215,
+  'wide.webm': 6527514, 'mobile.webm': 8491928
+};
 
 function streamShot(url, codec, offset) {
   const controller = new AbortController();
@@ -73,8 +75,9 @@ function loadShot() {
   stream?.abort();
   flight.classList.remove('playing');
   const file = formats[0];
-  const url = 'intro/' + file + (surfOffset[file] ? '?v=2' : '');
-  const codec = 'video/mp4; codecs="avc1.640028"';
+  const webm = file.endsWith('.webm');
+  const url = 'intro/' + file + (shot === 'wide' ? '?v=3' : webm ? '' : '?v=2');
+  const codec = webm ? 'video/webm; codecs="vp9"' : 'video/mp4; codecs="avc1.640028"';
   if (surfOffset[file] && window.MediaSource?.isTypeSupported(codec)) {
     stream = streamShot(url, codec, surfOffset[file]);
   } else {
@@ -82,6 +85,15 @@ function loadShot() {
   }
   flight.defaultPlaybackRate = flight.playbackRate = shot === 'mobile' ? 1.12 : 1;
 }
+
+// Ease out over the last two seconds of the approach. At 0.8x the 30 fps
+// surf runs at 24 fps and each repeat takes ten seconds, including after a seek.
+flight.addEventListener('timeupdate', () => {
+  const remaining = (shot === 'mobile' ? 20 : 11) - flight.currentTime;
+  if (remaining > 2 || !flight.currentTime) return;
+  const rate = .8 + (flight.defaultPlaybackRate - .8) * Math.max(0, remaining / 2);
+  if (flight.playbackRate !== rate) flight.playbackRate = rate;
+});
 
 function syncPlayback() {
   clearTimeout(startupTimer);
@@ -93,7 +105,11 @@ function syncPlayback() {
   if (shot !== variant) {
     shot = variant;
     formats = [shot + '.mp4'];
-    if (flight.canPlayType('video/webm; codecs="vp9"')) formats.push(shot + '.webm');
+    if (flight.canPlayType('video/webm; codecs="vp9"')) {
+      formats.push(shot + '.webm');
+      // A connection estimate can change on reload. Prefer fewer bytes without disabling playback.
+      if (['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType)) formats.reverse();
+    }
     loadShot();
   }
   if (!flight.currentTime && formats.length > 1) {
