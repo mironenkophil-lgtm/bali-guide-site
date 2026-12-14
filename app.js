@@ -301,30 +301,72 @@ const markButtons = (p, inPopup = false) => {
   const row = (showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')) + similarButton(p) + (inPopup ? '' : mapButton(p));
   return row ? `<div class="marks">${row}</div>` : '';
 };
-// Solid wayfinding silhouettes: one geometry for Canvas pins and SVG UI icons.
-// Local paths avoid platform emoji fonts, image downloads and async marker redraws.
+// The same two layers are used by Canvas pins, filter icons and empty photo cards.
+const coffee = ['#884328', '#d97631'], diningColors = ['#a33646', '#e26447'];
+const water = ['#126a71', '#009da6'], wellness = ['#754681', '#c26d9a'];
+const buildings = ['#405984', '#7795cf'], nature = ['#386744', '#7fa335'];
+
+function twoTone([main, accent], base, detail, angle = 0) {
+  return {layers: [[main, base], [accent, detail]], angle};
+}
 const categoryIcons = {
-  '☕': 'M3 5H18V8H20A3 3 0 0 1 20 14H18A6 6 0 0 1 6 14H3ZM18 10V12H20A1 1 0 0 0 20 10ZM2 19H21V21H2Z',
-  '🍽️': 'M3 2H5V7H6V2H8V7H9V2H11V8L8 11V22H5V11L3 8ZM17 2H21V22H18V14H15V8Z',
-  '🏨': 'M2 5H5V12H22V22H19V18H5V22H2ZM6 10V6H11V10ZM13 6H21V10H13Z',
-  '🍸': 'M2 3H22L14 13V19H19V22H5V19H10V13ZM7 6L12 12L17 6Z',
-  '💆': 'M12 2C8 6 8 10 12 14C16 10 16 6 12 2ZM2 7C2 15 5 19 11 20C10 13 7 9 2 7ZM22 7C17 9 14 13 13 20C19 19 22 15 22 7ZM2 18C3 22 8 23 12 22C16 23 21 22 22 18L18 20L12 21L6 20Z',
-  '🛍️': 'M7 7V6A5 5 0 0 1 17 6V7H21L22 22H2L3 7ZM10 7H14V6A2 2 0 0 0 10 6Z',
-  '🛕': 'M12 1L18 5H15V7L21 11H17V13L23 17H20V22H14V18H10V22H4V17H1L7 13V11H3L9 7V5H6Z',
-  '🥐': 'M2 10L6 14L3 17L1 15ZM4 6L9 5L8 14L6 13L3 9ZM10 4H14L16 13L12 16L8 13ZM15 5L20 6L21 9L18 13L16 14ZM22 10L23 15L21 17L18 14Z',
-  '💧': 'M3 2H21V5H18V17H15V5H13V20H10V5H8V17H5V5H3ZM3 20H8V22H3ZM15 20H21V22H15Z',
-  '🏖️': 'M11 1H13V3C18 3 21 6 22 10H13V16H11V10H2C3 6 6 3 11 3ZM2 18Q5 16 8 18T14 18T20 18L22 19V22L20 21Q17 19 14 21T8 21T2 21Z',
-  '🧘': 'M15 4A3 3 0 1 1 9 4A3 3 0 1 1 15 4ZM10 8H14L16 13L21 15L20 18L14 15L12 12L10 15L4 18L3 15L8 13ZM10 17L12 18L14 17L21 19V22H3V19Z',
-  '🌄': 'M21 5A3 3 0 1 1 15 5A3 3 0 1 1 21 5ZM1 22L9 6L15 17L18 12L24 22ZM7 14H11L9 10Z',
-  '🎯': 'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM19 12A7 7 0 1 0 5 12A7 7 0 1 0 19 12ZM16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12Z',
-  '🌊': 'M2 12C8 12 6 3 14 3C19 3 22 7 22 11H18C19 6 13 6 13 10C13 13 17 14 22 13V17C18 18 15 17 12 16C8 14 7 17 2 17ZM2 20Q5 18 8 20T14 20T20 20L22 21V24L20 23Q17 21 14 23T8 23T2 23Z',
-  '🎾': 'M20 3C24 7 20 14 16 15L12 15L9 19L6 16L10 13V9C11 4 16 0 20 3ZM18 5C16 3 11 9 13 12C16 15 22 8 18 5ZM5 17L8 20L5 23L2 20Z',
-  '🍔': 'M2 10C2 0 22 0 22 10ZM1 12H23V15H1ZM2 17H22V19C22 23 2 23 2 19Z'
+  '☕': twoTone(coffee,
+    'M2 7H17V9H19A4 4 0 0 1 19 17H15Q13 19 10 19Q2 19 2 11Z M17 11.5V12Q17 13 16.5 14.5H19A1.5 1.5 0 0 0 19 11.5Z',
+    'M2 20H19Q19 23 16 23H5Q2 23 2 20 M7 5C3 3 9 2 7 0Q12 2 7 5 M12 5C9 3 14 2 12 0Q17 2 12 5'),
+  '🍽️': twoTone(diningColors,
+    'M2 2H4.4V7.5H5.8V2H8V7.5H9.4V2H11.8V8Q11.8 11 8.5 12V21Q7 24 5.4 21V12Q2 11 2 8Z',
+    'M20.5 1Q15 4 15 14Q15 15 18 15V21C18 23 21.5 23 21.5 21V2Z'),
+  '🏨': twoTone(buildings,
+    'M1 4H4V13H23V21H20V18H4V21H1Z M11 7H19Q23 7 23 11V12H11Z',
+    'M10 9A2.5 2.5 0 1 1 5 9A2.5 2.5 0 1 1 10 9Z'),
+  '🍸': twoTone([diningColors[0], '#f8aa64'],
+    'M1 6H23L13.5 16V20H18V22.5H6V20H10.5V16Z',
+    'M13 5A5 5 0 0 1 23 5Z M6 9H17L12 14Z'),
+  '💆': twoTone(wellness,
+    'M1 8Q10 9 11.5 21Q1 20 1 8 M23 8Q14 9 12.5 21Q23 20 23 8',
+    'M12 1Q4 8 12 15Q20 8 12 1'),
+  '🛍️': twoTone(buildings,
+    'M3 7H21L22 22H2Z',
+    'M6.5 10V6A5.5 5.5 0 0 1 17.5 6V10H15V6A3 3 0 0 0 9 6V10Z'),
+  '🛕': twoTone(buildings,
+    'M12 1Q14 5 20 7H4Q10 5 12 1 M8 8H16Q18 11 22 12H2Q6 11 8 8 M6 13H18L23.5 17H.5Z',
+    'M4 18H20V23H14V20H10V23H4Z'),
+  '🥐': twoTone(coffee,
+    'M3 10Q4 6 7 6L9 14L6.5 16Z M21 10Q20 6 17 6L15 14L17.5 16Z M2 12L6 17L1.5 20Q0 15 2 12 M22 12L18 17L22.5 20Q24 15 22 12',
+    'M8 5Q12 2 16 5L14 13Q12 12 10 13Z'),
+  '💧': twoTone(water,
+    'M.5 2H7Q11 2 11 7V16H7V7Q7 5 4 5H.5Z M10 2H13Q16 2 16 7V14H12.5V7Q12.5 3 10 2 M15 2H17Q21 2 21 7V16H17.5V7Q17.5 3 15 2 M1 7H5V12L1 16Z',
+    'M1 19Q3.75 16.5 6.5 19T12 19T17.5 19T23 19V22Q20 20 17.5 22T12 22T6.5 22T1 22Z'),
+  '🏖️': twoTone(water,
+    'M10.8 11L13.6 12L10.5 20H21V22.5H2V20H7.7Z M1 8Q5 2 13 3Q9 4 7 10Z M17 4Q23 7 23 15L17 13Q19 7 17 4',
+    'M8.5 10.5Q12 2 15.5 3.5Q18 5 15.5 12.5Z'),
+  '🧘': twoTone(wellness,
+    'M1 15Q5 14 7 10C10 6 14 6 17 10Q19 14 23 15L22 17Q17 16 15 13L15.5 16L12 18L8.5 16L9 13Q7 16 2 17Z M5 17L12 19L19 17Q24 22 17 22H7Q0 22 5 17',
+    'M15 3.5A3 3 0 1 1 9 3.5A3 3 0 1 1 15 3.5'),
+  '🌄': twoTone(nature,
+    'M0 21L9 5L18 21Z M6 14L9 12L12 14L9 9Z M14.5 11.5L17 8L24 21H20Z',
+    'M22 4A3.5 3.5 0 1 1 15 4A3.5 3.5 0 1 1 22 4'),
+  '🎯': twoTone([wellness[0], '#fff8dd'],
+    'M2 5H22V9A3 3 0 0 0 22 15V19H2V15A3 3 0 0 0 2 9Z M14 5V8H16V5Z M14 10V14H16V10Z M14 16V19H16V16Z',
+    'M9 7L10.4 10.1L13.5 10.6L11 13L11.8 16.3L9 14.5L6 16.3L7 13L4.5 10.6L7.7 10.1Z', -27),
+  '🌊': twoTone([water[0], '#ea9636'],
+    'M.5 18Q5 17 8 10Q11 3 17 5Q22 6 23 12Q17 8 16 12Q15 16 23 17V19H17Q12 19 12 13Q10 19 4 19H.5Z M1 20.5H23V23H1Z',
+    'M8 5A3.5 3.5 0 1 1 1 5A3.5 3.5 0 1 1 8 5'),
+  '🎾': twoTone(wellness,
+    'M5 5Q5 3 7 3Q9 3 9 5V19Q9 21 7 21Q5 21 5 19Z M15 5Q15 3 17 3Q19 3 19 5V19Q19 21 17 21Q15 21 15 19Z M1 7H4V17H1Z M20 7H23V17H20Z',
+    'M9 10H15V14H9Z'),
+  '🍔': twoTone(diningColors,
+    'M1.5 10Q2 2 12 2T22.5 10Z M2 17H22Q22 22 17 22H7Q2 22 2 17',
+    'M1 11.5H23V15H16L13 17L9 15H1Z')
 };
-const fallbackIcon = 'M12 1A8 8 0 0 0 4 9C4 15 12 23 12 23S20 15 20 9A8 8 0 0 0 12 1ZM15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9Z';
+const fallbackIcon = {angle: 0, layers: [['#292426', 'M12 1A8 8 0 0 0 4 9C4 15 12 23 12 23S20 15 20 9A8 8 0 0 0 12 1ZM15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9Z']]};
 const categorySymbol = category => category.split(/\s/)[0];
-const iconPath = category => categoryIcons[categorySymbol(category)] || fallbackIcon;
-const categoryIcon = category => `<svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="${iconPath(category)}"/></svg>`;
+const iconFor = symbol => Object.hasOwn(categoryIcons, symbol) ? categoryIcons[symbol] : fallbackIcon;
+function categoryIcon(category) {
+  const {layers, angle} = iconFor(categorySymbol(category));
+  const paths = layers.map(([fill, d]) => `<path fill="${fill}" d="${d}"/>`).join('');
+  return `<svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill-rule="evenodd" transform="rotate(${angle} 12 12)">${paths}</g></svg>`;
+}
 // One shared Canvas; cache vector sprites instead of painting every visible pin.
 // CircleMarker keeps Leaflet hit testing, tooltips and popups; the list provides keyboard access.
 function emojiRenderer() {
@@ -333,13 +375,13 @@ function emojiRenderer() {
     _updatePath() {this._renderer._updateEmoji(this);},
     _containsPoint(point) {return this._point.distanceTo(point) <= 16;}
   });
-  const sprites = new Map(), paths = new Map(), scale = Math.max(2, window.devicePixelRatio || 1);
+  const sprites = new Map(), scale = Math.max(2, window.devicePixelRatio || 1);
   return new (L.Canvas.extend({
     marker(p) {return new EmojiMarker([p.lat, p.lng], {renderer: this, place: p, radius: 20, stroke: false, fill: false, bubblingMouseEvents: false});},
     _updateEmoji(layer) {
       if (!this._drawing || layer._empty()) return;
       const p = layer.options.place, mark = showcase ? '' : marks[p.id] || '';
-      const shape = iconPath(p.category), key = shape + ':' + mark;
+      const symbol = categorySymbol(p.category), key = symbol + ':' + mark;
       if (!sprites.has(key)) {
         const sprite = document.createElement('canvas');
         sprite.width = sprite.height = 40 * scale;
@@ -350,9 +392,14 @@ function emojiRenderer() {
         ctx.shadowColor = 'transparent';
         ctx.strokeStyle = mark === 'want' ? '#ed7127' : '#29242633';
         ctx.lineWidth = mark === 'want' ? 2 : 1; ctx.stroke();
-        if (!paths.has(shape)) paths.set(shape, new Path2D(shape));
-        ctx.translate(10, 10); ctx.scale(20 / 24, 20 / 24);
-        ctx.fillStyle = '#292426'; ctx.fill(paths.get(shape), 'evenodd');
+        const {layers, angle} = iconFor(symbol);
+        ctx.translate(20, 20); ctx.scale(20 / 24, 20 / 24);
+        if (angle) ctx.rotate(angle * Math.PI / 180);
+        ctx.translate(-12, -12);
+        for (const [fill, d] of layers) {
+          ctx.fillStyle = fill;
+          ctx.fill(new Path2D(d), 'evenodd');
+        }
         sprites.set(key, sprite);
       }
       this._ctx.save();
