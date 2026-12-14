@@ -441,7 +441,7 @@ function view(mapMode, fitPlaces = true) {
   document.body.classList.toggle('list-mode', !mapMode);
   if (state.catalog) {
     const url = new URL(location.href);
-    if (mapMode) url.searchParams.delete('view');
+    if (mapMode) url.searchParams.set('view', 'map');
     else {url.searchParams.set('view', 'list'); url.searchParams.delete('place');}
     history.replaceState(null, '', url);
   }
@@ -686,11 +686,10 @@ async function start() {
   const similar = premium && state.places.find(p => p.id === params.get('similar') && dining(p));
   state.similar = similar?.id || null;
   state.focus = ['all', ...Object.keys(similarityTraits)].includes(params.get('focus')) ? params.get('focus') : 'all';
-  state.catalog = params.get('view') === 'list';
-  if (state.catalog) {
-    document.body.classList.add('catalog');
-    view(false);
-  }
+  const initialView = params.get('view');
+  state.catalog = initialView === 'map' || initialView === 'list';
+  if (state.catalog) document.body.classList.add('catalog');
+  if (initialView === 'list') view(false);
   render(); if (savedPlace) select(savedPlace);
 }
 $('search').addEventListener('input', () => {clearTimeout(searchTimer); searchTimer = setTimeout(clearSimilar, 160);});

@@ -4,7 +4,13 @@ button,a,input,select{-webkit-tap-highlight-color:transparent}button,a{touch-act
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 header{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--line);background:#fff;position:relative;z-index:1001}
-h1{margin:0;font-size:20px;font-weight:650;letter-spacing:-.3px}h1 a{text-decoration:none}
+h1{margin:0;font-size:20px;font-weight:680;letter-spacing:-.034em}
+h1 a,.view-switch button{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+h1 a{gap:.36em;min-height:44px}
+h1 svg,.view-switch svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+h1 svg{width:1.5em;height:1.25em;color:var(--orange,currentColor)}
+.view-switch svg{width:19px;height:19px}
+.view-switch button{font-weight:560;border-radius:999px}
 nav{display:flex;gap:20px;font-size:15px}nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--text)}
 
 main{display:grid;grid-template-columns:400px 1fr;height:calc(100dvh - 56px)}
@@ -79,14 +85,14 @@ footer{font-size:13px;color:var(--muted);padding:16px 20px 32px}
 .user-location{filter:drop-shadow(0 1px 3px #123a5260)}#location-status{bottom:88px}
 .view-switch{display:none}
 
-/* A direct list link opens the catalogue. Ordinary desktop visits keep the split map. */
+/* Both entry buttons keep the view switch available on desktop. */
 @media(min-width:761px){
   .catalog.list-mode main{grid-template-columns:100%}
   .catalog.list-mode .sidebar{border:0;padding-inline:max(0px, (100% - 1320px)/2)}
   .catalog.list-mode .map-panel{display:none}
   .catalog.list-mode .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(370px,100%),1fr))}
   .catalog.list-mode .card{min-width:0;max-width:480px}
-  .catalog .view-switch{display:flex;position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:1002}
+  .catalog .view-switch{display:flex;gap:8px;position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:1002}
   .catalog .view-switch button{min-height:44px;padding:0 24px;border:0;background:none}
   .catalog .view-switch .active{background:var(--accent);color:white}
 }
@@ -104,7 +110,7 @@ footer{font-size:13px;color:var(--muted);padding:16px 20px 32px}
   body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   header{flex:none}
   .view-switch{display:flex;flex:none;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
-  .view-switch button{flex:1;min-height:44px;padding:8px;border:0;border-radius:8px;background:none;font-size:16px}
+  .view-switch button{flex:1;min-height:44px;padding:8px;border:0;background:none;font-size:16px}
   .view-switch button.active{background:var(--accent);color:#fff}
   #locate{bottom:32px}
   .map-status{bottom:32px}

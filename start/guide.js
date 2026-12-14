@@ -22,7 +22,7 @@ function guideURL(params) {
   return url;
 }
 function destinations(params = {}) {
-  document.querySelector('.map').href = guideURL(params);
+  document.querySelector('.map').href = guideURL({...params, view: 'map'});
   document.querySelector('.list').href = guideURL({...params, view: 'list'});
 }
 destinations();

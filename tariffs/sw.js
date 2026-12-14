@@ -2,10 +2,18 @@
 // Offline copy of the map. The first visit saves the page, the data and every photo;
 // map tiles are saved as they are viewed (no bulk download, per the tile servers' rules).
 const PAGE = 'tariff-page-v11', PHOTOS = 'tariff-photos-v2', TILES = 'tariff-tiles-v1', MAX_TILES = 2000;
-const FILES = ['./', 'style.css?v=49', 'theme.css?v=46', 'vendor/inter-tight-cyrillic.woff2', 'vendor/inter-tight-latin.woff2', 'app.js', 'i18n.js', 'tariff-preview.js', 'showcase/places.json', 'showcase/places.en.json', 'standard/places.json', 'standard/places.en.json', 'premium/places.json', 'premium/places.en.json', 'vendor/leaflet.css', 'vendor/leaflet.js', 'vendor/MarkerCluster.css', 'vendor/leaflet.markercluster.js', 'vendor/maplibre-gl.css', 'vendor/maplibre-gl.js', 'vendor/leaflet-maplibre-gl.js', 'vendor/map-style.json'];
+const FILES = ['./', 'style.css?v=50', 'theme.css?v=47', 'vendor/inter-tight-cyrillic.woff2', 'vendor/inter-tight-latin.woff2', 'app.js', 'i18n.js', 'tariff-preview.js', 'showcase/places.json', 'showcase/places.en.json', 'standard/places.json', 'standard/places.en.json', 'premium/places.json', 'premium/places.en.json', 'vendor/leaflet.css', 'vendor/leaflet.js', 'vendor/MarkerCluster.css', 'vendor/leaflet.markercluster.js', 'vendor/maplibre-gl.css', 'vendor/maplibre-gl.js', 'vendor/leaflet-maplibre-gl.js', 'vendor/map-style.json'];
 
 addEventListener('install', event => event.waitUntil((async () => {
   await (await caches.open(PAGE)).addAll(FILES.map(file => new Request(file, {cache: 'no-cache'})));
+  // The public home screen remains usable offline with just the still frames.
+  if (PAGE.startsWith('page-')) {
+    const cache = await caches.open(PAGE);
+    await Promise.allSettled([
+      'intro/welcome.css', 'intro/welcome.js', 'intro/wide.webp', 'intro/mobile.webp',
+      'start/prata-cyrillic.woff2', 'start/prata-latin.woff2'
+    ].map(file => cache.add(file)));
+  }
   const data = await (await caches.match('premium/places.json')).json();
   const photos = await caches.open(PHOTOS);
   const allPhotos = [...new Set(data.places.flatMap(p => Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : [])))];
@@ -52,7 +60,7 @@ async function latest(request) {
 
 addEventListener('fetch', event => {
   const {request} = event, url = new URL(request.url);
-  if (request.method !== 'GET') return;
+  if (request.method !== 'GET' || request.destination === 'video' || url.pathname.endsWith('.mp4')) return;
   // OpenFreeMap: tiles, fonts and icons sit under versioned addresses; its tile index (/planet) points to the latest version.
   if (url.hostname === 'tiles.openfreemap.org' && url.pathname === '/planet') event.respondWith(latest(request));
   else if (url.hostname === 'tile.openstreetmap.org' || url.hostname === 'tiles.openfreemap.org') event.respondWith(saved(request, TILES));

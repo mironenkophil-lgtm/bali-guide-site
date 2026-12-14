@@ -8,11 +8,20 @@
   <meta name="description" content="Места на Бали из сохранённых рилсов: карта, фото и маршруты.">
   <title>Бали — места из рилсов</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌴%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <noscript><p>Для карты нужен JavaScript.</p></noscript>
+  <svg id="symbols" aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="icon-sun" viewBox="0 0 48 40"><path d="M3 25h42M9 31h30M17 37h14M13 25a11 11 0 0 1 22 0M24 3v6M13 6l3 5M35 6l-3 5M5 14l5 3M43 14l-5 3" stroke-width="2.8"/></symbol>
+    <symbol id="icon-map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2" stroke-width="2.2"/></symbol>
+  </svg>
+  <template id="guide">
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=49">
-  <link id="theme" rel="stylesheet" href="theme.css?v=46">
+  <link rel="stylesheet" href="style.css?v=50">
+  <link id="theme" rel="stylesheet" href="theme.css?v=47">
   <!-- Прежний белый вид: ?theme=classic, тёплый: ?theme=warm; выбор запоминается в браузере. -->
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
   <script defer src="vendor/leaflet.js"></script>
@@ -21,10 +30,8 @@
   <script defer src="vendor/leaflet-maplibre-gl.js"></script>
   <script defer src="i18n.js"></script>
   <script defer src="app.js"></script>
-</head>
-<body>
   <header>
-    <h1><a href="./">Бали</a></h1>
+    <h1><a href="./"><svg aria-hidden="true"><use href="#icon-sun"/></svg>Bali Guide</a></h1>
     <nav aria-label="Язык">
       <a id="telegram" href="https://t.me/bali_reels_map_bot?start=site" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg></a>
       <a id="language" href="?lang=en" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
@@ -73,7 +80,92 @@
       <p id="location-status" class="map-status" role="status" hidden></p>
     </section>
   </main>
-  <div class="view-switch" role="group" aria-label="Режим просмотра"><button id="map-view" class="active" aria-pressed="true" type="button">Карта</button><button id="list-view" aria-pressed="false" type="button">Список</button></div>
-  <noscript><p>Для карты нужен JavaScript.</p></noscript>
+  <div class="view-switch" role="group" aria-label="Режим просмотра"><button id="map-view" class="active" aria-pressed="true" type="button"><svg aria-hidden="true"><use href="#icon-map"/></svg>Карта</button><button id="list-view" aria-pressed="false" type="button"><svg aria-hidden="true"><use href="#icon-list"/></svg>Список</button></div>
+  </template>
+  <template id="welcome">
+    <link rel="stylesheet" href="intro/welcome.css">
+    <main>
+      <picture>
+        <source media="(max-aspect-ratio:9/10)" srcset="intro/mobile.webp">
+        <img src="intro/wide.webp" alt="" fetchpriority="high">
+      </picture>
+      <video id="flight" muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+      <video id="surf" preload="auto" loop muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+      <div class="brand"><svg aria-hidden="true"><use href="#icon-sun"/></svg>Bali Guide</div>
+      <hgroup>
+        <h1 data-en="Bali">Бали</h1>
+        <p data-en="We mapped the places we found on Reels. Pick a breakfast spot in Canggu or a waterfall near Ubud.">На этой карте мы собрали места из рилсов. Посмотри, где позавтракать в Чангу или к какому водопаду съездить из Убуда.</p>
+      </hgroup>
+      <hgroup>
+        <h1 data-en="Still time for dinner?">Успеем на ужин?</h1>
+        <p data-en="Check when the restaurant closes and how much to budget per person.">Посмотри, во сколько закрывается ресторан и сколько примерно стоит ужин на одного.</p>
+      </hgroup>
+      <hgroup>
+        <h1 data-en="Follow a creator">Маршрут блогера</h1>
+        <p data-en="Want to retrace a trip you saw on YouTube? Choose the creator in the filters to see the places they visited.">Хочешь повторить поездку любимого блогера? Выбери его имя в фильтрах, и на карте останутся места из его видео.</p>
+      </hgroup>
+      <hgroup>
+        <h1 data-en="Coffee nearby">Кофе рядом</h1>
+        <p data-en="Filter for cafés and sort by distance to see which one is closest.">Выбери кофейни и отсортируй список по расстоянию. Сразу увидишь, до какой ближе всего.</p>
+      </hgroup>
+      <hgroup>
+        <h1 data-en="Tomorrow’s plans">Планы на завтра</h1>
+        <p data-en="Save a beach and a couple of cafés with &quot;Want to go&quot;. Check the map to see where to stop along the way.">Отметь пляж и пару кафе кнопкой «Хочу». На карте будет видно, куда удобно заехать по пути.</p>
+      </hgroup>
+      <hgroup>
+        <h1 data-en="Fully booked?">Все столики заняты?</h1>
+        <p data-en="Tap &quot;Find similar&quot; on the restaurant’s page to find another spot with similar food or atmosphere.">Нажми «Найти похожее» в карточке ресторана. Можно подобрать другой по кухне или атмосфере.</p>
+      </hgroup>
+      <hgroup>
+        <h1 data-en="A day in Ubud">День в Убуде</h1>
+        <p data-en="Have breakfast overlooking the rice fields at Pison, then get directions to Kanto Lampo waterfall.">В Pison попроси столик у рисовых полей. После завтрака проложи маршрут к водопаду Канто Лампо.</p>
+      </hgroup>
+      <nav aria-label="Bali Guide">
+        <a class="map" href="?view=map"><svg aria-hidden="true"><use href="#icon-map"/></svg><span data-en="Map">Карта</span></a>
+        <a class="list" href="?view=list"><svg aria-hidden="true"><use href="#icon-list"/></svg><span data-en="List">Список</span></a>
+      </nav>
+      <small data-en="By the way, that’s Nusa Penida, just off Bali.">Кстати, в кадре не Бали, а Нуса-Пенида.</small>
+    </main>
+    <script src="intro/welcome.js"></script>
+  </template>
+  <script>
+    // Keep deep links and access-controlled builds on the guide. Only load the chosen screen.
+    const entryParams = new URLSearchParams(location.search);
+    const guide = document.getElementById('guide').content;
+    const direct = document.body.dataset.access || guide.querySelector('script[src="tariff-preview.js"]') ||
+      location.hash || [...entryParams.keys()].some(key => !['lang', 'src'].includes(key) && !key.startsWith('utm_'));
+    const screenContent = document.importNode(direct ? guide : document.getElementById('welcome').content, true);
+    if (!direct) {
+      // Rotate once per visit, before the first paint. Never interrupt a reader.
+      const stories = screenContent.querySelectorAll('hgroup');
+      const key = 'bali-guide-intro';
+      let current = 0;
+      try {
+        const saved = Number(localStorage.getItem(key));
+        if (Number.isSafeInteger(saved) && saved >= 0) current = saved % stories.length;
+        localStorage.setItem(key, String((current + 1) % stories.length));
+      } catch {
+        current = Math.floor(Math.random() * stories.length);
+      }
+      stories.forEach((story, index) => {
+        if (index !== current) story.remove();
+      });
+      if (current) stories[current].classList.add('feature');
+      document.title = 'Bali Guide';
+      document.querySelector('meta[name="theme-color"]').content = '#0b3847';
+      if (entryParams.get('lang') === 'en') {
+        document.documentElement.lang = 'en';
+        screenContent.querySelectorAll('[data-en]').forEach(label => label.textContent = label.dataset.en);
+      }
+      for (const link of screenContent.querySelectorAll('a')) {
+        const url = new URL(link.href);
+        for (const [key, value] of entryParams) url.searchParams.append(key, value);
+        link.href = url.href;
+      }
+    }
+    // Dynamically inserted scripts must keep the original dependency order.
+    for (const script of screenContent.querySelectorAll('script[src]')) script.async = false;
+    document.body.replaceChildren(document.getElementById('symbols'), screenContent);
+  </script>
 </body>
 </html>
