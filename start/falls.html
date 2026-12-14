@@ -45,5 +45,15 @@
     <a class="place" href="../?place=e4a46f172a10"><svg aria-hidden="true"><use href="icons.svg#pin"/></svg><span>Sekumpul</span><svg aria-hidden="true"><use href="icons.svg#arrow"/></svg></a>
     <button id="focus" aria-pressed="false"><span data-en="Explore photo">Рассмотреть фото</span><svg aria-hidden="true"><use href="icons.svg#expand"/></svg></button>
   </footer>
+  <script>
+    // Keep the Telegram link attributed even if the deferred page scripts fail.
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const tag = key => (params.get(key) || '').replace(/[^A-Za-z0-9_-]/g, '');
+      const src = tag('src') || [tag('utm_source'), tag('utm_campaign')].filter(Boolean).join('_');
+      const bot = document.querySelector('.bot');
+      if (src) bot.href += '_' + src.slice(0, 63 - bot.dataset.start.length);
+    })();
+  </script>
 </body>
 </html>

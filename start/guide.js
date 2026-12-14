@@ -5,8 +5,7 @@ const lang = document.querySelector('.lang');
 function sanitizeStart(value) {
   return String(value || '').trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
 }
-const rawSrc = rawParams.get('src');
-const srcTag = sanitizeStart(rawSrc || rawParams.get('utm_source'));
+const srcTag = sanitizeStart(rawParams.get('src')) || sanitizeStart(rawParams.get('utm_source'));
 const campaignTag = sanitizeStart(rawParams.get('utm_campaign'));
 const mapSrc = srcTag || campaignTag;
 if (lang) {
@@ -42,15 +41,6 @@ function destinations(params = {}) {
   document.querySelector('.list').href = guideURL({...params, view: 'list'});
 }
 destinations();
-const botLink = document.querySelector('.bot');
-if (botLink) {
-  const botUrl = new URL(botLink.href);
-  const baseStart = sanitizeStart(botLink.dataset.start || botUrl.searchParams.get('start')) || 'start';
-  const suffix = sanitizeStart(rawSrc) || (srcTag && campaignTag ? sanitizeStart(`${srcTag}_${campaignTag}`) : srcTag || campaignTag);
-  const payload = (suffix ? `${baseStart}_${suffix}` : baseStart).slice(0, 64);
-  botUrl.searchParams.set('start', payload);
-  botLink.href = botUrl.href;
-}
 const scene = document.querySelector('.scene');
 const placeLink = document.querySelector('.place');
 let currentPhoto = scene.firstElementChild;

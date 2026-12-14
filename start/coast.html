@@ -42,5 +42,15 @@
       <button class="round" id="next" aria-label="Следующий вид" data-label="Next view"><svg aria-hidden="true"><use href="icons.svg#arrow"/></svg></button>
     </div>
   </footer>
+  <script>
+    // Keep the Telegram link attributed even if the deferred page scripts fail.
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const tag = key => (params.get(key) || '').replace(/[^A-Za-z0-9_-]/g, '');
+      const src = tag('src') || [tag('utm_source'), tag('utm_campaign')].filter(Boolean).join('_');
+      const bot = document.querySelector('.bot');
+      if (src) bot.href += '_' + src.slice(0, 63 - bot.dataset.start.length);
+    })();
+  </script>
 </body>
 </html>
