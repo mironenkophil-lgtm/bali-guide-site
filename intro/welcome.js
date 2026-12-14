@@ -3,11 +3,14 @@
 const portrait = matchMedia('(max-aspect-ratio:9/10)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const flight = document.getElementById('flight');
-let requested = new URLSearchParams(location.search).get('video') === '1';
+const forced = new URLSearchParams(location.search).get('video') === '1';
+const videoChoice = 'bali-guide-welcome-video';
+let requested = false, rememberOnPlay = false;
+try { requested = localStorage.getItem(videoChoice) === '1'; } catch {}
 let shot, formats, startupTimer, stream;
 
 function canPlay() {
-  return !document.hidden && (requested || (!reduced.matches && !navigator.connection?.saveData));
+  return !document.hidden && (forced || (!navigator.connection?.saveData && (requested || !reduced.matches)));
 }
 
 function streamShot(url, codec) {
@@ -120,11 +123,17 @@ flight.onerror = fallback;
 flight.onplaying = () => {
   clearTimeout(startupTimer);
   flight.classList.add('playing');
+  // Remember a successful manual start only. Automatic playback and preview URLs are temporary.
+  if (rememberOnPlay) {
+    rememberOnPlay = false;
+    try { localStorage.setItem(videoChoice, '1'); } catch {}
+  }
 };
 
 function resume(event) {
   if (event.target.closest('a') || !flight.paused) return;
   requested = true;
+  rememberOnPlay = event.isTrusted;
   if (flight.error) shot = undefined;
   syncPlayback();
 }
@@ -133,7 +142,11 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Enter' || event.key === ' ') resume(event);
 });
 reduced.onchange = () => {
-  requested = false;
+  if (reduced.matches) {
+    // Switching on reduced motion supersedes a previous manual choice.
+    requested = rememberOnPlay = false;
+    try { localStorage.removeItem(videoChoice); } catch {}
+  }
   syncPlayback();
 };
 portrait.onchange = syncPlayback;

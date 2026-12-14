@@ -16,7 +16,7 @@ addEventListener('install', event => event.waitUntil((async () => {
   if (PAGE.startsWith('page-')) {
     const cache = await caches.open(PAGE);
     await Promise.allSettled([
-      'intro/welcome.css?v=4', 'intro/welcome.js?v=7', 'intro/wide.webp?v=4', 'intro/wide-uhd.webp?v=4', 'intro/mobile.webp?v=4',
+      'intro/welcome.css?v=4', 'intro/welcome.js?v=8', 'intro/wide.webp?v=4', 'intro/wide-uhd.webp?v=4', 'intro/mobile.webp?v=4',
       'start/prata-cyrillic.woff2', 'start/prata-latin.woff2'
     ].map(file => cache.add(file)));
   }
