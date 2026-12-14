@@ -30,3 +30,6 @@ p{font-size:clamp(18px,1.46vw,25px);max-width:23em;letter-spacing:.002em;text-wr
 @media(max-width:355px){
   .actions a{padding:0 10px;font-size:15px}
 }
+@media(max-width:600px){
+  .actions .bot{flex:1 0 100%;height:48px}
+}

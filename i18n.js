@@ -25,12 +25,6 @@ const messages = {
   "Все": "All",
   "Цена на человека, Rp": "Price per person, Rp",
   "Показать": "Show",
-  "$ (до 150k)": "$ (under 150k)",
-  "$$ (150k–250k)": "$$ (150k–250k)",
-  "$$$ (250k+)": "$$$ (250k+)",
-  "Любая атмосфера": "Any atmosphere",
-  "Активные фильтры": "Active filters",
-  "Убрать фильтр": "Remove filter",
   "Загрузка…": "Loading…",
   "Район": "Area",
   "Все районы": "All areas",
@@ -158,7 +152,55 @@ const messages = {
   "На закат": "Sunset",
   "Дегустационный ужин": "Tasting menu",
   "Бассейн и лежаки": "Pool and sun loungers",
-  "Для работы с ноутбуком": "Laptop-friendly"
+  "Для работы с ноутбуком": "Laptop-friendly",
+  "Цена": "Price",
+  "Любая цена": "Any price",
+  "$ (до 150k)": "$ (under 150k)",
+  "$$ (150k–250k)": "$$ (150k–250k)",
+  "$$$ (250k+)": "$$$ (250k+)",
+  "Любая атмосфера": "Any atmosphere",
+  "Активные фильтры": "Active filters",
+  "Убрать фильтр": "Remove filter",
+  "В этой области": "In this area",
+  "Искать в этой области": "Search in this area",
+  "Скопировать ссылку": "Copy link",
+  "Скопировано": "Copied",
+  "Поделиться / импорт отметок": "Share / import saved places",
+  "Перенести отметки": "Transfer saved places",
+  "Экспорт и импорт отметок": "Export & import saved places",
+  "Ваши отметки": "Your saved places",
+  "Скопировать JSON": "Copy JSON",
+  "Импорт отметок": "Import saved places",
+  "Импорт из ссылки, кода или JSON": "Import from link, code or JSON",
+  "Вставьте ссылку, код или JSON": "Paste link, code or JSON",
+  "Добавить к моим": "Merge with mine",
+  "Заменить мои": "Replace mine",
+  "Ничего не найдено для импорта.": "No valid saved places found to import.",
+  "Импортировано отметок: ": "Imported places: ",
+  "Новых отметок не добавлено: все уже сохранены.": "No new places added: all are already saved.",
+  "Пропущено неизвестных или некорректных записей: ": "Skipped unknown or invalid entries: ",
+  "В ссылке найдены отметки: ": "Saved places in link: ",
+  "Сохранить себе": "Save to my list",
+  "Отмена": "Cancel",
+  "Место в полной карте": "Place in the full map",
+  "Полная карточка с названием, фото, ценами, часами работы и ссылкой на Google Maps доступна в полной версии карты.": "Full card with name, photos, prices, opening hours and Google Maps link is available in the full map.",
+  "Открыть в боте": "Open in Telegram bot",
+  "☕ Кофе и завтраки": "☕ Coffee and breakfast",
+  "🍽️ Рестораны": "🍽️ Restaurants",
+  "🏨 Отели и виллы": "🏨 Hotels and villas",
+  "🍸 Бары": "🍸 Bars",
+  "💆 Спа, массаж, бани": "💆 Spas, massage and saunas",
+  "🛕 Храмы, музеи, арт": "🛕 Temples, museums and art",
+  "🥐 Пекарни и сладкое": "🥐 Bakeries and sweets",
+  "💧 Водопады": "💧 Waterfalls",
+  "🏖️ Бич-клубы и бассейны": "🏖️ Beach clubs and pools",
+  "🧘 Йога и ретриты": "🧘 Yoga and retreats",
+  "🌄 Природа и смотровые": "🌄 Nature and viewpoints",
+  "🎯 Активности": "🎯 Activities",
+  "🌊 Пляжи": "🌊 Beaches",
+  "🎾 Спорт": "🎾 Sports",
+  "🛍️ Магазины": "🛍️ Shops",
+  "🍔 Бургеры и фастфуд": "🍔 Burgers and fast food"
 };
 const t = value => english ? (messages[value] ?? value) : value;
 if (english) {
@@ -176,7 +218,22 @@ if (english) {
   }
   document.querySelector('h1 a').href = '?lang=en';
 }
-const languageURL = new URL(location.href);
+const districtRu = {
+  Canggu: 'Чангу', Berawa: 'Берава', Pererenan: 'Переренан', Seseh: 'Сесех', Umalas: 'Умалас',
+  Kerobokan: 'Керобокан', Seminyak: 'Семиньяк', Legian: 'Легиан', Kuta: 'Кута', Denpasar: 'Денпасар',
+  Sanur: 'Санур', Jimbaran: 'Джимбаран', Bingin: 'Бингин', Uluwatu: 'Улувату', Ungasan: 'Унгасан',
+  'Nusa Dua': 'Нуса-Дуа', Ubud: 'Убуд', Tegallalang: 'Тегаллаланг', Tampaksiring: 'Тампаксиринг',
+  'Tanah Lot': 'Танах-Лот', Balian: 'Балиан', Jatiluwih: 'Джатилувих', Bedugul: 'Бедугул',
+  Kintamani: 'Кинтамани', Sidemen: 'Сидемен', Karangasem: 'Карангасем', Lembongan: 'Лембонган',
+  'Nusa Penida': 'Нуса-Пенида'
+};
+function normalizeAreaParams(url) {
+  const areas = url.searchParams.getAll('area').map(a => districtRu[a] || a);
+  url.searchParams.delete('area');
+  areas.forEach(a => url.searchParams.append('area', a));
+  return url;
+}
+const languageURL = normalizeAreaParams(new URL(location.href));
 if (english) languageURL.searchParams.delete('lang'); else languageURL.searchParams.set('lang', 'en');
 const languageLink = document.getElementById('language');
 languageLink.href = languageURL;
@@ -187,7 +244,7 @@ languageLink.setAttribute('aria-label', english ? 'Switch to Russian' : 'Switch 
 // Build the destination at click time so newly changed filters survive switching.
 languageLink.addEventListener('click', event => {
   event.preventDefault();
-  const url = new URL(location.href);
+  const url = normalizeAreaParams(new URL(location.href));
   if (english) url.searchParams.delete('lang'); else url.searchParams.set('lang', 'en');
   location.href = url;
 });

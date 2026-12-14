@@ -4,7 +4,7 @@ const premium = !['showcase', 'standard'].includes(document.body.dataset?.access
 const preview = document.body.dataset?.preview === 'tariffs';
 const datasetPath = preview ? document.body.dataset.access + '/' : '';
 const $ = id => document.getElementById(id);
-const state = {places: [], lockedPlaces: [], youtubeChannels: {}, visible: [], selected: null, similar: null, focus: 'all', matches: new Map(), map: null, pins: null, markers: new Map(), markerCache: new Map(), here: null, sortedAt: null, watch: null, follow: false, location: null};
+const state = {places: [], lockedPlaces: [], youtubeChannels: {}, visible: [], selected: null, similar: null, focus: 'all', matches: new Map(), map: null, pins: null, markers: new Map(), markerCache: new Map(), here: null, sortedAt: null, watch: null, follow: false, location: null, bounds: null, lastBounds: null, userViewport: false, programmaticDepth: 0, programmaticMoves: 0, autoPanning: false, lastAreas: '', pendingMarks: null};
 let searchTimer;
 // «Хочу» и «Был» live only in this browser: {placeId: 'want' | 'been'}.
 const MARKS_KEY = preview ? 'bali-preview-marks' : 'bali-marks';
@@ -14,11 +14,22 @@ const label = (p, field) => english ? translations.places[p.id][field] : p[field
 const fold = value => String(value).toLocaleLowerCase('ru').replace(/ё/g, 'е');
 const DISTRICT_ORDER = ['Чангу','Берава','Переренан','Сесех','Умалас','Керобокан','Семиньяк','Легиан','Кута','Денпасар','Санур','Джимбаран','Бингин','Улувату','Унгасан','Нуса-Дуа','Убуд','Тегаллаланг','Тампаксиринг','Танах-Лот','Балиан','Джатилувих','Бедугул','Кинтамани','Сидемен','Карангасем','Лембонган','Нуса-Пенида','Canggu','Berawa','Pererenan','Seseh','Umalas','Kerobokan','Seminyak','Legian','Kuta','Denpasar','Sanur','Jimbaran','Bingin','Uluwatu','Ungasan','Nusa Dua','Ubud','Tegallalang','Tampaksiring','Tanah Lot','Balian','Jatiluwih','Bedugul','Kintamani','Sidemen','Karangasem','Lembongan','Nusa Penida'];
 const districtRank = name => {const idx = DISTRICT_ORDER.indexOf(name); return idx === -1 ? DISTRICT_ORDER.length : idx;};
-// DISTRICT_ORDER lists the same districts in Russian, then English. Keep shared links language-independent.
-function districtName(name, inEnglish) {
-  const offset = DISTRICT_ORDER.length / 2;
-  const index = DISTRICT_ORDER.indexOf(name);
-  return index < 0 ? name : DISTRICT_ORDER[index % offset + (inEnglish ? offset : 0)];
+function canonicalArea(name) {
+  const half = DISTRICT_ORDER.length / 2;
+  const idx = DISTRICT_ORDER.indexOf(name);
+  if (idx >= half) return DISTRICT_ORDER[idx - half];
+  if (idx >= 0) return name;
+  const match = state.places.find(p => p.district === name || p.area === name);
+  return match ? match.area : name;
+}
+function displayArea(name) {
+  const canonical = canonicalArea(name);
+  if (!english) return canonical;
+  const half = DISTRICT_ORDER.length / 2;
+  const idx = DISTRICT_ORDER.indexOf(canonical);
+  if (idx >= 0 && idx < half) return DISTRICT_ORDER[idx + half];
+  const match = state.places.find(p => p.area === canonical || p.district === name);
+  return match ? match.district : name;
 }
 // Compare facts in each place's category/description/tip, verified price tier and curated atmosphere tags.
 const dining = p => /Кофе|Рестораны|Бич-клубы|Пекарни|Бары|Бургеры/.test(p.category);
@@ -311,12 +322,242 @@ function km([lat1, lng1], [lat2, lng2]) {
 const distance = d => d < 1 ? Math.round(d * 100) * 10 + (english ? ' m' : ' м') : d.toLocaleString(english ? 'en-GB' : 'ru-RU', {maximumFractionDigits: d < 10 ? 1 : 0}) + (english ? ' km' : ' км');
 // Category without its leading emoji, district and, once the location is known, distance: «Рестораны · Убуд · 3,2 км».
 const meta = p => `<p class="meta">${escaped(label(p, 'category').replace(/^\S+\s+/, ''))} · ${escaped(p.district)}${state.here && p.lat !== null ? ' · ' + distance(km(state.here, [p.lat, p.lng])) : ''}</p>`;
-// One row under the links: «Хочу», «Был» (not in the showcase), «Найти похожее» and «На карте» (on cards with coordinates).
+// One row under the links: «Хочу», «Был» (not in the showcase), «Найти похожее», «Скопировать ссылку» and «На карте» (on cards with coordinates).
 const mapButton = p => p.lat !== null && p.lng !== null ? `<button class="map-jump" type="button" data-jump="${escaped(p.id)}">${t('На карте')}</button>` : '';
+const copyButton = p => `<button class="copy-link-button" type="button" data-copy-link="${escaped(p.id)}">${t('Скопировать ссылку')}</button>`;
 const markButtons = (p, inPopup = false) => {
-  const row = (showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')) + similarButton(p) + (inPopup ? '' : mapButton(p));
+  const row = (showcase ? '' : [['want', 'Хочу'], ['been', 'Был']].map(([mark, label]) => `<button type="button" data-mark="${mark}" data-id="${p.id}" aria-pressed="${marks[p.id] === mark}">${t(label)}</button>`).join('')) + similarButton(p) + copyButton(p) + (inPopup ? '' : mapButton(p));
   return row ? `<div class="marks">${row}</div>` : '';
 };
+function sanitizeStart(value) {
+  return String(value || '').trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
+}
+function telegramUrl(base = 'site') {
+  const params = new URLSearchParams(location.search);
+  const src = sanitizeStart(params.get('src') || params.get('utm_source'));
+  const payload = (src && base === 'site' ? `${base}_${src}` : base).slice(0, 64) || 'site';
+  const link = $('telegram');
+  let baseHref = 'https://t.me/bali_reels_map_bot';
+  try {
+    const raw = link?.getAttribute?.('href') || link?.href;
+    if (raw) {
+      const u = new URL(raw);
+      baseHref = u.origin + u.pathname;
+    }
+  } catch {}
+  return `${baseHref}?start=${payload}`;
+}
+function applyTelegramSource() {
+  const link = $('telegram');
+  if (link) link.href = telegramUrl('site');
+}
+function shareBaseUrl() {
+  const current = new URL(location.href);
+  const origin = location.origin || current.origin;
+  const pathname = location.pathname ?? current.pathname;
+  return /^\/map\/[^/]+(?:\/|$)/.test(pathname) ? `${origin}/open` : `${origin}${pathname}`;
+}
+function placeLink(id) {
+  const url = new URL(shareBaseUrl());
+  if (english) url.searchParams.set('lang', 'en');
+  if (preview) url.searchParams.set('tier', document.body.dataset.access);
+  url.searchParams.set('place', id);
+  return url.href;
+}
+async function copyText(text) {
+  try {
+    if (navigator.clipboard?.writeText) {await navigator.clipboard.writeText(text); return true;}
+  } catch {}
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return ok;
+  } catch {return false;}
+}
+async function copyPlaceLink(id, button) {
+  const ok = await copyText(placeLink(id));
+  if (!ok || !button) return;
+  if (button._copyTimer) clearTimeout(button._copyTimer);
+  button.textContent = t('Скопировано');
+  button.dataset.copied = 'true';
+  button._copyTimer = setTimeout(() => {
+    button.textContent = t('Скопировать ссылку');
+    delete button.dataset.copied;
+  }, 1800);
+}
+function lockedDistrict(raw) {
+  if (!raw) return '';
+  if (!english) return raw;
+  const half = DISTRICT_ORDER.length / 2;
+  const idx = DISTRICT_ORDER.indexOf(raw);
+  return idx >= 0 && idx < half ? DISTRICT_ORDER[idx + half] : raw;
+}
+function lockedPopup(p) {
+  const cat = p?.category ? t(p.category).replace(/^\S+\s+/, '') : '';
+  const area = lockedDistrict(p?.district || p?.area || '');
+  const metaLine = [cat, area].filter(Boolean).join(' · ');
+  return `<div class="locked-popup"><h2>${escaped(metaLine || t('Место в полной карте'))}</h2><p class="text">${escaped(t('Полная карточка с названием, фото, ценами, часами работы и ссылкой на Google Maps доступна в полной версии карты.'))}</p><div class="links"><a class="locked-cta" href="${escaped(telegramUrl('showcase'))}" target="_blank" rel="noopener noreferrer">${escaped(t('Открыть в боте'))}</a></div></div>`;
+}
+function encodeMarks(obj = marks) {
+  const want = [], been = [];
+  for (const [id, v] of Object.entries(obj)) {
+    if (v === 'want') want.push(id);
+    else if (v === 'been') been.push(id);
+  }
+  const parts = [];
+  if (want.length) parts.push('w.' + want.join('.'));
+  if (been.length) parts.push('b.' + been.join('.'));
+  return parts.join('~');
+}
+function exportMarksJson(obj = marks) {
+  const want = [], been = [];
+  for (const [id, v] of Object.entries(obj)) {
+    if (v === 'want') want.push(id);
+    else if (v === 'been') been.push(id);
+  }
+  return JSON.stringify({want, been});
+}
+function parseMarksInput(raw) {
+  if (typeof raw !== 'string') return null;
+  let text = raw.trim();
+  if (!text) return null;
+  if (/^https?:\/\//i.test(text) || text.includes('?marks=') || text.includes('#marks=')) {
+    try {
+      const u = new URL(text, new URL(location.href).origin);
+      text = u.searchParams.get('marks') || new URLSearchParams(u.hash.replace(/^#/, '')).get('marks') || '';
+    } catch {}
+  }
+  if (!text) return null;
+  const known = state.places.length ? new Set(state.places.map(p => p.id)) : null;
+  const parsed = {};
+  let skipped = 0;
+  const add = (id, mark) => {
+    if (typeof id !== 'string') {skipped++; return;}
+    const cleanId = id.trim();
+    if (!cleanId || (known && !known.has(cleanId)) || (mark !== 'want' && mark !== 'been')) {skipped++; return;}
+    parsed[cleanId] = mark;
+  };
+  if (text.startsWith('{')) {
+    try {
+      const obj = JSON.parse(text);
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+      if ('want' in obj || 'been' in obj) {
+        for (const [key, mark] of [['want', 'want'], ['been', 'been']]) {
+          if (obj[key] === undefined) continue;
+          if (!Array.isArray(obj[key])) {skipped++; continue;}
+          obj[key].forEach(id => add(id, mark));
+        }
+      } else {
+        for (const [id, mark] of Object.entries(obj)) add(id, mark);
+      }
+    } catch {return null;}
+  } else {
+    for (const seg of text.split(/[;~]/)) {
+      const trimmed = seg.trim();
+      if (!trimmed) continue;
+      const m = trimmed.match(/^([wb])[.:](.+)$/);
+      if (!m) {skipped++; continue;}
+      const mark = m[1] === 'w' ? 'want' : 'been';
+      for (const id of m[2].split(/[.,\s]+/).filter(Boolean)) add(id, mark);
+    }
+  }
+  const values = Object.values(parsed);
+  if (!values.length) return null;
+  return {
+    map: parsed,
+    total: values.length,
+    wantCount: values.filter(v => v === 'want').length,
+    beenCount: values.filter(v => v === 'been').length,
+    skipped
+  };
+}
+function marksShareUrl() {
+  const encoded = encodeMarks();
+  if (!encoded) return '';
+  const url = new URL(shareBaseUrl());
+  if (english) url.searchParams.set('lang', 'en');
+  if (preview) url.searchParams.set('tier', document.body.dataset.access);
+  url.searchParams.set('marks', encoded);
+  return url.href;
+}
+function applyImportedMarks(parsedMap, mode = 'merge') {
+  if (showcase || !parsedMap) return 0;
+  const entries = Object.entries(parsedMap);
+  if (!entries.length) return 0;
+  const redrawIds = new Set(Object.keys(marks));
+  let changed = 0;
+  if (mode === 'replace') {
+    for (const key of Object.keys(marks)) delete marks[key];
+    for (const [id, val] of entries) {
+      marks[id] = val;
+      redrawIds.add(id);
+      changed++;
+    }
+  } else {
+    for (const [id, val] of entries) {
+      if (!marks[id]) {
+        marks[id] = val;
+        redrawIds.add(id);
+        changed++;
+      }
+    }
+  }
+  try {localStorage.setItem(MARKS_KEY, JSON.stringify(marks));} catch {}
+  document.querySelectorAll('[data-mark]').forEach(b => b.setAttribute('aria-pressed', String(marks[b.dataset.id] === b.dataset.mark)));
+  for (const id of redrawIds) state.markers.get(id)?.redraw();
+  if (selectedMark()) render();
+  updateMarksDialogSummary();
+  return changed;
+}
+function updateMarksDialogSummary() {
+  const summary = $('marks-dialog-summary');
+  if (!summary) return;
+  const vals = Object.values(marks);
+  const want = vals.filter(v => v === 'want').length;
+  const been = vals.filter(v => v === 'been').length;
+  summary.textContent = `${t('Ваши отметки')}: ${t('Хочу')} — ${want}, ${t('Был')} — ${been}`;
+  if ($('marks-copy-link')) $('marks-copy-link').disabled = !vals.length;
+  if ($('marks-copy-json')) $('marks-copy-json').disabled = !vals.length;
+}
+function renderMarksImportBanner() {
+  const banner = $('marks-import-banner');
+  if (!banner) return;
+  const pending = state.pendingMarks;
+  if (!pending || showcase) {banner.hidden = true; banner.innerHTML = ''; return;}
+  const existing = Object.keys(marks).length;
+  const counts = `${t('Хочу')} (${pending.wantCount}), ${t('Был')} (${pending.beenCount})`;
+  const actions = existing
+    ? `<button type="button" class="primary" data-import-banner="merge">${escaped(t('Добавить к моим'))}</button><button type="button" data-import-banner="replace">${escaped(t('Заменить мои'))}</button><button type="button" data-import-banner="dismiss">${escaped(t('Отмена'))}</button>`
+    : `<button type="button" class="primary" data-import-banner="merge">${escaped(t('Сохранить себе'))}</button><button type="button" data-import-banner="dismiss">${escaped(t('Отмена'))}</button>`;
+  const skippedNote = pending.skipped ? ` · ${t('Пропущено неизвестных или некорректных записей: ')}${pending.skipped}` : '';
+  banner.innerHTML = `<p>${escaped(t('В ссылке найдены отметки: ') + counts + skippedNote)}</p><div class="marks-import-banner-actions">${actions}</div>`;
+  banner.hidden = false;
+}
+function checkIncomingMarks() {
+  if (showcase) return;
+  const url = new URL(location.href);
+  const hashParams = new URLSearchParams(url.hash.replace(/^#/, ''));
+  const raw = url.searchParams.get('marks') || hashParams.get('marks');
+  if (!raw) return;
+  const parsed = parseMarksInput(raw);
+  url.searchParams.delete('marks');
+  if (hashParams.has('marks')) {
+    hashParams.delete('marks');
+    const rest = hashParams.toString();
+    url.hash = rest ? '#' + rest : '';
+  }
+  history.replaceState(null, '', url);
+  if (parsed) {
+    state.pendingMarks = parsed;
+    renderMarksImportBanner();
+  }
+}
 // The same two layers are used by Canvas pins, filter icons and empty photo cards.
 const coffee = ['#884328', '#d97631'], diningColors = ['#a33646', '#e26447'];
 const water = ['#126a71', '#009da6'], wellness = ['#754681', '#c26d9a'];
@@ -501,9 +742,32 @@ function drawDistricts(event) {
   });
 }
 // No animation: a running zoom animation ends after select() and would override a deep-linked place (phone opens on the map).
+function runProgrammaticMove(fn) {
+  state.programmaticDepth++;
+  try {fn();} finally {state.programmaticDepth--;}
+}
+function boundsChanged(a, b) {
+  if (!a || !b) return true;
+  const c1 = a.getCenter(), c2 = b.getCenter();
+  const spanLat = Math.max(1e-5, b.getNorth() - b.getSouth());
+  const spanLng = Math.max(1e-5, b.getEast() - b.getWest());
+  const dLat = Math.abs(c1.lat - c2.lat) / spanLat;
+  const dLng = Math.abs(c1.lng - c2.lng) / spanLng;
+  const zRatio = Math.max(spanLat / Math.max(1e-5, a.getNorth() - a.getSouth()), (a.getNorth() - a.getSouth()) / spanLat);
+  return dLat > 0.12 || dLng > 0.12 || zRatio > 1.25;
+}
+function updateSearchAreaButton() {
+  const btn = $('search-area');
+  if (!btn || !state.map || typeof state.map.getBounds !== 'function') return;
+  btn.hidden = !state.userViewport || !boundsChanged(state.map.getBounds(), state.lastBounds);
+}
 function fit() {
   const coords = state.visible.filter(p => p.lat !== null).map(p => [p.lat, p.lng]);
-  if (state.map && coords.length) state.map.fitBounds(coords, {padding: [55, 55], maxZoom: 14, animate: false});
+  if (state.map && coords.length) {
+    runProgrammaticMove(() => state.map.fitBounds(coords, {padding: [55, 55], maxZoom: 14, animate: false}));
+    state.lastBounds = state.map.getBounds?.() || state.lastBounds;
+    if ($('search-area')) $('search-area').hidden = true;
+  }
 }
 function view(mapMode, fitPlaces = true) {
   document.body.classList.toggle('list-mode', !mapMode);
@@ -517,7 +781,7 @@ function view(mapMode, fitPlaces = true) {
   $('list-view').classList.toggle('active', !mapMode);
   $('map-view').setAttribute('aria-pressed', String(mapMode));
   $('list-view').setAttribute('aria-pressed', String(!mapMode));
-  if (mapMode && state.map) requestAnimationFrame(() => {state.map.invalidateSize(); if (fitPlaces && !state.follow) fit();});
+  if (mapMode && state.map) requestAnimationFrame(() => {runProgrammaticMove(() => state.map.invalidateSize()); if (fitPlaces && !state.follow && !state.userViewport && !state.bounds) fit();});
 }
 function locationStatus(message) {
   $('location-status').hidden = !message;
@@ -544,7 +808,7 @@ function found({coords}) {
   if (state.map) {
     if (!state.location) state.location = L.circleMarker(state.here, {radius: 9, color: '#fff', weight: 3, fillColor: '#2475db', fillOpacity: 1, interactive: false, className: 'user-location'}).addTo(state.map);
     else state.location.setLatLng(state.here);
-    if (state.follow) {state.follow = false; state.map.setView(state.here, 16, {animate: false});}
+    if (state.follow) {state.follow = false; runProgrammaticMove(() => state.map.setView(state.here, 16, {animate: false}));}
   }
   $('locate').classList.add('is-located');
   $('locate').removeAttribute('aria-busy');
@@ -560,7 +824,7 @@ function lost(error) {
 }
 function locate() {
   locationStatus('');
-  if (state.location) {state.map.setView(state.location.getLatLng(), 16, {animate: false}); return;}
+  if (state.location) {runProgrammaticMove(() => state.map.setView(state.location.getLatLng(), 16, {animate: false})); return;}
   state.follow = true;
   watchLocation();
 }
@@ -572,12 +836,21 @@ function select(id, fromMap = false) {
   const element = $('place-' + id);
   if (element) element.classList.add('selected');
   const url = new URL(location.href); url.searchParams.set('place', id); history.replaceState(null, '', url);
-  if (fromMap) {if (matchMedia('(min-width:761px)').matches) element?.scrollIntoView({block: 'nearest'}); return;}
+  if (matchMedia('(min-width:761px)').matches) element?.scrollIntoView({block: 'nearest'});
+  if (fromMap) return;
   if (p.lat === null) return;
   // Revealing the map must not start a competing fitBounds animation over this selection.
   if (matchMedia('(max-width:760px)').matches || state.catalog) view(true, false);
   const marker = state.markers.get(id);
-  if (state.map && marker) requestAnimationFrame(() => {state.map.setView([p.lat, p.lng], pinZoom, {animate: false}); if (state.map.hasLayer(marker)) marker.openPopup(); else state.pins.zoomToShowLayer(marker, () => marker.openPopup());});
+  if (state.map && marker) requestAnimationFrame(() => {
+    runProgrammaticMove(() => {
+      state.map.invalidateSize?.();
+      state.map.setView([p.lat, p.lng], pinZoom, {animate: false});
+      if (state.map.hasLayer(marker)) marker.openPopup(); else state.pins.zoomToShowLayer(marker, () => marker.openPopup());
+    });
+    state.lastBounds = state.map.getBounds?.() || state.lastBounds;
+    if ($('search-area')) $('search-area').hidden = true;
+  });
 }
 function setMark(id, mark) {
   if (showcase) return;
@@ -586,6 +859,7 @@ function setMark(id, mark) {
   document.querySelectorAll(`[data-mark][data-id="${id}"]`).forEach(b => b.setAttribute('aria-pressed', String(marks[id] === b.dataset.mark)));
   const p = state.places.find(place => place.id === id);
   if (p) state.markers.get(id)?.redraw();
+  updateMarksDialogSummary();
   if (selectedMark()) render();
 }
 function renderList(now = baliTime()) {
@@ -651,7 +925,7 @@ function categoryLabel(value) {
   const text = sample ? label(sample, 'category') : t(value);
   return text.replace(/^\S+\s+/, '');
 }
-function renderActiveFilters({q, areas, categories, prices, atmospheres, bloggers, mark, openNow}) {
+function renderActiveFilters({q, areas, categories, prices, atmospheres, bloggers, mark, openNow, bounds}) {
   const container = $('active-filters');
   if (!container) return;
   const chips = [];
@@ -663,6 +937,7 @@ function renderActiveFilters({q, areas, categories, prices, atmospheres, blogger
   bloggers.forEach(b => chips.push({kind: 'blogger', value: b, label: b}));
   if (mark) chips.push({kind: 'mark', value: '', label: t(mark === 'want' ? 'Хочу сходить' : 'Уже был')});
   if (openNow) chips.push({kind: 'open', value: '', label: t('Открыто сейчас')});
+  if (bounds) chips.push({kind: 'bounds', value: '', label: t('В этой области')});
   if (!chips.length) {
     container.innerHTML = '';
     container.hidden = true;
@@ -678,13 +953,15 @@ function clearFilters() {
   for (const id of ['area', 'category', 'blogger', 'price', 'atmosphere']) pick(id, []);
   pick('mark', ['']);
   $('open-now').checked = false;
+  state.bounds = null;
 }
 function resetAll() {
   clearFilters();
   state.similar = null; state.focus = 'all';
-  render();
+  state.userViewport = false;
+  render({fit: true});
 }
-function render() {
+function render(options = {}) {
   clearTimeout(searchTimer);
   const q = $('search').value.trim();
   const words = fold(q).split(/\s+/).filter(Boolean);
@@ -694,6 +971,9 @@ function render() {
   const atmospheres = premium && $('atmosphere') ? picked('atmosphere') : [];
   const mark = selectedMark();
   const openNow = !showcase && $('open-now')?.checked;
+  const areaKey = areas.join('\0');
+  const areaChanged = areaKey !== state.lastAreas;
+  state.lastAreas = areaKey;
   const now = baliTime();
   const source = state.places.find(p => p.id === state.similar);
   $('similar-panel').hidden = !source;
@@ -701,7 +981,7 @@ function render() {
   $('similar-name').textContent = source ? label(source, 'name') : '';
   document.querySelectorAll('[data-focus]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.focus === state.focus)));
   $('sort-option').hidden = Boolean(source);
-  const activeFilters = [areas.length, categories.length, bloggers.length, prices.length, atmospheres.length, mark, openNow].filter(Boolean).length;
+  const activeFilters = [areas.length, categories.length, bloggers.length, prices.length, atmospheres.length, mark, openNow, state.bounds].filter(Boolean).length;
   $('filter-label').textContent = t('Все фильтры') + (activeFilters ? ' (' + activeFilters + ')' : '');
   $('all-filters').classList.toggle('has-filters', activeFilters > 0);
   $('quick-area').classList.toggle('has-filters', areas.length > 0);
@@ -716,9 +996,10 @@ function render() {
     && (!atmospheres.length || atmospheres.some(tag => p.atmosphere?.includes(tag)))
     && (!mark || marks[p.id] === mark)
     && (!openNow || (p.hours && openingStatus(p.hours, now).open))
+    && (!state.bounds || (p.lat !== null && state.bounds.contains([p.lat, p.lng])))
     && words.every(word => fold([p.name, p.description, p.recommendation, p.district, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
   renderList(now);
-  renderActiveFilters({q, areas, categories, prices, atmospheres, bloggers, mark, openNow});
+  renderActiveFilters({q, areas, categories, prices, atmospheres, bloggers, mark, openNow, bounds: state.bounds});
   if (state.map) {
     state.categoryPins = categories.length > 0;
     const wanted = new Set(state.visible.filter(p => p.lat !== null).map(p => p.id));
@@ -741,11 +1022,19 @@ function render() {
       added.push(marker);
     });
     state.pins.addLayers(added);
-    fit(); drawDistricts();
+    if (options.fit || (areaChanged && areas.length > 0 && !state.bounds)) {
+      if (options.fit) state.userViewport = false;
+      fit();
+    }
+    drawDistricts();
   }
   const url = new URL(location.href);
-  for (const [key, values] of [['area', areas.map(name => districtName(name, false))], ['type', categories], ['blogger', bloggers], ['price', prices], ['atmosphere', atmospheres]]) {url.searchParams.delete(key); values.forEach(value => url.searchParams.append(key, value));}
+  for (const [key, values] of [['area', areas.map(canonicalArea)], ['type', categories], ['blogger', bloggers], ['price', prices], ['atmosphere', atmospheres]]) {url.searchParams.delete(key); values.forEach(value => url.searchParams.append(key, value));}
   for (const [key, value] of [['mark', mark], ['q', $('search').value], ['open', openNow ? '1' : ''], ['similar', state.similar || ''], ['focus', state.similar && state.focus !== 'all' ? state.focus : '']]) {if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);}
+  if (state.bounds) {
+    const b = state.bounds;
+    url.searchParams.set('bounds', [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map(n => n.toFixed(4)).join(','));
+  } else url.searchParams.delete('bounds');
   if (!state.visible.some(p => p.id === state.selected)) {state.selected = null; url.searchParams.delete('place');}
   history.replaceState(null, '', url);
 }
@@ -773,6 +1062,7 @@ function monitorMapTiles(base, gl) {
 }
 
 async function start() {
+  applyTelegramSource();
   const response = await fetch(datasetPath + 'places.json', {cache: 'no-cache'});
   if (!response.ok) throw new Error(t('Не удалось загрузить подборку'));
   const data = await response.json(); state.places = data.places;
@@ -780,6 +1070,10 @@ async function start() {
   if (showcase) {
     $('mark-label').hidden = true;
     $('showcase-status').textContent = t('Открыто ') + places(state.places.length) + t(' · Серые точки — места в платной карте. Поиск и фильтры работают по открытым карточкам.');
+  } else {
+    if ($('marks-transfer')) $('marks-transfer').hidden = false;
+    if ($('footer-marks-transfer')) $('footer-marks-transfer').hidden = false;
+    updateMarksDialogSummary();
   }
   if (english) {const response = await fetch(datasetPath + 'places.en.json', {cache: 'no-cache'}); if (!response.ok) throw new Error('Could not load English translations'); translations = await response.json();}
   state.youtubeChannels = premium && data.youtubeChannels && typeof data.youtubeChannels === 'object' ? data.youtubeChannels : {};
@@ -831,7 +1125,7 @@ async function start() {
     openOption.hidden = !state.places.some(p => p.hours && Object.keys(p.hours).length);
     openFilter.checked = !openOption.hidden && params.get('open') === '1';
   }
-  pick('area', params.getAll('area').map(name => districtName(name, english))); pick('category', params.getAll('type'));
+  pick('area', params.getAll('area').map(displayArea)); pick('category', params.getAll('type'));
   if ($('price')) pick('price', premium ? params.getAll('price') : []);
   if ($('atmosphere')) pick('atmosphere', atmospheres.length ? params.getAll('atmosphere') : []);
   if ($('blogger')) pick('blogger', bloggers.length ? params.getAll('blogger') : []);
@@ -854,12 +1148,41 @@ async function start() {
     // Markercluster culls offscreen pins. Only drawDistricts decides when to group them.
     state.pins = L.markerClusterGroup({animate: false, disableClusteringAtZoom: 1, chunkedLoading: true});
     state.districts = L.layerGroup().addTo(state.map);
-    state.map.on('moveend', drawDistricts);
-    // Closed points have no names, IDs, popups or filterable attributes.
-    L.layerGroup(state.lockedPlaces.map(p => L.circleMarker([p.lat, p.lng], {radius: 4, color: '#777', weight: 1, fillColor: '#999', fillOpacity: 0.65, interactive: false}))).addTo(state.map);
+    state.map.on('autopanstart', () => {state.autoPanning = true;});
+    state.map.on('dragstart', () => {
+      state.programmaticMoves = 0;
+      state.autoPanning = false;
+      state.userViewport = true;
+    });
+    state.map.on('movestart', () => {
+      if (state.programmaticDepth > 0) state.programmaticMoves++;
+    });
+    state.map.on('moveend', event => {
+      drawDistricts(event);
+      if (state.programmaticMoves > 0) {state.programmaticMoves--; return;}
+      if (state.programmaticDepth > 0) return;
+      if (state.autoPanning) {state.autoPanning = false; return;}
+      state.userViewport = true;
+      updateSearchAreaButton();
+    });
+    state.map.getContainer?.()?.addEventListener('wheel', () => {state.autoPanning = false;}, {passive: true});
+    // Interactive showcase dots open a non-spoiler teaser popup with a Telegram bot CTA.
+    L.layerGroup(state.lockedPlaces.map(p => {
+      const dot = L.circleMarker([p.lat, p.lng], {radius: 4, color: '#777', weight: 1, fillColor: '#999', fillOpacity: 0.65, interactive: true});
+      dot.bindPopup?.(() => lockedPopup(p), {maxWidth: 260});
+      return dot;
+    })).addTo(state.map);
     monitorMapTiles(gl ? tiles.getMaplibreMap() : tiles, gl);
-    new ResizeObserver(() => state.map.invalidateSize()).observe($('map-panel'));
+    new ResizeObserver(() => runProgrammaticMove(() => state.map.invalidateSize())).observe($('map-panel'));
+    const rawBounds = params.get('bounds');
+    if (rawBounds && typeof L.latLngBounds === 'function') {
+      const nums = rawBounds.split(',').map(Number);
+      if (nums.length === 4 && nums.every(Number.isFinite)) {
+        state.bounds = L.latLngBounds([nums[0], nums[1]], [nums[2], nums[3]]);
+      }
+    }
   } else {reportMapProblem('library', 'unavailable');}
+  checkIncomingMarks();
   const similar = premium && state.places.find(p => p.id === params.get('similar') && dining(p));
   state.similar = similar?.id || null;
   state.focus = ['all', ...Object.keys(similarityTraits)].includes(params.get('focus')) ? params.get('focus') : 'all';
@@ -867,13 +1190,27 @@ async function start() {
   state.catalog = initialView === 'map' || initialView === 'list';
   if (state.catalog) document.body.classList.add('catalog');
   if (initialView === 'list') view(false);
-  render(); if (savedPlace) select(savedPlace);
+  const hasSavedPlace = savedPlace && state.places.some(p => p.id === savedPlace);
+  render({fit: !hasSavedPlace && !state.bounds});
+  if (state.bounds && state.map) {
+    runProgrammaticMove(() => state.map.fitBounds(state.bounds, {animate: false}));
+    state.lastBounds = state.map.getBounds?.() || state.bounds;
+  }
+  if (hasSavedPlace) select(savedPlace);
 }
 $('search').addEventListener('input', () => {clearTimeout(searchTimer); searchTimer = setTimeout(clearSimilar, 160);});
-for (const id of ['area', 'category', 'blogger', 'price', 'atmosphere']) $(id)?.addEventListener('change', () => render());
+$('area')?.addEventListener('change', () => {state.bounds = null; render({fit: true});});
+for (const id of ['category', 'blogger', 'price', 'atmosphere']) $(id)?.addEventListener('change', () => render());
 $('mark').addEventListener('change', render);
 $('open-now')?.addEventListener('change', render);
 $('sort').addEventListener('change', () => {if ($('sort').value === 'near' && !watchLocation()) $('sort').value = ''; renderList(); document.querySelector('.sidebar').scrollTop = 0;});
+$('search-area')?.addEventListener('click', () => {
+  if (!state.map || typeof state.map.getBounds !== 'function') return;
+  state.bounds = state.map.getBounds();
+  state.lastBounds = state.bounds;
+  $('search-area').hidden = true;
+  render();
+});
 $('active-filters')?.addEventListener('click', event => {
   const chip = event.target.closest('[data-clear]');
   if (!chip) return;
@@ -882,6 +1219,7 @@ $('active-filters')?.addEventListener('click', event => {
   if (clear === 'search') $('search').value = '';
   else if (clear === 'mark') pick('mark', ['']);
   else if (clear === 'open' && $('open-now')) $('open-now').checked = false;
+  else if (clear === 'bounds') {state.bounds = null; updateSearchAreaButton();}
   else if (['area', 'category', 'blogger', 'price', 'atmosphere'].includes(clear)) pick(clear, picked(clear).filter(v => v !== value));
   render();
 });
@@ -919,8 +1257,64 @@ $('filter-drawer').addEventListener('click', event => {
 $('location-close').addEventListener('click', () => locationStatus(''));
 $('similar-close').addEventListener('click', () => {clearSimilar(); $('search').focus();});
 document.addEventListener('click', event => {const button = event.target.closest('[data-similar]'); if (button) chooseSimilar(button.dataset.similar);});
-// Mark buttons sit in cards and in map popups.
+// Mark buttons and copy-link buttons sit in cards and in map popups.
 document.addEventListener('click', event => {const button = event.target.closest('[data-mark]'); if (button) setMark(button.dataset.id, button.dataset.mark);});
+document.addEventListener('click', event => {const button = event.target.closest('[data-copy-link]'); if (button) copyPlaceLink(button.dataset.copyLink, button);});
+function openMarksDialog() {
+  const dlg = $('marks-dialog');
+  if (!dlg || showcase) return;
+  updateMarksDialogSummary();
+  if ($('marks-import-status')) $('marks-import-status').hidden = true;
+  if ($('marks-import-input')) $('marks-import-input').value = '';
+  if (typeof dlg.showModal === 'function') dlg.showModal();
+}
+$('marks-transfer')?.addEventListener('click', openMarksDialog);
+$('footer-marks-transfer')?.addEventListener('click', openMarksDialog);
+$('marks-dialog-close')?.addEventListener('click', () => $('marks-dialog')?.close());
+$('marks-dialog')?.addEventListener('click', event => {if (event.target === $('marks-dialog')) $('marks-dialog').close();});
+$('marks-copy-link')?.addEventListener('click', async () => {
+  const url = marksShareUrl();
+  if (!url) return;
+  if (await copyText(url) && $('marks-import-status')) {
+    $('marks-import-status').textContent = t('Скопировано');
+    $('marks-import-status').hidden = false;
+  }
+});
+$('marks-copy-json')?.addEventListener('click', async () => {
+  if (!Object.keys(marks).length) return;
+  if (await copyText(exportMarksJson()) && $('marks-import-status')) {
+    $('marks-import-status').textContent = t('Скопировано');
+    $('marks-import-status').hidden = false;
+  }
+});
+for (const [btnId, mode] of [['marks-import-merge', 'merge'], ['marks-import-replace', 'replace']]) {
+  $(btnId)?.addEventListener('click', () => {
+    const parsed = parseMarksInput($('marks-import-input')?.value || '');
+    const status = $('marks-import-status');
+    if (!parsed) {
+      if (status) {status.textContent = t('Ничего не найдено для импорта.'); status.hidden = false;}
+      return;
+    }
+    const count = applyImportedMarks(parsed.map, mode);
+    if (status) {
+      let message = mode === 'merge' && count === 0
+        ? t('Новых отметок не добавлено: все уже сохранены.')
+        : t('Импортировано отметок: ') + count;
+      if (parsed.skipped) message += ' ' + t('Пропущено неизвестных или некорректных записей: ') + parsed.skipped + '.';
+      status.textContent = message;
+      status.hidden = false;
+    }
+    if ($('marks-import-input')) $('marks-import-input').value = '';
+  });
+}
+$('marks-import-banner')?.addEventListener('click', event => {
+  const btn = event.target.closest('[data-import-banner]');
+  if (!btn) return;
+  const action = btn.dataset.importBanner;
+  if (action === 'merge' || action === 'replace') applyImportedMarks(state.pendingMarks?.map, action);
+  state.pendingMarks = null;
+  renderMarksImportBanner();
+});
 $('map-view').addEventListener('click', () => view(true)); $('list-view').addEventListener('click', () => view(false));
 $('locate').addEventListener('click', locate);
 addEventListener('pagehide', stopLocation);

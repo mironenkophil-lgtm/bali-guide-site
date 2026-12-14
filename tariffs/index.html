@@ -9,6 +9,8 @@
   <meta name="description" content="Места на Бали из сохранённых рилсов: карта, фото и маршруты.">
   <title>Бали — места из рилсов</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌴%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
   <noscript><p>Для карты нужен JavaScript.</p></noscript>
@@ -91,6 +93,7 @@
                 <label><input type="radio" name="saved" value="want">Хочу сходить</label>
                 <label><input type="radio" name="saved" value="been">Уже был</label>
               </div>
+              <button id="marks-transfer" class="marks-transfer-btn" type="button" hidden>Поделиться / импорт отметок</button>
             </section>
             <section id="atmosphere-option" hidden>
               <h3>Атмосфера</h3>
@@ -107,6 +110,7 @@
             <button id="filters-done" type="button" aria-live="polite">Показать места</button>
           </div>
         </dialog>
+        <div id="marks-import-banner" class="marks-import-banner" role="region" aria-label="Импорт отметок" hidden></div>
       </section>
       <section id="similar-panel" class="similar-panel" aria-label="Подбор похожих мест" hidden>
         <div class="similar-title"><strong>Похожие на «<span id="similar-name"></span>»</strong></div>
@@ -119,14 +123,33 @@
         <p>Сначала тот же формат заведения, затем кухня и атмосфера</p>
       </section>
       <div id="cards" class="cards" aria-label="Найденные места"></div>
-      <footer><span id="updated"></span></footer>
+      <footer><span id="updated"></span><button id="footer-marks-transfer" class="footer-link" type="button" hidden>Перенести отметки</button></footer>
     </aside>
     <section id="map-panel" class="map-panel" aria-label="Карта мест Бали">
       <div id="map"></div>
+      <button id="search-area" class="search-area" type="button" hidden>Искать в этой области</button>
       <button id="locate" type="button" aria-label="Моё местоположение" title="Моё местоположение"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg></button>
     </section>
   </main>
   <div class="view-switch" role="group" aria-label="Режим просмотра"><button id="map-view" class="active" aria-pressed="true" type="button"><svg aria-hidden="true"><use href="#icon-map"/></svg>Карта</button><button id="list-view" aria-pressed="false" type="button"><svg aria-hidden="true"><use href="#icon-list"/></svg>Список</button></div>
+  <dialog id="marks-dialog" class="marks-dialog" aria-labelledby="marks-dialog-title">
+    <div class="marks-dialog-head">
+      <h2 id="marks-dialog-title">Экспорт и импорт отметок</h2>
+      <button id="marks-dialog-close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <p id="marks-dialog-summary" class="marks-dialog-summary"></p>
+    <div class="marks-dialog-actions">
+      <button id="marks-copy-link" type="button">Скопировать ссылку</button>
+      <button id="marks-copy-json" type="button">Скопировать JSON</button>
+    </div>
+    <label class="marks-dialog-label" for="marks-import-input">Импорт из ссылки, кода или JSON</label>
+    <textarea id="marks-import-input" rows="3" placeholder="Вставьте ссылку, код или JSON"></textarea>
+    <div class="marks-dialog-actions">
+      <button id="marks-import-merge" type="button">Добавить к моим</button>
+      <button id="marks-import-replace" type="button">Заменить мои</button>
+    </div>
+    <p id="marks-import-status" class="marks-import-status" role="status" hidden></p>
+  </dialog>
   </template>
   <template id="welcome">
     <link rel="stylesheet" href="intro/welcome.css">

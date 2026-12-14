@@ -16,6 +16,9 @@ form button:hover{background:#aee56b}
 .actions a:hover,.actions .map:hover{color:var(--lime);background:none}
 .actions::before{content:'';height:19px;width:1px;background:#fff8;order:1}
 .actions .list{order:2}
+.bot-row{margin-top:12px;display:flex;justify-content:center}
+.bot{height:46px;padding:0 22px;border-radius:40px;border:1px solid #d9ff9166;background:#04261e7a;backdrop-filter:blur(10px);font-size:15px;font-weight:550}
+.bot:hover{background:var(--lime);border-color:transparent;color:#0f3628}
 #focus{font-weight:550;font-size:15px;gap:14px}
 #focus:hover,.brand svg{color:var(--lime)}
 header,main{transition:opacity .3s}

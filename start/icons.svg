@@ -9,4 +9,5 @@
   <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
   <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="telegram" viewBox="0 0 24 24"><path d="M21 4 3 11.2l6.8 2.4L13 20l8-16ZM9.8 13.6 21 4"/></symbol>
 </svg>
