@@ -282,8 +282,10 @@ function hoursLabel(raw) {
   if (ranges[0][0] === 0 && ranges[0][1] === 1440) return t('Круглосуточно');
   return ranges.map(([start, end]) => `${clockTime(start)}–${clockTime(end)}`).join(', ');
 }
+// Places without a schedule in nature say so instead of showing nothing.
+const hoursNotes = {no_reception: 'Ресепшена нет', unpublished: 'График не публикуется'};
 function hoursInfo(p, now = baliTime()) {
-  if (!p.hours || !Object.keys(p.hours).length) return '';
+  if (!p.hours || !Object.keys(p.hours).length) return hoursNotes[p.hoursNote] ? `<p class="meta">${t(hoursNotes[p.hoursNote])}</p>` : '';
   const {open, until, allDay, next, tomorrow} = openingStatus(p.hours, now);
   let status = '';
   if (open) status = allDay ? t('Открыто') : t('Открыто до ') + clockTime(until);
@@ -302,14 +304,15 @@ function priceInfo(p) {
   const m = p.menuPriceEstimate;
   const google = p.googlePriceRange && safeLink(p.googlePriceSourceUrl);
   const range = google ? shortRp(p.googlePriceRange) : m && safeLink(m.sourceUrl) ? menuRange(m) : '';
-  if (!range) return '';
+  if (!range) return p.priceNote === 'unpublished' ? `<p class="text price">${t('Цены не публикуются')}</p>` : '';
   const note = !google && m.basket === 'restaurant_no_alcohol' ? ' · ' + t('без алкоголя') : '';
   return `<p class="text price">${escaped(range)} ${t('на человека')}${note}</p>`;
 }
 // Premium menu link: the official menu, the estimate source, or for dining places with none, a Google menu search.
 const menuLink = p => {
   if (!premium) return null;
-  const raw = [p.menuUrl, p.menuPriceEstimate?.sourceUrl].filter(v => v !== undefined && v !== null && v !== '');
+  const estimate = p.menuPriceEstimate?.basket === 'per_person' ? '' : p.menuPriceEstimate?.sourceUrl;
+  const raw = [p.menuUrl, estimate].filter(v => v !== undefined && v !== null && v !== '');
   if (raw.length) return raw.map(safeLink).find(Boolean) || null;
   if (!dining(p)) return null;
   const rawDistrict = p.district || '';
