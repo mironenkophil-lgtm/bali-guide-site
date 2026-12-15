@@ -1,6 +1,8 @@
 'use strict';
 const showcase = document.body.dataset?.access === 'showcase';
-const breakfast = showcase && document.body.dataset.collection === 'breakfast';
+// Guide pages (/breakfast/, /sunset/ …) open straight on the map with only their own cards.
+const collection = showcase ? document.body.dataset.collection || '' : '';
+const breakfast = collection === 'breakfast';
 const standardTier = document.body.dataset?.access === 'standard';
 const premium = !['showcase', 'standard'].includes(document.body.dataset?.access);
 const preview = document.body.dataset?.preview === 'tariffs';
@@ -460,7 +462,7 @@ function lockedDistrict(raw) {
   return idx >= 0 && idx < half ? DISTRICT_ORDER[idx + half] : raw;
 }
 function lockedPopup(p) {
-  if (breakfast) {
+  if (collection) {
     return `<div class="locked-popup"><h2>${t('Место в полной карте')}</h2><a class="locked-cta" href="${escaped($('plans').getAttribute('href'))}">${$('plans').textContent}</a></div>`;
   }
   const cat = p?.category ? t(p.category).replace(/^\S+\s+/, '') : '';
@@ -684,7 +686,7 @@ const categoryIcons = {
     'M1.5 10Q2 2 12 2T22.5 10Z M2 17H22Q22 22 17 22H7Q2 22 2 17',
     'M1 11.5H23V15H16L13 17L9 15H1Z')
 };
-const fallbackIcon = {angle: 0, layers: [['#292426', 'M12 1A8 8 0 0 0 4 9C4 15 12 23 12 23S20 15 20 9A8 8 0 0 0 12 1ZM15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9Z']]};
+const fallbackIcon = {angle: 0, layers: [['#112e29', 'M12 1A8 8 0 0 0 4 9C4 15 12 23 12 23S20 15 20 9A8 8 0 0 0 12 1ZM15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9Z']]};
 const categorySymbol = category => category.split(/\s/)[0];
 const iconFor = symbol => Object.hasOwn(categoryIcons, symbol) ? categoryIcons[symbol] : fallbackIcon;
 function categoryIcon(category) {
@@ -712,10 +714,10 @@ function emojiRenderer() {
         sprite.width = sprite.height = 40 * scale;
         const ctx = sprite.getContext('2d');
         ctx.scale(scale, scale);
-        ctx.shadowColor = '#29242626'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1;
-        ctx.fillStyle = '#f9f7f3'; ctx.beginPath(); ctx.arc(20, 20, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowColor = '#112e2926'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1;
+        ctx.fillStyle = '#fffdf5'; ctx.beginPath(); ctx.arc(20, 20, 16, 0, Math.PI * 2); ctx.fill();
         ctx.shadowColor = 'transparent';
-        ctx.strokeStyle = mark === 'want' ? '#ed7127' : '#29242633';
+        ctx.strokeStyle = mark === 'want' ? '#966113' : '#112e2933';
         ctx.lineWidth = mark === 'want' ? 2 : 1; ctx.stroke();
         const {layers, angle} = iconFor(symbol);
         ctx.translate(20, 20); ctx.scale(20 / 24, 20 / 24);
@@ -1032,7 +1034,7 @@ function syncTripUI() {
     fab.hidden = showcase;
     countEl.hidden = !validStops.length;
     countEl.textContent = validStops.length ? String(validStops.length) : '';
-    fab.setAttribute('aria-label', (english ? 'Trip' : 'Маршрут') + (validStops.length ? ' (' + validStops.length + ')' : ''));
+    $('trip-fab-label').textContent = t(validStops.length ? 'Маршрут дня' : 'Собрать маршрут');
   }
   if ($('trip-dialog')?.open) renderTripDialog();
 }
@@ -1180,7 +1182,7 @@ function drawDistricts(event) {
   const inNusa = typeof L.latLngBounds === 'function' && typeof map.getCenter === 'function' && L.latLngBounds(nusaBounds).contains(map.getCenter());
   const keepOpen = state.nusaPins && zoom >= Math.max(11, map.getBoundsZoom(nusaBounds));
   state.nusaPins = (closeUp || sparseOpen || !!keepOpen) && inNusa;
-  const pins = breakfast || state.categoryPins || closeUp || sparseOpen || state.nusaPins;
+  const pins = !!collection || state.categoryPins || closeUp || sparseOpen || state.nusaPins;
   const focus = state.openDistrict;
   if (focus && (zoom < focus.zoom || !bounds.intersects(focus.bounds))) state.openDistrict = null;
   const expanded = pins ? null : state.openDistrict?.name;
@@ -1226,7 +1228,7 @@ function runProgrammaticMove(fn) {
 function fit() {
   const coords = state.visible.filter(p => p.lat !== null).map(p => [p.lat, p.lng]);
   if (state.map && coords.length) {
-    runProgrammaticMove(() => state.map.fitBounds(coords, {padding: [55, 55], maxZoom: breakfast ? 16 : 14, animate: false}));
+    runProgrammaticMove(() => state.map.fitBounds(coords, {padding: [55, 55], maxZoom: collection ? 16 : 14, animate: false}));
   }
 }
 function renderSaved() {
@@ -1266,11 +1268,11 @@ function showView(name, fitPlaces = true) {
   if (name === 'trip') {
     $('trip-status').hidden = true;
     renderTripDialog();
-    // In the tab, the planner leaves the navigation available. Imports still use a modal.
+    // Inside My places, the planner leaves the navigation available. Imports still use a modal.
     if (!trip.open) trip.show();
   }
   for (const button of document.querySelectorAll('.view-switch button')) {
-    const active = name === button.dataset.view;
+    const active = (name === 'trip' ? 'saved' : name) === button.dataset.view;
     button.classList.toggle('active', active);
     button.setAttribute('aria-pressed', String(active));
   }
@@ -1558,7 +1560,7 @@ function render(options = {}) {
     state.visible.filter(p => p.lat !== null && !state.markers.has(p.id)).forEach(p => {
       let marker = state.markerCache.get(p.id);
       if (!marker) {
-        marker = (breakfast ? breakfastMarker(p) : state.emojiCanvas.marker(p)).bindTooltip(escaped(label(p, 'name'))).bindPopup(layer => {
+        marker = (collection ? breakfastMarker(p) : state.emojiCanvas.marker(p)).bindTooltip(escaped(label(p, 'name'))).bindPopup(layer => {
           // Build on open to use current marks, distance and map dimensions.
           layer.getPopup().options.maxHeight = Math.max(80, state.map.getSize().y - 100);
           return popup(p);
@@ -1706,10 +1708,10 @@ async function start() {
     $('mark-label').hidden = true;
     $('showcase-status').textContent = breakfast
       ? t('9 мест для завтрака в Чангу. Серые точки — на полной карте.')
+      : collection ? places(state.places.length) + t(' из подборки. Серые точки — на полной карте.')
       : t('Открыто ') + places(state.places.length) + t(' из ') + (state.places.length + state.lockedPlaces.length) + t('. Серые точки — в обоих тарифах. Поиск и фильтры — по открытым местам.');
   } else {
     $('saved-view').hidden = false;
-    $('trip-fab-label').textContent = english ? 'Trip' : 'Маршрут';
     if ($('marks-transfer')) $('marks-transfer').hidden = false;
     if ($('marks-to-trip')) $('marks-to-trip').hidden = false;
     if ($('footer-marks-transfer')) $('footer-marks-transfer').hidden = false;
@@ -1780,7 +1782,11 @@ async function start() {
     installBase(state.map);
     state.emojiCanvas = emojiRenderer();
     // Markercluster culls offscreen pins. Only drawDistricts decides when to group them.
-    state.pins = L.markerClusterGroup({animate: false, disableClusteringAtZoom: 1, chunkedLoading: true});
+    state.pins = L.markerClusterGroup(collection && !breakfast ? {
+      // Island-wide guides: pins closer than a finger merge into a numbered pin that zooms in on tap.
+      animate: false, maxClusterRadius: 36, showCoverageOnHover: false, chunkedLoading: true,
+      iconCreateFunction: cluster => L.divIcon({className: 'breakfast-pin guide-cluster', iconSize: [32, 32], html: '<b>' + cluster.getChildCount() + '</b>'}),
+    } : {animate: false, disableClusteringAtZoom: 1, chunkedLoading: true});
     state.districts = L.layerGroup().addTo(state.map);
     state.map.on('autopanstart', () => {state.autoPanning = true;});
     state.map.on('dragstart', () => {
@@ -1802,7 +1808,7 @@ async function start() {
     state.map.getContainer?.()?.addEventListener('wheel', () => {state.autoPanning = false;}, {passive: true});
     // Interactive showcase dots open a teaser with a link to the plans or the bot on static previews.
     L.layerGroup(state.lockedPlaces.map(p => {
-      const dot = L.circleMarker([p.lat, p.lng], {radius: breakfast ? 5 : 4, color: '#777', weight: 1, fillColor: '#999', fillOpacity: 0.65, interactive: true});
+      const dot = L.circleMarker([p.lat, p.lng], {radius: collection ? 5 : 4, color: '#777', weight: 1, fillColor: '#999', fillOpacity: 0.65, interactive: true});
       dot.bindPopup?.(() => lockedPopup(p), {maxWidth: 260});
       return dot;
     })).addTo(state.map);
@@ -1961,6 +1967,7 @@ $('saved-filter').addEventListener('click', event => {
   state.savedFilter = button.dataset.saved;
   renderSaved();
 });
+$('trip-fab').addEventListener('click', () => navigate('trip'));
 $('saved-transfer').addEventListener('click', openMarksDialog);
 $('saved-list').addEventListener('click', event => {
   if (event.target.closest('[data-browse]')) navigate('list');
@@ -2005,7 +2012,15 @@ $('place-sheet-close')?.addEventListener('click', () => closePlaceSheet());
 $('place-sheet-backdrop')?.addEventListener('click', () => closePlaceSheet());
 if (typeof matchMedia === 'function') {
   const mobileQuery = matchMedia('(max-width:760px)');
+  function positionTelegram() {
+    if (collection) return;
+    const link = $('telegram');
+    if (mobileQuery.matches) document.querySelector('.view-switch').append(link);
+    else $('language').before(link);
+  }
+  positionTelegram();
   mobileQuery.addEventListener?.('change', event => {
+    positionTelegram();
     if (!event.matches) {
       const id = $('place-sheet')?.dataset.placeId;
       closePlaceSheet(false);

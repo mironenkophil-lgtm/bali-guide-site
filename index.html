@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="bali-map-alert" content="https://baliplaces.ru/map-alert">
-  <meta name="theme-color" content="#f9f7f3">
+  <meta name="theme-color" content="#fffdf5">
   <meta name="description" content="Места на Бали из сохранённых рилсов: карта, фото и маршруты.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Bali Places — карта Бали">
@@ -19,7 +19,7 @@
   <style>:where(svg[aria-hidden="true"]:not([width])){width:1em;height:1em}</style>
   <style>
     #guide-loading{position:fixed;inset:0;z-index:10000;display:grid;place-content:center;
-      gap:14px;text-align:center;background:#f9f7f3;color:#193e38;font:17px/1.5 system-ui,sans-serif}
+      gap:14px;text-align:center;background:#fffdf5;color:#112e29;font:17px/1.5 system-ui,sans-serif}
     #guide-loading[hidden]{display:none}
     #guide-loading a{color:inherit;text-decoration:underline;padding:12px}
   </style>
@@ -512,9 +512,9 @@
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=57">
-  <link id="theme" rel="stylesheet" href="theme.css?v=50">
-  <!-- Прежний белый вид: ?theme=classic, тёплый: ?theme=warm; выбор запоминается в браузере. -->
+  <link rel="stylesheet" href="style.css?v=59">
+  <link id="theme" rel="stylesheet" href="theme.css?v=51">
+  <!-- Прежний белый вид: ?theme=classic, светлый: ?theme=warm; выбор запоминается в браузере. -->
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
   <script defer src="vendor/leaflet.js"></script>
   <script defer src="vendor/leaflet.markercluster.js"></script>
@@ -524,8 +524,8 @@
   <script defer src="app.js"></script>
   <header>
     <h1><a href="./"><svg aria-hidden="true"><use href="#icon-sun"/></svg>Bali Places</a></h1>
-    <nav aria-label="Язык">
-      <a id="telegram" href="https://t.me/bali_reels_map_bot?start=site" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg></a>
+    <nav aria-label="Ссылки и язык">
+      <a id="telegram" href="https://t.me/bali_reels_map_bot?start=site" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg><span>Telegram</span></a>
       <a id="language" href="?lang=en" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
     </nav>
   </header>
@@ -639,13 +639,13 @@
       <button type="button" data-saved="want" aria-pressed="false">Хочу</button>
       <button type="button" data-saved="been" aria-pressed="false">Был</button>
     </div>
+    <button id="trip-fab" class="pill" type="button" aria-controls="trip-dialog" hidden><svg aria-hidden="true"><use href="#icon-trip"/></svg><span id="trip-fab-label">Собрать маршрут</span><span id="trip-fab-count" hidden></span></button>
     <div id="saved-list"></div>
   </section>
-  <div class="view-switch" role="group" aria-label="Режим просмотра">
+  <div class="view-switch" role="group" aria-label="Навигация">
     <button id="map-view" data-view="map" class="active" aria-pressed="true" type="button"><svg aria-hidden="true"><use href="#icon-map"/></svg>Карта</button>
     <button id="list-view" data-view="list" aria-pressed="false" type="button"><svg aria-hidden="true"><use href="#icon-list"/></svg>Список</button>
     <button id="saved-view" data-view="saved" aria-pressed="false" type="button" aria-controls="saved-panel" hidden><svg aria-hidden="true"><use href="#icon-saved"/></svg>Мои места</button>
-    <button id="trip-fab" data-view="trip" aria-pressed="false" type="button" aria-controls="trip-dialog" hidden><svg aria-hidden="true"><use href="#icon-trip"/></svg><span id="trip-fab-label">Маршрут</span><span id="trip-fab-count" hidden></span></button>
   </div>
   <div id="trip-toast" class="trip-toast" role="status" hidden></div>
   <div id="place-sheet-backdrop" class="place-sheet-backdrop" hidden></div>
@@ -703,7 +703,7 @@
       if (!direct) window.baliEvent?.(params.get('view') === 'list' ? 'list' : 'map');
       const en = params.get('lang') === 'en';
       if (!direct) document.title = 'Bali Places — карта Бали';
-      document.querySelector('meta[name="theme-color"]').content = '#f9f7f3';
+      document.querySelector('meta[name="theme-color"]').content = '#fffdf5';
       document.body.classList.add('direct');
       loadingScreen.hidden = false;
       const message = loadingScreen.firstChild, retry = loadingScreen.lastChild;

@@ -1,33 +1,33 @@
-/* Тёплая тема поверх style.css (палитра по мотивам Potato Head).
+/* Светлая тема карты в цветах заставки Bali Places.
    style.css сам по себе даёт прежний белый вид: ?theme=classic отключает этот файл, ?theme=warm возвращает. */
 @font-face{font-family:'Inter Tight';font-weight:400 800;font-display:swap;src:url(vendor/inter-tight-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Inter Tight';font-weight:400 800;font-display:swap;src:url(vendor/inter-tight-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
-:root{--text:#292426;--muted:#6b6461;--line:#dcd5c7;--accent:#292426;--soft:#ece6da;--paper:#f9f7f3;--orange:#ed7127;
+:root{--text:#112e29;--muted:#556b63;--line:#d3dacf;--accent:#0d2823;--soft:#eaf0e7;--paper:#fffdf5;--gold:#966113;
   font-family:'Inter Tight',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.01em;background:var(--paper)}
-:focus-visible{outline-color:var(--orange)}
+:focus-visible{outline-color:var(--gold)}
 
 header,.filters,.view-switch,#locate,.leaflet-popup-content-wrapper,.leaflet-popup-tip,.photo-credit span,.marks-dialog,.marks-import-banner-actions button,.marks-dialog-actions button,#marks-import-input,.place-sheet,.trip-dialog,.trip-stop-controls button,.trip-secondary-actions button{background:var(--paper)}
 h1{font-size:22px}
 nav{gap:6px}nav a{padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:500;color:var(--text)}
 nav a:hover{border-color:var(--text)}
-nav{align-items:center}#telegram{display:flex;padding:5px 8px}
+nav{align-items:center}nav #telegram{color:var(--text);font-weight:560}
 
 #search,select,.marks button,.similar-focus button{background-color:var(--paper)}
 #search,select,#similar-close,#filters-done,.view-switch button,.similar-focus button,.tariff-preview nav a{border-radius:999px}
 .hours-week summary{font-weight:500}
 
-.card.selected{box-shadow:inset 3px 0 var(--orange)}
+.card.selected{box-shadow:inset 3px 0 var(--gold)}
 .card-photo,.popup-img,.sheet-img,.photo-carousel{border-radius:4px}
 .card .photo-wrap{width:100%}
 .carousel-dots{bottom:8px;gap:6px;padding:4px 7px}
 .place-name,.leaflet-popup-content h2,.place-sheet h2{font-weight:700;letter-spacing:-.03em}
-.place-button:hover{color:var(--orange)}
+.place-button:hover{color:var(--gold)}
 .links a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .links a:hover{text-decoration-color:currentColor}
 .marks button{border-color:var(--line);color:var(--text)}
 
-#map{background:#e4ddcf}
+#map{background:#e1eadf}
 
 /* Карточка как в макете: фото во всю ширину, над названием категория и район, крупное название. */
 .card{padding:20px 20px 28px}
@@ -42,6 +42,7 @@ nav{align-items:center}#telegram{display:flex;padding:5px 8px}
 @media(max-width:760px){
   .card{padding:20px 16px 28px}
   .marks button{min-height:var(--control-size);height:auto;padding:8px 11px}
-  #search:focus{border-color:var(--orange)}
+  #search:focus{border-color:var(--gold)}
 }
-.district-pin b{color:var(--orange)}
+.district-pin b{color:var(--gold)}
+.view-switch button.active,.catalog .view-switch .active,.pill.has-filters{color:#fffcef}
