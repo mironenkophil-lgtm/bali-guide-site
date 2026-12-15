@@ -754,15 +754,15 @@ function photoCredit(p, index = 0) {
   return `<details class="photo-credit" data-credit-index="${index}"${index ? ' hidden' : ''}><summary aria-label="${t('Фото')}">©</summary><span>${t('Фото')}: ${link(source, author)}${title}${rights} · ${t('уменьшено и кадрировано при показе')}</span></details>`;
 }
 function photoGallery(p, imgClass, lazy = true) {
-  const photos = placePhotos(p).map(src => imgClass === 'card-photo' && document.body.dataset?.thumbs !== undefined
-    ? src.replace(/^photos\//, 'thumbs/') : src);
+  const photos = placePhotos(p);
   if (!photos.length) return '';
   const name = label(p, 'name');
   const attrs = lazy ? ' loading="lazy" decoding="async"' : '';
   if (photos.length === 1) {
     return `<div class="photo-wrap"><img class="${imgClass}" src="${escaped(photos[0])}" alt="${escaped(name)}"${attrs}>${photoCredit(p)}</div>`;
   }
-  const slides = photos.map((src, i) => `<img class="${imgClass} carousel-slide" src="${escaped(src)}" alt="${escaped(name)} (${i + 1}/${photos.length})"${attrs} draggable="false">`).join('');
+  // Prioritize visible photos over the next slides without changing the source files.
+  const slides = photos.map((src, i) => `<img class="${imgClass} carousel-slide"${i ? ' fetchpriority="low"' : ''} src="${escaped(src)}" alt="${escaped(name)} (${i + 1}/${photos.length})"${attrs} draggable="false">`).join('');
   const dots = photos.map((_, i) => `<button type="button" class="carousel-dot${i === 0 ? ' is-active' : ''}" data-slide="${i}" aria-label="${t('Фото')} ${i + 1}" aria-pressed="${i === 0}"></button>`).join('');
   const arrows = `<button type="button" class="carousel-arrow carousel-prev" data-slide="0" aria-label="${t('Предыдущее фото')}" hidden></button>
     <button type="button" class="carousel-arrow carousel-next" data-slide="1" aria-label="${t('Следующее фото')}"></button>`;

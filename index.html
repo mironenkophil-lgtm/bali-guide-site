@@ -24,7 +24,7 @@
     #guide-loading a{color:inherit;text-decoration:underline;padding:12px}
   </style>
 </head>
-<body data-access="showcase" data-thumbs>
+<body data-access="showcase">
   <noscript><p>Для карты нужен JavaScript.</p></noscript>
   <div id="guide-loading" role="status" hidden><span>Загружаем карту…</span><a id="guide-retry" hidden>Повторить</a></div>
   <script>
@@ -78,19 +78,12 @@
       </nav>
     </section>
     <template id="landscapes">
+      <picture><source media="(max-width:900px)" srcset="intro/kelingking-mobile.webp?v=1"><img src="intro/kelingking-desktop.webp?v=1" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
       <picture>
-        <source type="image/avif" media="(max-width:900px)" srcset="intro/kelingking-panel-mobile.avif?v=1">
-        <source type="image/avif" media="(max-width:2160px)" srcset="intro/kelingking-panel-desktop.avif?v=1">
-        <source media="(max-width:900px)" srcset="intro/kelingking-mobile.webp?v=1"><img src="intro/kelingking-desktop.webp?v=1" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
-      <picture>
-        <source type="image/avif" media="(max-width:900px)" srcset="intro/sekumpul-panel-mobile.avif?v=1">
-        <source type="image/avif" media="(max-width:2160px)" srcset="intro/sekumpul-panel-desktop.avif?v=1">
+        <source type="image/avif" media="(max-width:900px)" srcset="intro/sekumpul-mobile.avif?v=2">
         <source type="image/avif" srcset="intro/sekumpul-desktop.avif?v=2">
         <source media="(max-width:900px)" srcset="intro/sekumpul-mobile.webp?v=2"><img src="intro/sekumpul-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
-      <picture>
-        <source type="image/avif" media="(max-width:900px)" srcset="intro/batur-panel-mobile.avif?v=1">
-        <source type="image/avif" media="(max-width:2160px)" srcset="intro/batur-panel-desktop.avif?v=1">
-        <source media="(max-width:900px)" srcset="intro/batur-mobile.webp?v=2"><img src="intro/batur-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
+      <picture><source media="(max-width:900px)" srcset="intro/batur-mobile.webp?v=2"><img src="intro/batur-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
     </template>
     <div class="panels">
       <a class="map" href="?view=map&amp;place=532de38572fc">
