@@ -296,12 +296,15 @@ function hoursInfo(p, now = baliTime()) {
 const rpK = n => n % 1000 ? n.toLocaleString('en-US') : n / 1000 + 'k';
 const shortRp = text => text.replace(/\d{1,3}(?:,\d{3})+/g, s => rpK(+s.replace(/,/g, '')));
 const menuRange = m => m.min >= 250000 ? 'Rp 250k+' : `Rp ${rpK(m.min)}–${m.max > 250000 ? '250k+' : rpK(m.max)}`;
-// Premium price line, just the range: Google's reported spend wins over our menu estimate. Sources sit in the links row.
+// The alcohol qualifier belongs to a menu estimate, never to Google's reported spend.
 function priceInfo(p) {
   if (!premium) return '';
   const m = p.menuPriceEstimate;
-  const range = p.googlePriceRange && safeLink(p.googlePriceSourceUrl) ? shortRp(p.googlePriceRange) : m && safeLink(m.sourceUrl) ? menuRange(m) : '';
-  return range ? `<p class="text price">${escaped(range)} ${t('на человека')}</p>` : '';
+  const google = p.googlePriceRange && safeLink(p.googlePriceSourceUrl);
+  const range = google ? shortRp(p.googlePriceRange) : m && safeLink(m.sourceUrl) ? menuRange(m) : '';
+  if (!range) return '';
+  const note = !google && m.basket === 'restaurant_no_alcohol' ? ' · ' + t('без алкоголя') : '';
+  return `<p class="text price">${escaped(range)} ${t('на человека')}${note}</p>`;
 }
 // Premium menu link: the official menu, the estimate source, or for dining places with none, a Google menu search.
 const menuLink = p => {

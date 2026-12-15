@@ -101,6 +101,7 @@ const messages = {
   "Суббота": "Saturday",
   "Воскресенье": "Sunday",
   "на человека": "per person",
+  "без алкоголя": "excluding alcohol",
   "Меню": "Menu",
   "Хочу": "Want to go",
   "Был": "Visited",
