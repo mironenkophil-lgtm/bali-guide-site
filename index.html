@@ -16,7 +16,6 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌴%3C/text%3E%3C/svg%3E">
   <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <!-- Bound unsized icons even if the screen stylesheet is slow or unavailable. -->
   <style>:where(svg[aria-hidden="true"]:not([width])){width:1em;height:1em}</style>
 </head>
 <body data-access="showcase">
@@ -29,7 +28,6 @@
     <symbol id="icon-trip" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
   </svg>
   <script>
-    // Access determines the dataset, not the initial screen. Keep shared links direct.
     const entryParams = new URLSearchParams(location.search);
     const guideKeys = ['view', 'place', 'trip', 'marks', 'q', 'area', 'type', 'category', 'price',
       'atmosphere', 'collection', 'blogger', 'open', 'mark', 'similar', 'focus', 'bounds', 'sort'];
@@ -42,7 +40,6 @@
     }
     if (direct) document.body.classList.add('direct');
   </script>
-  <!-- Real links come before the optional artwork, full styling and map markup. -->
   <style>
     body:not(.direct){margin:0;background:#0b3847;color:white;font:16px sans-serif}
     .direct #welcome-scene{display:none}
@@ -52,6 +49,8 @@
     :where(#welcome-scene nav){display:flex;gap:12px}
     :where(#welcome-scene nav a){padding:12px 20px;border:1px solid;border-radius:40px}
     :where(#welcome-scene a){color:inherit}
+    img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--crop);z-index:-3;pointer-events:none}
+    picture{position:absolute;inset:0;z-index:-3;pointer-events:none}
     :where(#welcome-scene svg){fill:none;stroke:currentColor}
   </style>
   <main id="welcome-scene">
@@ -59,8 +58,11 @@
       <svg class="sun" aria-hidden="true"><use href="#icon-sun"/></svg>
       <hgroup>
         <h1>Bali Places</h1>
-        <p id="place-count" data-en="852 places in Bali and on nearby islands">852 места на Бали и соседних островах</p>
-        <!--welcome-offer-->
+        <p class="welcome-copy">
+          <strong data-en="Yes, that’s the Windows wallpaper…">Да, та самая заставка Windows…</strong>
+          <span data-en="See it for yourself. Then pick your next stop from">Увидьте её своими глазами. А куда поехать дальше, подскажет карта с</span>
+          <span id="place-count" data-en="852 places across Bali and nearby islands">852 местами на Бали и соседних островах</span>.
+        </p>
       </hgroup>
       <a id="language" href="?lang=en" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
     </header>
@@ -69,13 +71,54 @@
       <a class="list" href="?view=list"><svg aria-hidden="true"><use href="#icon-list"/></svg><span data-en="List">Список</span></a>
     </nav>
     <small>
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
-      <span data-en="Kelingking, Nusa Penida">Келингкинг, Нуса-Пенида</span>
+      <a href="https://www.google.com/maps?cid=12938986127358750062" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+        <span data-en="Kelingking, Nusa Penida">Келингкинг, Нуса-Пенида</span>
+      </a>
     </small>
     <!--welcome-contacts-->
   </main>
+  <template id="welcome-photo">
+    <picture>
+      <source media="(max-aspect-ratio:9/10)" srcset="intro/mobile.webp?v=5">
+      <img src="intro/wide.webp?v=5" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"
+           srcset="intro/wide.webp?v=5 1920w, intro/wide-uhd.webp?v=5 3840w"
+           sizes="(min-aspect-ratio: 16/9) 100vw, calc(100vh * 16 / 9)">
+    </picture>
+  </template>
+  <script>
+    if (!direct) {
+      const scene = document.getElementById('welcome-scene');
+      const photo = document.getElementById('welcome-photo').content;
+      const frame = document.importNode(photo, true);
+      const img = frame.querySelector('img');
+      scene.prepend(frame);
+      // Race a slow origin with the public photo only. Never send the page URL or session path.
+      if (location.hostname === 'baliplaces.ru') {
+        const mirror = 'https://mironenkophil-lgtm.github.io/bali-guide-site/';
+        let backup;
+        function tryMirror() {
+          if (backup || (img.complete && img.naturalWidth)) return;
+          const copy = photo.cloneNode(true);
+          for (const el of copy.querySelectorAll('[srcset]')) {
+            el.srcset = el.srcset.replaceAll('intro/', mirror + 'intro/');
+          }
+          const fallback = copy.querySelector('img');
+          fallback.src = mirror + fallback.getAttribute('src');
+          backup = document.importNode(copy.querySelector('picture'), true);
+          scene.append(backup);
+        }
+        const timer = setTimeout(tryMirror, 2000);
+        img.onerror = tryMirror;
+        img.onload = () => {
+          clearTimeout(timer);
+          backup?.remove();
+          backup = null;
+        };
+      }
+    }
+  </script>
   <style>
-    img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--crop);z-index:-3;pointer-events:none}
     @media(max-aspect-ratio:9/10){main#welcome-scene{--crop:42% 42%}}
     @media(min-aspect-ratio:9/10) and (max-aspect-ratio:5/4){main#welcome-scene{--crop:42% center}}
     @media(min-aspect-ratio:2/1){main#welcome-scene{--crop:50% 11%}}
@@ -89,13 +132,20 @@
       content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
       background:linear-gradient(145deg,#001f33b5,transparent 48%),linear-gradient(transparent 74%,#02213199);
     }
-    picture{position:absolute;inset:0;z-index:-3;pointer-events:none}
     header{grid-area:1/1/2/-1;align-self:start;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
     .sun{display:none}
     hgroup,small{text-shadow:0 1px 6px #00182f80,0 1px 16px #00182f55}
     h1{font:400 clamp(36px,min(5.2vw,10vh),112px)/1.15 Prata,serif;letter-spacing:-.052em;margin:0}
     p{margin:.35em 0 0;font-size:clamp(16px,1.65vw,28px);font-weight:460;letter-spacing:-.008em;text-wrap:balance}
+    .welcome-copy{max-width:26em;font-size:clamp(16px,1.35vw,23px);line-height:1.36;margin-top:.7em}
+    .welcome-copy strong{display:block;font-size:1.12em;font-weight:620;margin-bottom:.3em}
     small{display:flex;align-items:center;gap:.32em;font-size:clamp(14px,1.25vw,21px);font-weight:500}
+    small a{
+      min-width:0;min-height:44px;padding:0;gap:.32em;background:none;border:0;border-radius:4px;
+      backdrop-filter:none;-webkit-backdrop-filter:none;text-decoration:underline;text-underline-offset:.2em;
+      text-decoration-color:#ffffffa8;
+    }
+    small a:hover{background:none;color:white;text-decoration-color:currentColor;text-decoration-thickness:2px}
     nav{display:flex;gap:12px}
     a{
       display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:clamp(52px,4.4vw,70px);min-width:clamp(146px,13vw,230px);
@@ -113,12 +163,12 @@
         padding:max(3vh,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right)) max(4.2vh,env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-left));
         font-size:clamp(16px,4.65vw,22px);
       }
-      main::before{background:linear-gradient(#052a4aad,#012b4a52 20%,transparent 31%,transparent 74%,#011826d9)}
       header{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:clamp(5px,1.6vh,20px)}
       header .sun{display:block;width:2em;height:1.67em}
       hgroup{grid-area:2/1/3/-1;text-align:center}
       h1{font-size:clamp(36px,min(13.3vw,7.2vh),84px)}
-      p{font-size:clamp(15px,4.65vw,24px)}
+      .welcome-copy{margin:.65em auto 0;font-size:clamp(15px,4.15vw,21px)}
+      main::before{background:linear-gradient(#052a4abd,#012b4a75 27%,transparent 46%,transparent 68%,#011826d9)}
       small{grid-row:2;font-size:clamp(14px,4vw,20px)}
       nav{grid-row:3;width:min(100%,440px);gap:3vw}
       nav a{min-width:0;flex:1;padding:0 8px;min-height:clamp(48px,13.6vw,64px)}
@@ -127,10 +177,10 @@
       main{padding-block:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-bottom));font-size:15px}
       a{min-height:44px;min-width:104px}
       nav{gap:8px}
-      p{font-size:15px}
+      .welcome-copy{font-size:14px;max-width:31em;margin-top:.3em}
     }
 
-    /* Only the self-hosted showcase includes the offer and seller details. */
+    /* Only the self-hosted showcase includes seller details. */
     main:has(.welcome-contacts){
       grid-template-rows:1fr auto auto;
       padding-bottom:max(2vh,env(safe-area-inset-bottom));
@@ -138,11 +188,6 @@
     main:has(.welcome-contacts)::before{
       background:linear-gradient(145deg,#001f33cf,transparent 58%),linear-gradient(transparent 55%,#011c2ce6);
     }
-    .welcome-offer{
-      display:flex;align-items:center;gap:14px;margin-top:12px;font-size:clamp(16px,1.3vw,20px);
-    }
-    #welcome-plans{min-width:0;min-height:44px;background:#052433b3}
-    #welcome-plans:hover{background:#fbfaf6;color:#093340;text-shadow:none}
     .welcome-contacts{
       grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;
       margin-top:clamp(10px,2.4vh,24px);font-size:14px;line-height:1.35;font-weight:450;
@@ -156,15 +201,18 @@
     @media(max-aspect-ratio:9/10),(max-width:600px) and (orientation:portrait),(max-width:480px){
       main:has(.welcome-contacts){grid-template-rows:1fr auto auto auto;row-gap:12px}
       main:has(.welcome-contacts)::before{
-        background:linear-gradient(#052a4acc,transparent 48%,transparent 55%,#011826f5);
+        background:linear-gradient(#052a4acc,#012b4a75 27%,transparent 49%,transparent 55%,#011826f5);
       }
-      .welcome-offer,.welcome-contacts{justify-content:center}
-      .welcome-contacts{margin:0;text-align:center;column-gap:14px}
+      .welcome-contacts{justify-content:center;margin:0;text-align:center;column-gap:14px}
       .welcome-contacts span{width:100%;margin:0;font-size:13px}
     }
     @media(max-height:500px) and (orientation:landscape){
       .welcome-contacts{margin:0;gap:0 12px;font-size:13px}
-      .welcome-offer{margin:0}
+    }
+    @media(max-height:650px) and (orientation:portrait){
+      main:has(.welcome-contacts){row-gap:5px;padding-block:8px}
+      .welcome-copy{font-size:14px;line-height:1.26}
+      .welcome-copy strong{font-size:1.05em}
     }
   </style>
   <template id="welcome-art">
@@ -177,12 +225,6 @@
       #welcome-scene{background-image:url(intro/wide-preview.webp?v=1)}
       @media(max-aspect-ratio:9/10){#welcome-scene{background-image:url(intro/mobile-preview.webp?v=1)}}
     </style>
-    <picture>
-      <source media="(max-aspect-ratio:9/10)" srcset="intro/mobile.webp?v=5">
-      <img src="intro/wide.webp?v=5" alt="" fetchpriority="high"
-           srcset="intro/wide.webp?v=5 1920w, intro/wide-uhd.webp?v=5 3840w"
-           sizes="(min-aspect-ratio: 16/9) 100vw, calc(100vh * 16 / 9)">
-    </picture>
   </template>
   <script>
     if (!direct) {
@@ -219,7 +261,7 @@
         event.preventDefault();
         renderLanguage();
       });
-      // A stalled image or web font must not keep the document loading.
+      // Only the supplementary preview and fonts wait for the full document.
       window.addEventListener('load', () => {
         scene.prepend(document.importNode(document.getElementById('welcome-art').content, true));
       }, {once: true});
