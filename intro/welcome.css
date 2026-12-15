@@ -14,8 +14,6 @@ main::before{
   background:linear-gradient(145deg,#001f33b5,transparent 48%),linear-gradient(transparent 74%,#02213199);
 }
 picture{position:absolute;inset:0;z-index:-3;pointer-events:none}
-video.playing{opacity:1}
-video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button{display:none!important}
 header{grid-area:1/1/2/-1;align-self:start;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .sun{display:none}
 hgroup,small{text-shadow:0 1px 6px #00182f80,0 1px 16px #00182f55}
