@@ -26,13 +26,6 @@
 </head>
 <body data-access="showcase">
   <noscript><p>Для карты нужен JavaScript.</p></noscript>
-  <svg id="symbols" aria-hidden="true" width="0" height="0" style="position:absolute">
-    <symbol id="icon-sun" viewBox="0 0 48 40"><path d="M3 25h42M9 31h30M17 37h14M13 25a11 11 0 0 1 22 0M24 3v6M13 6l3 5M35 6l-3 5M5 14l5 3M43 14l-5 3" stroke-width="2.8"/></symbol>
-    <symbol id="icon-map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></symbol>
-    <symbol id="icon-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2" stroke-width="2.2"/></symbol>
-    <symbol id="icon-saved" viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-1 7 6 0 12 6.5 18 0 25 7 20.2 12.6Z"/></symbol>
-    <symbol id="icon-trip" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
-  </svg>
   <div id="guide-loading" role="status" hidden><span>Загружаем карту…</span><a id="guide-retry" hidden>Повторить</a></div>
   <script>
     const loadingScreen = document.getElementById('guide-loading');
@@ -60,9 +53,9 @@
     .direct #welcome-scene{display:none}
     #welcome-scene{min-height:100vh;min-height:100dvh;position:relative;isolation:isolate}
     :where(#welcome-scene a){color:inherit}
-    .panels{position:absolute;inset:0;display:grid;--tracks:33.333% 33.333% 33.333%;grid-template-columns:var(--tracks);z-index:-1}
+    .panels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));z-index:-1}
     .panels a{position:relative;overflow:hidden}
-    @media(orientation:portrait){.panels{grid-template-columns:1fr;grid-template-rows:var(--tracks)}}
+    @media(orientation:portrait){.panels{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}}
     .panels img{opacity:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
     .panels img.ready{opacity:1}
     .panels picture{position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -71,7 +64,6 @@
     <div class="landscape">
     <header>
       <i class="brand"><svg aria-hidden="true"><use href="#icon-sun"/></svg></i>
-      <button class="reset" hidden aria-label="Свернуть фото" data-label="Close preview"><i aria-hidden="true">×</i>Bali Places</button>
       <button class="info" aria-haspopup="dialog" data-en="About">О карте</button>
       <a id="language" class="lang" href="?lang=en" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
     </header>
@@ -79,8 +71,10 @@
       <h1>Bali Places</h1>
       <p data-en="Places from Bali travel blogs, all on one map">Места из блогов о Бали на одной карте</p>
       <nav aria-label="Bali Places">
-        <a class="action map" href="?view=map"><svg aria-hidden="true"><use href="#icon-map"/></svg><span data-en="Open map">Открыть карту</span></a>
+        <a class="action map" href="?view=map"><svg aria-hidden="true"><use href="#icon-map"/></svg><span data-en="Map">Карта</span></a>
         <a class="action list" href="?view=list"><svg aria-hidden="true"><use href="#icon-list"/></svg><span data-en="List">Список</span></a>
+        <a class="action saved" href="?view=saved"><svg aria-hidden="true"><use href="#icon-saved"/></svg><span data-en="My places">Мои места</span></a>
+        <a class="action telegram" href="https://t.me/bali_reels_map_bot?start=site" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-telegram"/></svg>Telegram</a>
       </nav>
     </section>
     <template id="landscapes">
@@ -123,6 +117,14 @@
       }
     </script>
     </div>
+  <svg id="symbols" aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="icon-sun" viewBox="0 0 48 40"><path d="M3 25h42M9 31h30M17 37h14M13 25a11 11 0 0 1 22 0M24 3v6M13 6l3 5M35 6l-3 5M5 14l5 3M43 14l-5 3" stroke-width="2.8"/></symbol>
+    <symbol id="icon-map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2" stroke-width="2.2"/></symbol>
+    <symbol id="icon-saved" viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-1 7 6 0 12 6.5 18 0 25 7 20.2 12.6Z"/></symbol>
+    <symbol id="icon-trip" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+    <symbol id="icon-telegram" viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></symbol>
+  </svg>
     <!--welcome-contacts-->
     <dialog id="about" aria-labelledby="about-title">
     <div class="heading">
@@ -213,45 +215,40 @@
     .brand{font-size:clamp(22px,2vw,38px);letter-spacing:-.05em;display:flex;align-items:center;gap:9px;font-weight:800;margin-right:auto}
     .brand svg{width:1.55em;height:1.55em;stroke-width:2.9}
     .lang{border:1px solid;border-radius:100px;min-height:38px;min-width:55px;font-size:14px}
-    .info:hover,.text:hover{text-decoration:underline;text-underline-offset:4px}
-    nav{display:flex;align-items:center;gap:12px}
-    .action{min-height:clamp(54px,4.4vw,78px);padding:0 1.65em;font-size:clamp(17px,1.3vw,23px);font-weight:600;white-space:nowrap;transition:transform .23s}
-    .action:hover{transform:translateY(-3px)}
-    dialog{background:var(--paper,#fffdf5);color:var(--ink,#112e29);border:0;border-radius:20px;padding:38px 30px 28px;width:min(410px,90vw);box-shadow:0 25px 120px #0003}
-    dialog::backdrop{background:#10182085;backdrop-filter:blur(6px)}
-    dialog p{line-height:1.45}
-    .close{position:absolute;top:8px;right:8px;width:44px}
-    dialog .action{background:var(--ink,#112e29);color:var(--paper,#fffdf5);border-radius:50px;width:100%;font-size:17px;min-height:54px}
+    .info:hover{text-decoration:underline;text-underline-offset:4px}
+    #about .action{background:var(--ink,#112e29);color:var(--paper,#fffdf5);border-radius:50px;font-size:17px;font-weight:600;min-height:54px}
     @media(max-width:700px){
       header{font-size:14px;gap:18px}
       .lang{min-width:46px;min-height:34px}
-      .action{padding:0 1.18em;font-size:16px;min-height:50px}
-      nav{gap:9px}
     }
     @media(max-width:370px){
       #welcome-scene{--edge:16px}
       header{gap:12px}
-      .action{padding:0 .9em;font-size:15px}
     }
     @media(prefers-reduced-motion:reduce){
       *,*::before,*::after{transition:none!important;animation:none!important}
     }
 
-    #about{--gutter:clamp(20px,4vw,36px);width:min(550px,94vw);max-height:90svh;padding:0;overflow:hidden}
+  </style>
+  <style id="about-style">
+    #about{background:var(--paper,#fffdf5);color:#112e29;border:0;border-radius:20px;box-shadow:0 25px 120px #0003;line-height:1.35;
+      --gutter:clamp(20px,4vw,36px);width:min(550px,94vw);max-height:90svh;padding:0;overflow:hidden}
+    #about::backdrop{background:#10182085;backdrop-filter:blur(6px)}
+    #about .close{display:grid;place-items:center;background:none;padding:0;width:44px;height:44px;border:1px solid #163b302d;border-radius:50%}
+    #about .close svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
     #about[open]{display:flex;flex-direction:column}
     .heading,.about-actions{display:flex;align-items:center;justify-content:space-between;padding-inline:var(--gutter);flex:none}
     .heading{padding-block:22px 10px}
-    .heading h2{font:620 36px/1.2 "Inter Tight",sans-serif;letter-spacing:-.027em}
-    .heading .close{position:static;border:1px solid #163b302d;border-radius:50%}
+    .heading h2{margin:0;font:620 36px/1.2 "Inter Tight",sans-serif;letter-spacing:-.027em}
     .story{overflow-y:auto;overscroll-behavior:contain;padding:0 var(--gutter) 18px;scrollbar-width:thin}
     .story:focus-visible{outline-offset:-3px}
-    .story p{margin:10px 0 0;font-weight:400;text-wrap:pretty}
+    .story p{line-height:1.45;margin:10px 0 0;font-weight:400;text-wrap:pretty}
     .story h3{margin:22px 0 0;font-size:21px;letter-spacing:-.025em}
-    details{border-block:1px solid #17382c35;margin:18px 0}
-    summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:48px;font-weight:650}
-    summary::-webkit-details-marker{display:none}
-    summary::after{content:'+';font-size:24px;font-weight:400}
-    details[open] summary::after{content:'−'}
+    #about details{border-block:1px solid #17382c35;margin:18px 0}
+    #about summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:48px;font-weight:650}
+    #about summary::-webkit-details-marker{display:none}
+    #about summary::after{content:'+';font-size:24px;font-weight:400}
+    #about details[open] summary::after{content:'−'}
     .story ul{list-style:none;padding:0;margin:0 0 16px;columns:2;column-gap:20px;line-height:1.75;font-size:15px}
     .story li{break-inside:avoid}
     .about-actions{padding-block:18px 22px;gap:14px;border-top:1px solid #17382c20;font-size:15px;font-weight:500}
@@ -266,8 +263,19 @@
       .about-actions .action{width:100%;min-height:48px}
     }
 
-    #welcome-scene{--slide:0s}
-    #welcome-scene.interactive{--slide:.52s cubic-bezier(.33,0,.2,1)}
+    header nav .info{min-height:var(--control-size);border:1px solid var(--line);border-radius:999px;background:none;color:var(--text);padding:5px 12px;font-size:13px;font-weight:500;line-height:1.45;white-space:nowrap}
+    header nav .info:hover{border-color:var(--text)}
+    @media(max-width:420px){
+      header nav:has(.info){gap:4px;align-items:center}
+      header nav:has(.info) :is(.info,a){padding-inline:8px;font-size:13px;white-space:nowrap}
+      body[data-access="showcase"] header h1{font-size:18px}
+    }
+    @media(max-width:359px){
+      body[data-access="showcase"] header h1 svg{display:none}
+      header nav:has(.info) :is(.info,a){padding-inline:6px}
+    }
+  </style>
+  <style>
     header{pointer-events:none}
     header>*{pointer-events:auto}
     .brand svg{width:38px;height:34px;margin-right:6px;color:#ffdc81}
@@ -275,73 +283,46 @@
     section{position:absolute;top:45%;left:0;right:0;transform:translateY(-50%);z-index:1;text-align:center;pointer-events:none;text-shadow:0 3px 25px #0b251d55}
     h1{font:680 min(10.4vw,16.8dvh)/1.08 "Inter Tight",sans-serif;letter-spacing:-.029em;padding-bottom:.025em;word-spacing:.08em}
     section p{text-shadow:0 1px 5px #031815c4;font-size:clamp(19px,1.6vw,32px);letter-spacing:.002em;font-weight:500}
-    nav{justify-content:center;margin-top:clamp(24px,4.7vh,65px)}
-    .action{border-radius:70px;pointer-events:auto;text-shadow:none}
-    nav .action.map{background:#fffcef;color:#142e23}
-    .list{background:#0d211d55;backdrop-filter:blur(9px);border:1px solid #fff9}
-    .panels{container-type:size;transition:grid-template-columns var(--slide)}
-    .panels:has(:first-child.selected){--tracks:60% 20% 20%}
-    .panels:has(:nth-child(2).selected){--tracks:20% 60% 20%}
-    .panels:has(:nth-child(3).selected){--tracks:20% 20% 60%}
-    .panels a{-webkit-tap-highlight-color:transparent;isolation:isolate;min-width:0;min-height:0;align-items:end;justify-content:space-between;padding:0 2.8vw clamp(22px,6vh,98px);transition:padding var(--slide)}
-    /* Keep the original crop when shrinking. When expanding, never let the frame outrun the photo. */
-    .panels picture,.panels a>img{z-index:-2;inset:auto;left:var(--x);top:var(--y);width:100%;height:100%;min-width:33.334cqw;min-height:33.334cqh;
-      transform-origin:var(--x) var(--y);translate:calc(-1 * var(--x)) calc(-1 * var(--y));
-      transition:scale var(--slide),opacity .28s;pointer-events:none;background-size:cover;background-position:var(--x) var(--y)}
-    .panels .selected>picture,.panels .selected>img{scale:1.035}
+    section nav{display:flex;gap:4px;width:max-content;margin:clamp(24px,4.7vh,65px) auto 0;padding:5px;border-radius:999px;background:#fffdf5;color:#112e29;box-shadow:0 5px 20px #0e2d2426;text-shadow:none;pointer-events:auto}
+    nav .action{min-height:44px;padding:0 17px;gap:8px;font-size:15px;font-weight:560;border-radius:999px;white-space:nowrap}
+    nav .action svg{width:19px;height:19px}
+    nav .telegram svg{fill:currentColor;stroke:none}
+    [data-access="showcase"] nav .saved{display:none}
+    nav .action:is(:focus-visible,:active){background:#0d2823;color:#fffcef;outline-offset:1px}
+    @media(hover:hover){nav .action:hover{background:#0d2823;color:#fffcef}}
+    @media(max-width:760px){
+      section nav{width:min(380px,94vw);padding:4px;gap:3px;border-radius:20px}
+      nav .action{flex:1;min-width:0;flex-direction:column;gap:3px;padding:4px 0;border-radius:16px;font-size:clamp(12px,3.3vw,14px);line-height:1.2}
+    }
+    .panels a{-webkit-tap-highlight-color:transparent;isolation:isolate;min-width:0;min-height:0;align-items:end;justify-content:space-between;padding:0 2.8vw clamp(22px,6vh,98px)}
+    .panels picture,.panels a>img{z-index:-2;pointer-events:none;background-size:cover;background-position:var(--x) var(--y)}
     .panels img{transition:opacity .28s;object-position:var(--x) var(--y)}
-    .panels a{--x:61%;--y:55%;--shade:0}
+    .panels a{--x:61%;--y:55%}
     .panels a:first-child{--x:59%;--y:50%}
-    .panels a:nth-child(2){--x:50%;--y:50%;--shade:.31}
-    .panels a::before,.panels a::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity var(--slide)}
-    .panels a::before{background:#000;opacity:var(--shade)}
-    .panels .selected::before{opacity:0}
-    .preview .panels a:not(.selected)::before{opacity:.42}
+    .panels a:nth-child(2){--x:50%;--y:50%}
+    .panels a::after,.panels a:nth-child(2)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+    .panels a:nth-child(2)::before{background:rgb(0 0 0 / 31%)}
     .panels a::after{background:linear-gradient(#04161380,transparent 25%,#05191355 41%,transparent 67%,#071c18c4)}
     .panels a+a::after{box-shadow:inset 1px 0 #fff6}
-    .panels .caption{position:relative;display:grid;text-shadow:0 1px 6px #03181599;transition:transform var(--slide)}
-    .panels b{font:620 clamp(20px,2.05vw,52px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.027em;white-space:nowrap;transition:font-size var(--slide)}
-    .panels i,.reset i{border-radius:50%;border:1px solid #fff9;width:clamp(40px,3.3vw,65px);aspect-ratio:1}
+    .panels .caption{position:relative;display:grid;text-shadow:0 1px 6px #03181599}
+    .panels b{font:620 clamp(20px,2.05vw,52px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.027em;white-space:nowrap}
     .panels a:focus-visible{outline-offset:-6px}
-    .panels i{flex:none;transition:opacity .2s,background-color .25s,color .25s,width var(--slide)}
-    .destination{position:absolute;top:calc(100% + 3px);white-space:nowrap;visibility:hidden;opacity:0;
-      font-size:clamp(15px,1.3vw,22px);font-weight:500;transition:opacity .16s}
-    .reset{font:620 clamp(20px,2vw,38px) "Inter Tight",sans-serif;letter-spacing:-.027em;margin-right:auto}
-    .reset:hover i,.selected i{background:#fffcef;color:#142e23}
-    .preview .brand{display:none}
-    section{transition:top var(--slide),transform var(--slide),opacity .24s,visibility .24s}
-    section h1,section p{transition:opacity .2s,visibility .2s}
-    section nav{transition:transform var(--slide)}
-    section .action{transition:transform .23s,min-height var(--slide),padding var(--slide),font-size var(--slide)}
-    .preview section h1,.preview section p{visibility:hidden;opacity:0}
-    .preview section{top:calc(clamp(14px,3.8vh,46px) + max(22px,1.65vw));transform:translateY(-100%)}
-    .preview nav{transform:translateY(50%)}
-    .preview nav a{min-height:44px;font-size:16px;padding:0 1.25em}
-    .preview .panels a:not(.selected){padding-inline:1.9vw}
-    .preview a:not(.selected) b{font-size:min(1.53vw,38px)}
-    .preview .panels a:not(.selected) i{opacity:0;pointer-events:none}
-    .selected b{font-size:min(3.6vw,7.5vh)}
-    .selected .caption{transform:translateY(calc(-1.35 * clamp(15px,1.3vw,22px) - 3px))}
-    .selected .destination{visibility:visible;opacity:1;transition-delay:.18s}
+    .panels i{flex:none;border-radius:50%;border:1px solid #fff9;width:clamp(40px,3.3vw,65px);aspect-ratio:1;transition:background-color .2s,color .2s}
+    .panels a:is(:focus-visible,:active) i{background:#fffcef;color:#142e23}
+    @media(hover:hover){.panels a:hover i{background:#fffcef;color:#142e23}}
+    .destination{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
     @media(max-width:950px) and (orientation:landscape),(max-height:550px){
       header{padding-block:8px;gap:12px}
-      .preview section{top:30px}
-      .preview nav a{padding:0 12px;font-size:14px}
-      .reset{font-size:0}
-      .reset i{font-size:15px}
       .panels b{font-size:2.1vw}
       .panels i{width:32px}
       section p{font-size:16px}
-      nav{margin-top:16px}
-      .action{min-height:44px}
+      section nav{margin-top:16px}
     }
     @media(orientation:portrait){
-
       header{padding-block:clamp(3px,1dvh,14px)}
       .brand svg{width:30px}
-      .panels{transition:grid-template-rows var(--slide)}
-      .panels a,.preview .panels a:not(.selected){padding:0 var(--edge) clamp(10px,1.8dvh,30px)}
+      .panels a{padding:0 var(--edge) clamp(10px,1.8dvh,30px)}
       .panels a+a::after{box-shadow:inset 0 1px #fff6}
       .panels a:first-child{--x:46%;--y:50%}
       .panels a:last-child{--x:58%;--y:40%}
@@ -351,27 +332,22 @@
       section{top:16.5%}
       h1{font-size:min(11.2vw,5.3dvh)}
       section p{font-size:clamp(13px,1.8dvh,21px);text-wrap:balance;max-width:88%;margin:2px auto 0}
-      nav{margin-top:clamp(7px,1.4dvh,24px)}
-      section .action{min-height:44px;font-size:clamp(14px,1.85dvh,18px)}
-      .panels b,.preview a:not(.selected) b{font-size:min(6.3vw,clamp(20px,2.75dvh,36px))}
-      .panels i,.reset i{width:36px}
-      .preview section{visibility:hidden;opacity:0;top:16.5%;transform:translateY(-50%)}
-      .preview nav{transform:none}
-      .selected b{font-size:min(7.7vw,4dvh,54px)}
+      section nav{margin-top:clamp(7px,1.4dvh,24px)}
+      .panels b{font-size:min(6.3vw,clamp(20px,2.75dvh,36px))}
+      .panels i{width:36px}
     }
     @media(max-height:710px) and (orientation:portrait){
       header{padding-block:1px}
       .panels a{padding-bottom:8px}
       section p{font-size:13px}
-      nav{margin-top:6px}
+      section nav{margin-top:6px}
     }
     @media(orientation:portrait) and (max-height:900px){
-      .panels a:not(.selected) i{width:32px}
-      .panels a:not(.selected){padding-bottom:1dvh}
+      .panels a i{width:32px}
+      .panels a{padding-bottom:1dvh}
       h1{font-size:min(10.4vw,4.8dvh)}
     }
 
-    .reset i{font:26px/1 sans-serif}
     .panels a:nth-child(1) picture{background-image:url(data:image/webp;base64,UklGRrQCAABXRUJQVlA4IKgCAACwDQCdASpQAC0APsFUpEwnpKOiLNgKqPAYCWwArZtyBI/DcguH/Vlbu24fsTH0Ym4/w3i94SoYJCZth2yifcC1mIYIeyAIQLFqQhYuN+GZktMgB/p33u2s0rlHjDi7582rStccdtPldV0LEbXNpeTgMFnaoWiAAP7xr7/5FVW6+FLbT5jeJ/agSHqI/+QY1+0k0eBVnxIDqPrlDCGHnL5tcxPCaZ1J0GxdoxzMe+WDoR9ABXdcohLxhg8DHOdLlYmxO/S4G3fGsXHBQ5RnO1rHyqcgtUcZlPSisc9/PPV32MAoEXGcbOKs4Azeg+AitWEhtzKchlBK/LeCNZTjX9/YPlLO6qjw6XVpLMp1+FIACCGuC5KMCxtaYpHvYfO6FfiREG+WtSUkjawP3hLC0DB32siYNHj7+CayZt3I7m6R/rJ7KeoeYwmd3hi1WfX9bd/AlQZwUACcjbrFSpZeSML5hDtJVWI/abLWFVcj1l3/4bWpyi8q+pvQjC4dnzkseujenwyViwFNdkobDmI28Fq0AFE7lldGkHClpCAHUOhiZeeXo4JwEoUlqG4YgcOzDUW1xWkUiyPTZ9LmJzKI25sfk7pVFYKBK11sqILDT3gUvVSpT15hXJ6p32X5w8kh9bOLiLunNCbMEDZxfzhxKE/Stsmj+MZ4Co+RH/aaIel83r7arrCywjqPSI2FRF7BaqmFXXzbLNym8WnArqNgUnsrf5DMb9GWIQPH+oT21nHgl/2nIRZpeNBVTWDXyhCwX+sDm3QJeWanVgnWejsYMuGlqWurlX3o7afApbm03PlROZX0SSqlCbh160AlepaJpCknpjY1kv/wA3nHY8K9yt69gcvhsqAkuQfSOjwZ/hRfBhM99I0+h5EzUl2798/BZQn50kBeBoAAAA==)}
     .panels a:nth-child(2) picture{background-image:url(data:image/webp;base64,UklGRpQBAABXRUJQVlA4IIgBAABwCACdASokAC0APsFSn0unpKKhsdM6APAYCWMAw2fR6XDUMp2fnNAoUX7T2TY711WPkyvupFPm81w4Hiebu/nt3ypunUFwS03HKigAAP7aFmFCsVAPpI3H5jz5OyvzUlcX7zsESH1F5xqXQQYNM8W3M+6+Rdk3DumuhJYISAnKhHxvPfN8OY0aqPAuRY8w3GgZfxVRI1uPiFUQDH24tZoJmo8siP5MSTop925QX64h9We/RGnatWtzXqPCIm9LGOfCk2JnUZKfMnQA4yXshVpYxilBC8jjJ3PV+6EXYVC09ZqhQqKOJHK0e+97yXf6NARj6GvkFcqV4CI3el6M/IcJRLsicIiPyj5ge3DeF5rk2ewtScvcw91WRwXLJLQucrBRNMy4LPTztOmKXyrIAFpvqBuPX88KejGHNvts974/L1yqfZxt0rB00K0i023GJUbibYHx0BotefHt9Hmppc5XvGGFgfn2WmT2YGtGCtTV/uspVCFe07T3ltkvooa9sqgAARxtdrAAAA==)}
     .panels a:nth-child(3) picture{background-image:url(data:image/webp;base64,UklGRlwBAABXRUJQVlA4IFABAACwCACdASotAC0APsFIoksno6MhsdZsAPAYCUmACdxmUFmJd//x/s/+BddHP/9aD8iizhmZpMIAijw1NAMxyIxDOa8jWt1nQ4x7TEHnkkQA/uDbaR3PBxD1cPsXLK08YwUE/5tffuzbDzSWKfjhzYPsnmDHtdOkH5d9Yh8uB3FAjEdLV6QcxcGUqDvDiElASvqP589j5an1GQlKoXeOiWjkwSiXa+FgSL5OSzGZYbmPHus+WCAhOVq0x4Q1H6mwEbzBDBaz3x0h1/nKinTQKSDPbzl3j9PCqLpSI52+9u+bvpbjbqJrTr80ihZAe+xhbxmXzLwKHhHzJOWn73QwWk3j5aRCWciZPzs4kp/7VHlLTqPuX452s18YNzHlYY+hQ3q1ke9Ju7CsPlfEajBJNX0+XPlEY43N1CWhgv7k0VusdiIFsz3VKWbzpc3DBHoAAAA=)}
@@ -391,19 +367,15 @@
       .info{min-height:34px}
       h1{font-size:24px}
       section p{font-size:12px;max-width:98%}
-      section .action{min-height:40px}
-      nav{margin-top:4px}
-      .panels a:not(.selected) i{width:26px}
-      .panels a:not(.selected) b{font-size:17px}
+      section nav{margin-top:4px;padding-block:0}
+      section nav .action{gap:1px;padding:0}
+      .panels a i{width:26px}
+      .panels a b{font-size:17px}
     }
     @media(max-height:500px) and (orientation:landscape){
       .welcome-contacts{font-size:11px;gap:0 10px;padding:1px 5px}
       .welcome-contacts a{min-height:24px}
       .panels a{padding-bottom:10px}
-      .preview nav a{padding:0 8px;min-height:40px}
-      .preview nav{gap:4px}
-      .preview section{left:10%;right:21%}
-      .preview .reset i{width:32px}
     }
   </style>
   <template id="welcome-art">
@@ -419,14 +391,36 @@
         if (['lang', 'tier', 'theme', 'src'].includes(key) || key.startsWith('utm_')) target.searchParams.append(key, value);
       }
     }
-    const welcomeKeys = new AbortController();
+    const aboutDialog = document.getElementById('about');
+    const aboutButton = document.querySelector('#welcome-scene .info');
+    aboutButton.onclick = () => {
+      aboutDialog.querySelector('details').open = false;
+      aboutDialog.showModal();
+      aboutDialog.querySelector('.story').scrollTop = 0;
+    };
+    aboutDialog.querySelector('.close').onclick = () => aboutDialog.close();
+    aboutDialog.onclick = event => {
+      const box = aboutDialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) aboutDialog.close();
+    };
+    aboutDialog.querySelector('details').ontoggle = event => {
+      if (event.target.open) event.target.scrollIntoView({block:'nearest'});
+    };
     if (!direct) {
       const scene = document.getElementById('welcome-scene');
+      const source = (entryParams.get('src') || entryParams.get('utm_source') || '').replace(/[^A-Za-z0-9_-]/g, '');
+      if (source) {
+        const telegram = new URL(scene.querySelector('.telegram').href);
+        telegram.searchParams.set('start', ('site_' + source).slice(0, 64));
+        scene.querySelector('.telegram').href = telegram.href;
+      }
+      if (!document.body.dataset.access && entryParams.get('tier') === 'showcase') scene.querySelector('.saved').remove();
       document.title = 'Bali Places';
       document.querySelector('meta[name="theme-color"]').content = '#181818';
       const language = scene.querySelector('#language');
       const labels = Array.from(scene.querySelectorAll('[data-en]'), node => [node, node.textContent]);
-      const destinations = Array.from(scene.querySelectorAll('a.map, a.list'), link => [link, link.href]);
+      const destinations = Array.from(scene.querySelectorAll('a.map, a.list, a.saved'), link => [link, link.href]);
       const controls = Array.from(scene.querySelectorAll('[data-label]'), node => [node, node.ariaLabel]);
       function renderLanguage() {
         const url = new URL(location.href);
@@ -457,79 +451,6 @@
         renderLanguage();
       });
 
-      const $ = selector => scene.querySelector(selector);
-      const dialog = $('#about');
-      $('.info').onclick = () => {
-        $('details').open = false;
-        dialog.showModal();
-        $('.story').scrollTop = 0;
-      };
-      $('.close').onclick = () => dialog.close();
-      dialog.onclick = event => {
-        const box = dialog.getBoundingClientRect();
-        if (event.clientX < box.left || event.clientX > box.right ||
-            event.clientY < box.top || event.clientY > box.bottom) dialog.close();
-      };
-      $('details').ontoggle = event => {
-        if (event.target.open) event.target.scrollIntoView({block:'nearest'});
-      };
-      const panels = $('.panels');
-      const reset = $('.reset');
-      let pending;
-      let selected;
-      let touch;
-      let candidate;
-      function cancelPreview() {
-        clearTimeout(pending);
-        candidate = null;
-      }
-
-      function previewLandscape(panel) {
-        cancelPreview();
-        if (selected === panel) return;
-        scene.classList.add('interactive');
-        selected?.classList.remove('selected');
-        selected = panel;
-        selected?.classList.add('selected');
-        scene.classList.toggle('preview', !!panel);
-        reset.hidden = !panel;
-      }
-
-      for (const panel of panels.children) {
-        // Let the pointer cross the cover on its way to the map buttons.
-        panel.onpointermove = event => {
-          if (event.pointerType !== 'mouse' || (!event.clientX && !event.clientY)) return;
-          if (candidate === panel || selected === panel) return;
-          cancelPreview();
-          candidate = panel;
-          pending = setTimeout(() => previewLandscape(panel), selected ? 100 : 250);
-        };
-        panel.onpointerleave = cancelPreview;
-        panel.onfocus = () => {
-          if (panel.matches(':focus-visible')) previewLandscape(panel);
-        };
-        panel.onpointerdown = event => { touch = event.pointerType !== 'mouse'; };
-        panel.onclick = event => {
-          // The arrow always opens the map directly, even on the first tap.
-          if (touch && event.detail && selected !== panel && !event.target.closest('i, .destination')) {
-            event.preventDefault();
-            previewLandscape(panel);
-          }
-        };
-      }
-
-      reset.onclick = () => previewLandscape(null);
-      // A mouse hover leaves keyboard focus on the document body.
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !dialog.open) previewLandscape(null);
-      }, {signal: welcomeKeys.signal});
-      scene.addEventListener('focusin', event => {
-        if (event.target.closest('header, dialog') && event.target !== reset) previewLandscape(null);
-      });
-      scene.addEventListener('pointerleave', event => {
-        if (event.pointerType === 'mouse') previewLandscape(null);
-      });
-
       // Only the fonts wait for the full document.
       window.addEventListener('load', () => {
         scene.prepend(document.importNode(document.getElementById('welcome-art').content, true));
@@ -553,7 +474,7 @@
   <header>
     <h1><a href="./"><svg aria-hidden="true"><use href="#icon-sun"/></svg>Bali Places</a></h1>
     <nav aria-label="Ссылки и язык">
-      <a id="telegram" href="https://t.me/bali_reels_map_bot?start=site" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg><span>Telegram</span></a>
+      <a id="telegram" href="https://t.me/bali_reels_map_bot?start=site" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true"><use href="#icon-telegram"/></svg><span>Telegram</span></a>
       <a id="language" href="?lang=en" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
     </nav>
   </header>
@@ -726,10 +647,9 @@
   <script>
     const guide = document.getElementById('guide');
     function mountGuide() {
-      welcomeKeys.abort();
       clearTimeout(pendingDocument);
       const params = new URLSearchParams(location.search);
-      if (!direct) window.baliEvent?.(params.get('view') === 'list' ? 'list' : 'map');
+      if (!direct) window.baliEvent?.(params.get('view'));
       const en = params.get('lang') === 'en';
       if (!direct) document.title = 'Bali Places — карта Бали';
       document.querySelector('meta[name="theme-color"]').content = '#fffdf5';
@@ -777,13 +697,26 @@
         const covers = Array.from(document.querySelectorAll('.panels picture img'), img => img.currentSrc.split('/').pop());
         navigator.serviceWorker.ready.then(worker => worker.active?.postMessage({covers})).catch(() => {});
       }
+      if (!document.body.dataset.collection) {
+        aboutDialog.close();
+        aboutDialog.querySelector('.about-actions').remove();
+        if (direct && en) {
+          aboutButton.textContent = aboutButton.dataset.en;
+          for (const node of aboutDialog.querySelectorAll('[data-en]')) node.textContent = node.dataset.en;
+          const close = aboutDialog.querySelector('.close');
+          close.ariaLabel = close.dataset.label;
+        }
+        screenContent.querySelector('header nav').prepend(aboutButton);
+        screenContent.append(aboutDialog);
+        document.head.append(document.getElementById('about-style'));
+      }
       document.body.replaceChildren(document.getElementById('symbols'), loadingScreen, screenContent);
     }
     if (direct) mountGuide();
     else {
       // The guide template has already arrived. Avoid another HTML round-trip on the same origin.
       document.getElementById('welcome-scene').addEventListener('click', event => {
-        const link = event.target.closest('a.map, a.list');
+        const link = event.target.closest('a.map, a.list, a.saved');
         if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey ||
             event.altKey || event.button !== 0 || link.target || link.origin !== location.origin) return;
         event.preventDefault();
