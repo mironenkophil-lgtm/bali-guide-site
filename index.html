@@ -132,24 +132,22 @@
       <button class="close" aria-label="Закрыть" data-label="Close" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     </div>
     <div class="story" tabindex="0">
-      <p><span data-en="Bali Places brings together">В Bali Places собраны</span> <span id="place-count" data-en="855 places">855 мест</span> <span data-en="across Bali, Nusa Penida and Nusa Lembongan. Pick a neighbourhood to find a breakfast spot, a waterfall or a good view of the sunset.">на Бали, Нуса-Пениде и Лембонгане. Выберите район, чтобы найти кафе для завтрака, водопад или смотровую с видом на закат.</span></p>
-      <h3 data-en="Where we found them">Как мы выбирали места</h3>
-      <p data-en="Our sources include 125 videos from 18 YouTube channels and posts from 76 Instagram accounts.">В основе карты — 125 видео с 18 каналов YouTube и публикации 76 аккаунтов в Instagram.</p>
-      <p data-en="We watched Russian-language vlogs by Katya Adushkina and Liza Rudkevich, and English-language videos by Jasmine Bickel, Olivia May and Maya Lee.">Среди русскоязычных авторов — Катя Адушкина и Лиза Рудкевич. Среди англоязычных — Jasmine Bickel, Olivia May и Maya Lee.</p>
+      <p><span data-en="We’ve mapped">Мы собрали</span> <span id="place-count" data-en="855 places">855 мест</span> <span data-en="across Bali, Nusa Penida and Nusa Lembongan.">на Бали, Нуса‑Пениде и Лембонгане.</span></p>
+      <p data-en="Our sources include 125 YouTube videos and posts from 76 Instagram accounts.">Среди наших источников — 125 видео на YouTube и публикации 76 аккаунтов в Instagram.</p>
+      <p data-en="Premium lets you find places by channel and compare creators’ opinions.">В Премиуме можно найти места из любимых влогов и сравнить впечатления разных авторов.</p>
       <details>
-        <summary data-en="All 18 YouTube channels">Все 18 каналов YouTube</summary>
+        <summary data-en="18 YouTube channels">18 каналов YouTube</summary>
         <ul>
           <li>Adelle</li><li>Allison Baek</li><li>Atelier Romy</li>
           <li>Hamimommy</li><li>Jasmine Bickel</li><li>kiana</li>
           <li>Maya Beatriz</li><li>Maya Lee</li><li>Momo Travel</li>
           <li>Olivia May</li><li>Ralph &amp; Sam</li><li>Riri Travels</li>
           <li>romanova katya</li><li>Sam and Victor</li><li>The Fit Nomads</li>
-          <li data-en="Anzhela (@620sq)">Анжела</li>
+          <li data-en="Anzhela">Анжела</li>
           <li data-en="Katya Adushkina">Катя Адушкина</li>
           <li data-en="Liza Rudkevich">Лиза Рудкевич</li>
         </ul>
       </details>
-      <p data-en="In Premium, filter places by YouTube channel and compare creators’ impressions. For example, Katya Adushkina walked all the way down to Kelingking Beach. The Fit Nomads turned back halfway.">Катя Адушкина спустилась до самого пляжа Келингкинг, а The Fit Nomads вернулись с полпути. В Премиуме можно сравнить впечатления авторов и найти места из влогов любимого блогера.</p>
     </div>
     <div class="about-actions">
       <span data-en="Explore 15 places for free">15 мест открыты бесплатно</span>
@@ -238,27 +236,23 @@
     #about .close svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
     #about[open]{display:flex;flex-direction:column}
     .heading,.about-actions{display:flex;align-items:center;justify-content:space-between;padding-inline:var(--gutter);flex:none}
-    .heading{padding-block:22px 10px}
-    .heading h2{margin:0;font:620 36px/1.2 "Inter Tight",sans-serif;letter-spacing:-.027em}
-    .story{overflow-y:auto;overscroll-behavior:contain;padding:0 var(--gutter) 18px;scrollbar-width:thin}
+    .heading{padding-block:18px 14px}
+    .heading h2{margin:0;font-size:26px;line-height:1.2;font-weight:620;letter-spacing:-.025em}
+    .story{overflow-y:auto;overscroll-behavior:contain;padding:0 var(--gutter) 6px;scrollbar-width:thin;font-size:16px;line-height:1.5}
     .story:focus-visible{outline-offset:-3px}
-    .story p{line-height:1.45;margin:10px 0 0;font-weight:400;text-wrap:pretty}
-    .story h3{margin:22px 0 0;font-size:21px;letter-spacing:-.025em}
-    #about details{border-block:1px solid #17382c35;margin:18px 0}
-    #about summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:48px;font-weight:650}
+    .story p{margin:0 0 14px;text-wrap:pretty}
+    #about details{border-top:1px solid #17382c35;margin-top:18px}
+    #about summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:50px;font-weight:500}
     #about summary::-webkit-details-marker{display:none}
-    #about summary::after{content:'+';font-size:24px;font-weight:400}
-    #about details[open] summary::after{content:'−'}
-    .story ul{list-style:none;padding:0;margin:0 0 16px;columns:2;column-gap:20px;line-height:1.75;font-size:15px}
+    #about summary::after{content:'';width:8px;height:8px;margin:0 5px 4px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+    #about details[open] summary::after{transform:rotate(225deg);margin-block:4px 0}
+    .story ul{list-style:none;padding:0;margin:0 0 12px;columns:2;column-gap:20px;line-height:1.8}
     .story li{break-inside:avoid}
     .about-actions{padding-block:18px 22px;gap:14px;border-top:1px solid #17382c20;font-size:15px;font-weight:500}
     .about-actions .action{width:auto;padding-inline:1.3em}
     @media(max-width:520px){
-      .heading{padding-block:14px 6px}
-      .heading h2{font-size:30px}
-      .story p{font-size:16px;line-height:1.4}
-      .story h3{font-size:19px;margin-top:18px}
-      .story ul{font-size:14px;column-gap:12px}
+      .heading{padding-block:14px 12px}
+      .story ul{column-gap:12px}
       .about-actions{flex-direction:column;gap:9px;padding-block:12px 16px;font-size:14px}
       .about-actions .action{width:100%;min-height:48px}
     }
