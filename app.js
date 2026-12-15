@@ -1252,6 +1252,7 @@ function renderSaved() {
 function showView(name, fitPlaces = true) {
   const trip = $('trip-dialog');
   if (state.view === 'trip' && name !== 'trip') trip.close();
+  if (state.view && state.view !== name) window.baliEvent?.('view_' + name);
   state.view = name;
   const personal = name === 'saved' || name === 'trip';
   document.body.classList.toggle('personal', personal);
@@ -1599,7 +1600,7 @@ function reportMapProblem(provider, code) {
   fetch(endpoint, {method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
     headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({provider, code})}).catch(() => {});
 }
-function monitorMapTiles(base, gl) {
+function monitorMapTiles(base, gl, recover) {
   let errors = [], reportedAt = -Infinity;
   base.on(gl ? 'error' : 'tileerror', event => {
     const now = Date.now();
@@ -1611,8 +1612,58 @@ function monitorMapTiles(base, gl) {
       : /webgl|context/i.test(error?.message || '') ? 'webgl'
       : /network|fetch|load|ajax/i.test(error?.message || '') ? 'network' : 'unknown';
     reportMapProblem(gl ? 'vector' : 'raster', code);
+    window.baliEvent?.((gl ? 'vector_' : 'raster_') + code);
+    recover?.();
   });
   base.on(gl ? 'idle' : 'load', () => {errors = [];});
+}
+
+function installBase(map) {
+  const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+  let vector, fallback = false, timer;
+  function raster(reason) {
+    if (fallback) return;
+    fallback = true;
+    clearTimeout(timer);
+    if (vector && map.hasLayer(vector)) {
+      // The Leaflet adapter assumes its GL constructor completed, even when WebGL failed.
+      if (!vector.getMaplibreMap()) vector.onRemove = () => vector.getContainer()?.remove();
+      map.removeLayer(vector);
+    }
+    window.baliEvent?.(reason);
+    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      {maxZoom:19, crossOrigin:true, attribution:osm});
+    monitorMapTiles(tiles, false);
+    tiles.once('tileload', () => window.baliEvent?.('raster_ok'));
+    tiles.addTo(map);
+  }
+  if (typeof L.maplibreGL !== 'function' || typeof maplibregl === 'undefined') return raster('raster');
+  try {
+    if (!document.createElement('canvas').getContext('webgl')) return raster('raster');
+    vector = L.maplibreGL({style:'vendor/map-style.json', attribution:'<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> ' + osm});
+    vector.addTo(map);
+    const gl = vector.getMaplibreMap();
+    // Never remove MapLibre in the middle of its own event dispatch.
+    const recover = () => setTimeout(() => raster('fallback'), 0);
+    monitorMapTiles(gl, true, recover);
+    gl.once('webglcontextlost', recover);
+    let received = false;
+    gl.on('sourcedata', event => {
+      if (received || fallback || event.sourceId !== 'openmaptiles' || !event.tile ||
+          event.tile.state !== 'loaded') return;
+      received = true;
+      clearTimeout(timer);
+      window.baliEvent?.('vector_ok');
+    });
+    function checkTiles() {
+      if (received || fallback || !navigator.onLine) return;
+      if (document.hidden) document.addEventListener('visibilitychange', checkTiles, {once:true});
+      else raster('vector_timeout');
+    }
+    timer = setTimeout(checkTiles, 9000);
+  } catch {
+    raster('gl_error');
+  }
 }
 
 function restoreFilters(params) {
@@ -1644,10 +1695,12 @@ function restoreFilters(params) {
 }
 
 async function start() {
+  window.baliEvent?.('app');
   applyTelegramSource();
   const response = await fetch(datasetPath + 'places.json', {cache: 'no-cache'});
   if (!response.ok) throw new Error(t('Не удалось загрузить подборку'));
   const data = await response.json(); state.places = data.places;
+  window.baliEvent?.('data');
   state.lockedPlaces = showcase ? data.lockedPlaces || [] : [];
   if (showcase) {
     $('mark-label').hidden = true;
@@ -1724,12 +1777,7 @@ async function start() {
     credit.classList.add('folded');
     credit.addEventListener('click', event => {if (!event.target.closest('a')) credit.classList.toggle('folded'); else if (credit.classList.contains('folded')) {event.preventDefault(); credit.classList.remove('folded');}});
     L.control.zoom({position: 'topright', zoomInTitle: t('Приблизить'), zoomOutTitle: t('Отдалить')}).addTo(state.map);
-    // Warm base: OpenFreeMap vector tiles (free, commercial use allowed) in the site colors, vendor/map-style.json.
-    // Phones without WebGL get the plain OSM raster; crossOrigin lets sw.js save those tiles.
-    const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-    const gl = typeof L.maplibreGL === 'function' && !!document.createElement('canvas').getContext('webgl');
-    const tiles = (gl ? L.maplibreGL({style: 'vendor/map-style.json', attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> ' + osm})
-      : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, crossOrigin: true, attribution: osm})).addTo(state.map);
+    installBase(state.map);
     state.emojiCanvas = emojiRenderer();
     // Markercluster culls offscreen pins. Only drawDistricts decides when to group them.
     state.pins = L.markerClusterGroup({animate: false, disableClusteringAtZoom: 1, chunkedLoading: true});
@@ -1758,9 +1806,8 @@ async function start() {
       dot.bindPopup?.(() => lockedPopup(p), {maxWidth: 260});
       return dot;
     })).addTo(state.map);
-    monitorMapTiles(gl ? tiles.getMaplibreMap() : tiles, gl);
     new ResizeObserver(() => runProgrammaticMove(() => state.map.invalidateSize())).observe($('map-panel'));
-  } else {reportMapProblem('library', 'unavailable');}
+  } else {window.baliEvent?.('library_error'); reportMapProblem('library', 'unavailable');}
   checkIncomingMarks();
   checkIncomingTrip();
   if (!showcase) syncTripUI();
@@ -2188,4 +2235,8 @@ function endCarouselDrag() {
 }
 document.addEventListener('pointerup', endCarouselDrag);
 document.addEventListener('pointercancel', endCarouselDrag);
-start().catch(error => {$('count').textContent = t('Ошибка загрузки'); $('cards').innerHTML = `<div class="empty"><strong>${escaped(error.message)}</strong>${t('Обновите страницу.')}</div>`;});
+start().then(() => window.guideProgress?.('ready')).catch(error => {
+  window.guideProgress?.('error');
+  $('count').textContent = t('Ошибка загрузки');
+  $('cards').innerHTML = `<div class="empty"><strong>${escaped(error.message)}</strong>${t('Обновите страницу.')}</div>`;
+});

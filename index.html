@@ -17,6 +17,12 @@
   <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
   <link rel="apple-touch-icon" href="icon-192.png">
   <style>:where(svg[aria-hidden="true"]:not([width])){width:1em;height:1em}</style>
+  <style>
+    #guide-loading{position:fixed;inset:0;z-index:10000;display:grid;place-content:center;
+      gap:14px;text-align:center;background:#f9f7f3;color:#193e38;font:17px/1.5 system-ui,sans-serif}
+    #guide-loading[hidden]{display:none}
+    #guide-loading a{color:inherit;text-decoration:underline;padding:12px}
+  </style>
 </head>
 <body data-access="showcase">
   <noscript><p>Для карты нужен JavaScript.</p></noscript>
@@ -27,13 +33,26 @@
     <symbol id="icon-saved" viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-1 7 6 0 12 6.5 18 0 25 7 20.2 12.6Z"/></symbol>
     <symbol id="icon-trip" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
   </svg>
+  <div id="guide-loading" role="status" hidden><span>Загружаем карту…</span><a id="guide-retry" hidden>Повторить</a></div>
   <script>
+    const loadingScreen = document.getElementById('guide-loading');
     const entryParams = new URLSearchParams(location.search);
     const guideKeys = ['view', 'place', 'trip', 'marks', 'q', 'area', 'type', 'category', 'price',
       'atmosphere', 'collection', 'blogger', 'open', 'mark', 'similar', 'focus', 'bounds', 'sort'];
     const direct = !!document.body.dataset.collection || guideKeys.some(key => entryParams.has(key)) ||
       new URLSearchParams(location.hash.slice(1)).has('marks');
-    if (direct) document.body.classList.add('direct');
+    let pendingDocument;
+    if (direct) {
+      pendingDocument = setTimeout(() => {
+        const retry = loadingScreen.lastChild;
+        retry.href = location.href;
+        if (entryParams.get('lang') === 'en') retry.textContent = 'Try again';
+        retry.hidden = false;
+      }, 5000);
+      document.body.classList.add('direct');
+      loadingScreen.hidden = false;
+      if (entryParams.get('lang') === 'en') loadingScreen.firstChild.textContent = 'Loading…';
+    }
   </script>
   <style>
     body:not(.direct){margin:0;background:#0b3847;color:white;font:16px sans-serif}
@@ -94,30 +113,50 @@
       const scene = document.getElementById('welcome-scene');
       const photo = document.getElementById('welcome-photo').content;
       const frame = document.importNode(photo, true);
-      const img = frame.querySelector('img');
       scene.prepend(frame);
-      if (location.hostname === 'baliplaces.ru') {
-        const mirror = 'https://mironenkophil-lgtm.github.io/bali-guide-site/';
-        let backup;
-        function tryMirror() {
-          if (backup || (img.complete && img.naturalWidth)) return;
-          const copy = photo.cloneNode(true);
-          for (const el of copy.querySelectorAll('[srcset]')) {
-            el.srcset = el.srcset.replaceAll('intro/', mirror + 'intro/');
-          }
-          const fallback = copy.querySelector('img');
-          fallback.src = mirror + fallback.getAttribute('src');
-          backup = document.importNode(copy.querySelector('picture'), true);
-          scene.append(backup);
+    }
+  </script>
+  <script>
+    if (!direct && location.hostname === 'baliplaces.ru') {
+      const scene = document.getElementById('welcome-scene');
+      const photo = document.getElementById('welcome-photo').content;
+      const img = scene.querySelector('picture img');
+      const mirror = 'https://mironenkophil-lgtm.github.io/bali-guide-site/';
+      let backup;
+      function tryMirror() {
+        if (!scene.isConnected || backup || (img.complete && img.naturalWidth)) return;
+        const copy = photo.cloneNode(true);
+        for (const el of copy.querySelectorAll('[srcset]')) {
+          el.srcset = el.srcset.replaceAll('intro/', mirror + 'intro/');
         }
-        const timer = setTimeout(tryMirror, 2000);
-        img.onerror = tryMirror;
-        img.onload = () => {
-          clearTimeout(timer);
-          backup?.remove();
-          backup = null;
-        };
+        const fallback = copy.querySelector('img');
+        fallback.src = mirror + fallback.getAttribute('src');
+        backup = document.importNode(copy.querySelector('picture'), true);
+        scene.append(backup);
       }
+      const timer = setTimeout(tryMirror, 2000);
+      img.onerror = tryMirror;
+      img.onload = () => {
+        clearTimeout(timer);
+        backup?.remove();
+        backup = null;
+      };
+    }
+    // Only the private origin issues a random page ID. Never transmit the URL or browser text.
+    const visit = document.querySelector('meta[name="bali-open"]')?.content;
+    if (visit) {
+      let sequence = 0;
+      window.baliEvent = code => {
+        fetch('/map-event', {method:'POST', body:visit + ' ' + (++sequence) + ' ' + code,
+          keepalive:true, credentials:'omit', referrerPolicy:'no-referrer'}).catch(() => {});
+      };
+      const view = entryParams.get('view');
+      window.baliEvent(!direct ? 'welcome' : ['list','trip','saved'].includes(view) ? view : 'map');
+      addEventListener('pageshow', event => {if (event.persisted) window.baliEvent('restore');});
+      document.addEventListener('click', event => {
+        const link = event.target.closest('#welcome-scene a.map, #welcome-scene a.list');
+        if (link) window.baliEvent(link.matches('.map') ? 'click_map' : 'click_list');
+      }, true);
     }
   </script>
   <style>
@@ -465,23 +504,69 @@
   </template>
   <script>
     const guide = document.getElementById('guide');
-    if (direct) {
+    function mountGuide() {
+      clearTimeout(pendingDocument);
+      const params = new URLSearchParams(location.search);
+      if (!direct) window.baliEvent?.(params.get('view') === 'list' ? 'list' : 'map');
+      const en = params.get('lang') === 'en';
+      if (!direct) document.title = 'Bali Places — карта Бали';
+      document.querySelector('meta[name="theme-color"]').content = '#f9f7f3';
+      document.body.classList.add('direct');
+      loadingScreen.hidden = false;
+      const message = loadingScreen.firstChild, retry = loadingScreen.lastChild;
+      message.textContent = en ? 'Loading…' : 'Загружаем…';
+      retry.href = location.href;
+      retry.textContent = en ? 'Try again' : 'Повторить';
+      let styled = false, ready = false;
+      function delay(code) {
+        if (loadingScreen.hidden) return;
+        clearTimeout(timer);
+        window.baliEvent?.(code);
+        message.textContent = en ? 'Taking longer than usual' : 'Загрузка занимает больше времени, чем обычно';
+        retry.hidden = false;
+      }
+      const timer = setTimeout(() => delay(styled ? 'slow_app' : 'slow_css'), 5000);
+      window.guideProgress = step => {
+        if (step === 'error') return delay('app_error');
+        if (step === 'css') styled = true;
+        if (step === 'ready') ready = true;
+        window.baliEvent?.(step);
+        if (styled && ready) {
+          clearTimeout(timer);
+          loadingScreen.hidden = true;
+          window.baliEvent?.('visible');
+        }
+      };
       const screenContent = document.importNode(guide.content, true);
       const home = new URL(location.href);
       home.search = home.hash = '';
-      copyEntryParams(entryParams, home);
+      copyEntryParams(params, home);
       screenContent.querySelector('h1 a').href = home.href;
-      // Template stylesheets load asynchronously. Keep layout measurable for Leaflet.
       const guideStyle = screenContent.querySelector('link[href^="style.css"]');
-      if (guideStyle) {
-        document.body.style.visibility = 'hidden';
-        guideStyle.onload = guideStyle.onerror = () => { document.body.style.visibility = ''; };
+      guideStyle.onload = () => window.guideProgress('css');
+      guideStyle.onerror = () => delay('css_error');
+      // Keep dependencies in order without blocking the loading message.
+      for (const script of screenContent.querySelectorAll('script[src]')) {
+        script.async = false;
+        script.onerror = () => delay('script_error');
       }
-      // Dynamically inserted scripts must keep the original dependency order.
-      for (const script of screenContent.querySelectorAll('script[src]')) script.async = false;
-      document.body.replaceChildren(document.getElementById('symbols'), screenContent);
-    } else {
-      guide.remove();
+      document.body.replaceChildren(document.getElementById('symbols'), loadingScreen, screenContent);
+    }
+    if (direct) mountGuide();
+    else {
+      // The guide template has already arrived. Avoid another HTML round-trip on the same origin.
+      document.querySelector('#welcome-scene nav').addEventListener('click', event => {
+        const link = event.target.closest('a.map, a.list');
+        if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey ||
+            event.altKey || event.button !== 0 || link.target || link.origin !== location.origin) return;
+        event.preventDefault();
+        history.replaceState({welcome:true}, '', location.href);
+        history.pushState(null, '', link.href);
+        addEventListener('popstate', e => {
+          if (e.state?.welcome) {e.stopImmediatePropagation(); location.reload();}
+        });
+        mountGuide();
+      });
     }
   </script>
 </body>
