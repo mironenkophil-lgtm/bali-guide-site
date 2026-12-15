@@ -24,7 +24,7 @@
     #guide-loading a{color:inherit;text-decoration:underline;padding:12px}
   </style>
 </head>
-<body data-access="showcase">
+<body data-access="showcase" data-thumbs>
   <noscript><p>Для карты нужен JavaScript.</p></noscript>
   <div id="guide-loading" role="status" hidden><span>Загружаем карту…</span><a id="guide-retry" hidden>Повторить</a></div>
   <script>
@@ -78,12 +78,19 @@
       </nav>
     </section>
     <template id="landscapes">
-      <picture><source media="(max-width:900px)" srcset="intro/kelingking-mobile.webp?v=1"><img src="intro/kelingking-desktop.webp?v=1" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
       <picture>
-        <source type="image/avif" media="(max-width:900px)" srcset="intro/sekumpul-mobile.avif?v=2">
+        <source type="image/avif" media="(max-width:900px)" srcset="intro/kelingking-panel-mobile.avif?v=1">
+        <source type="image/avif" media="(max-width:2160px)" srcset="intro/kelingking-panel-desktop.avif?v=1">
+        <source media="(max-width:900px)" srcset="intro/kelingking-mobile.webp?v=1"><img src="intro/kelingking-desktop.webp?v=1" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
+      <picture>
+        <source type="image/avif" media="(max-width:900px)" srcset="intro/sekumpul-panel-mobile.avif?v=1">
+        <source type="image/avif" media="(max-width:2160px)" srcset="intro/sekumpul-panel-desktop.avif?v=1">
         <source type="image/avif" srcset="intro/sekumpul-desktop.avif?v=2">
         <source media="(max-width:900px)" srcset="intro/sekumpul-mobile.webp?v=2"><img src="intro/sekumpul-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
-      <picture><source media="(max-width:900px)" srcset="intro/batur-mobile.webp?v=2"><img src="intro/batur-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
+      <picture>
+        <source type="image/avif" media="(max-width:900px)" srcset="intro/batur-panel-mobile.avif?v=1">
+        <source type="image/avif" media="(max-width:2160px)" srcset="intro/batur-panel-desktop.avif?v=1">
+        <source media="(max-width:900px)" srcset="intro/batur-mobile.webp?v=2"><img src="intro/batur-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
     </template>
     <div class="panels">
       <a class="map" href="?view=map&amp;place=532de38572fc">
@@ -290,7 +297,7 @@
     }
     .panels a{-webkit-tap-highlight-color:transparent;isolation:isolate;min-width:0;min-height:0;align-items:end;justify-content:space-between;padding:0 2.8vw clamp(22px,6vh,98px)}
     .panels picture,.panels a>img{z-index:-2;pointer-events:none;background-size:cover;background-position:var(--x) var(--y)}
-    .panels img{transition:opacity .28s;object-position:var(--x) var(--y)}
+    .panels img{object-position:var(--x) var(--y)}
     .panels a{--x:61%;--y:55%}
     .panels a:first-child{--x:59%;--y:50%}
     .panels a:nth-child(2){--x:50%;--y:50%}
@@ -454,15 +461,12 @@
   <template id="guide">
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
-  <link rel="stylesheet" href="vendor/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=60">
+  <link rel="stylesheet" href="style.css?v=61">
   <link id="theme" rel="stylesheet" href="theme.css?v=52">
   <!-- Прежний белый вид: ?theme=classic, светлый: ?theme=warm; выбор запоминается в браузере. -->
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
   <script defer src="vendor/leaflet.js"></script>
   <script defer src="vendor/leaflet.markercluster.js"></script>
-  <script defer src="vendor/maplibre-gl.js"></script>
-  <script defer src="vendor/leaflet-maplibre-gl.js"></script>
   <script defer src="i18n.js"></script>
   <script defer src="app.js"></script>
   <header>
@@ -673,7 +677,24 @@
           window.baliEvent?.('visible');
         }
       };
+      const rules = document.querySelector('script[type="speculationrules"]');
+      if (rules) document.head.append(rules);
       const screenContent = document.importNode(guide.content, true);
+      // Start both data files alongside the scripts. The tariff sandbox selects its own path later.
+      if (!screenContent.querySelector('script[src="tariff-preview.js"]')) {
+        const files = en ? ['places.json', 'places.en.json'] : ['places.json'];
+        window.guideData = Promise.all(files.map(file => fetch(file, {cache:'no-cache'})));
+        window.guideData.catch(() => {}); // start() handles the error when app.js is ready.
+      }
+      if (params.get('place') || !['list', 'saved', 'trip'].includes(params.get('view'))) {
+        // Fetch the vector library in parallel without holding up interaction with pins.
+        const renderer = document.createElement('link');
+        renderer.rel = 'preload';
+        renderer.as = 'script';
+        renderer.fetchPriority = 'low';
+        renderer.href = 'vendor/maplibre-gl.js';
+        if (window.WebGLRenderingContext) document.head.append(renderer);
+      }
       const home = new URL(location.href);
       home.search = home.hash = '';
       copyEntryParams(params, home);

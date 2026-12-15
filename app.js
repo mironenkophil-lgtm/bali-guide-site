@@ -754,7 +754,8 @@ function photoCredit(p, index = 0) {
   return `<details class="photo-credit" data-credit-index="${index}"${index ? ' hidden' : ''}><summary aria-label="${t('Фото')}">©</summary><span>${t('Фото')}: ${link(source, author)}${title}${rights} · ${t('уменьшено и кадрировано при показе')}</span></details>`;
 }
 function photoGallery(p, imgClass, lazy = true) {
-  const photos = placePhotos(p);
+  const photos = placePhotos(p).map(src => imgClass === 'card-photo' && document.body.dataset?.thumbs !== undefined
+    ? src.replace(/^photos\//, 'thumbs/') : src);
   if (!photos.length) return '';
   const name = label(p, 'name');
   const attrs = lazy ? ' loading="lazy" decoding="async"' : '';
@@ -1090,9 +1091,12 @@ function buildTripFromWant(openAfter = false) {
     openTripDialog();
   }
 }
-function card(p, now) {
+function cardBody(p, now) {
   const media = photoGallery(p, 'card-photo', true) || `<div class="photo-wrap"><div class="card-photo card-placeholder" aria-hidden="true">${categoryIcon(p.category)}</div></div>`;
-  return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"><div class="card-top">${media}<div class="card-heading">${placeTitle(p, `<h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>`)}${meta(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}${placeActions(p)}</div></div></article>`;
+  return `<div class="card-top">${media}<div class="card-heading">${placeTitle(p, `<h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>`)}${meta(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}${placeActions(p)}</div></div>`;
+}
+function card(p, now, pending = false) {
+  return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}">${pending ? '' : cardBody(p, now)}</article>`;
 }
 // One grouping for the map, the list, the downloads and the bot (operator 30.11): build.py sets `area` to the nearest
 // district from districts.py and orders the places by district. Below the pin zoom the map shows one bubble per
@@ -1279,6 +1283,7 @@ function showView(name, fitPlaces = true) {
     button.classList.toggle('active', active);
     button.setAttribute('aria-pressed', String(active));
   }
+  if (name === 'map') startBase(state.map);
   if (name === 'map' && state.map) requestAnimationFrame(() => {
     runProgrammaticMove(() => state.map.invalidateSize());
     if (fitPlaces && !state.follow && !state.userViewport && !state.bounds) fit();
@@ -1362,7 +1367,10 @@ function select(id, fromMap = false) {
   state.selected = id;
   document.querySelectorAll('.card.selected').forEach(c => c.classList.remove('selected'));
   const element = $('place-' + id);
-  if (element) element.classList.add('selected');
+  if (element) {
+    if (!element.firstChild) element.innerHTML = cardBody(p, baliTime());
+    element.classList.add('selected');
+  }
   const url = new URL(location.href); url.searchParams.set('place', id); history.replaceState(null, '', url);
   if (matchMedia('(min-width:761px)').matches) element?.scrollIntoView({block: 'nearest'});
   if (fromMap) {
@@ -1394,6 +1402,7 @@ function setMark(id, mark) {
   if (selectedMark()) render();
   if (state.view === 'saved') renderSaved();
 }
+let listGeneration = 0, pendingCards;
 function renderList(now = baliTime()) {
   const sortBy = !state.similar ? $('sort').value : '';
   const shown = sortBy === 'near' && state.here
@@ -1404,7 +1413,43 @@ function renderList(now = baliTime()) {
   const pins = state.visible.filter(p => p.lat !== null).length;
   $('count').textContent = places(state.visible.length) + (pins < state.visible.length ? `, ${pins} ${t('на карте')}` : '');
   $('filters-done').textContent = t('Показать') + ' ' + places(state.visible.length);
-  $('cards').innerHTML = shown.length ? shown.map(p => card(p, now)).join('') : `<div class="empty"><strong>${t('Ничего не нашлось')}</strong>${state.similar ? t('Совпадений по описаниям нет. Выберите другой признак или сбросьте фильтры.') : selectedMark() ? t('Сохраните место закладкой или выберите «Был» в меню «Ещё».') : t('Измените запрос или сбросьте фильтры.')}</div>`;
+  // Keep the full scroll range and stable IDs, but let the first screen paint before
+  // constructing hundreds of dialogs, carousels and menus. Filters invalidate old batches.
+  pendingCards?.disconnect();
+  pendingCards = null;
+  const generation = ++listGeneration;
+  const batch = 24;
+  const defer = shown.length > batch && typeof requestAnimationFrame === 'function';
+  const cards = $('cards');
+  cards.innerHTML = shown.length ? shown.map((p, i) => card(p, now, defer && i >= batch)).join('') : `<div class="empty"><strong>${t('Ничего не нашлось')}</strong>${state.similar ? t('Совпадений по описаниям нет. Выберите другой признак или сбросьте фильтры.') : selectedMark() ? t('Сохраните место закладкой или выберите «Был» в меню «Ещё».') : t('Измените запрос или сбросьте фильтры.')}</div>`;
+  if (!shown.length) return;
+  const byId = new Map(shown.map(p => [p.id, p]));
+  const hydrate = row => {
+    if (!row.firstChild) row.innerHTML = cardBody(byId.get(row.dataset.id), now);
+  };
+  if (typeof IntersectionObserver !== 'undefined') {
+    // A fling can jump ahead of the next batch. Prepare all slides for swiping
+    // near the viewport, including the last one hidden by the horizontal track.
+    pendingCards = new IntersectionObserver((entries, observer) => {
+      if (generation !== listGeneration) return;
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        hydrate(target);
+        for (const img of target.querySelectorAll('.carousel-slide')) img.loading = 'eager';
+      }
+    }, {rootMargin:'200px'});
+    for (const row of cards.children) pendingCards.observe(row);
+  }
+  if (!defer) return;
+  let next = batch;
+  function fill() {
+    if (generation !== listGeneration) return;
+    const end = Math.min(next + batch, shown.length);
+    for (; next < end; next++) hydrate(cards.children[next]);
+    if (next < shown.length) requestAnimationFrame(fill);
+  }
+  requestAnimationFrame(() => requestAnimationFrame(fill));
 }
 // The two shortcuts and the full dialog share the same inputs and apply changes live.
 const picked = id => [...$(id).querySelectorAll('input:checked')].map(box => box.value);
@@ -1601,6 +1646,9 @@ function render(options = {}) {
 }
 // Only bounded diagnostic codes leave the browser; Telegram credentials stay on the server.
 function reportMapProblem(provider, code) {
+  // Synthetic runs block tile hosts. Keep diagnostics and recovery, but don't
+  // consume the shared Telegram cooldown for real visitors.
+  if (navigator.webdriver) return;
   const endpoint = document.querySelector('meta[name="bali-map-alert"]')?.content;
   if (!endpoint) return;
   fetch(endpoint, {method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
@@ -1624,6 +1672,72 @@ function monitorMapTiles(base, gl, recover) {
   base.on(gl ? 'idle' : 'load', () => {errors = [];});
 }
 
+// Leaflet can display and operate the pins while the vector renderer downloads.
+// A list-only visit does not need the renderer, its stylesheet or background tiles.
+let baseStarted = false;
+function startBase(map) {
+  if (baseStarted || !map) return;
+  baseStarted = true;
+  if (!document.createElement || !window.WebGLRenderingContext) return installBase(map);
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = 'vendor/maplibre-gl.css';
+  document.head.append(css);
+  const scripts = ['maplibre-gl', 'leaflet-maplibre-gl'].map(name => new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'vendor/' + name + '.js';
+    script.async = false;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.append(script);
+  }));
+  let timer = setTimeout(finish, 5000);
+  function finish() {
+    if (!timer) return;
+    clearTimeout(timer);
+    timer = null;
+    installBase(map);
+  }
+  Promise.all(scripts).then(finish, finish);
+}
+
+function retryRasterTiles(tiles) {
+  // Leaflet considers a failed image finished. Retry only missing tiles which
+  // are still on the map, once per image and again if connectivity returns.
+  const failed = new Set(), retried = new WeakSet();
+  let timer;
+  function retry() {
+    if (!navigator.onLine || document.hidden) return;
+    for (const tile of failed) {
+      if (retried.has(tile)) continue;
+      failed.delete(tile);
+      if (!tile.isConnected) continue;
+      retried.add(tile);
+      tile.src = tile.src;
+    }
+  }
+  function online() {
+    for (const tile of failed) retried.delete(tile);
+    retry();
+  }
+  tiles.on('tileerror', ({tile}) => {
+    if (!tile) return;
+    failed.add(tile);
+    if (!timer && !retried.has(tile)) {
+      timer = setTimeout(() => {timer = null; retry();}, 1500);
+    }
+  });
+  tiles.on('tileload tileunload tileabort', ({tile}) => failed.delete(tile));
+  window.addEventListener('online', online);
+  document.addEventListener('visibilitychange', retry);
+  tiles.once('remove', () => {
+    clearTimeout(timer);
+    failed.clear();
+    window.removeEventListener('online', online);
+    document.removeEventListener('visibilitychange', retry);
+  });
+}
+
 function installBase(map) {
   const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   let vector, fallback = false, timer;
@@ -1640,6 +1754,7 @@ function installBase(map) {
     const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       {maxZoom:19, crossOrigin:true, attribution:osm});
     monitorMapTiles(tiles, false);
+    retryRasterTiles(tiles);
     tiles.once('tileload', () => window.baliEvent?.('raster_ok'));
     tiles.addTo(map);
   }
@@ -1662,8 +1777,9 @@ function installBase(map) {
       window.baliEvent?.('vector_ok');
     });
     function checkTiles() {
-      if (received || fallback || !navigator.onLine) return;
-      if (document.hidden) document.addEventListener('visibilitychange', checkTiles, {once:true});
+      if (received || fallback) return;
+      if (!navigator.onLine) window.addEventListener('online', checkTiles, {once:true});
+      else if (document.hidden) document.addEventListener('visibilitychange', checkTiles, {once:true});
       else raster('vector_timeout');
     }
     timer = setTimeout(checkTiles, 9000);
@@ -1703,7 +1819,10 @@ function restoreFilters(params) {
 async function start() {
   window.baliEvent?.('app');
   applyTelegramSource();
-  const response = await fetch(datasetPath + 'places.json', {cache: 'no-cache'});
+  const files = english ? ['places.json', 'places.en.json'] : ['places.json'];
+  const [response, localized] = await (window.guideData ||
+    Promise.all(files.map(file => fetch(datasetPath + file, {cache: 'no-cache'}))));
+  delete window.guideData;
   if (!response.ok) throw new Error(t('Не удалось загрузить подборку'));
   const data = await response.json(); state.places = data.places;
   window.baliEvent?.('data');
@@ -1722,7 +1841,10 @@ async function start() {
     updateMarksDialogSummary();
   }
   if ($('premium-teaser')) $('premium-teaser').hidden = !standardTier;
-  if (english) {const response = await fetch(datasetPath + 'places.en.json', {cache: 'no-cache'}); if (!response.ok) throw new Error('Could not load English translations'); translations = await response.json();}
+  if (english) {
+    if (!localized.ok) throw new Error('Could not load English translations');
+    translations = await localized.json();
+  }
   state.youtubeChannels = premium && data.youtubeChannels && typeof data.youtubeChannels === 'object' ? data.youtubeChannels : {};
   state.instagramAuthors = premium && data.instagramAuthors && typeof data.instagramAuthors === 'object' ? data.instagramAuthors : {};
   // Keep the area filter options in canonical geographic district order.
@@ -1783,7 +1905,7 @@ async function start() {
     credit.classList.add('folded');
     credit.addEventListener('click', event => {if (!event.target.closest('a')) credit.classList.toggle('folded'); else if (credit.classList.contains('folded')) {event.preventDefault(); credit.classList.remove('folded');}});
     L.control.zoom({position: 'topright', zoomInTitle: t('Приблизить'), zoomOutTitle: t('Отдалить')}).addTo(state.map);
-    installBase(state.map);
+    if (savedPlace || guideView(params) === 'map') startBase(state.map);
     state.emojiCanvas = emojiRenderer();
     // Markercluster culls offscreen pins. Only drawDistricts decides when to group them.
     state.pins = L.markerClusterGroup(collection && !breakfast ? {
@@ -1811,8 +1933,10 @@ async function start() {
     state.map.on('click', () => {if (isMobileSheet()) closePlaceSheet();});
     state.map.getContainer?.()?.addEventListener('wheel', () => {state.autoPanning = false;}, {passive: true});
     // Interactive showcase dots open a teaser with a link to the plans or the bot on static previews.
+    // A second canvas above these dots would steal clicks from them.
+    const dots = state.emojiCanvas;
     L.layerGroup(state.lockedPlaces.map(p => {
-      const dot = L.circleMarker([p.lat, p.lng], {radius: collection ? 5 : 4, color: '#777', weight: 1, fillColor: '#999', fillOpacity: 0.65, interactive: true});
+      const dot = L.circleMarker([p.lat, p.lng], {renderer: dots, radius: collection ? 5 : 4, color: '#777', weight: 1, fillColor: '#999', fillOpacity: 0.65, interactive: true});
       dot.bindPopup?.(layer => {
         layer.getPopup().options.autoPanPaddingBottomRight = [5, mapBottomPadding(5)];
         return lockedPopup(p);
