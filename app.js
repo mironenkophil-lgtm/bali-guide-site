@@ -304,6 +304,10 @@ function hoursLabel(raw) {
 }
 // Places without a schedule in nature say so instead of showing nothing.
 const hoursNotes = {no_reception: 'Ресепшена нет', unpublished: 'График не публикуется'};
+function hoursWeekHtml(p) {
+  if (!p?.hours || !Object.keys(p.hours).length) return '';
+  return `<dl>${weekdays.map((day, index) => `<dt>${t(weekdayLabels[index])}</dt><dd>${escaped(hoursLabel(p.hours[day]))}</dd>`).join('')}</dl>`;
+}
 function hoursInfo(p, now = baliTime()) {
   if (!p.hours || !Object.keys(p.hours).length) return hoursNotes[p.hoursNote] ? `<p class="meta">${t(hoursNotes[p.hoursNote])}</p>` : '';
   const {open, until, allDay, next, tomorrow} = openingStatus(p.hours, now);
@@ -311,8 +315,15 @@ function hoursInfo(p, now = baliTime()) {
   if (open) status = allDay ? t('Открыто') : t('Открыто до ') + clockTime(until);
   if (open === false) status = next === undefined ? t('Закрыто') : t(tomorrow ? 'Закрыто, откроется завтра в ' : 'Закрыто, откроется в ') + clockTime(next);
   const today = hoursLabel(p.hours[weekdays[now.day]]);
-  const week = weekdays.map((day, index) => `<dt>${t(weekdayLabels[index])}</dt><dd>${escaped(hoursLabel(p.hours[day]))}</dd>`).join('');
-  return `<p class="meta">${t('Сегодня')} ${escaped(today)}${status && status !== today ? ' · ' + status : ''}</p><details class="hours-week meta"><summary>${t('Часы на неделю')}</summary><dl>${week}</dl></details>`;
+  const idAttr = p.id ? ` data-hours-place="${escaped(p.id)}"` : '';
+  const week = p.id ? '' : hoursWeekHtml(p);
+  return `<p class="meta">${t('Сегодня')} ${escaped(today)}${status && status !== today ? ' · ' + status : ''}</p><details class="hours-week meta"${idAttr}><summary>${t('Часы на неделю')}</summary>${week}</details>`;
+}
+function populateHoursWeek(details) {
+  if (!details || details.querySelector('dl')) return;
+  const p = state.places.find(place => place.id === details.dataset.hoursPlace);
+  const html = hoursWeekHtml(p);
+  if (html) details.insertAdjacentHTML('beforeend', html);
 }
 // Prices print in thousands like "Rp 75k–200k"; a menu estimate above Rp 250k prints as "250k+", as Google does.
 const rpK = n => n % 1000 ? n.toLocaleString('en-US') : n / 1000 + 'k';
@@ -384,14 +395,10 @@ const actionIcons = {
 function placeTitle(p, heading) {
   return `<div class="place-title">${heading}${markButton(p, 'want', true)}</div>`;
 }
-function placeActions(p, onMap = false) {
+function placeOptionsHtml(p, onMap = false) {
   const sources = premium ? [...new Set((p.sourceUrls || []).map(safeLink).filter(Boolean))] : [];
-  // The button opens only the venue's own profile; bloggers' posts stay under «•••».
   const instagram = premium && safeLink(p.instagramUrl);
-  const directions = p.lat != null && p.lng != null ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}` : null;
-  const link = (url, text, icon = '') => url ? `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${icon}${escaped(text)}</a>` : '';
-  const primary = link(directions, t('Маршрут'), actionIcons.directions)
-    + link(instagram, 'Instagram', actionIcons.instagram) + link(safeLink(p.websiteUrl), t('Сайт'), actionIcons.website);
+  const link = (url, text) => url ? `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${escaped(text)}</a>` : '';
   const labels = sources.map(sourceLabel);
   const videos = sources.map((url, i) => {
     if (url === instagram) return '';
@@ -402,13 +409,71 @@ function placeActions(p, onMap = false) {
   const links = link(safeLink(p.mapUrl), 'Google Maps') + link(menuLink(p), t('Меню'))
     + link(safeLink(p.reserveUrl), t('Забронировать')) + videos;
   const name = escaped(label(p, 'name'));
+  return `<div class="options-head"><strong>${name}</strong><button type="button" aria-label="${t('Закрыть')}">×</button></div>
+    ${actions}${links ? `<div class="options-links">${links}</div>` : ''}
+    ${botPlaceLink(p)}${copyButton(p)}`;
+}
+function placeActions(p, onMap = false) {
+  // The button opens only the venue's own profile; bloggers' posts stay under «•••».
+  const instagram = premium && safeLink(p.instagramUrl);
+  const directions = p.lat != null && p.lng != null ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}` : null;
+  const link = (url, text, icon = '') => url ? `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${icon}${escaped(text)}</a>` : '';
+  const primary = link(directions, t('Маршрут'), actionIcons.directions)
+    + link(instagram, 'Instagram', actionIcons.instagram) + link(safeLink(p.websiteUrl), t('Сайт'), actionIcons.website);
+  const name = escaped(label(p, 'name'));
   return `<div class="place-actions">${primary}
-    <button class="place-more" type="button" aria-haspopup="dialog" aria-label="${t('Ещё')} · ${name}">${actionIcons.more}</button>
-    <dialog class="place-options" aria-label="${name}">
-      <div class="options-head"><strong>${name}</strong><button type="button" aria-label="${t('Закрыть')}">×</button></div>
-      ${actions}${links ? `<div class="options-links">${links}</div>` : ''}
-      ${botPlaceLink(p)}${copyButton(p)}
-    </dialog></div>`;
+    <button class="place-more" type="button" data-place-options="${escaped(p.id)}"${onMap ? ' data-on-map="1"' : ''} aria-haspopup="dialog" aria-label="${t('Ещё')} · ${name}">${actionIcons.more}</button></div>`;
+}
+let placeOptionsDialog = null, placeOptionsTrigger = null, placeOptionsRestoreFocus = true;
+function getPlaceOptionsDialog() {
+  if (placeOptionsDialog?.isConnected) return placeOptionsDialog;
+  placeOptionsDialog = document.createElement('dialog');
+  placeOptionsDialog.className = 'place-options';
+  placeOptionsDialog.addEventListener('close', () => {
+    if (placeOptionsDialog.open) return;
+    const trigger = placeOptionsTrigger;
+    const shouldRestore = placeOptionsRestoreFocus;
+    placeOptionsTrigger = null;
+    placeOptionsRestoreFocus = true;
+    delete placeOptionsDialog.dataset.placeId;
+    delete placeOptionsDialog.dataset.onMap;
+    if (shouldRestore && trigger?.isConnected && !trigger.closest('[hidden],[inert]')) {
+      const active = document.activeElement;
+      const movedElsewhere = active && active !== document.body && active !== trigger
+        && active !== placeOptionsDialog && !placeOptionsDialog.contains(active)
+        && active !== $('place-sheet');
+      if (!movedElsewhere) {
+        const style = typeof getComputedStyle === 'function' ? getComputedStyle(trigger) : null;
+        if (!style || (style.display !== 'none' && style.visibility !== 'hidden')) {
+          trigger.focus?.({preventScroll: true});
+        }
+      }
+    }
+  });
+  document.body.appendChild(placeOptionsDialog);
+  return placeOptionsDialog;
+}
+function openPlaceOptions(trigger) {
+  const id = trigger?.dataset?.placeOptions;
+  const p = state.places.find(place => place.id === id);
+  if (!p) return;
+  const onMap = trigger.dataset.onMap === '1' || Boolean(trigger.closest('.leaflet-popup, #place-sheet'));
+  const menu = getPlaceOptionsDialog();
+  if (menu.open) menu.close();
+  placeOptionsTrigger = trigger;
+  placeOptionsRestoreFocus = true;
+  menu.dataset.placeId = p.id;
+  if (onMap) menu.dataset.onMap = '1';
+  else delete menu.dataset.onMap;
+  menu.setAttribute('aria-label', label(p, 'name'));
+  menu.innerHTML = placeOptionsHtml(p, onMap);
+  menu.showModal();
+  menu.scrollTop = 0;
+}
+function closePlaceOptions(restoreFocus = true) {
+  if (!placeOptionsDialog?.open) return;
+  placeOptionsRestoreFocus = restoreFocus;
+  placeOptionsDialog.close();
 }
 function sanitizeStart(value) {
   return String(value || '').trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
@@ -463,11 +528,12 @@ async function copyText(text) {
 }
 async function copyPlaceLink(id, button) {
   const ok = await copyText(placeLink(id));
-  if (!ok || !button) return;
+  if (!ok || !button || !button.isConnected) return;
   if (button._copyTimer) clearTimeout(button._copyTimer);
   button.textContent = t('Скопировано');
   button.dataset.copied = 'true';
   button._copyTimer = setTimeout(() => {
+    if (!button.isConnected) return;
     button.textContent = t('Скопировать ссылку');
     delete button.dataset.copied;
   }, 1800);
@@ -779,8 +845,13 @@ function photoGallery(p, imgClass, lazy = true) {
   if (photos.length === 1) {
     return `<div class="photo-wrap"><img class="${imgClass}" src="${escaped(photos[0])}" alt="${escaped(name)}"${attrs}>${photoCredit(p)}</div>`;
   }
-  // Prioritize visible photos over the next slides without changing the source files.
-  const slides = photos.map((src, i) => `<img class="${imgClass} carousel-slide"${i ? ' fetchpriority="low"' : ''} src="${escaped(src)}" alt="${escaped(name)} (${i + 1}/${photos.length})"${attrs} draggable="false">`).join('');
+  // In the list, keep slides 2-3 off the network until intentional carousel interaction.
+  const slides = photos.map((src, i) => {
+    const defer = lazy && i > 0;
+    const srcAttr = defer ? `data-src="${escaped(src)}"` : `src="${escaped(src)}"`;
+    const loadAttrs = defer ? ' decoding="async" fetchpriority="low"' : `${i ? ' fetchpriority="low"' : ''}${attrs}`;
+    return `<img class="${imgClass} carousel-slide" data-slide-index="${i}" ${srcAttr} alt="${escaped(name)} (${i + 1}/${photos.length})"${loadAttrs} draggable="false">`;
+  }).join('');
   const dots = photos.map((_, i) => `<button type="button" class="carousel-dot${i === 0 ? ' is-active' : ''}" data-slide="${i}" aria-label="${t('Фото')} ${i + 1}" aria-pressed="${i === 0}"></button>`).join('');
   const arrows = `<button type="button" class="carousel-arrow carousel-prev" data-slide="0" aria-label="${t('Предыдущее фото')}" hidden></button>
     <button type="button" class="carousel-arrow carousel-next" data-slide="1" aria-label="${t('Следующее фото')}"></button>`;
@@ -846,7 +917,7 @@ function openPlaceSheet(p) {
 function closePlaceSheet(clearSelection = true) {
   const sheet = $('place-sheet'), backdrop = $('place-sheet-backdrop');
   if (!sheet || sheet.hidden) return;
-  sheet.querySelector('.place-options[open]')?.close();
+  closePlaceOptions(false);
   sheet.classList?.remove?.('is-open');
   sheet.hidden = true;
   if (sheet.style) {sheet.style.transform = ''; sheet.style.transition = '';}
@@ -1277,6 +1348,7 @@ function renderSaved() {
 }
 
 function showView(name, fitPlaces = true) {
+  closePlaceOptions(false);
   const trip = $('trip-dialog');
   if (state.view === 'trip' && name !== 'trip') trip.close();
   if (state.view && state.view !== name) window.baliEvent?.('view_' + name);
@@ -1448,15 +1520,16 @@ function renderList(now = baliTime()) {
     if (!row.firstChild) row.innerHTML = cardBody(byId.get(row.dataset.id), now);
   };
   if (typeof IntersectionObserver !== 'undefined') {
-    // A fling can jump ahead of the next batch. Prepare all slides for swiping
-    // near the viewport, including the last one hidden by the horizontal track.
+    // A fling can jump ahead of the next batch. Eagerly load only the first slide
+    // near the viewport; slides 2-3 load on intentional carousel interaction.
     pendingCards = new IntersectionObserver((entries, observer) => {
       if (generation !== listGeneration) return;
       for (const {target, isIntersecting} of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
         hydrate(target);
-        for (const img of target.querySelectorAll('.carousel-slide')) img.loading = 'eager';
+        const first = target.querySelector('.photo-wrap img[src]');
+        if (first) first.loading = 'eager';
       }
     }, {rootMargin:'200px'});
     for (const row of cards.children) pendingCards.observe(row);
@@ -1840,12 +1913,23 @@ function restoreFilters(params) {
   }
 }
 
+// The paid datasets pack full weeks Monday first, or one value for all seven days.
+// Partial weeks and older offline copies already have named days.
+function unpackPlace(p) {
+  if (Array.isArray(p.hours)) {
+    const week = p.hours;
+    p.hours = Object.fromEntries(weekdays.map((day, i) => [day, week.length === 1 ? week[0] : week[i]]));
+  }
+  if (p.googlePriceSourceUrl === true) p.googlePriceSourceUrl = p.mapUrl;
+  if (!p.image && p.images?.length) p.image = p.images[0];
+}
+
 async function start() {
   window.baliEvent?.('app');
   applyTelegramSource();
   const files = english ? ['places.json', 'places.en.json'] : ['places.json'];
   const [response, localized] = await (window.guideData ||
-    Promise.all(files.map(file => fetch(datasetPath + file, {cache: 'no-cache'}))));
+    Promise.all(files.map(file => fetch(datasetPath + file + (window.guideVersions?.[file] || '')))));
   delete window.guideData;
   if (!response.ok) throw new Error(t('Не удалось загрузить подборку'));
   const data = await response.json(); state.places = data.places;
@@ -1868,6 +1952,9 @@ async function start() {
   if (english) {
     if (!localized.ok) throw new Error('Could not load English translations');
     translations = await localized.json();
+    if (!showcase && !preview && typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.ready.then(worker => worker.active?.postMessage({english: true})).catch(() => {});
+    }
   }
   state.youtubeChannels = premium && data.youtubeChannels && typeof data.youtubeChannels === 'object' ? data.youtubeChannels : {};
   state.instagramAuthors = premium && data.instagramAuthors && typeof data.instagramAuthors === 'object' ? data.instagramAuthors : {};
@@ -1875,6 +1962,7 @@ async function start() {
   const bloggerCounts = new Map();
   const atmosphereCounts = new Map();
   state.places.forEach(p => {
+    unpackPlace(p);
     p.district = label(p, 'area');
     districtCounts.set(p.district, (districtCounts.get(p.district) || 0) + 1);
     p.bloggers = placeBloggers(p);
@@ -2005,13 +2093,11 @@ $('active-filters')?.addEventListener('click', event => {
   else if (['area', 'category', 'collection', 'blogger', 'price', 'atmosphere'].includes(clear)) pick(clear, picked(clear).filter(v => v !== value));
   render();
 });
-// A modal keeps long action lists clear of the scrolling Leaflet popup and mobile sheet.
+// A single reusable modal keeps long action lists clear of the scrolling Leaflet popup and mobile sheet.
 document.addEventListener('click', event => {
   const more = event.target.closest('.place-more');
   if (more) {
-    const menu = more.nextElementSibling;
-    menu.showModal();
-    menu.scrollTop = 0;
+    openPlaceOptions(more);
     return;
   }
   const menu = event.target.closest('.place-options');
@@ -2020,9 +2106,19 @@ document.addEventListener('click', event => {
     const r = menu.getBoundingClientRect();
     if (event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom) return;
   } else if (!event.target.closest('button,a')) return;
-  menu.close();
+  const shiftsFocus = Boolean(event.target.closest('[data-jump],[data-similar]'));
+  closePlaceOptions(!shiftsFocus);
 }, true);
-$('cards').addEventListener('click', event => {const button = event.target.closest('[data-place],[data-jump]'); if (button) select(button.dataset.place || button.dataset.jump);});
+$('cards').addEventListener('click', event => {const button = event.target.closest('[data-place]'); if (button) select(button.dataset.place);});
+document.addEventListener('click', event => {const button = event.target.closest('[data-jump]'); if (button) select(button.dataset.jump);});
+document.addEventListener('click', event => {
+  const summary = event.target.closest('.hours-week > summary');
+  if (summary) populateHoursWeek(summary.parentElement);
+});
+document.addEventListener('toggle', event => {
+  const details = event.target;
+  if (details?.open && details.classList?.contains?.('hours-week')) populateHoursWeek(details);
+}, true);
 $('similar-focus').addEventListener('click', event => {
   const button = event.target.closest('[data-focus]');
   if (button) {state.focus = button.dataset.focus; render();}
@@ -2146,6 +2242,7 @@ $('trip-browse').addEventListener('click', () => {
 addEventListener('popstate', event => {
   if (!state.view) return;
   const params = new URLSearchParams(location.search);
+  closePlaceOptions(false);
   closePlaceSheet(false);
   state.map?.closePopup();
   state.selected = null;
@@ -2319,6 +2416,31 @@ $('trip-stops')?.addEventListener('click', event => {
   }
 });
 // Instagram-like photo carousel: scroll-snap swipe, dots, navigation buttons, keyboard and mouse drag.
+function loadCarouselSlides(carousel, priorityIndex = null) {
+  if (!carousel) return;
+  const slides = carousel.querySelectorAll('.carousel-slide[data-src]');
+  if (!slides.length) return;
+  const activate = img => {
+    const src = img.dataset.src;
+    if (!src) return;
+    img.loading = 'eager';
+    if (priorityIndex !== null && Number(img.dataset.slideIndex) === priorityIndex) {
+      img.removeAttribute('fetchpriority');
+    }
+    img.src = src;
+    delete img.dataset.src;
+  };
+  if (priorityIndex !== null) {
+    const priority = carousel.querySelector(`.carousel-slide[data-src][data-slide-index="${priorityIndex}"]`);
+    if (priority) activate(priority);
+  }
+  for (const img of slides) activate(img);
+}
+let hoverCarousel = null, hoverCarouselTimer = null, lastHoverPointer = null;
+function cancelCarouselHover() {
+  if (hoverCarouselTimer) {clearTimeout(hoverCarouselTimer); hoverCarouselTimer = null;}
+  hoverCarousel = null;
+}
 function syncCarouselControls(track) {
   const carousel = track?.closest('.photo-carousel');
   if (!carousel) return;
@@ -2349,17 +2471,35 @@ function goCarouselSlide(carousel, index) {
   const track = carousel?.querySelector('.photo-track');
   if (!track) return;
   const target = Math.max(0, Math.min(track.children.length - 1, index));
+  if (target > 0) loadCarouselSlides(carousel, target);
   const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   track.scrollTo({left: target * track.clientWidth, behavior});
 }
 document.addEventListener('scroll', event => {
-  if (event.target?.classList?.contains('photo-track')) syncCarouselControls(event.target);
+  if (event.target?.classList?.contains('photo-track')) {
+    if (event.target.scrollLeft > 0) {
+      const width = event.target.clientWidth;
+      const index = width ? Math.max(1, Math.round(event.target.scrollLeft / width)) : 1;
+      loadCarouselSlides(event.target.closest('.photo-carousel'), index);
+    }
+    syncCarouselControls(event.target);
+    return;
+  }
+  cancelCarouselHover();
 }, true);
+document.addEventListener('wheel', cancelCarouselHover, {passive: true});
 document.addEventListener('click', event => {
   const control = event.target.closest('.carousel-dot, .carousel-arrow');
   if (!control) return;
   event.stopPropagation();
   goCarouselSlide(control.closest('.photo-carousel'), Number(control.dataset.slide));
+});
+document.addEventListener('focusin', event => {
+  const carousel = event.target.closest?.('.photo-carousel');
+  if (!carousel) return;
+  if (event.target.matches?.(':focus-visible') || event.target.closest('.carousel-arrow, .carousel-dot')) {
+    loadCarouselSlides(carousel, 1);
+  }
 });
 document.addEventListener('keydown', event => {
   if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
@@ -2373,10 +2513,29 @@ document.addEventListener('keydown', event => {
   goCarouselSlide(carousel, current + (event.key === 'ArrowRight' ? 1 : -1));
 });
 // Prevent Leaflet from panning the map when swiping a popup carousel, and support desktop mouse drag.
-let dragCarousel = null;
+let dragCarousel = null, touchCarousel = null;
 document.addEventListener('touchstart', event => {
   if (event.target.closest('.leaflet-popup-content .photo-carousel, .place-sheet .photo-carousel')) event.stopPropagation();
+  const track = event.target.closest('.photo-track');
+  if (!track || event.touches.length !== 1) {touchCarousel = null; return;}
+  const touch = event.touches[0];
+  touchCarousel = {track, startX: touch.clientX, startY: touch.clientY};
 }, {passive: true});
+document.addEventListener('touchmove', event => {
+  if (!touchCarousel || event.touches.length !== 1) return;
+  const touch = event.touches[0];
+  const dx = Math.abs(touch.clientX - touchCarousel.startX);
+  const dy = Math.abs(touch.clientY - touchCarousel.startY);
+  if (dx > 8 && dx > dy) {
+    loadCarouselSlides(touchCarousel.track.closest('.photo-carousel'), 1);
+    touchCarousel = null;
+  } else if (dy > 8 && dy >= dx) {
+    touchCarousel = null;
+  }
+}, {passive: true});
+const endTouchCarousel = () => {touchCarousel = null;};
+document.addEventListener('touchend', endTouchCarousel, {passive: true});
+document.addEventListener('touchcancel', endTouchCarousel, {passive: true});
 document.addEventListener('pointerdown', event => {
   const track = event.target.closest('.photo-track');
   if (!track) return;
@@ -2386,10 +2545,34 @@ document.addEventListener('pointerdown', event => {
   track.style.scrollSnapType = 'none';
 });
 document.addEventListener('pointermove', event => {
-  if (!dragCarousel) return;
-  const dx = event.clientX - dragCarousel.startX;
-  if (Math.abs(dx) > 4) dragCarousel.moved = true;
-  dragCarousel.track.scrollLeft = dragCarousel.startScroll - dx;
+  if (dragCarousel) {
+    const dx = event.clientX - dragCarousel.startX;
+    if (Math.abs(dx) > 4) {
+      if (!dragCarousel.moved) loadCarouselSlides(dragCarousel.track.closest('.photo-carousel'), 1);
+      dragCarousel.moved = true;
+    }
+    dragCarousel.track.scrollLeft = dragCarousel.startScroll - dx;
+    return;
+  }
+  if (event.pointerType !== 'mouse') return;
+  if (lastHoverPointer && lastHoverPointer.x === event.clientX && lastHoverPointer.y === event.clientY) return;
+  lastHoverPointer = {x: event.clientX, y: event.clientY};
+  const carousel = event.target.closest?.('.photo-carousel');
+  if (!carousel || !carousel.querySelector('.carousel-slide[data-src]')) {
+    if (hoverCarousel && hoverCarousel !== carousel) cancelCarouselHover();
+    return;
+  }
+  if (carousel === hoverCarousel) return;
+  cancelCarouselHover();
+  hoverCarousel = carousel;
+  hoverCarouselTimer = setTimeout(() => {
+    const target = hoverCarousel;
+    cancelCarouselHover();
+    loadCarouselSlides(target, 1);
+  }, 120);
+});
+document.addEventListener('pointerout', event => {
+  if (hoverCarousel && !hoverCarousel.contains(event.relatedTarget)) cancelCarouselHover();
 });
 function endCarouselDrag() {
   if (!dragCarousel) return;

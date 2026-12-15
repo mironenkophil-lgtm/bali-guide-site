@@ -4,6 +4,9 @@ const english = new URLSearchParams(location.search).get('lang') === 'en';
 let translations = {places: {}};
 const messages = {
   "Подборки": "Collections",
+  "Анжела (@620sq)": "Angela (@620sq)",
+  "Эльвина (@eltravel.me)": "Elvina (@eltravel.me)",
+  "Лиза Рудкевич (@lizarudkevich)": "Liza Rudkevich (@lizarudkevich)",
   "Катя Адушкина (@KatyaAdushkinaa)": "Katya Adushkina (@KatyaAdushkinaa)",
   "Завтраки в Чангу": "Breakfast in Canggu",
   "Где пить матчу": "Matcha spots",

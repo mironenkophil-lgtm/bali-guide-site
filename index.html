@@ -28,6 +28,7 @@
   <noscript><p>Для карты нужен JavaScript.</p></noscript>
   <div id="guide-loading" role="status" hidden><span>Загружаем карту…</span><a id="guide-retry" hidden>Повторить</a></div>
   <script>
+    window.guideVersions = {"places.json": "?v=2141af4c06d489fa", "places.en.json": "?v=ffedf1413b38cf00"};
     const loadingScreen = document.getElementById('guide-loading');
     const entryParams = new URLSearchParams(location.search);
     const guideKeys = ['view', 'place', 'trip', 'marks', 'q', 'area', 'type', 'category', 'price',
@@ -454,14 +455,14 @@
   <template id="guide">
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
-  <link rel="stylesheet" href="style.css?v=61">
-  <link id="theme" rel="stylesheet" href="theme.css?v=53">
+  <link rel="stylesheet" href="style.css?v=43fce28780ed592f">
+  <link id="theme" rel="stylesheet" href="theme.css?v=2496f9975ca5250d">
   <!-- Прежний белый вид: ?theme=classic, светлый: ?theme=warm; выбор запоминается в браузере. -->
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
   <script defer src="vendor/leaflet.js"></script>
   <script defer src="vendor/leaflet.markercluster.js"></script>
-  <script defer src="i18n.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="i18n.js?v=5053fb405509d581"></script>
+  <script defer src="app.js?v=85aeac16afa7ca1e"></script>
   <header>
     <h1><a href="./"><svg aria-hidden="true"><use href="#icon-sun"/></svg>Bali Places</a></h1>
     <nav aria-label="Ссылки и язык">
@@ -677,7 +678,7 @@
       // Start both data files alongside the scripts. The tariff sandbox selects its own path later.
       if (!screenContent.querySelector('script[src="tariff-preview.js"]')) {
         const files = en ? ['places.json', 'places.en.json'] : ['places.json'];
-        window.guideData = Promise.all(files.map(file => fetch(file, {cache:'no-cache'})));
+        window.guideData = Promise.all(files.map(file => fetch(file + (window.guideVersions[file] || ''))));
         window.guideData.catch(() => {}); // start() handles the error when app.js is ready.
       }
       if (params.get('place') || !['list', 'saved', 'trip'].includes(params.get('view'))) {
