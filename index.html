@@ -56,13 +56,15 @@
   </script>
 
   <style>
-    body:not(.direct){margin:0;background:#0d2823;color:#fffbef;font:16px/1.35 'Inter Tight',sans-serif}
+    body:not(.direct){margin:0;background:#181818;color:#fffbef;font:16px/1.35 'Inter Tight',sans-serif}
     .direct #welcome-scene{display:none}
     #welcome-scene{min-height:100vh;min-height:100dvh;position:relative;isolation:isolate}
     :where(#welcome-scene a){color:inherit}
-    :where(#welcome-scene nav a){padding:12px 20px;border:1px solid;border-radius:40px}
-    :where(#welcome-scene svg){fill:none;stroke:currentColor}
-    .panels img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+    .panels{position:absolute;inset:0;display:grid;--tracks:33.333% 33.333% 33.333%;grid-template-columns:var(--tracks);z-index:-1}
+    .panels a{position:relative;overflow:hidden}
+    @media(orientation:portrait){.panels{grid-template-columns:1fr;grid-template-rows:var(--tracks)}}
+    .panels img{opacity:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+    .panels img.ready{opacity:1}
     .panels picture{position:absolute;inset:0;z-index:-1;pointer-events:none}
   </style>
   <main id="welcome-scene">
@@ -83,8 +85,11 @@
     </section>
     <template id="landscapes">
       <picture><source media="(max-width:900px)" srcset="intro/kelingking-mobile.webp?v=1"><img src="intro/kelingking-desktop.webp?v=1" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
-      <picture><source media="(max-width:900px)" srcset="intro/sekumpul-mobile.webp?v=1"><img src="intro/sekumpul-desktop.webp?v=1" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
-      <picture><source media="(max-width:900px)" srcset="intro/batur-mobile.webp?v=1"><img src="intro/batur-desktop.webp?v=1" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
+      <picture>
+        <source type="image/avif" media="(max-width:900px)" srcset="intro/sekumpul-mobile.avif?v=2">
+        <source type="image/avif" srcset="intro/sekumpul-desktop.avif?v=2">
+        <source media="(max-width:900px)" srcset="intro/sekumpul-mobile.webp?v=2"><img src="intro/sekumpul-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
+      <picture><source media="(max-width:900px)" srcset="intro/batur-mobile.webp?v=2"><img src="intro/batur-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
     </template>
     <div class="panels">
       <a class="map" href="?view=map&amp;area=Нуса-Пенида">
@@ -111,8 +116,10 @@
     </div>
     <script>
       if (!direct) {
+        const row = document.querySelector('.panels');
+        row.addEventListener('load',e=>e.target.classList.add('ready'),true);
         const photos = document.getElementById('landscapes').content;
-        for (const panel of document.querySelectorAll('.panels a')) panel.prepend(photos.firstElementChild);
+        for (const a of row.children) a.prepend(photos.firstElementChild);
       }
     </script>
     </div>
@@ -156,8 +163,8 @@
         let backup;
         function tryMirror() {
           if (!picture.isConnected || backup || (img.complete && img.naturalWidth)) return;
-          const file = img.currentSrc || (matchMedia(picture.firstElementChild.media).matches
-            ? picture.firstElementChild.srcset : img.src);
+          const mobile = picture.querySelector('source:not([type])');
+          const file = matchMedia(mobile.media).matches ? mobile.srcset : img.src;
           backup = new Image();
           backup.alt = '';
           backup.referrerPolicy = 'no-referrer';
@@ -169,6 +176,7 @@
         img.onerror = tryMirror;
         img.onload = () => {
           clearTimeout(timer);
+          if (backup?.naturalWidth) img.style.transition = 'none';
           backup?.remove();
           backup = null;
         };
@@ -258,12 +266,12 @@
       .about-actions .action{width:100%;min-height:48px}
     }
 
-    #welcome-scene{--ease:cubic-bezier(.22,.75,.22,1)}
+    #welcome-scene{--slide:0s}
+    #welcome-scene.interactive{--slide:.52s cubic-bezier(.33,0,.2,1)}
     header{pointer-events:none}
     header>*{pointer-events:auto}
     .brand svg{width:38px;height:34px;margin-right:6px;color:#ffdc81}
     i{display:grid;place-items:center}
-    .panels{position:absolute;inset:0}
     section{position:absolute;top:45%;left:0;right:0;transform:translateY(-50%);z-index:1;text-align:center;pointer-events:none;text-shadow:0 3px 25px #0b251d55}
     h1{font:680 min(10.4vw,16.8dvh)/1.08 "Inter Tight",sans-serif;letter-spacing:-.029em;padding-bottom:.025em;word-spacing:.08em}
     section p{text-shadow:0 1px 5px #031815c4;font-size:clamp(19px,1.6vw,32px);letter-spacing:.002em;font-weight:500}
@@ -271,39 +279,50 @@
     .action{border-radius:70px;pointer-events:auto;text-shadow:none}
     nav .action.map{background:#fffcef;color:#142e23}
     .list{background:#0d211d55;backdrop-filter:blur(9px);border:1px solid #fff9}
-    .panels{display:grid;--tracks:1fr 1fr 1fr;grid-template-columns:var(--tracks);transition:grid-template-columns .65s var(--ease)}
-    .panels:has(:first-child.selected){--tracks:3fr 1fr 1fr}
-    .panels:has(:nth-child(2).selected){--tracks:1fr 3fr 1fr}
-    .panels:has(:nth-child(3).selected){--tracks:1fr 1fr 3fr}
-    .panels a{-webkit-tap-highlight-color:transparent;position:relative;isolation:isolate;min-width:0;min-height:0;align-items:end;justify-content:space-between;overflow:hidden;padding:0 2.8vw clamp(22px,6vh,98px)}
-    .panels a::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-    .panels img{object-position:61% 55%}
-    .panels a:first-child img{object-position:59% center}
-    .panels a:nth-child(2) img{object-position:50% center;filter:brightness(.68) saturate(.94);transition:opacity .5s,filter .6s var(--ease)}
-    .panels a:nth-child(2).selected img{filter:brightness(.94)}
-    .panels a:nth-child(2):not(.selected)::after{background:linear-gradient(#00141a33,transparent 22%,#02151970 45%,transparent 71%,#02131299)}
-    .panels a::after{content:"";background:linear-gradient(#04161369,transparent 23%,#05191372 41%,#06190f29 67%,#071c18ad)}
+    .panels{container-type:size;transition:grid-template-columns var(--slide)}
+    .panels:has(:first-child.selected){--tracks:60% 20% 20%}
+    .panels:has(:nth-child(2).selected){--tracks:20% 60% 20%}
+    .panels:has(:nth-child(3).selected){--tracks:20% 20% 60%}
+    .panels a{-webkit-tap-highlight-color:transparent;isolation:isolate;min-width:0;min-height:0;align-items:end;justify-content:space-between;padding:0 2.8vw clamp(22px,6vh,98px);transition:padding var(--slide)}
+    /* Keep the original crop when shrinking. When expanding, never let the frame outrun the photo. */
+    .panels picture,.panels a>img{z-index:-2;inset:auto;left:var(--x);top:var(--y);width:100%;height:100%;min-width:33.334cqw;min-height:33.334cqh;
+      transform-origin:var(--x) var(--y);translate:calc(-1 * var(--x)) calc(-1 * var(--y));
+      transition:scale var(--slide),opacity .28s;pointer-events:none;background-size:cover;background-position:var(--x) var(--y)}
+    .panels .selected>picture,.panels .selected>img{scale:1.035}
+    .panels img{transition:opacity .28s;object-position:var(--x) var(--y)}
+    .panels a{--x:61%;--y:55%;--shade:0}
+    .panels a:first-child{--x:59%;--y:50%}
+    .panels a:nth-child(2){--x:50%;--y:50%;--shade:.31}
+    .panels a::before,.panels a::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity var(--slide)}
+    .panels a::before{background:#000;opacity:var(--shade)}
+    .panels .selected::before{opacity:0}
+    .preview .panels a:not(.selected)::before{opacity:.42}
+    .panels a::after{background:linear-gradient(#04161380,transparent 25%,#05191355 41%,transparent 67%,#071c18c4)}
     .panels a+a::after{box-shadow:inset 1px 0 #fff6}
-    .panels .caption{display:grid;gap:4px;text-shadow:0 1px 6px #03181599}
-    .panels b{font:620 clamp(20px,2.05vw,52px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.027em;white-space:nowrap;transition:font-size .5s var(--ease)}
+    .panels .caption{position:relative;display:grid;text-shadow:0 1px 6px #03181599;transition:transform var(--slide)}
+    .panels b{font:620 clamp(20px,2.05vw,52px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.027em;white-space:nowrap;transition:font-size var(--slide)}
     .panels i,.reset i{border-radius:50%;border:1px solid #fff9;width:clamp(40px,3.3vw,65px);aspect-ratio:1}
     .panels a:focus-visible{outline-offset:-6px}
-    .destination{display:none;font-size:clamp(15px,1.3vw,22px);font-weight:500}
+    .panels i{flex:none;transition:opacity .2s,background-color .25s,color .25s,width var(--slide)}
+    .destination{position:absolute;top:calc(100% + 3px);white-space:nowrap;visibility:hidden;opacity:0;
+      font-size:clamp(15px,1.3vw,22px);font-weight:500;transition:opacity .16s}
     .reset{font:620 clamp(20px,2vw,38px) "Inter Tight",sans-serif;letter-spacing:-.027em;margin-right:auto}
     .reset:hover i,.selected i{background:#fffcef;color:#142e23}
-    .preview .brand,.preview section h1,.preview section p{display:none}
-    .preview section{top:calc(clamp(14px,3.8vh,46px) + max(22px,1.65vw));animation:reveal .4s}
-    .preview nav{margin:0}
+    .preview .brand{display:none}
+    section{transition:top var(--slide),transform var(--slide),opacity .24s,visibility .24s}
+    section h1,section p{transition:opacity .2s,visibility .2s}
+    section nav{transition:transform var(--slide)}
+    section .action{transition:transform .23s,min-height var(--slide),padding var(--slide),font-size var(--slide)}
+    .preview section h1,.preview section p{visibility:hidden;opacity:0}
+    .preview section{top:calc(clamp(14px,3.8vh,46px) + max(22px,1.65vw));transform:translateY(-100%)}
+    .preview nav{transform:translateY(50%)}
     .preview nav a{min-height:44px;font-size:16px;padding:0 1.25em}
     .preview .panels a:not(.selected){padding-inline:1.9vw}
     .preview a:not(.selected) b{font-size:min(1.53vw,38px)}
-    .preview a:not(.selected) i{display:none}
-    .preview a:not(.selected) img{opacity:.57}
-    .panels img{transition:opacity .5s}
-    .panels .selected::after{background:linear-gradient(#02151aac,transparent 28% 50%,#021311de)}
+    .preview .panels a:not(.selected) i{opacity:0;pointer-events:none}
     .selected b{font-size:min(3.6vw,7.5vh)}
-    .selected .destination{display:block;animation:reveal .55s both}
-    @keyframes reveal{from{opacity:0}to{opacity:1}}
+    .selected .caption{transform:translateY(calc(-1.35 * clamp(15px,1.3vw,22px) - 3px))}
+    .selected .destination{visibility:visible;opacity:1;transition-delay:.18s}
 
     @media(max-width:950px) and (orientation:landscape),(max-height:550px){
       header{padding-block:8px;gap:12px}
@@ -321,24 +340,23 @@
 
       header{padding-block:clamp(3px,1dvh,14px)}
       .brand svg{width:30px}
-      .panels{grid-template-columns:1fr;grid-template-rows:var(--tracks);transition:grid-template-rows .65s var(--ease)}
+      .panels{transition:grid-template-rows var(--slide)}
       .panels a,.preview .panels a:not(.selected){padding:0 var(--edge) clamp(10px,1.8dvh,30px)}
       .panels a+a::after{box-shadow:inset 0 1px #fff6}
-      .panels a:first-child img{object-position:46% center}
-      .panels a:last-child img{object-position:58% 40%}
-      .panels a:nth-child(2) img{object-position:50% 70%}
-      .panels a:nth-child(2):not(.selected)::after{background:linear-gradient(90deg,#00131dbd,transparent 55%,#00131d60),linear-gradient(#00131d36,transparent 69%,#00131d70)}
-      .panels a:not(.selected)::after{background:linear-gradient(#071c1829 18%,#06190f19 36%,#071c18aa)}
-      .panels a:first-child:not(.selected)::after{background:linear-gradient(#03182288,#061d2360 40%,#041f2366 55%,#03182210 73%,#03182299)}
+      .panels a:first-child{--x:46%;--y:50%}
+      .panels a:last-child{--x:58%;--y:40%}
+      .panels a:nth-child(2){--y:70%}
+      .panels a::after{background:linear-gradient(#071c1829 18%,#06190f19 36%,#071c18aa)}
+      .panels a:first-child::after{background:linear-gradient(#03182288,#061d2360 40%,#041f2366 55%,#03182210 73%,#03182299)}
       section{top:16.5%}
       h1{font-size:min(11.2vw,5.3dvh)}
       section p{font-size:clamp(13px,1.8dvh,21px);text-wrap:balance;max-width:88%;margin:2px auto 0}
       nav{margin-top:clamp(7px,1.4dvh,24px)}
       section .action{min-height:44px;font-size:clamp(14px,1.85dvh,18px)}
-      .panels .caption{gap:2px}
       .panels b,.preview a:not(.selected) b{font-size:min(6.3vw,clamp(20px,2.75dvh,36px))}
       .panels i,.reset i{width:36px}
-      .preview section{display:none}
+      .preview section{visibility:hidden;opacity:0;top:16.5%;transform:translateY(-50%)}
+      .preview nav{transform:none}
       .selected b{font-size:min(7.7vw,4dvh,54px)}
     }
     @media(max-height:710px) and (orientation:portrait){
@@ -354,13 +372,13 @@
     }
 
     .reset i{font:26px/1 sans-serif}
-    .panels a:nth-child(1){background:#155561}
-    .panels a:nth-child(2){background:#102f26}
-    .panels a:nth-child(3){background:#845d43}
+    .panels a:nth-child(1) picture{background-image:url(data:image/webp;base64,UklGRrQCAABXRUJQVlA4IKgCAACwDQCdASpQAC0APsFUpEwnpKOiLNgKqPAYCWwArZtyBI/DcguH/Vlbu24fsTH0Ym4/w3i94SoYJCZth2yifcC1mIYIeyAIQLFqQhYuN+GZktMgB/p33u2s0rlHjDi7582rStccdtPldV0LEbXNpeTgMFnaoWiAAP7xr7/5FVW6+FLbT5jeJ/agSHqI/+QY1+0k0eBVnxIDqPrlDCGHnL5tcxPCaZ1J0GxdoxzMe+WDoR9ABXdcohLxhg8DHOdLlYmxO/S4G3fGsXHBQ5RnO1rHyqcgtUcZlPSisc9/PPV32MAoEXGcbOKs4Azeg+AitWEhtzKchlBK/LeCNZTjX9/YPlLO6qjw6XVpLMp1+FIACCGuC5KMCxtaYpHvYfO6FfiREG+WtSUkjawP3hLC0DB32siYNHj7+CayZt3I7m6R/rJ7KeoeYwmd3hi1WfX9bd/AlQZwUACcjbrFSpZeSML5hDtJVWI/abLWFVcj1l3/4bWpyi8q+pvQjC4dnzkseujenwyViwFNdkobDmI28Fq0AFE7lldGkHClpCAHUOhiZeeXo4JwEoUlqG4YgcOzDUW1xWkUiyPTZ9LmJzKI25sfk7pVFYKBK11sqILDT3gUvVSpT15hXJ6p32X5w8kh9bOLiLunNCbMEDZxfzhxKE/Stsmj+MZ4Co+RH/aaIel83r7arrCywjqPSI2FRF7BaqmFXXzbLNym8WnArqNgUnsrf5DMb9GWIQPH+oT21nHgl/2nIRZpeNBVTWDXyhCwX+sDm3QJeWanVgnWejsYMuGlqWurlX3o7afApbm03PlROZX0SSqlCbh160AlepaJpCknpjY1kv/wA3nHY8K9yt69gcvhsqAkuQfSOjwZ/hRfBhM99I0+h5EzUl2798/BZQn50kBeBoAAAA==)}
+    .panels a:nth-child(2) picture{background-image:url(data:image/webp;base64,UklGRpQBAABXRUJQVlA4IIgBAABwCACdASokAC0APsFSn0unpKKhsdM6APAYCWMAw2fR6XDUMp2fnNAoUX7T2TY711WPkyvupFPm81w4Hiebu/nt3ypunUFwS03HKigAAP7aFmFCsVAPpI3H5jz5OyvzUlcX7zsESH1F5xqXQQYNM8W3M+6+Rdk3DumuhJYISAnKhHxvPfN8OY0aqPAuRY8w3GgZfxVRI1uPiFUQDH24tZoJmo8siP5MSTop925QX64h9We/RGnatWtzXqPCIm9LGOfCk2JnUZKfMnQA4yXshVpYxilBC8jjJ3PV+6EXYVC09ZqhQqKOJHK0e+97yXf6NARj6GvkFcqV4CI3el6M/IcJRLsicIiPyj5ge3DeF5rk2ewtScvcw91WRwXLJLQucrBRNMy4LPTztOmKXyrIAFpvqBuPX88KejGHNvts974/L1yqfZxt0rB00K0i023GJUbibYHx0BotefHt9Hmppc5XvGGFgfn2WmT2YGtGCtTV/uspVCFe07T3ltkvooa9sqgAARxtdrAAAA==)}
+    .panels a:nth-child(3) picture{background-image:url(data:image/webp;base64,UklGRlwBAABXRUJQVlA4IFABAACwCACdASotAC0APsFIoksno6MhsdZsAPAYCUmACdxmUFmJd//x/s/+BddHP/9aD8iizhmZpMIAijw1NAMxyIxDOa8jWt1nQ4x7TEHnkkQA/uDbaR3PBxD1cPsXLK08YwUE/5tffuzbDzSWKfjhzYPsnmDHtdOkH5d9Yh8uB3FAjEdLV6QcxcGUqDvDiElASvqP589j5an1GQlKoXeOiWjkwSiXa+FgSL5OSzGZYbmPHus+WCAhOVq0x4Q1H6mwEbzBDBaz3x0h1/nKinTQKSDPbzl3j9PCqLpSI52+9u+bvpbjbqJrTr80ihZAe+xhbxmXzLwKHhHzJOWn73QwWk3j5aRCWciZPzs4kp/7VHlLTqPuX452s18YNzHlYY+hQ3q1ke9Ju7CsPlfEajBJNX0+XPlEY43N1CWhgv7k0VusdiIFsz3VKWbzpc3DBHoAAAA=)}
     .welcome-contacts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 18px;font-size:13px;padding:2px var(--edge) max(4px,env(safe-area-inset-bottom));background:#0d2823}
     .welcome-contacts a{text-decoration:underline;text-underline-offset:3px;min-height:32px}
     #welcome-scene{display:flex;flex-direction:column}
-    .landscape{position:relative;flex:1}
+    .landscape{position:relative;flex:1;isolation:isolate}
     @media(orientation:portrait){
       .welcome-contacts{font-size:12px;gap:0 14px;padding-inline:8px}
       .welcome-contacts span{flex-basis:100%;text-align:center}
@@ -404,7 +422,7 @@
     if (!direct) {
       const scene = document.getElementById('welcome-scene');
       document.title = 'Bali Places';
-      document.querySelector('meta[name="theme-color"]').content = '#0d2823';
+      document.querySelector('meta[name="theme-color"]').content = '#181818';
       const language = scene.querySelector('#language');
       const labels = Array.from(scene.querySelectorAll('[data-en]'), node => [node, node.textContent]);
       const destinations = Array.from(scene.querySelectorAll('a.map, a.list'), link => [link, link.href]);
@@ -459,10 +477,16 @@
       let pending;
       let selected;
       let touch;
+      let candidate;
+      function cancelPreview() {
+        clearTimeout(pending);
+        candidate = null;
+      }
 
       function previewLandscape(panel) {
-        clearTimeout(pending);
+        cancelPreview();
         if (selected === panel) return;
+        scene.classList.add('interactive');
         selected?.classList.remove('selected');
         selected = panel;
         selected?.classList.add('selected');
@@ -474,10 +498,12 @@
         // Let the pointer cross the cover on its way to the map buttons.
         panel.onpointermove = event => {
           if (event.pointerType !== 'mouse' || (!event.clientX && !event.clientY)) return;
-          clearTimeout(pending);
-          if (panel !== selected) pending = setTimeout(() => previewLandscape(panel), selected ? 90 : 230);
+          if (candidate === panel || selected === panel) return;
+          cancelPreview();
+          candidate = panel;
+          pending = setTimeout(() => previewLandscape(panel), selected ? 100 : 250);
         };
-        panel.onpointerleave = () => clearTimeout(pending);
+        panel.onpointerleave = cancelPreview;
         panel.onfocus = () => {
           if (panel.matches(':focus-visible')) previewLandscape(panel);
         };
@@ -742,6 +768,11 @@
       for (const script of screenContent.querySelectorAll('script[src]')) {
         script.async = false;
         script.onerror = () => delay('script_error');
+      }
+      // Tell the offline map which photos this browser actually chose, without sharing a personal URL.
+      if (!direct && 'serviceWorker' in navigator && ['standard', 'premium'].includes(document.body.dataset.access)) {
+        const covers = Array.from(document.querySelectorAll('.panels picture img'), img => img.currentSrc.split('/').pop());
+        navigator.serviceWorker.ready.then(worker => worker.active?.postMessage({covers})).catch(() => {});
       }
       document.body.replaceChildren(document.getElementById('symbols'), loadingScreen, screenContent);
     }
