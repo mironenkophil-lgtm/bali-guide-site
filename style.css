@@ -100,10 +100,8 @@ footer{font-size:13px;color:var(--muted);padding:16px 20px 32px}
   .catalog.list-mode .map-panel{display:none}
   .catalog.list-mode .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(370px,100%),1fr))}
   .catalog.list-mode .card{min-width:0;max-width:480px}
-  .catalog .view-switch{display:flex;gap:4px;position:fixed;left:50%;transform:translateX(-50%);z-index:1002}
-  .catalog[data-collection] .view-switch{top:6px;gap:8px}
-  .catalog:not([data-collection]) .view-switch{bottom:20px;width:max-content;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--control-surface);box-shadow:0 5px 20px #0e2d2421,0 1px 3px #0e2d240a}
-  .catalog:not([data-collection]) :is(.sidebar,.personal-panel,.trip-dialog[open]:not(:modal)){padding-bottom:88px;scroll-padding-bottom:88px}
+  .catalog .view-switch{display:flex;gap:4px;position:fixed;left:50%;transform:translateX(-50%);z-index:1002;bottom:20px;width:max-content;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--control-surface);box-shadow:0 5px 20px #0e2d2421,0 1px 3px #0e2d240a}
+  .catalog :is(.sidebar,.personal-panel,.trip-dialog[open]:not(:modal)){padding-bottom:88px;scroll-padding-bottom:88px}
   .catalog .view-switch :where(button,#telegram){min-height:44px;padding:0 17px;border:0;background:none;font-size:15px;white-space:nowrap}
   .catalog .view-switch :is(button:not(.active),#telegram):hover{background:var(--soft)}
   .catalog .view-switch .active{background:var(--accent);color:white}
@@ -337,7 +335,7 @@ body .marks button:focus-visible,body .filters :focus-visible{outline:2px solid 
 .place-sheet p.text{margin:8px 0 0;font-size:14.5px}
 
 /* Personal views share the same navigation as the map and list. */
-.view-switch button[hidden],.trip-gmaps-btn[hidden],.empty-trip :is(#trip-gmaps,#trip-clear,#trip-share){display:none}
+.pill[hidden],.trip-gmaps-btn[hidden],.empty-trip :is(#trip-gmaps,#trip-clear,#trip-share){display:none}
 .view-switch button{position:relative;white-space:nowrap}
 #trip-fab:not([hidden]){display:flex;margin:14px 18px;background:var(--accent);color:var(--paper,#fff);border:none}
 #trip-fab-count:not([hidden]){display:grid;place-items:center;min-width:20px;height:20px;border-radius:20px;background:var(--paper,#fff);color:var(--accent);font-size:12px;font-weight:700}
@@ -361,8 +359,8 @@ body.personal main{display:none}
 .personal .trip-dialog:not(:modal) .trip-stop{padding-block:16px}
 #trip-browse{border:none}
 @media(max-width:760px){
-  body:not([data-collection]) .view-switch{gap:3px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-  body:not([data-collection]) .view-switch :is(button,#telegram){min-width:0;flex-direction:column;gap:3px;padding:6px 0;border-radius:14px;font-size:clamp(12px,3.3vw,14px);line-height:1.2}
+  .catalog .view-switch{gap:3px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .catalog .view-switch :is(button,#telegram){min-width:0;flex-direction:column;gap:3px;padding:6px 0;border-radius:14px;font-size:clamp(12px,3.3vw,14px);line-height:1.2}
   .personal-panel,.personal .trip-dialog[open]:not(:modal){flex:1;min-height:0;height:auto;order:1}
   .view-switch{order:2}
   #saved-filter button{flex:auto;font-size:14px;padding-inline:5px}
@@ -427,7 +425,6 @@ body.personal main{display:none}
 .premium-teaser-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 16px;border-radius:999px;background:var(--accent);color:#fff;font-size:13.5px;font-weight:600;text-decoration:none}
 
 /* The breakfast collection opens directly on the map. */
-body[data-collection] #telegram{display:none}
 body[data-collection] #plans{display:flex;align-items:center;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--accent);color:white;font-size:14px;font-weight:600}
 body[data-collection] #plans:hover{background:#444}
 body[data-collection] .showcase-status{padding:10px 16px;text-wrap:pretty}

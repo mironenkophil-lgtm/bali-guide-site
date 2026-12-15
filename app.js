@@ -12,7 +12,7 @@ const state = {places: [], lockedPlaces: [], youtubeChannels: {}, instagramAutho
 let searchTimer;
 // «Хочу» и «Был» live only in this browser: {placeId: 'want' | 'been'}.
 const MARKS_KEY = preview ? 'bali-preview-marks' : 'bali-marks';
-const marks = (() => {try {if (showcase) return {}; return JSON.parse(localStorage.getItem(MARKS_KEY)) || {};} catch {return {};}})();
+const marks = (() => {try {return JSON.parse(localStorage.getItem(MARKS_KEY)) || {};} catch {return {};}})();
 const sessionTripMatch = (typeof location !== 'undefined' ? (location.pathname || '') : '').match(/^\/map\/([^/]+)(?:\/|$)/);
 const TRIP_KEY = preview ? 'bali-preview-trip' : sessionTripMatch ? `bali-trip-${sessionTripMatch[1]}` : 'bali-trip';
 const MAX_TRIP_STOPS = 8;
@@ -379,7 +379,6 @@ const inTrip = id => tripIds.includes(id);
 const tripButton = p => !showcase && p.lat !== null && p.lng !== null ? `<button class="trip-toggle" type="button" data-trip="${escaped(p.id)}" aria-pressed="${inTrip(p.id)}">${t(inTrip(p.id) ? '✓ В маршруте' : '+ В маршрут')}</button>` : '';
 const botPlaceLink = p => premium ? `<a class="bot-link" data-bot-place="${escaped(p.id)}" href="https://t.me/bali_reels_map_bot?start=place_${escaped(p.id)}" target="_blank" rel="noopener noreferrer">${t('В боте')}</a>` : '';
 function markButton(p, mark, bookmark = false) {
-  if (showcase) return '';
   const text = t(mark === 'want' ? 'Хочу' : 'Был');
   const attrs = bookmark ? ` class="bookmark" title="${text}" aria-label="${text}"` : '';
   return `<button type="button"${attrs} data-mark="${mark}" data-id="${escaped(p.id)}" aria-pressed="${marks[p.id] === mark}">${bookmark ? actionIcons.bookmark : text}</button>`;
@@ -791,7 +790,7 @@ function emojiRenderer() {
     marker(p) {return new EmojiMarker([p.lat, p.lng], {renderer: this, place: p, radius: 20, stroke: false, fill: false, bubblingMouseEvents: false});},
     _updateEmoji(layer) {
       if (!this._drawing || layer._empty()) return;
-      const p = layer.options.place, mark = showcase ? '' : marks[p.id] || '';
+      const p = layer.options.place, mark = marks[p.id] || '';
       const symbol = categorySymbol(p.category), key = symbol + ':' + mark;
       if (!sprites.has(key)) {
         const sprite = document.createElement('canvas');
@@ -1319,7 +1318,7 @@ function runProgrammaticMove(fn) {
   try {fn();} finally {state.programmaticDepth--;}
 }
 function mapBottomPadding(defaultPadding) {
-  return collection || isMobileSheet() ? defaultPadding : 88;
+  return isMobileSheet() ? defaultPadding : 88;
 }
 function fit() {
   const coords = state.visible.filter(p => p.lat !== null).map(p => [p.lat, p.lng]);
@@ -1381,7 +1380,7 @@ function showView(name, fitPlaces = true) {
 }
 
 function navigate(name, place = null) {
-  if (showcase && ['saved', 'trip'].includes(name)) return;
+  if (showcase && name === 'trip') return;
   if (name === state.view && !place) return;
   const url = new URL(location.href);
   url.searchParams.set('view', name);
@@ -1401,7 +1400,7 @@ function navigate(name, place = null) {
 
 function guideView(params) {
   const name = params.get('view');
-  if (!showcase && ['saved', 'trip'].includes(name)) return name;
+  if (name === 'saved' || (name === 'trip' && !showcase)) return name;
   return name === 'list' ? 'list' : 'map';
 }
 function locationStatus(message) {
@@ -1482,12 +1481,11 @@ function select(id, fromMap = false) {
   });
 }
 function setMark(id, mark) {
-  if (showcase) return;
+  if (!state.places.some(p => p.id === id)) return;
   if (marks[id] === mark) delete marks[id]; else marks[id] = mark;
   try {localStorage.setItem(MARKS_KEY, JSON.stringify(marks));} catch {}
   document.querySelectorAll(`[data-mark][data-id="${id}"]`).forEach(b => b.setAttribute('aria-pressed', String(marks[id] === b.dataset.mark)));
-  const p = state.places.find(place => place.id === id);
-  if (p) state.markers.get(id)?.redraw();
+  state.markers.get(id)?.redraw?.();
   updateMarksDialogSummary();
   if (selectedMark()) render();
   if (state.view === 'saved') renderSaved();
@@ -1898,7 +1896,7 @@ function restoreFilters(params) {
   pick('collection', showcase ? [] : params.getAll('collection'));
   if ($('blogger')) pick('blogger', premium ? params.getAll('blogger') : []);
   const savedMark = params.get('mark');
-  pick('mark', [!showcase && ['want', 'been'].includes(savedMark) ? savedMark : '']);
+  pick('mark', [['want', 'been'].includes(savedMark) ? savedMark : '']);
   const similar = premium && state.places.find(p => p.id === params.get('similar') && dining(p));
   state.similar = similar?.id || null;
   state.focus = ['all', ...Object.keys(similarityTraits)].includes(params.get('focus')) ? params.get('focus') : 'all';
@@ -1936,13 +1934,12 @@ async function start() {
   window.baliEvent?.('data');
   state.lockedPlaces = showcase ? data.lockedPlaces || [] : [];
   if (showcase) {
-    $('mark-label').hidden = true;
+    $('saved-transfer').hidden = true;
     $('showcase-status').textContent = breakfast
       ? t('9 мест для завтрака в Чангу. Серые точки — на полной карте.')
       : collection ? places(state.places.length) + t(' из подборки. Серые точки — на полной карте.')
       : t('Открыто ') + places(state.places.length) + t(' из ') + (state.places.length + state.lockedPlaces.length) + t('. Серые точки — в обоих тарифах. Поиск и фильтры — по открытым местам.');
   } else {
-    $('saved-view').hidden = false;
     if ($('marks-transfer')) $('marks-transfer').hidden = false;
     if ($('marks-to-trip')) $('marks-to-trip').hidden = false;
     if ($('footer-marks-transfer')) $('footer-marks-transfer').hidden = false;
@@ -2213,7 +2210,7 @@ $('marks-import-banner')?.addEventListener('click', event => {
   renderMarksImportBanner();
 });
 const viewSwitch = document.querySelector('.view-switch');
-if (!collection) viewSwitch.append($('telegram'));
+viewSwitch.append($('telegram'));
 viewSwitch.addEventListener('click', event => {
   const button = event.target.closest('[data-view]');
   if (button && state.view) navigate(button.dataset.view);
