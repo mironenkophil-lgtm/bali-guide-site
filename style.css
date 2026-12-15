@@ -12,9 +12,6 @@ h1 svg{width:1.5em;height:1.25em;color:var(--gold,currentColor)}
 .view-switch svg{width:19px;height:19px}
 .view-switch button,#telegram{font-weight:560;border-radius:999px}
 #telegram svg{fill:currentColor;stroke:none}
-@media(min-width:761px) and (max-width:960px){
-  #telegram span{display:none}
-}
 nav{display:flex;gap:20px;font-size:15px}nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--text)}
 
 main{display:grid;grid-template-columns:400px 1fr;height:calc(100dvh - 56px)}
@@ -94,15 +91,19 @@ footer{font-size:13px;color:var(--muted);padding:16px 20px 32px}
 .user-location{filter:drop-shadow(0 1px 3px #123a5260)}
 .view-switch{display:none}
 
-/* Both entry buttons keep the view switch available on desktop. */
+/* Keep the last actions reachable beneath the floating desktop navigation. */
 @media(min-width:761px){
   .catalog.list-mode main{grid-template-columns:100%}
   .catalog.list-mode .sidebar{border:0;padding-inline:max(0px, (100% - 1320px)/2)}
   .catalog.list-mode .map-panel{display:none}
   .catalog.list-mode .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(370px,100%),1fr))}
   .catalog.list-mode .card{min-width:0;max-width:480px}
-  .catalog .view-switch{display:flex;gap:8px;position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:1002}
-  .catalog .view-switch button{min-height:44px;padding:0 24px;border:0;background:none}
+  .catalog .view-switch{display:flex;gap:4px;position:fixed;left:50%;transform:translateX(-50%);z-index:1002}
+  .catalog[data-collection] .view-switch{top:6px;gap:8px}
+  .catalog:not([data-collection]) .view-switch{bottom:20px;width:max-content;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--control-surface);box-shadow:0 5px 20px #0e2d2421,0 1px 3px #0e2d240a}
+  .catalog:not([data-collection]) :is(.sidebar,.personal-panel,.trip-dialog[open]:not(:modal)){padding-bottom:88px;scroll-padding-bottom:88px}
+  .catalog .view-switch :where(button,#telegram){min-height:44px;padding:0 17px;border:0;background:none;font-size:15px;white-space:nowrap}
+  .catalog .view-switch :is(button:not(.active),#telegram):hover{background:var(--soft)}
   .catalog .view-switch .active{background:var(--accent);color:white}
 }
 
@@ -357,14 +358,6 @@ body.personal main{display:none}
 .personal .trip-dialog:not(:modal) .trip-dialog-head{padding-top:20px}
 .personal .trip-dialog:not(:modal) .trip-stop{padding-block:16px}
 #trip-browse{border:none}
-@media(min-width:761px){
-  .catalog:not([data-access="showcase"]) .view-switch{gap:4px}
-  .catalog:not([data-access="showcase"]) .view-switch button{padding-inline:clamp(10px,1.3vw,23px)}
-}
-@media(min-width:761px) and (max-width:960px){
-  .catalog:not([data-access="showcase"]) .view-switch button{padding-inline:10px;font-size:14px;gap:5px}
-  .catalog:not([data-access="showcase"]) header{padding-inline:12px}
-}
 @media(max-width:760px){
   body:not([data-collection]) .view-switch{gap:3px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
   body:not([data-collection]) .view-switch :is(button,#telegram){min-width:0;flex-direction:column;gap:3px;padding:6px 0;border-radius:14px;font-size:clamp(12px,3.3vw,14px);line-height:1.2}

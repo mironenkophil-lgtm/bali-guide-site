@@ -1225,10 +1225,13 @@ function runProgrammaticMove(fn) {
   state.programmaticDepth++;
   try {fn();} finally {state.programmaticDepth--;}
 }
+function mapBottomPadding(defaultPadding) {
+  return collection || isMobileSheet() ? defaultPadding : 88;
+}
 function fit() {
   const coords = state.visible.filter(p => p.lat !== null).map(p => [p.lat, p.lng]);
   if (state.map && coords.length) {
-    runProgrammaticMove(() => state.map.fitBounds(coords, {padding: [55, 55], maxZoom: collection ? 16 : 14, animate: false}));
+    runProgrammaticMove(() => state.map.fitBounds(coords, {paddingTopLeft: [55, 55], paddingBottomRight: [55, mapBottomPadding(55)], maxZoom: collection ? 16 : 14, animate: false}));
   }
 }
 function renderSaved() {
@@ -1562,6 +1565,7 @@ function render(options = {}) {
       if (!marker) {
         marker = (collection ? breakfastMarker(p) : state.emojiCanvas.marker(p)).bindTooltip(escaped(label(p, 'name'))).bindPopup(layer => {
           // Build on open to use current marks, distance and map dimensions.
+          layer.getPopup().options.autoPanPaddingBottomRight = [5, mapBottomPadding(5)];
           layer.getPopup().options.maxHeight = Math.max(80, state.map.getSize().y - 100);
           return popup(p);
         }, {maxWidth: 310, offset: [0, -16]});
@@ -1809,7 +1813,10 @@ async function start() {
     // Interactive showcase dots open a teaser with a link to the plans or the bot on static previews.
     L.layerGroup(state.lockedPlaces.map(p => {
       const dot = L.circleMarker([p.lat, p.lng], {radius: collection ? 5 : 4, color: '#777', weight: 1, fillColor: '#999', fillOpacity: 0.65, interactive: true});
-      dot.bindPopup?.(() => lockedPopup(p), {maxWidth: 260});
+      dot.bindPopup?.(layer => {
+        layer.getPopup().options.autoPanPaddingBottomRight = [5, mapBottomPadding(5)];
+        return lockedPopup(p);
+      }, {maxWidth: 260});
       return dot;
     })).addTo(state.map);
     new ResizeObserver(() => runProgrammaticMove(() => state.map.invalidateSize())).observe($('map-panel'));
@@ -1957,7 +1964,9 @@ $('marks-import-banner')?.addEventListener('click', event => {
   state.pendingMarks = null;
   renderMarksImportBanner();
 });
-document.querySelector('.view-switch').addEventListener('click', event => {
+const viewSwitch = document.querySelector('.view-switch');
+if (!collection) viewSwitch.append($('telegram'));
+viewSwitch.addEventListener('click', event => {
   const button = event.target.closest('[data-view]');
   if (button && state.view) navigate(button.dataset.view);
 });
@@ -2012,15 +2021,7 @@ $('place-sheet-close')?.addEventListener('click', () => closePlaceSheet());
 $('place-sheet-backdrop')?.addEventListener('click', () => closePlaceSheet());
 if (typeof matchMedia === 'function') {
   const mobileQuery = matchMedia('(max-width:760px)');
-  function positionTelegram() {
-    if (collection) return;
-    const link = $('telegram');
-    if (mobileQuery.matches) document.querySelector('.view-switch').append(link);
-    else $('language').before(link);
-  }
-  positionTelegram();
   mobileQuery.addEventListener?.('change', event => {
-    positionTelegram();
     if (!event.matches) {
       const id = $('place-sheet')?.dataset.placeId;
       closePlaceSheet(false);

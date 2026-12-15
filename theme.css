@@ -11,7 +11,7 @@ header,.filters,.view-switch,#locate,.leaflet-popup-content-wrapper,.leaflet-pop
 h1{font-size:22px}
 nav{gap:6px}nav a{padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:500;color:var(--text)}
 nav a:hover{border-color:var(--text)}
-nav{align-items:center}nav #telegram{color:var(--text);font-weight:560}
+nav{align-items:center}
 
 #search,select,.marks button,.similar-focus button{background-color:var(--paper)}
 #search,select,#similar-close,#filters-done,.view-switch button,.similar-focus button,.tariff-preview nav a{border-radius:999px}
