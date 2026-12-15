@@ -7,12 +7,12 @@
   <meta name="theme-color" content="#f9f7f3">
   <meta name="description" content="Места на Бали из сохранённых рилсов: карта, фото и маршруты.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Бали — места из рилсов">
+  <meta property="og:title" content="Bali Places — карта Бали">
   <meta property="og:description" content="Места на Бали из сохранённых рилсов: карта, фото и маршруты.">
   <meta property="og:image" content="https://mironenkophil-lgtm.github.io/bali-guide-site/intro/wide.webp">
   <meta property="og:url" content="https://mironenkophil-lgtm.github.io/bali-guide-site/">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Бали — места из рилсов</title>
+  <title>Bali Places — карта Бали</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌴%3C/text%3E%3C/svg%3E">
   <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -43,7 +43,7 @@
   <script defer src="i18n.js"></script>
   <script defer src="app.js"></script>
   <header>
-    <h1><a href="./"><svg aria-hidden="true"><use href="#icon-sun"/></svg>Bali Guide</a></h1>
+    <h1><a href="./"><svg aria-hidden="true"><use href="#icon-sun"/></svg>Bali Places</a></h1>
     <nav aria-label="Язык">
       <a id="telegram" href="https://t.me/bali_reels_map_bot?start=site" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg></a>
       <a id="language" href="?lang=en" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
@@ -240,13 +240,13 @@
       <header>
         <svg class="sun" aria-hidden="true"><use href="#icon-sun"/></svg>
         <hgroup>
-          <h1>Bali Guide</h1>
+          <h1>Bali Places</h1>
           <p id="place-count" data-en="852 places in Bali and on nearby islands">852 места на Бали и соседних островах</p>
           <!--welcome-offer-->
         </hgroup>
         <a id="language" href="?lang=en" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
       </header>
-      <nav aria-label="Bali Guide">
+      <nav aria-label="Bali Places">
         <a class="map" href="?view=map"><svg aria-hidden="true"><use href="#icon-map"/></svg><span data-en="Map">Карта</span></a>
         <a class="list" href="?view=list"><svg aria-hidden="true"><use href="#icon-list"/></svg><span data-en="List">Список</span></a>
       </nav>
@@ -294,7 +294,7 @@
         screenContent.querySelector('script[src^="intro/welcome.js"]').remove();
       }
 
-      document.title = 'Bali Guide';
+      document.title = 'Bali Places';
       document.querySelector('meta[name="theme-color"]').content = '#0b3847';
       const language = screenContent.querySelector('#language');
       const labels = Array.from(screenContent.querySelectorAll('[data-en]'), node => [node, node.textContent]);

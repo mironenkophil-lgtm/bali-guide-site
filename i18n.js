@@ -18,7 +18,7 @@ const messages = {
   ". Серые точки — в обоих тарифах. Поиск и фильтры — по открытым местам.": ". Grey dots are included in both plans. Search and filters cover open places.",
   "Обновите страницу.": "Reload the page.",
   "Бали": "Bali",
-  "Бали — места из рилсов": "Bali — places from reels",
+  "Bali Places — карта Бали": "Bali Places — Bali map",
   "Места на Бали из сохранённых рилсов: карта, фото и маршруты.": "Places in Bali from saved reels: map, photos and directions.",
   "Язык": "Language",
   "Поиск и места": "Search and places",
