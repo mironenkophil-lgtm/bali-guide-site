@@ -419,6 +419,7 @@
         if (['lang', 'tier', 'theme', 'src'].includes(key) || key.startsWith('utm_')) target.searchParams.append(key, value);
       }
     }
+    const welcomeKeys = new AbortController();
     if (!direct) {
       const scene = document.getElementById('welcome-scene');
       document.title = 'Bali Places';
@@ -518,9 +519,10 @@
       }
 
       reset.onclick = () => previewLandscape(null);
-      scene.addEventListener('keydown', event => {
+      // A mouse hover leaves keyboard focus on the document body.
+      document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && !dialog.open) previewLandscape(null);
-      });
+      }, {signal: welcomeKeys.signal});
       scene.addEventListener('focusin', event => {
         if (event.target.closest('header, dialog') && event.target !== reset) previewLandscape(null);
       });
@@ -724,6 +726,7 @@
   <script>
     const guide = document.getElementById('guide');
     function mountGuide() {
+      welcomeKeys.abort();
       clearTimeout(pendingDocument);
       const params = new URLSearchParams(location.search);
       if (!direct) window.baliEvent?.(params.get('view') === 'list' ? 'list' : 'map');
