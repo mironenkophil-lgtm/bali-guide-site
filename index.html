@@ -54,93 +54,126 @@
       if (entryParams.get('lang') === 'en') loadingScreen.firstChild.textContent = 'Loading…';
     }
   </script>
+
   <style>
-    body:not(.direct){margin:0;background:#0b3847;color:white;font:16px sans-serif}
+    body:not(.direct){margin:0;background:#0d2823;color:#fffbef;font:16px/1.35 'Inter Tight',sans-serif}
     .direct #welcome-scene{display:none}
-    #welcome-scene{min-height:100vh;min-height:100dvh;position:relative;isolation:isolate;
-      --crop:50% 15%;background-position:var(--crop);background-size:cover;background-repeat:no-repeat}
-    :where(#welcome-scene){padding:5vw;display:grid}
-    :where(#welcome-scene nav){display:flex;gap:12px}
-    :where(#welcome-scene nav a){padding:12px 20px;border:1px solid;border-radius:40px}
+    #welcome-scene{min-height:100vh;min-height:100dvh;position:relative;isolation:isolate}
     :where(#welcome-scene a){color:inherit}
-    img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--crop);z-index:-3;pointer-events:none}
-    picture{position:absolute;inset:0;z-index:-3;pointer-events:none}
-    .brief{display:none}
-    @media(max-width:900px),(max-height:500px){
-      .welcome-copy .full{display:none}
-      .invitation{display:block}
-      .brief{display:inline}
-    }
+    :where(#welcome-scene nav a){padding:12px 20px;border:1px solid;border-radius:40px}
     :where(#welcome-scene svg){fill:none;stroke:currentColor}
+    .panels img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+    .panels picture{position:absolute;inset:0;z-index:-1;pointer-events:none}
   </style>
   <main id="welcome-scene">
+    <div class="landscape">
     <header>
-      <svg class="sun" aria-hidden="true"><use href="#icon-sun"/></svg>
-      <hgroup>
-        <h1>Bali Places</h1>
-        <p class="welcome-copy">
-          <strong data-en="Yes, that’s the Windows wallpaper…">Да, та самая заставка Windows…</strong>
-          <span class="invitation" data-en="See it for yourself.">Увидьте её своими глазами.</span>
-          <span data-en="And explore the other">А также остальные</span>
-          <span id="place-count" data-en="852 places">852 места</span>
-          <span class="brief" data-en="in our selection of bloggers’ picks.">из нашей подборки мест блогеров.</span>
-          <span class="full" data-en="on Bali, Nusa Penida and Nusa Lembongan that we selected from popular English- and Russian-speaking travel blogs.">на Бали, Нуса-Пениде и Лембонгане из нашей подборки по рекомендациям популярных русско- и англоязычных блогеров.</span>
-        </p>
-      </hgroup>
-      <a id="language" href="?lang=en" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+      <i class="brand"><svg aria-hidden="true"><use href="#icon-sun"/></svg></i>
+      <button class="reset" hidden aria-label="Свернуть фото" data-label="Close preview"><i aria-hidden="true">×</i>Bali Places</button>
+      <button class="info" aria-haspopup="dialog" data-en="About">О карте</button>
+      <a id="language" class="lang" href="?lang=en" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
     </header>
-    <nav aria-label="Bali Places">
-      <a class="map" href="?view=map"><svg aria-hidden="true"><use href="#icon-map"/></svg><span data-en="Map">Карта</span></a>
-      <a class="list" href="?view=list"><svg aria-hidden="true"><use href="#icon-list"/></svg><span data-en="List">Список</span></a>
-    </nav>
-    <small>
-      <a href="https://www.google.com/maps?cid=12938986127358750062" target="_blank" rel="noopener noreferrer">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
-        <span data-en="Kelingking, Nusa Penida">Келингкинг, Нуса-Пенида</span>
+    <section>
+      <h1>Bali Places</h1>
+      <p data-en="Places from Bali travel blogs, all on one map">Места из блогов о Бали на одной карте</p>
+      <nav aria-label="Bali Places">
+        <a class="action map" href="?view=map"><svg aria-hidden="true"><use href="#icon-map"/></svg><span data-en="Open map">Открыть карту</span></a>
+        <a class="action list" href="?view=list"><svg aria-hidden="true"><use href="#icon-list"/></svg><span data-en="List">Список</span></a>
+      </nav>
+    </section>
+    <template id="landscapes">
+      <picture><source media="(max-width:900px)" srcset="intro/kelingking-mobile.webp?v=1"><img src="intro/kelingking-desktop.webp?v=1" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
+      <picture><source media="(max-width:900px)" srcset="intro/sekumpul-mobile.webp?v=1"><img src="intro/sekumpul-desktop.webp?v=1" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
+      <picture><source media="(max-width:900px)" srcset="intro/batur-mobile.webp?v=1"><img src="intro/batur-desktop.webp?v=1" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
+    </template>
+    <div class="panels">
+      <a class="map" href="?view=map&amp;area=Нуса-Пенида">
+        <span class="caption">
+          <b data-en="Kelingking Beach">Пляж Келингкинг</b>
+          <span class="destination" data-en="Explore Nusa Penida on the map">Нуса-Пенида на карте</span>
+        </span>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></i>
       </a>
-    </small>
+      <a class="map" href="?view=map&amp;area=Бедугул">
+        <span class="caption">
+          <b data-en="Sekumpul Waterfall">Водопад Секумпул</b>
+          <span class="destination" data-en="Explore Bedugul on the map">Бедугул на карте</span>
+        </span>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></i>
+      </a>
+      <a class="map" href="?view=map&amp;area=Кинтамани">
+        <span class="caption">
+          <b data-en="Mount Batur">Вулкан Батур</b>
+          <span class="destination" data-en="Explore Kintamani on the map">Кинтамани на карте</span>
+        </span>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></i>
+      </a>
+    </div>
+    <script>
+      if (!direct) {
+        const photos = document.getElementById('landscapes').content;
+        for (const panel of document.querySelectorAll('.panels a')) panel.prepend(photos.firstElementChild);
+      }
+    </script>
+    </div>
     <!--welcome-contacts-->
+    <dialog id="about" aria-labelledby="about-title">
+    <div class="heading">
+      <h2 id="about-title" data-en="About the map">О карте</h2>
+      <button class="close" aria-label="Закрыть" data-label="Close" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="story" tabindex="0">
+      <p><span data-en="Bali Places brings together">В Bali Places собраны</span> <span id="place-count" data-en="852 places">852 места</span> <span data-en="across Bali, Nusa Penida and Nusa Lembongan. Pick a neighbourhood to find a breakfast spot, a waterfall or a good view of the sunset.">на Бали, Нуса-Пениде и Лембонгане. Выберите район, чтобы найти кафе для завтрака, водопад или смотровую с видом на закат.</span></p>
+      <h3 data-en="Where we found them">Как мы выбирали места</h3>
+      <p data-en="Our sources include 125 videos from 18 YouTube channels and posts from 76 Instagram accounts.">В основе карты — 125 видео с 18 каналов YouTube и публикации 76 аккаунтов в Instagram.</p>
+      <p data-en="We watched Russian-language vlogs by Katya Adushkina and Liza Rudkevich, and English-language videos by Jasmine Bickel, Olivia May and Maya Lee.">Среди русскоязычных авторов — Катя Адушкина и Лиза Рудкевич. Среди англоязычных — Jasmine Bickel, Olivia May и Maya Lee.</p>
+      <details>
+        <summary data-en="All 18 YouTube channels">Все 18 каналов YouTube</summary>
+        <ul>
+          <li>Adelle</li><li>Allison Baek</li><li>Atelier Romy</li>
+          <li>Hamimommy</li><li>Jasmine Bickel</li><li>kiana</li>
+          <li>Maya Beatriz</li><li>Maya Lee</li><li>Momo Travel</li>
+          <li>Olivia May</li><li>Ralph &amp; Sam</li><li>Riri Travels</li>
+          <li>romanova katya</li><li>Sam and Victor</li><li>The Fit Nomads</li>
+          <li data-en="Anzhela (@620sq)">Анжела</li>
+          <li data-en="Katya Adushkina">Катя Адушкина</li>
+          <li data-en="Liza Rudkevich">Лиза Рудкевич</li>
+        </ul>
+      </details>
+      <p data-en="In Premium, filter places by YouTube channel and compare creators’ impressions. For example, Katya Adushkina walked all the way down to Kelingking Beach. The Fit Nomads turned back halfway.">Катя Адушкина спустилась до самого пляжа Келингкинг, а The Fit Nomads вернулись с полпути. В Премиуме можно сравнить впечатления авторов и найти места из влогов любимого блогера.</p>
+    </div>
+    <div class="about-actions">
+      <span data-en="Explore 15 places for free">15 мест открыты бесплатно</span>
+      <a class="action map" href="?view=map"><svg aria-hidden="true"><use href="#icon-map"/></svg><span data-en="Open map">Открыть карту</span></a>
+    </div>
+  </dialog>
   </main>
-  <template id="welcome-photo">
-    <picture>
-      <source media="(max-aspect-ratio:9/10)" srcset="intro/mobile.webp?v=5">
-      <source media="(max-width:900px)" srcset="intro/wide.webp?v=5">
-      <img src="intro/wide-uhd.webp?v=5" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer">
-    </picture>
-  </template>
-  <script>
-    if (!direct) {
-      const scene = document.getElementById('welcome-scene');
-      const photo = document.getElementById('welcome-photo').content;
-      const frame = document.importNode(photo, true);
-      scene.prepend(frame);
-    }
-  </script>
   <script>
     if (!direct && location.hostname === 'baliplaces.ru') {
-      const scene = document.getElementById('welcome-scene');
-      const photo = document.getElementById('welcome-photo').content;
-      const img = scene.querySelector('picture img');
-      const mirror = 'https://mironenkophil-lgtm.github.io/bali-guide-site/';
-      let backup;
-      function tryMirror() {
-        if (!scene.isConnected || backup || (img.complete && img.naturalWidth)) return;
-        const copy = photo.cloneNode(true);
-        for (const el of copy.querySelectorAll('[srcset]')) {
-          el.srcset = el.srcset.replaceAll('intro/', mirror + 'intro/');
+      // Mirror only missing public photos. Keep the private path and search string off Pages.
+      for (const img of document.querySelectorAll('.panels img')) {
+        const picture = img.parentNode;
+        let backup;
+        function tryMirror() {
+          if (!picture.isConnected || backup || (img.complete && img.naturalWidth)) return;
+          const file = img.currentSrc || (matchMedia(picture.firstElementChild.media).matches
+            ? picture.firstElementChild.srcset : img.src);
+          backup = new Image();
+          backup.alt = '';
+          backup.referrerPolicy = 'no-referrer';
+          backup.loading = 'lazy';
+          backup.src = 'https://mironenkophil-lgtm.github.io/bali-guide-site/intro/' + file.split('/').pop();
+          picture.after(backup);
         }
-        const fallback = copy.querySelector('img');
-        fallback.src = mirror + fallback.getAttribute('src');
-        backup = document.importNode(copy.querySelector('picture'), true);
-        scene.append(backup);
+        const timer = setTimeout(tryMirror, 2000);
+        img.onerror = tryMirror;
+        img.onload = () => {
+          clearTimeout(timer);
+          backup?.remove();
+          backup = null;
+        };
+        if (img.complete && !img.naturalWidth) tryMirror();
       }
-      const timer = setTimeout(tryMirror, 2000);
-      img.onerror = tryMirror;
-      img.onload = () => {
-        clearTimeout(timer);
-        backup?.remove();
-        backup = null;
-      };
     }
     // Only the private origin issues a random page ID. Never transmit the URL or browser text.
     const visit = document.querySelector('meta[name="bali-open"]')?.content;
@@ -153,123 +186,216 @@
       const view = entryParams.get('view');
       window.baliEvent(!direct ? 'welcome' : ['list','trip','saved'].includes(view) ? view : 'map');
       addEventListener('pageshow', event => {if (event.persisted) window.baliEvent('restore');});
-      document.addEventListener('click', event => {
+      document.getElementById('welcome-scene').addEventListener('click', event => {
         const link = event.target.closest('#welcome-scene a.map, #welcome-scene a.list');
-        if (link) window.baliEvent(link.matches('.map') ? 'click_map' : 'click_list');
-      }, true);
+        if (link && !event.defaultPrevented) window.baliEvent(link.matches('.map') ? 'click_map' : 'click_list');
+      });
     }
   </script>
   <style>
-    @media(max-aspect-ratio:9/10){main#welcome-scene{--crop:42% 42%}}
-    @media(min-aspect-ratio:9/10) and (max-aspect-ratio:5/4){main#welcome-scene{--crop:42% center}}
-    @media(min-aspect-ratio:2/1){main#welcome-scene{--crop:50% 11%}}
     *{box-sizing:border-box}
-    main{
-      display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;align-items:center;
-      padding:max(4vh,env(safe-area-inset-top)) max(4.6vw,env(safe-area-inset-right)) max(6vh,env(safe-area-inset-bottom)) max(4.6vw,env(safe-area-inset-left));
-      color:white;font:560 clamp(16px,1.42vw,22px)/1.3 'Inter Tight',sans-serif;
+    #welcome-scene{--edge:clamp(22px,4.2vw,90px)}
+    body,h1,p,h2{margin:0}
+    svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:1.32em;height:1.32em;flex:none}
+    a,button{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:44px;background:none;color:inherit;font:inherit;cursor:pointer;border:none;padding:0;text-decoration:none;touch-action:manipulation}
+    button:disabled{cursor:default}
+    :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+    [hidden]{display:none!important}
+    header{display:flex;align-items:center;justify-content:space-between;padding:clamp(14px,3.8vh,46px) var(--edge);gap:clamp(14px,2.4vw,36px);font-weight:550;position:relative;z-index:2}
+    .brand{font-size:clamp(22px,2vw,38px);letter-spacing:-.05em;display:flex;align-items:center;gap:9px;font-weight:800;margin-right:auto}
+    .brand svg{width:1.55em;height:1.55em;stroke-width:2.9}
+    .lang{border:1px solid;border-radius:100px;min-height:38px;min-width:55px;font-size:14px}
+    .info:hover,.text:hover{text-decoration:underline;text-underline-offset:4px}
+    nav{display:flex;align-items:center;gap:12px}
+    .action{min-height:clamp(54px,4.4vw,78px);padding:0 1.65em;font-size:clamp(17px,1.3vw,23px);font-weight:600;white-space:nowrap;transition:transform .23s}
+    .action:hover{transform:translateY(-3px)}
+    dialog{background:var(--paper,#fffdf5);color:var(--ink,#112e29);border:0;border-radius:20px;padding:38px 30px 28px;width:min(410px,90vw);box-shadow:0 25px 120px #0003}
+    dialog::backdrop{background:#10182085;backdrop-filter:blur(6px)}
+    dialog p{line-height:1.45}
+    .close{position:absolute;top:8px;right:8px;width:44px}
+    dialog .action{background:var(--ink,#112e29);color:var(--paper,#fffdf5);border-radius:50px;width:100%;font-size:17px;min-height:54px}
+    @media(max-width:700px){
+      header{font-size:14px;gap:18px}
+      .lang{min-width:46px;min-height:34px}
+      .action{padding:0 1.18em;font-size:16px;min-height:50px}
+      nav{gap:9px}
     }
-    main::before{
-      content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
-      background:linear-gradient(145deg,#001f33b5,transparent 48%),linear-gradient(transparent 74%,#02213199);
+    @media(max-width:370px){
+      #welcome-scene{--edge:16px}
+      header{gap:12px}
+      .action{padding:0 .9em;font-size:15px}
     }
-    header{grid-area:1/1/2/-1;align-self:start;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-    header{position:relative;--title-size:clamp(36px,min(5.2vw,10vh),112px)}
-    header .sun{position:absolute;left:0;top:.16em;font-size:var(--title-size);width:.94em;height:.79em}
-    hgroup,small{text-shadow:0 1px 6px #00182f80,0 1px 16px #00182f55}
-    h1{font:400 var(--title-size)/1.15 Prata,serif;letter-spacing:-.052em;margin:0;padding-left:1.08em}
-    p{margin:.35em 0 0;font-size:clamp(16px,1.65vw,28px);font-weight:460;letter-spacing:-.008em;text-wrap:balance}
-    .welcome-copy{max-width:30em;font-size:clamp(16px,1.25vw,22px);line-height:1.32;margin-top:.7em}
-    .welcome-copy strong{display:block;font-size:1.12em;font-weight:620;margin-bottom:.3em}
-    small{display:flex;align-items:center;gap:.32em;font-size:clamp(14px,1.25vw,21px);font-weight:500}
-    small a{
-      min-width:0;min-height:44px;padding:0;gap:.32em;background:none;border:0;border-radius:4px;
-      backdrop-filter:none;-webkit-backdrop-filter:none;text-decoration:underline;text-underline-offset:.2em;
-      text-decoration-color:#ffffffa8;
-    }
-    small a:hover{background:none;color:white;text-decoration-color:currentColor;text-decoration-thickness:2px}
-    nav{display:flex;gap:12px}
-    a{
-      display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:clamp(52px,4.4vw,70px);min-width:clamp(146px,13vw,230px);
-      padding:0 1em;color:inherit;text-decoration:none;touch-action:manipulation;border:1px solid #ffffffb3;border-radius:40px;
-      background:#092d3a99;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-    }
-    #language{flex:none;min-width:52px;min-height:44px;padding:0 13px;font-size:clamp(15px,1.1vw,20px);font-weight:600;background:#05243399;border-color:#ffffff55}
-    a:focus-visible{outline:3px solid white;outline-offset:4px}
-    .map{background:#fbfaf6;color:#093340;border-color:transparent}
-    main svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-    @media(hover:hover){a:hover,#language:hover{background:#ece6da;color:#093340}}
-    @media(max-aspect-ratio:9/10),(max-width:600px) and (orientation:portrait),(max-width:480px){
-      main{
-        grid-template-columns:1fr;grid-template-rows:1fr auto auto;justify-items:center;row-gap:clamp(12px,2vh,22px);
-        padding:max(3vh,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right)) max(4.2vh,env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-left));
-        font-size:clamp(16px,4.65vw,22px);
-      }
-      header{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:clamp(3px,.7vh,10px)}
-      header .sun{position:static;font-size:inherit;display:block;width:2em;height:1.67em}
-      hgroup{grid-area:2/1/3/-1;text-align:center}
-      h1{font-size:clamp(36px,min(13.3vw,7.2vh),84px);padding-left:0}
-      .welcome-copy{margin:.5em auto 0;font-size:clamp(15px,3.9vw,21px);line-height:1.26}
-      main::before{background:linear-gradient(#052a4abd,#012b4a75 27%,transparent 46%,transparent 68%,#011826d9)}
-      small{grid-row:2;font-size:clamp(14px,4vw,20px)}
-      nav{grid-row:3;width:min(100%,440px);gap:3vw}
-      nav a{min-width:0;flex:1;padding:0 8px;min-height:clamp(48px,13.6vw,64px)}
-    }
-    @media(max-height:500px) and (orientation:landscape){
-      main{padding-block:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-bottom));font-size:15px}
-      a{min-height:44px;min-width:104px}
-      nav{gap:8px}
-      .welcome-copy{font-size:14px;max-width:36em;margin-top:.3em;line-height:1.2}
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{transition:none!important;animation:none!important}
     }
 
-    /* Only the self-hosted showcase includes seller details. */
-    main:has(.welcome-contacts){
-      grid-template-rows:1fr auto auto;
-      padding-bottom:max(2vh,env(safe-area-inset-bottom));
+    #about{--gutter:clamp(20px,4vw,36px);width:min(550px,94vw);max-height:90svh;padding:0;overflow:hidden}
+    #about[open]{display:flex;flex-direction:column}
+    .heading,.about-actions{display:flex;align-items:center;justify-content:space-between;padding-inline:var(--gutter);flex:none}
+    .heading{padding-block:22px 10px}
+    .heading h2{font:620 36px/1.2 "Inter Tight",sans-serif;letter-spacing:-.027em}
+    .heading .close{position:static;border:1px solid #163b302d;border-radius:50%}
+    .story{overflow-y:auto;overscroll-behavior:contain;padding:0 var(--gutter) 18px;scrollbar-width:thin}
+    .story:focus-visible{outline-offset:-3px}
+    .story p{margin:10px 0 0;font-weight:400;text-wrap:pretty}
+    .story h3{margin:22px 0 0;font-size:21px;letter-spacing:-.025em}
+    details{border-block:1px solid #17382c35;margin:18px 0}
+    summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:48px;font-weight:650}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:'+';font-size:24px;font-weight:400}
+    details[open] summary::after{content:'−'}
+    .story ul{list-style:none;padding:0;margin:0 0 16px;columns:2;column-gap:20px;line-height:1.75;font-size:15px}
+    .story li{break-inside:avoid}
+    .about-actions{padding-block:18px 22px;gap:14px;border-top:1px solid #17382c20;font-size:15px;font-weight:500}
+    .about-actions .action{width:auto;padding-inline:1.3em}
+    @media(max-width:520px){
+      .heading{padding-block:14px 6px}
+      .heading h2{font-size:30px}
+      .story p{font-size:16px;line-height:1.4}
+      .story h3{font-size:19px;margin-top:18px}
+      .story ul{font-size:14px;column-gap:12px}
+      .about-actions{flex-direction:column;gap:9px;padding-block:12px 16px;font-size:14px}
+      .about-actions .action{width:100%;min-height:48px}
     }
-    main:has(.welcome-contacts)::before{
-      background:linear-gradient(145deg,#001f33cf,transparent 58%),linear-gradient(transparent 55%,#011c2ce6);
+
+    #welcome-scene{--ease:cubic-bezier(.22,.75,.22,1)}
+    header{pointer-events:none}
+    header>*{pointer-events:auto}
+    .brand svg{width:38px;height:34px;margin-right:6px;color:#ffdc81}
+    i{display:grid;place-items:center}
+    .panels{position:absolute;inset:0}
+    section{position:absolute;top:45%;left:0;right:0;transform:translateY(-50%);z-index:1;text-align:center;pointer-events:none;text-shadow:0 3px 25px #0b251d55}
+    h1{font:680 min(10.4vw,16.8dvh)/1.08 "Inter Tight",sans-serif;letter-spacing:-.029em;padding-bottom:.025em;word-spacing:.08em}
+    section p{text-shadow:0 1px 5px #031815c4;font-size:clamp(19px,1.6vw,32px);letter-spacing:.002em;font-weight:500}
+    nav{justify-content:center;margin-top:clamp(24px,4.7vh,65px)}
+    .action{border-radius:70px;pointer-events:auto;text-shadow:none}
+    nav .action.map{background:#fffcef;color:#142e23}
+    .list{background:#0d211d55;backdrop-filter:blur(9px);border:1px solid #fff9}
+    .panels{display:grid;--tracks:1fr 1fr 1fr;grid-template-columns:var(--tracks);transition:grid-template-columns .65s var(--ease)}
+    .panels:has(:first-child.selected){--tracks:3fr 1fr 1fr}
+    .panels:has(:nth-child(2).selected){--tracks:1fr 3fr 1fr}
+    .panels:has(:nth-child(3).selected){--tracks:1fr 1fr 3fr}
+    .panels a{-webkit-tap-highlight-color:transparent;position:relative;isolation:isolate;min-width:0;min-height:0;align-items:end;justify-content:space-between;overflow:hidden;padding:0 2.8vw clamp(22px,6vh,98px)}
+    .panels a::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+    .panels img{object-position:61% 55%}
+    .panels a:first-child img{object-position:59% center}
+    .panels a:nth-child(2) img{object-position:50% center;filter:brightness(.68) saturate(.94);transition:opacity .5s,filter .6s var(--ease)}
+    .panels a:nth-child(2).selected img{filter:brightness(.94)}
+    .panels a:nth-child(2):not(.selected)::after{background:linear-gradient(#00141a33,transparent 22%,#02151970 45%,transparent 71%,#02131299)}
+    .panels a::after{content:"";background:linear-gradient(#04161369,transparent 23%,#05191372 41%,#06190f29 67%,#071c18ad)}
+    .panels a+a::after{box-shadow:inset 1px 0 #fff6}
+    .panels .caption{display:grid;gap:4px;text-shadow:0 1px 6px #03181599}
+    .panels b{font:620 clamp(20px,2.05vw,52px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.027em;white-space:nowrap;transition:font-size .5s var(--ease)}
+    .panels i,.reset i{border-radius:50%;border:1px solid #fff9;width:clamp(40px,3.3vw,65px);aspect-ratio:1}
+    .panels a:focus-visible{outline-offset:-6px}
+    .destination{display:none;font-size:clamp(15px,1.3vw,22px);font-weight:500}
+    .reset{font:620 clamp(20px,2vw,38px) "Inter Tight",sans-serif;letter-spacing:-.027em;margin-right:auto}
+    .reset:hover i,.selected i{background:#fffcef;color:#142e23}
+    .preview .brand,.preview section h1,.preview section p{display:none}
+    .preview section{top:calc(clamp(14px,3.8vh,46px) + max(22px,1.65vw));animation:reveal .4s}
+    .preview nav{margin:0}
+    .preview nav a{min-height:44px;font-size:16px;padding:0 1.25em}
+    .preview .panels a:not(.selected){padding-inline:1.9vw}
+    .preview a:not(.selected) b{font-size:min(1.53vw,38px)}
+    .preview a:not(.selected) i{display:none}
+    .preview a:not(.selected) img{opacity:.57}
+    .panels img{transition:opacity .5s}
+    .panels .selected::after{background:linear-gradient(#02151aac,transparent 28% 50%,#021311de)}
+    .selected b{font-size:min(3.6vw,7.5vh)}
+    .selected .destination{display:block;animation:reveal .55s both}
+    @keyframes reveal{from{opacity:0}to{opacity:1}}
+
+    @media(max-width:950px) and (orientation:landscape),(max-height:550px){
+      header{padding-block:8px;gap:12px}
+      .preview section{top:30px}
+      .preview nav a{padding:0 12px;font-size:14px}
+      .reset{font-size:0}
+      .reset i{font-size:15px}
+      .panels b{font-size:2.1vw}
+      .panels i{width:32px}
+      section p{font-size:16px}
+      nav{margin-top:16px}
+      .action{min-height:44px}
     }
-    .welcome-contacts{
-      grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;
-      margin-top:clamp(10px,2.4vh,24px);font-size:14px;line-height:1.35;font-weight:450;
+    @media(orientation:portrait){
+
+      header{padding-block:clamp(3px,1dvh,14px)}
+      .brand svg{width:30px}
+      .panels{grid-template-columns:1fr;grid-template-rows:var(--tracks);transition:grid-template-rows .65s var(--ease)}
+      .panels a,.preview .panels a:not(.selected){padding:0 var(--edge) clamp(10px,1.8dvh,30px)}
+      .panels a+a::after{box-shadow:inset 0 1px #fff6}
+      .panels a:first-child img{object-position:46% center}
+      .panels a:last-child img{object-position:58% 40%}
+      .panels a:nth-child(2) img{object-position:50% 70%}
+      .panels a:nth-child(2):not(.selected)::after{background:linear-gradient(90deg,#00131dbd,transparent 55%,#00131d60),linear-gradient(#00131d36,transparent 69%,#00131d70)}
+      .panels a:not(.selected)::after{background:linear-gradient(#071c1829 18%,#06190f19 36%,#071c18aa)}
+      .panels a:first-child:not(.selected)::after{background:linear-gradient(#03182288,#061d2360 40%,#041f2366 55%,#03182210 73%,#03182299)}
+      section{top:16.5%}
+      h1{font-size:min(11.2vw,5.3dvh)}
+      section p{font-size:clamp(13px,1.8dvh,21px);text-wrap:balance;max-width:88%;margin:2px auto 0}
+      nav{margin-top:clamp(7px,1.4dvh,24px)}
+      section .action{min-height:44px;font-size:clamp(14px,1.85dvh,18px)}
+      .panels .caption{gap:2px}
+      .panels b,.preview a:not(.selected) b{font-size:min(6.3vw,clamp(20px,2.75dvh,36px))}
+      .panels i,.reset i{width:36px}
+      .preview section{display:none}
+      .selected b{font-size:min(7.7vw,4dvh,54px)}
     }
-    .welcome-contacts a{
-      padding:0;min-width:0;min-height:36px;border:0;border-radius:0;background:none;
-      backdrop-filter:none;-webkit-backdrop-filter:none;text-decoration:underline;text-underline-offset:3px;
+    @media(max-height:710px) and (orientation:portrait){
+      header{padding-block:1px}
+      .panels a{padding-bottom:8px}
+      section p{font-size:13px}
+      nav{margin-top:6px}
     }
-    .welcome-contacts a:hover{color:white;text-decoration-thickness:2px}
-    .welcome-contacts span{margin-left:auto;text-wrap:balance}
-    @media(max-aspect-ratio:9/10),(max-width:600px) and (orientation:portrait),(max-width:480px){
-      main:has(.welcome-contacts){grid-template-rows:1fr auto auto auto;row-gap:12px}
-      main:has(.welcome-contacts)::before{
-        background:linear-gradient(#052a4acc,#012b4a75 27%,transparent 49%,transparent 55%,#011826f5);
-      }
-      .welcome-contacts{justify-content:center;margin:0;text-align:center;column-gap:14px}
-      .welcome-contacts span{width:100%;margin:0;font-size:13px}
+    @media(orientation:portrait) and (max-height:900px){
+      .panels a:not(.selected) i{width:32px}
+      .panels a:not(.selected){padding-bottom:1dvh}
+      h1{font-size:min(10.4vw,4.8dvh)}
     }
-    @media(max-height:500px) and (orientation:landscape){
-      .welcome-contacts{margin:0;gap:0 12px;font-size:13px}
+
+    .reset i{font:26px/1 sans-serif}
+    .panels a:nth-child(1){background:#155561}
+    .panels a:nth-child(2){background:#102f26}
+    .panels a:nth-child(3){background:#845d43}
+    .welcome-contacts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 18px;font-size:13px;padding:2px var(--edge) max(4px,env(safe-area-inset-bottom));background:#0d2823}
+    .welcome-contacts a{text-decoration:underline;text-underline-offset:3px;min-height:32px}
+    #welcome-scene{display:flex;flex-direction:column}
+    .landscape{position:relative;flex:1}
+    @media(orientation:portrait){
+      .welcome-contacts{font-size:12px;gap:0 14px;padding-inline:8px}
+      .welcome-contacts span{flex-basis:100%;text-align:center}
+      .welcome-contacts a{min-height:26px}
     }
     @media(max-height:650px) and (orientation:portrait){
-      main:has(.welcome-contacts){row-gap:5px;padding-block:8px}
-      .welcome-copy{font-size:14px;line-height:1.26}
-      .welcome-copy strong{font-size:1.05em}
+      #welcome-scene{min-height:568px}
+      .brand svg{height:24px}
+      .lang{min-height:32px}
+      .info{min-height:34px}
+      h1{font-size:24px}
+      section p{font-size:12px;max-width:98%}
+      section .action{min-height:40px}
+      nav{margin-top:4px}
+      .panels a:not(.selected) i{width:26px}
+      .panels a:not(.selected) b{font-size:17px}
+    }
+    @media(max-height:500px) and (orientation:landscape){
+      .welcome-contacts{font-size:11px;gap:0 10px;padding:1px 5px}
+      .welcome-contacts a{min-height:24px}
+      .panels a{padding-bottom:10px}
+      .preview nav a{padding:0 8px;min-height:40px}
+      .preview nav{gap:4px}
+      .preview section{left:10%;right:21%}
+      .preview .reset i{width:32px}
     }
   </style>
   <template id="welcome-art">
     <style>
       @font-face{font-family:'Inter Tight';font-weight:400 800;font-display:swap;src:url(vendor/inter-tight-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
       @font-face{font-family:'Inter Tight';font-weight:400 800;font-display:swap;src:url(vendor/inter-tight-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-
-      @font-face{font-family:Prata;font-display:swap;src:url(start/prata-latin.woff2)}
-      @font-face{font-family:Prata;font-display:swap;src:url(start/prata-cyrillic.woff2);unicode-range:U+0400-045F,U+0490-0491,U+2116}
-      #welcome-scene{background-image:url(intro/wide.webp?v=5)}
-      @media(max-width:900px){#welcome-scene{background-image:url(intro/wide-preview.webp?v=1)}}
-      @media(max-aspect-ratio:9/10){#welcome-scene{background-image:url(intro/mobile-preview.webp?v=1)}}
     </style>
   </template>
   <script>
+    'use strict';
     function copyEntryParams(params, target) {
       for (const [key, value] of params) {
         if (['lang', 'tier', 'theme', 'src'].includes(key) || key.startsWith('utm_')) target.searchParams.append(key, value);
@@ -278,15 +404,17 @@
     if (!direct) {
       const scene = document.getElementById('welcome-scene');
       document.title = 'Bali Places';
-      document.querySelector('meta[name="theme-color"]').content = '#0b3847';
+      document.querySelector('meta[name="theme-color"]').content = '#0d2823';
       const language = scene.querySelector('#language');
       const labels = Array.from(scene.querySelectorAll('[data-en]'), node => [node, node.textContent]);
-      const destinations = Array.from(scene.querySelectorAll('nav a'), link => [link, link.href]);
+      const destinations = Array.from(scene.querySelectorAll('a.map, a.list'), link => [link, link.href]);
+      const controls = Array.from(scene.querySelectorAll('[data-label]'), node => [node, node.ariaLabel]);
       function renderLanguage() {
         const url = new URL(location.href);
         const english = url.searchParams.get('lang') === 'en';
         document.documentElement.lang = english ? 'en' : 'ru';
         for (const [node, russian] of labels) node.textContent = english ? node.dataset.en : russian;
+        for (const [node, russian] of controls) node.ariaLabel = english ? node.dataset.label : russian;
         for (const [link, href] of destinations) {
           const target = new URL(href);
           copyEntryParams(url.searchParams, target);
@@ -309,7 +437,72 @@
         event.preventDefault();
         renderLanguage();
       });
-      // Only the supplementary preview and fonts wait for the full document.
+
+      const $ = selector => scene.querySelector(selector);
+      const dialog = $('#about');
+      $('.info').onclick = () => {
+        $('details').open = false;
+        dialog.showModal();
+        $('.story').scrollTop = 0;
+      };
+      $('.close').onclick = () => dialog.close();
+      dialog.onclick = event => {
+        const box = dialog.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right ||
+            event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+      };
+      $('details').ontoggle = event => {
+        if (event.target.open) event.target.scrollIntoView({block:'nearest'});
+      };
+      const panels = $('.panels');
+      const reset = $('.reset');
+      let pending;
+      let selected;
+      let touch;
+
+      function previewLandscape(panel) {
+        clearTimeout(pending);
+        if (selected === panel) return;
+        selected?.classList.remove('selected');
+        selected = panel;
+        selected?.classList.add('selected');
+        scene.classList.toggle('preview', !!panel);
+        reset.hidden = !panel;
+      }
+
+      for (const panel of panels.children) {
+        // Let the pointer cross the cover on its way to the map buttons.
+        panel.onpointermove = event => {
+          if (event.pointerType !== 'mouse' || (!event.clientX && !event.clientY)) return;
+          clearTimeout(pending);
+          if (panel !== selected) pending = setTimeout(() => previewLandscape(panel), selected ? 90 : 230);
+        };
+        panel.onpointerleave = () => clearTimeout(pending);
+        panel.onfocus = () => {
+          if (panel.matches(':focus-visible')) previewLandscape(panel);
+        };
+        panel.onpointerdown = event => { touch = event.pointerType !== 'mouse'; };
+        panel.onclick = event => {
+          // The arrow always opens the map directly, even on the first tap.
+          if (touch && event.detail && selected !== panel && !event.target.closest('i, .destination')) {
+            event.preventDefault();
+            previewLandscape(panel);
+          }
+        };
+      }
+
+      reset.onclick = () => previewLandscape(null);
+      scene.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !dialog.open) previewLandscape(null);
+      });
+      scene.addEventListener('focusin', event => {
+        if (event.target.closest('header, dialog') && event.target !== reset) previewLandscape(null);
+      });
+      scene.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse') previewLandscape(null);
+      });
+
+      // Only the fonts wait for the full document.
       window.addEventListener('load', () => {
         scene.prepend(document.importNode(document.getElementById('welcome-art').content, true));
       }, {once: true});
@@ -555,7 +748,7 @@
     if (direct) mountGuide();
     else {
       // The guide template has already arrived. Avoid another HTML round-trip on the same origin.
-      document.querySelector('#welcome-scene nav').addEventListener('click', event => {
+      document.getElementById('welcome-scene').addEventListener('click', event => {
         const link = event.target.closest('a.map, a.list');
         if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey ||
             event.altKey || event.button !== 0 || link.target || link.origin !== location.origin) return;
