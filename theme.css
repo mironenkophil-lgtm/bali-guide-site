@@ -46,3 +46,6 @@ nav{align-items:center}
 }
 .district-pin b{color:var(--gold)}
 .view-switch button.active,.catalog .view-switch .active,.pill.has-filters{color:#fffcef}
+
+/* «Советуют 3 блогера» под названием карточки. */
+.blogger-badge{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--text)}

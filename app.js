@@ -206,7 +206,7 @@ function sourceLabel(url) {
   const host = new URL(url).hostname;
   if (host === 'www.corner.inc') return 'Corner';
   if (/(^|\.)instagram\.com$/.test(host)) {
-    const author = state.instagramAuthors[new URL(url).pathname.match(/^\/(?:p|reel)\/([^/]+)/)?.[1]];
+    const author = state.instagramAuthors[instagramCode(url)];
     return author ? t('Пост') + ' @' + author : 'Instagram';
   }
   if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) {
@@ -224,15 +224,33 @@ const youtubeId = url => {
     return u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed|live)\/([^/?]+)/)?.[1] ?? null);
   } catch {return null;}
 };
-const placeBloggers = (p, channels = state.youtubeChannels) => {
+const instagramCode = url => {
+  try {
+    const u = new URL(url);
+    return /(^|\.)instagram\.com$/.test(u.hostname) ? u.pathname.match(/\/(?:p|reels?)\/([^/]+)/)?.[1] ?? null : null;
+  } catch {return null;}
+};
+// Distinct bloggers behind a card: YouTube channel names and «@author (Instagram)».
+// A post from the venue's own Instagram is not a blogger's recommendation.
+const placeBloggers = (p, channels = state.youtubeChannels, authors = state.instagramAuthors) => {
   if (!premium || !Array.isArray(p.sourceUrls)) return [];
+  const own = String(p.instagramUrl || '').match(/instagram\.com\/([^/?#]+)/i)?.[1]?.toLowerCase();
   const names = new Set();
   for (const url of p.sourceUrls) {
     const id = youtubeId(url), name = id && channels[id];
     if (name) names.add(name);
+    const author = authors[instagramCode(url)];
+    if (author && author.toLowerCase() !== own) names.add('@' + author + ' (Instagram)');
   }
   return [...names];
 };
+// «Советуют 3 блогера» under the name; one blogger is the norm, so the line starts at two.
+function bloggerBadge(p) {
+  const n = p.bloggers?.length || 0;
+  if (n < 2) return '';
+  const word = english ? 'bloggers' : n % 10 === 1 && n % 100 !== 11 ? 'блогер' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'блогера' : 'блогеров';
+  return `<p class="blogger-badge">${english ? 'Recommended by' : 'Советуют'} ${n} ${word}</p>`;
+}
 
 const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const weekdayLabels = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
@@ -769,7 +787,7 @@ function photoGallery(p, imgClass, lazy = true) {
   return `<div class="photo-wrap"><div class="photo-carousel" role="region" aria-roledescription="carousel" aria-label="${escaped(name)}" tabindex="0"><div class="photo-track">${slides}</div>${arrows}<div class="carousel-dots" role="group" aria-label="${t('Фото')}">${dots}</div></div>${photos.map((_, i) => photoCredit(p, i)).join('')}</div>`;
 }
 function popup(p) {
-  return `${photoGallery(p, 'popup-img', false)}${placeTitle(p, `<h2>${escaped(label(p, 'name'))}</h2>`)}${meta(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}${placeActions(p, true)}`;
+  return `${photoGallery(p, 'popup-img', false)}${placeTitle(p, `<h2>${escaped(label(p, 'name'))}</h2>`)}${meta(p)}${bloggerBadge(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}${placeActions(p, true)}`;
 }
 function openingBadge(p, now = baliTime()) {
   if (!p.hours || !Object.keys(p.hours).length) return '';
@@ -1093,7 +1111,7 @@ function buildTripFromWant(openAfter = false) {
 }
 function cardBody(p, now) {
   const media = photoGallery(p, 'card-photo', true) || `<div class="photo-wrap"><div class="card-photo card-placeholder" aria-hidden="true">${categoryIcon(p.category)}</div></div>`;
-  return `<div class="card-top">${media}<div class="card-heading">${placeTitle(p, `<h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>`)}${meta(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}${placeActions(p)}</div></div>`;
+  return `<div class="card-top">${media}<div class="card-heading">${placeTitle(p, `<h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>`)}${meta(p)}${bloggerBadge(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}${placeActions(p)}</div></div>`;
 }
 function card(p, now, pending = false) {
   return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}">${pending ? '' : cardBody(p, now)}</article>`;
@@ -1409,7 +1427,9 @@ function renderList(now = baliTime()) {
     ? [...state.visible].sort((a, b) => (a.lat === null) - (b.lat === null) || (a.lat !== null && km(state.here, [a.lat, a.lng]) - km(state.here, [b.lat, b.lng])))
     : sortBy === 'area'
       ? [...state.visible].sort((a, b) => districtRank(a.district) - districtRank(b.district))
-      : state.visible;
+      : sortBy === 'bloggers'
+        ? [...state.visible].sort((a, b) => b.bloggers.length - a.bloggers.length)
+        : state.visible;
   const pins = state.visible.filter(p => p.lat !== null).length;
   $('count').textContent = places(state.visible.length) + (pins < state.visible.length ? `, ${pins} ${t('на карте')}` : '');
   $('filters-done').textContent = t('Показать') + ' ' + places(state.visible.length);
@@ -1482,6 +1502,9 @@ function showAreas(expanded) {
 function showAtmospheres(expanded) {
   updateChoices('atmosphere', $('more-atmospheres'), 8, expanded, 'Ещё');
 }
+function showBloggers(expanded) {
+  if ($('more-bloggers')) updateChoices('blogger', $('more-bloggers'), 10, expanded, 'Ещё');
+}
 function openFilters(mode, trigger) {
   const dialog = $('filter-drawer');
   dialog.dataset.mode = mode;
@@ -1494,6 +1517,7 @@ function openFilters(mode, trigger) {
   $('area-search').value = '';
   showAreas(mode === 'area');
   showAtmospheres(false);
+  showBloggers(false);
   const rect = trigger.getBoundingClientRect();
   dialog.style.setProperty('--anchor-x', rect.left + 'px');
   dialog.style.setProperty('--anchor-y', rect.bottom + 8 + 'px');
@@ -1897,6 +1921,8 @@ async function start() {
     $('blogger-option').hidden = !bloggers.length;
     if (bloggers.length) boxes('blogger', bloggers.map(name => [name, name]));
   }
+  // Without Premium every card has zero bloggers, so the order would change nothing.
+  if (!bloggers.length) $('sort').querySelector('option[value="bloggers"]')?.remove();
   const params = new URLSearchParams(location.search); const savedPlace = params.get('place');
   if (typeof L !== 'undefined') {
     state.map = L.map('map', {zoomControl: false, scrollWheelZoom: true, maxZoom: 19}).setView([-8.52, 115.18], 10);
@@ -2007,6 +2033,7 @@ for (const [id, mode] of [['quick-area', 'area'], ['quick-category', 'category']
 $('area-search').addEventListener('input', () => showAreas($('more-areas').getAttribute('aria-expanded') === 'true'));
 $('more-areas').addEventListener('click', event => showAreas(event.currentTarget.getAttribute('aria-expanded') !== 'true'));
 $('more-atmospheres').addEventListener('click', event => showAtmospheres(event.currentTarget.getAttribute('aria-expanded') !== 'true'));
+$('more-bloggers').addEventListener('click', event => showBloggers(event.currentTarget.getAttribute('aria-expanded') !== 'true'));
 $('reset').addEventListener('click', () => {
   const mode = $('filter-drawer').dataset.mode;
   if (mode === 'all') resetAll();
@@ -2017,6 +2044,7 @@ $('reset').addEventListener('click', () => {
   $('area-search').value = '';
   showAreas(mode === 'area');
   showAtmospheres(false);
+  showBloggers(false);
   $('filter-drawer').querySelector('.filter-options').scrollTop = 0;
 });
 $('filters-done').addEventListener('click', () => {

@@ -455,7 +455,7 @@
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
   <link rel="stylesheet" href="style.css?v=61">
-  <link id="theme" rel="stylesheet" href="theme.css?v=52">
+  <link id="theme" rel="stylesheet" href="theme.css?v=53">
   <!-- Прежний белый вид: ?theme=classic, светлый: ?theme=warm; выбор запоминается в браузере. -->
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
   <script defer src="vendor/leaflet.js"></script>
@@ -488,7 +488,7 @@
           </button>
           <div class="result-tools">
             <span id="count" role="status">Загрузка…</span>
-            <label id="sort-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></svg><select id="sort" aria-label="Порядок"><option value="">По умолчанию</option><option value="area">По районам</option><option value="near">Ближе ко мне</option></select></label>
+            <label id="sort-option"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></svg><select id="sort" aria-label="Порядок"><option value="">По умолчанию</option><option value="area">По районам</option><option value="bloggers">Чаще советуют блогеры</option><option value="near">Ближе ко мне</option></select></label>
           </div>
         </div>
         <div id="active-filters" class="active-filters" aria-label="Активные фильтры" hidden></div>
@@ -535,12 +535,13 @@
               <button type="button" id="more-atmospheres" class="show-more" aria-controls="atmosphere" aria-expanded="false" hidden>Ещё</button>
             </section>
             <section id="blogger-option" hidden>
-              <h3>Блогер (YouTube)</h3>
+              <h3>Блогер (YouTube и Instagram)</h3>
               <div id="blogger"><div class="pick-list"></div></div>
+              <button type="button" id="more-bloggers" class="show-more" aria-controls="blogger" aria-expanded="false" hidden>Ещё</button>
             </section>
             <section id="premium-teaser" class="premium-teaser" aria-label="Премиум-возможности" hidden>
               <h3>Больше возможностей в Премиуме</h3>
-              <p>Фильтры по цене и атмосфере, подборки YouTube-блогеров, «Найти похожее», оригиналы рилсов, AI-консьерж и экспорт в KML доступны в Премиум-версии.</p>
+              <p>Фильтры по цене и атмосфере, подборки блогеров YouTube и Instagram, «Найти похожее», оригиналы рилсов, AI-консьерж и экспорт в KML доступны в Премиум-версии.</p>
               <a class="premium-teaser-link" href="https://t.me/bali_reels_map_bot?start=upgrade_standard" target="_blank" rel="noopener noreferrer">Перейти на Премиум</a>
             </section>
           </div>
