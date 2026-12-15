@@ -732,11 +732,18 @@ function placePhotos(p) {
   const list = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
   return list.slice(0, 3);
 }
-function photoCredit(p) {
-  const source = safeLink(p.imageReferenceUrl), license = safeLink(p.imageLicenseUrl);
-  if (!p.image || !p.imageSourceAuthor || !p.imageLicense || !source || !license) return '';
-  const title = p.imageSourceTitle ? ` («${escaped(p.imageSourceTitle)}»)` : '';
-  return `<details class="photo-credit"><summary aria-label="${t('Фото')}">©</summary><span>${t('Фото')}: <a href="${escaped(source)}" target="_blank" rel="noopener noreferrer">${escaped(p.imageSourceAuthor)}${title}</a>, <a href="${escaped(license)}" target="_blank" rel="noopener noreferrer">${escaped(p.imageLicense)}</a> · ${t('уменьшено и кадрировано при показе')}</span></details>`;
+function photoCredit(p, index = 0) {
+  const credit = p.imageCredits?.[index];
+  const primary = index === 0 && !p.imageCredits && p.imageLicense;
+  const author = credit?.author || (primary && p.imageSourceAuthor);
+  const source = safeLink(credit?.pageUrl || (primary && p.imageReferenceUrl));
+  if (!author || !source) return '';
+  const license = safeLink(credit?.licenseUrl || (primary && p.imageLicenseUrl));
+  const terms = credit?.license || (primary && p.imageLicense);
+  const title = index === 0 && p.imageSourceTitle ? ` («${escaped(p.imageSourceTitle)}»)` : '';
+  const link = (url, text) => `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${escaped(text)}</a>`;
+  const rights = license && terms ? `, ${link(license, terms)}` : '';
+  return `<details class="photo-credit" data-credit-index="${index}"${index ? ' hidden' : ''}><summary aria-label="${t('Фото')}">©</summary><span>${t('Фото')}: ${link(source, author)}${title}${rights} · ${t('уменьшено и кадрировано при показе')}</span></details>`;
 }
 function photoGallery(p, imgClass, lazy = true) {
   const photos = placePhotos(p);
@@ -750,7 +757,7 @@ function photoGallery(p, imgClass, lazy = true) {
   const dots = photos.map((_, i) => `<button type="button" class="carousel-dot${i === 0 ? ' is-active' : ''}" data-slide="${i}" aria-label="${t('Фото')} ${i + 1}" aria-pressed="${i === 0}"></button>`).join('');
   const arrows = `<button type="button" class="carousel-arrow carousel-prev" data-slide="0" aria-label="${t('Предыдущее фото')}" hidden></button>
     <button type="button" class="carousel-arrow carousel-next" data-slide="1" aria-label="${t('Следующее фото')}"></button>`;
-  return `<div class="photo-wrap"><div class="photo-carousel" role="region" aria-roledescription="carousel" aria-label="${escaped(name)}" tabindex="0"><div class="photo-track">${slides}</div>${arrows}<div class="carousel-dots" role="group" aria-label="${t('Фото')}">${dots}</div></div>${photoCredit(p)}</div>`;
+  return `<div class="photo-wrap"><div class="photo-carousel" role="region" aria-roledescription="carousel" aria-label="${escaped(name)}" tabindex="0"><div class="photo-track">${slides}</div>${arrows}<div class="carousel-dots" role="group" aria-label="${t('Фото')}">${dots}</div></div>${photos.map((_, i) => photoCredit(p, i)).join('')}</div>`;
 }
 function popup(p) {
   return `${photoGallery(p, 'popup-img', false)}${placeTitle(p, `<h2>${escaped(label(p, 'name'))}</h2>`)}${meta(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}${placeActions(p, true)}`;
@@ -2103,6 +2110,10 @@ function syncCarouselControls(track) {
     dot.classList.toggle('is-active', active);
     dot.setAttribute('aria-pressed', String(active));
   });
+  for (const credit of carousel.parentElement.querySelectorAll('.photo-credit')) {
+    credit.hidden = Number(credit.dataset.creditIndex) !== index;
+    if (credit.hidden) credit.open = false;
+  }
   const prev = carousel.querySelector('.carousel-prev');
   const next = carousel.querySelector('.carousel-next');
   prev.dataset.slide = index - 1;
