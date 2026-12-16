@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://mironenkophil-lgtm.github.io/bali-guide-site/">
   <meta name="twitter:card" content="summary_large_image">
   <title>Bali Places — карта Бали</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌴%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
   <link rel="apple-touch-icon" href="icon-192.png">
   <style>:where(svg[aria-hidden="true"]:not([width])){width:1em;height:1em}</style>
@@ -65,7 +65,7 @@
   <main id="welcome-scene">
     <div class="landscape">
     <header>
-      <span class="brand"><svg aria-hidden="true"><use href="#icon-sun"/></svg><span>Bali Places</span></span>
+      <span class="brand"><svg aria-hidden="true"><use href="#icon-palm"/></svg><span>Bali Places</span></span>
       <button class="info" aria-haspopup="dialog" data-en="About">О карте</button>
       <a id="language" class="lang" href="?lang=en" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
     </header>
@@ -120,7 +120,16 @@
     </script>
     </div>
   <svg id="symbols" aria-hidden="true" width="0" height="0" style="position:absolute">
-    <symbol id="icon-sun" viewBox="0 0 48 40"><path d="M3 25h42M9 31h30M17 37h14M13 25a11 11 0 0 1 22 0M24 3v6M13 6l3 5M35 6l-3 5M5 14l5 3M43 14l-5 3" stroke-width="2.8"/></symbol>
+    <symbol id="icon-palm" viewBox="0 0 512 512">
+      <g stroke="none">
+        <circle cx="256" cy="256" r="256" fill="#f9f7f3"/>
+        <circle cx="256" cy="256" r="205" fill="#ece6da"/>
+        <path fill="#ed7127" d="M256 412 164 289a115 115 0 1 1 184 0Z"/>
+        <circle cx="256" cy="220" r="65" fill="#f9f7f3"/>
+        <circle cx="229" cy="192" r="8" fill="#ed7127"/>
+        <path fill="#292426" d="M212 241 254 229 263 206Q244 202 228 212Q243 198 263 204Q253 196 239 194Q255 189 264 205Q279 191 290 205Q277 201 265 206Q280 204 287 219L266 207 260 230 300 241A48 48 0 0 1 212 241Z"/>
+      </g>
+    </symbol>
     <symbol id="icon-map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></symbol>
     <symbol id="icon-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2" stroke-width="2.2"/></symbol>
     <symbol id="icon-saved" viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-1 7 6 0 12 6.5 18 0 25 7 20.2 12.6Z"/></symbol>
@@ -274,7 +283,7 @@
   <style>
     header{pointer-events:none}
     header>*{pointer-events:auto}
-    .brand svg{width:38px;height:34px;margin-right:6px;color:#ffdc81}
+    .brand svg{width:42px;height:42px;margin-right:6px}
     i{display:grid;place-items:center}
     section{position:absolute;top:45%;left:0;right:0;transform:translateY(-50%);z-index:1;text-align:center;pointer-events:none;text-shadow:0 3px 25px #0b251d55}
     h1{font:680 min(10.4vw,16.8dvh)/1.08 "Inter Tight",sans-serif;letter-spacing:-.029em;padding-bottom:.025em;word-spacing:.08em}
@@ -316,7 +325,7 @@
     }
     @media(orientation:portrait){
       header{padding-block:clamp(3px,1dvh,14px)}
-      .brand svg{width:30px}
+      .brand svg{width:34px;height:34px}
       .panels a{padding:0 var(--edge) clamp(10px,1.8dvh,30px)}
       .panels a+a::after{box-shadow:inset 0 1px #fff6}
       .panels a:first-child{--x:46%;--y:50%}
@@ -370,7 +379,7 @@
     @media(max-width:760px) and (orientation:portrait){
       .landscape{--nav-bottom:max(14px,env(safe-area-inset-bottom));--nav-height:60px}
       .brand{font-size:clamp(18px,5.2vw,22px);font-weight:680;letter-spacing:-.025em;word-spacing:.08em;gap:.36em;white-space:nowrap;text-shadow:0 1px 6px #03181599}
-      .brand svg{width:1.5em;height:1.25em;margin-right:0}
+      .brand svg{width:1.55em;height:1.55em;margin-right:0}
       .brand span{display:inline}
       section{inset:0;transform:none;display:flex;flex-direction:column;justify-content:center}
       section h1,section p{display:none}
@@ -470,7 +479,7 @@
   <template id="guide">
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
-  <link rel="stylesheet" href="style.css?v=31f73f7398ba000a">
+  <link rel="stylesheet" href="style.css?v=862361ccd1eb7d78">
   <link id="theme" rel="stylesheet" href="theme.css?v=3b306912576aab3e">
   <!-- Прежний белый вид: ?theme=classic, светлый: ?theme=warm; выбор запоминается в браузере. -->
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
@@ -479,7 +488,7 @@
   <script defer src="i18n.js?v=ae49e15ac4dc5c41"></script>
   <script defer src="app.js?v=92043d12bf4eea69"></script>
   <header>
-    <h1><a href="./"><svg aria-hidden="true"><use href="#icon-sun"/></svg>Bali Places</a></h1>
+    <h1><a href="./"><svg aria-hidden="true"><use href="#icon-palm"/></svg>Bali Places</a></h1>
     <nav aria-label="Ссылки и язык">
       <a id="telegram" href="https://t.me/bali_reels_map_bot?start=site" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true"><use href="#icon-telegram"/></svg><span>Telegram</span></a>
       <a id="recover" href="/recover" hidden>Уже покупали?</a>
