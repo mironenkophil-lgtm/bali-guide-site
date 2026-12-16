@@ -366,6 +366,18 @@
       .panels a i{width:26px}
       .panels a b{font-size:17px}
     }
+    @media(max-width:760px) and (orientation:portrait){
+      .landscape{--nav-bottom:max(14px,env(safe-area-inset-bottom));--nav-height:60px}
+      section{inset:0;transform:none;display:flex;flex-direction:column;justify-content:center}
+      section nav{
+        position:absolute;bottom:var(--nav-bottom);left:0;right:0;margin:auto;
+        width:min(380px,92vw);height:var(--nav-height);padding:4px;
+        background:#092720ac;color:#fffdf5;border:1px solid #fff5;
+        -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
+      }
+      .panels a:last-child{padding-bottom:calc(var(--nav-bottom) + var(--nav-height) + 10px)}
+      .panels a:last-child::after{background:linear-gradient(#071c1829,#06190f19 31%,#071c18cc 72%,#071c1899)}
+    }
     @media(max-height:500px) and (orientation:landscape){
       .welcome-contacts{font-size:11px;gap:0 10px;padding:1px 5px}
       .welcome-contacts a{min-height:24px}
