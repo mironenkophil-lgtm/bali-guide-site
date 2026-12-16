@@ -561,14 +561,23 @@ function lockedDistrict(raw) {
   const idx = DISTRICT_ORDER.indexOf(raw);
   return idx >= 0 && idx < half ? DISTRICT_ORDER[idx + half] : raw;
 }
+function lockedTarget(base, p) {
+  if (!base) return '';
+  if (!Number.isFinite(Number(p?.lat)) || !Number.isFinite(Number(p?.lng))) return base;
+  // Full precision: the server finds the paid place by exact coordinates.
+  const at = `${Number(p.lat)},${Number(p.lng)}`;
+  const sep = base.includes('?') ? '&' : '?';
+  return `${base}${sep}at=${at}`;
+}
 function lockedPopup(p) {
   if (collection) {
-    return `<div class="locked-popup"><h2>${t('Место в полной карте')}</h2><a class="locked-cta" href="${escaped($('plans').getAttribute('href'))}">${$('plans').textContent}</a></div>`;
+    const target = lockedTarget($('plans')?.getAttribute?.('href'), p);
+    return `<div class="locked-popup"><h2>${t('Место в полной карте')}</h2><a class="locked-cta" href="${escaped(target)}">${$('plans').textContent}</a></div>`;
   }
   const cat = p?.category ? t(p.category).replace(/^\S+\s+/, '') : '';
   const area = lockedDistrict(p?.district || p?.area || '');
   const metaLine = [cat, area].filter(Boolean).join(' · ');
-  const target = $('plans')?.getAttribute?.('href');
+  const target = lockedTarget($('plans')?.getAttribute?.('href'), p);
   const action = target ? t('Сравнить тарифы') : t('Открыть в боте');
   const detail = t('Название, фото и маршрут в Google Maps есть в обоих тарифах. Цены есть у части мест в Премиуме.');
   return `<div class="locked-popup"><h2>${escaped(metaLine || t('Место в полной карте'))}</h2><p class="text">${escaped(detail)}</p><div class="links"><a class="locked-cta" href="${escaped(target || telegramUrl('showcase'))}" target="_blank" rel="noopener noreferrer">${escaped(action)}</a></div></div>`;
@@ -1948,7 +1957,15 @@ async function start() {
     if ($('footer-marks-transfer')) $('footer-marks-transfer').hidden = false;
     updateMarksDialogSummary();
   }
+  if ($('recover')) $('recover').hidden = !(showcase && $('plans'));
   if ($('premium-teaser')) $('premium-teaser').hidden = !standardTier;
+  const siteAccount = !showcase && !preview && document.body.dataset?.site === '1';
+  if ($('telegram-link')) {
+    $('telegram-link').hidden = !siteAccount;
+    if (siteAccount && $('telegram-link-btn')) {
+      $('telegram-link-btn').textContent = t(premium ? 'Подключить консьержа' : 'Подключить Telegram');
+    }
+  }
   if (english) {
     if (!localized.ok) throw new Error('Could not load English translations');
     translations = await localized.json();
@@ -2219,6 +2236,31 @@ $('marks-import-banner')?.addEventListener('click', event => {
   if (action === 'merge' || action === 'replace') applyImportedMarks(state.pendingMarks?.map, action);
   state.pendingMarks = null;
   renderMarksImportBanner();
+});
+$('telegram-link-btn')?.addEventListener('click', async () => {
+  const btn = $('telegram-link-btn');
+  const status = $('telegram-link-status');
+  if (!btn || btn.disabled) return;
+  btn.disabled = true;
+  if (status) status.hidden = true;
+  try {
+    const response = await fetch('/telegram/link', {method: 'POST', credentials: 'same-origin'});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    if (typeof data?.url === 'string' && data.url) {
+      const opened = window.open(data.url);
+      if (!opened) location.href = data.url;
+    } else {
+      throw new Error('Missing URL');
+    }
+  } catch {
+    if (status) {
+      status.textContent = t('Не удалось создать ссылку. Попробуйте позже.');
+      status.hidden = false;
+    }
+  } finally {
+    btn.disabled = false;
+  }
 });
 const viewSwitch = document.querySelector('.view-switch');
 viewSwitch.append($('telegram'));

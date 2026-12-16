@@ -44,7 +44,7 @@ select{appearance:none;padding:0 28px 0 10px;text-overflow:ellipsis;background:#
 .marks button:hover{color:var(--text)}
 .marks button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
 .empty{padding:32px 20px;color:var(--muted)}.empty strong{display:block;color:var(--text);margin-bottom:4px}
-footer{font-size:13px;color:var(--muted);padding:16px 20px 32px}
+footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:12px;line-height:1.55;color:var(--muted);padding:16px 20px 32px}
 
 .map-panel{position:relative;min-height:0}
 #map{width:100%;height:100%;z-index:0;background:#e9efec}
@@ -250,7 +250,11 @@ select:disabled{opacity:.55}
 }
 
 .marks-transfer-btn,.footer-link{border:0;background:none;padding:4px 0;color:var(--accent);font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
-footer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+footer .footer-link{padding:2px 0;color:var(--muted);font-size:inherit;text-decoration:none}
+footer .footer-link:hover,footer .footer-link:focus-visible{color:var(--text);text-decoration:underline;text-underline-offset:2px}
+.footer-legal{flex:1 0 100%;margin:2px 0 0}
+.footer-legal a{white-space:nowrap}
+.footer-sep{opacity:.55}
 .marks-import-banner{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:13.5px;line-height:1.4}
 .marks-import-banner[hidden]{display:none}
 .marks-import-banner p{margin:0 0 8px}
@@ -276,6 +280,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .marks-import-status{margin:10px 0 0;font-size:13.5px;color:var(--accent)}
 .marks-import-status[hidden]{display:none}
 @media(max-width:760px){
+  footer{padding:14px 16px 24px}
   .marks-import-banner{flex:1 0 100%;margin-top:2px}
 }
 .showcase-status{margin:0;padding:9px 14px;background:var(--soft);color:var(--text);font-size:14px;line-height:1.35}
@@ -420,7 +425,18 @@ body.personal main{display:none}
 #filter-drawer .premium-teaser[hidden]{display:none}
 #filter-drawer .premium-teaser h3{margin:0 0 6px;font-size:16px;line-height:1.25}
 #filter-drawer .premium-teaser p{margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.45}
-.premium-teaser-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 16px;border-radius:999px;background:var(--accent);color:#fff;font-size:13.5px;font-weight:600;text-decoration:none}
+.premium-teaser-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 16px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-size:13.5px;font-weight:600;text-decoration:none}
+#filter-drawer .telegram-link .telegram-link-hint{margin:10px 0 0}
+#filter-drawer .telegram-link .telegram-link-status{margin:8px 0 0;color:var(--accent)}
+#filter-drawer .telegram-link .telegram-link-status[hidden]{display:none}
+#recover{border:0;border-radius:6px;padding:4px 6px;min-width:0;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#recover:hover{color:var(--text)}
+#recover[hidden]{display:none}
+@media(max-width:760px){
+  body[data-access="showcase"]:has(#recover:not([hidden])) header{height:auto;min-height:48px;flex-wrap:wrap;gap:0 8px;padding-block:2px}
+  body[data-access="showcase"]:has(#recover:not([hidden])) header h1 a{min-height:40px}
+  body[data-access="showcase"]:has(#recover:not([hidden])) nav{flex-wrap:wrap;justify-content:flex-end;gap:4px}
+}
 
 /* The breakfast collection opens directly on the map. */
 body[data-collection] #plans{display:flex;align-items:center;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--accent);color:white;font-size:14px;font-weight:600}

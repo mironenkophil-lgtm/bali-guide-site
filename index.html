@@ -60,11 +60,12 @@
     .panels img{opacity:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
     .panels img.ready{opacity:1}
     .panels picture{position:absolute;inset:0;z-index:-1;pointer-events:none}
+    .brand span{display:none}
   </style>
   <main id="welcome-scene">
     <div class="landscape">
     <header>
-      <i class="brand"><svg aria-hidden="true"><use href="#icon-sun"/></svg></i>
+      <span class="brand"><svg aria-hidden="true"><use href="#icon-sun"/></svg><span>Bali Places</span></span>
       <button class="info" aria-haspopup="dialog" data-en="About">О карте</button>
       <a id="language" class="lang" href="?lang=en" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
     </header>
@@ -368,7 +369,11 @@
     }
     @media(max-width:760px) and (orientation:portrait){
       .landscape{--nav-bottom:max(14px,env(safe-area-inset-bottom));--nav-height:60px}
+      .brand{font-size:clamp(18px,5.2vw,22px);font-weight:680;letter-spacing:-.025em;word-spacing:.08em;gap:.36em;white-space:nowrap;text-shadow:0 1px 6px #03181599}
+      .brand svg{width:1.5em;height:1.25em;margin-right:0}
+      .brand span{display:inline}
       section{inset:0;transform:none;display:flex;flex-direction:column;justify-content:center}
+      section h1,section p{display:none}
       section nav{
         position:absolute;bottom:var(--nav-bottom);left:0;right:0;margin:auto;
         width:min(380px,92vw);height:var(--nav-height);padding:4px;
@@ -465,18 +470,19 @@
   <template id="guide">
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
-  <link rel="stylesheet" href="style.css?v=d45edd1b1a9e9312">
+  <link rel="stylesheet" href="style.css?v=00b17a314822aa8d">
   <link id="theme" rel="stylesheet" href="theme.css?v=3b306912576aab3e">
   <!-- Прежний белый вид: ?theme=classic, светлый: ?theme=warm; выбор запоминается в браузере. -->
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
   <script defer src="vendor/leaflet.js"></script>
   <script defer src="vendor/leaflet.markercluster.js"></script>
-  <script defer src="i18n.js?v=5053fb405509d581"></script>
-  <script defer src="app.js?v=eecee17f2a81e547"></script>
+  <script defer src="i18n.js?v=ae49e15ac4dc5c41"></script>
+  <script defer src="app.js?v=92043d12bf4eea69"></script>
   <header>
     <h1><a href="./"><svg aria-hidden="true"><use href="#icon-sun"/></svg>Bali Places</a></h1>
     <nav aria-label="Ссылки и язык">
       <a id="telegram" href="https://t.me/bali_reels_map_bot?start=site" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true"><use href="#icon-telegram"/></svg><span>Telegram</span></a>
+      <a id="recover" href="/recover" hidden>Уже покупали?</a>
       <a id="language" href="?lang=en" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
     </nav>
   </header>
@@ -554,6 +560,11 @@
               <h3>Больше возможностей в Премиуме</h3>
               <p>Фильтры по цене и атмосфере, подборки блогеров YouTube и Instagram, «Найти похожее», оригиналы рилсов, AI-консьерж и экспорт в KML доступны в Премиум-версии.</p>
               <a class="premium-teaser-link" href="https://t.me/bali_reels_map_bot?start=upgrade_standard" target="_blank" rel="noopener noreferrer">Перейти на Премиум</a>
+            </section>
+            <section id="telegram-link" class="premium-teaser telegram-link" aria-label="Telegram" hidden>
+              <button id="telegram-link-btn" class="premium-teaser-link" type="button">Подключить Telegram</button>
+              <p class="telegram-link-hint">Бот откроет консьержа и поможет восстановить доступ.</p>
+              <p id="telegram-link-status" class="telegram-link-status" role="status" hidden></p>
             </section>
           </div>
           <div class="filter-actions">
