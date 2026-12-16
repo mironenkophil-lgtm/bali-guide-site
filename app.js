@@ -274,8 +274,10 @@ function placeSources(p) {
   const n = p.bloggers?.length || 0;
   const summary = all.length === 1 ? `${posts} ${english ? 'by ' : ''}${escaped(all[0].name)}` : !n ? posts
     : english ? `Recommended by ${n} blogger${n > 1 ? 's' : ''} · ${posts}` : `Советуют ${n} ${ruWord(n, 'блогер', 'блогера', 'блогеров')} · ${posts}`;
-  const items = all.map(group => `<li>${all.length > 1 ? `<strong>${escaped(group.name)}</strong>` : ''}<span class="source-links">${group.links.map(([url, kind], i) =>
-    button(url, kind, group.links.length > 1 ? String(i + 1) : all.length > 1 ? t({youtube: 'Влог', instagram: 'Пост'}[kind] || group.name) : group.name)).join('')}</span>${notes(group)}</li>`).join('');
+  // In the list each author's posts are bare icons beside the name; the platform word goes to the screen reader.
+  const icon = (url, kind, text) => `<a class="source-link source-icon" data-kind="${kind}" href="${escaped(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escaped(text)}" title="${escaped(text)}">${actionIcons[kind] || actionIcons.website}</a>`;
+  const items = all.map(group => `<li>${all.length > 1 ? `<strong>${escaped(group.name)}</strong>` : ''}${group.links.map(([url, kind], i) =>
+    icon(url, kind, ({youtube: t('Влог'), instagram: t('Пост')}[kind] || group.name) + (group.links.length > 1 ? ' ' + (i + 1) : ''))).join('')}${notes(group)}</li>`).join('');
   return `<details class="place-sources"><summary>${summary}</summary><ul>${items}</ul></details>`;
 }
 
@@ -413,32 +415,23 @@ const actionIcons = {
 function placeTitle(p, heading) {
   return `<div class="place-title">${heading}${markButton(p, 'want', true)}</div>`;
 }
-// «•••» holds the secondary actions only (К2); sources sit under the name, the trip button in the row.
+// «•••» holds the secondary actions (К2); sources sit under the name.
 function placeOptionsHtml(p, onMap = false) {
   const link = (url, text) => url ? `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${escaped(text)}</a>` : '';
-  const [, venueUrl] = venueLink(p);
-  const website = safeLink(p.websiteUrl);
-  const actions = (onMap ? '' : mapButton(p)) + markButton(p, 'been') + similarButton(p);
+  const actions = (onMap ? '' : mapButton(p)) + tripButton(p) + markButton(p, 'been') + similarButton(p);
   const links = link(safeLink(p.mapUrl), 'Google Maps') + link(menuLink(p), t('Меню'))
-    + link(safeLink(p.reserveUrl), t('Забронировать')) + (website && website !== venueUrl ? link(website, t('Сайт')) : '');
+    + link(safeLink(p.reserveUrl), t('Забронировать'));
   const name = escaped(label(p, 'name'));
   return `<div class="options-head"><strong>${name}</strong><button type="button" aria-label="${t('Закрыть')}">×</button></div>
     ${actions}${links ? `<div class="options-links">${links}</div>` : ''}
     ${botPlaceLink(p)}${copyButton(p)}`;
 }
-// The one venue link of the action row: its own Instagram (premium), else its site.
-function venueLink(p) {
-  const instagram = premium && safeLink(p.instagramUrl);
-  if (instagram) return ['instagram', instagram, 'Instagram'];
-  const website = safeLink(p.websiteUrl);
-  return website ? ['website', website, t('Сайт')] : [];
-}
-// Action row in a fixed order on every card (К2): Маршрут, + В маршрут, the venue link, «•••».
+// Action row: Маршрут (Google Maps), the venue's own Instagram (premium) and site when it has them, «•••» with the rest.
 function placeActions(p, onMap = false) {
   const directions = p.lat != null && p.lng != null ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}` : null;
   const link = (url, text, icon) => url ? `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${icon}<span>${escaped(text)}</span></a>` : '';
-  const [kind, url, text] = venueLink(p);
-  const primary = link(directions, t('Маршрут'), actionIcons.directions) + tripButton(p) + link(url, text, actionIcons[kind]);
+  const primary = link(directions, t('Маршрут'), actionIcons.directions)
+    + link(premium && safeLink(p.instagramUrl), 'Instagram', actionIcons.instagram) + link(safeLink(p.websiteUrl), t('Сайт'), actionIcons.website);
   const name = escaped(label(p, 'name'));
   return `<div class="place-actions">${primary}
     <button class="place-more" type="button" data-place-options="${escaped(p.id)}"${onMap ? ' data-on-map="1"' : ''} aria-haspopup="dialog" aria-label="${t('Ещё')} · ${name}">${actionIcons.more}</button></div>`;
@@ -2049,6 +2042,13 @@ async function start() {
     });
     state.map.on('click', () => {if (isMobileSheet()) closePlaceSheet();});
     state.map.getContainer?.()?.addEventListener('wheel', () => {state.autoPanning = false;}, {passive: true});
+    // An opened list (sources, week hours) grows the popup upwards past the map top: shift the map down to show it whole.
+    state.map.getContainer?.()?.addEventListener('toggle', event => {
+      const popup = event.target.open && event.target.closest?.('.leaflet-popup');
+      if (!popup) return;
+      const over = popup.getBoundingClientRect().top - state.map.getContainer().getBoundingClientRect().top - 10;
+      if (over < 0) runProgrammaticMove(() => state.map.panBy([0, over]));
+    }, true);
     // Interactive showcase dots open a teaser with a link to the plans or the bot on static previews.
     // A second canvas above these dots would steal clicks from them.
     const dots = state.emojiCanvas;
