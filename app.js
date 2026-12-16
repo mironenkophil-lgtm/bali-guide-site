@@ -216,7 +216,9 @@ function sourceKind(url) {
   if (/(^|\.)(google\.com|goo\.gl)$/.test(host)) return ['link', 'Google Maps'];
   return ['link', host];
 }
+// Quick text checks first: start() runs these on every source link, and each parsed URL costs time on a slow phone.
 const youtubeId = url => {
+  if (!/youtu/i.test(url)) return null;
   try {
     const u = new URL(url);
     if (u.hostname === 'youtu.be') return u.pathname.slice(1).split('/')[0] || null;
@@ -225,6 +227,7 @@ const youtubeId = url => {
   } catch {return null;}
 };
 const instagramCode = url => {
+  if (!/instagram/i.test(url)) return null;
   try {
     const u = new URL(url);
     return /(^|\.)instagram\.com$/.test(u.hostname) ? u.pathname.match(/\/(?:p|reels?)\/([^/]+)/)?.[1] ?? null : null;
@@ -283,10 +286,11 @@ function placeSources(p) {
 
 const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const weekdayLabels = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
-const baliClock = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Makassar', weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+// Bali is UTC+8 all year (no daylight saving). Plain arithmetic: a time-zone formatter costs ~100 ms
+// on a slow phone while the map loads. Day 0 is Monday, as in `weekdays`.
 function baliTime(date = new Date()) {
-  const parts = Object.fromEntries(baliClock.formatToParts(date).map(({type, value}) => [type, value]));
-  return {day: weekdays.indexOf(parts.weekday), minute: Number(parts.hour) * 60 + Number(parts.minute)};
+  const bali = new Date(date.getTime() + 8 * 3600000);
+  return {day: (bali.getUTCDay() + 6) % 7, minute: bali.getUTCHours() * 60 + bali.getUTCMinutes()};
 }
 
 // A closing time after midnight is measured from the day the range starts.
@@ -1687,7 +1691,9 @@ function render(options = {}) {
     && (!openNow || (p.hours && openingStatus(p.hours, now).open))
     && (!state.bounds || (p.lat !== null && state.bounds.contains([p.lat, p.lng])))
     && words.every(word => fold([p.name, p.description, p.recommendation, p.district, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
-  renderList(now);
+  // A phone on the map hides the list: paint the pins first and build the list right after that frame.
+  if (options.listLater) requestAnimationFrame(() => setTimeout(() => renderList()));
+  else renderList(now);
   renderActiveFilters({q, areas, categories, prices, atmospheres, bloggers, collections, mark, openNow, bounds: state.bounds});
   if (state.map) {
     state.openDistrict = null;
@@ -1968,7 +1974,8 @@ async function start() {
   computeDistrictZooms(state.places);
   const bloggers = [...bloggerCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name);
   const atmospheres = [...atmosphereCounts.entries()].sort((a, b) => b[1] - a[1] || t(a[0]).localeCompare(t(b[0]))).map(([tag]) => tag);
-  $('updated').textContent = t('Обновлено ') + new Date(data.updated + 'T12:00:00').toLocaleDateString(english ? 'en-GB' : 'ru-RU');
+  // «16.12.2026» or «16/12/2026», as toLocaleDateString would print, without loading date-format data at startup.
+  $('updated').textContent = t('Обновлено ') + data.updated.split('-').reverse().join(english ? '/' : '.');
   function boxes(id, items) {
     $(id).querySelector('.pick-list').innerHTML = items.map(([value, text, count]) => {
       let content = escaped(text);
@@ -2069,7 +2076,7 @@ async function start() {
   state.view = 'map';
   if (initialView !== 'map') showView(initialView);
   const hasSavedPlace = savedPlace && state.places.some(p => p.id === savedPlace);
-  render({fit: !hasSavedPlace && !state.bounds});
+  render({fit: !hasSavedPlace && !state.bounds, listLater: initialView === 'map' && !hasSavedPlace && isMobileSheet()});
   if (state.bounds && state.map) {
     runProgrammaticMove(() => state.map.fitBounds(state.bounds, {animate: false}));
   }
