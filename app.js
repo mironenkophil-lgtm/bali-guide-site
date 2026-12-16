@@ -1182,8 +1182,15 @@ function cardBody(p, now) {
   const media = photoGallery(p, 'card-photo', true) || `<div class="photo-wrap"><div class="card-photo card-placeholder" aria-hidden="true">${categoryIcon(p.category)}</div></div>`;
   return `<div class="card-top">${media}<div class="card-heading">${placeBody(p, `<h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>`, now, false)}</div></div>`;
 }
+// A pending card is an empty placeholder until it nears the screen (see renderList). Its inline
+// height keeps placeholders off-screen even before style.css arrives.
 function card(p, now, pending = false) {
-  return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}">${pending ? '' : cardBody(p, now)}</article>`;
+  return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"${pending ? ' style="min-height:290px"' : ''}>${pending ? '' : cardBody(p, now)}</article>`;
+}
+function fillCard(row, p) {
+  if (row.firstChild) return;
+  row.innerHTML = cardBody(p, baliTime());
+  row.style.minHeight = '';
 }
 // One grouping for the map, the list, the downloads and the bot (operator 30.11): build.py sets `area` to the nearest
 // district from districts.py and orders the places by district. Below the pin zoom the map shows one bubble per
@@ -1456,7 +1463,7 @@ function select(id, fromMap = false) {
   document.querySelectorAll('.card.selected').forEach(c => c.classList.remove('selected'));
   const element = $('place-' + id);
   if (element) {
-    if (!element.firstChild) element.innerHTML = cardBody(p, baliTime());
+    fillCard(element, p);
     element.classList.add('selected');
   }
   const url = new URL(location.href); url.searchParams.set('place', id); history.replaceState(null, '', url);
@@ -1502,23 +1509,23 @@ function renderList(now = baliTime()) {
   const pins = state.visible.filter(p => p.lat !== null).length;
   $('count').textContent = places(state.visible.length) + (pins < state.visible.length ? `, ${pins} ${t('на карте')}` : '');
   $('filters-done').textContent = t('Показать') + ' ' + places(state.visible.length);
-  // Keep the full scroll range and stable IDs, but let the first screen paint before
-  // constructing hundreds of dialogs, carousels and menus. Filters invalidate old batches.
+  // Keep the full scroll range and stable IDs, but build only the first screen now and
+  // the rest as it nears the viewport: hundreds of cards in the background made phones lag.
   pendingCards?.disconnect();
   pendingCards = null;
   const generation = ++listGeneration;
   const batch = 24;
-  const defer = shown.length > batch && typeof requestAnimationFrame === 'function';
+  const defer = typeof IntersectionObserver !== 'undefined';
   const cards = $('cards');
   cards.innerHTML = shown.length ? shown.map((p, i) => card(p, now, defer && i >= batch)).join('') : `<div class="empty"><strong>${t('Ничего не нашлось')}</strong>${state.similar ? t('Совпадений по описаниям нет. Выберите другой признак или сбросьте фильтры.') : selectedMark() ? t('Сохраните место закладкой или выберите «Был» в меню «Ещё».') : t('Измените запрос или сбросьте фильтры.')}</div>`;
   if (!shown.length) return;
   const byId = new Map(shown.map(p => [p.id, p]));
-  const hydrate = row => {
-    if (!row.firstChild) row.innerHTML = cardBody(byId.get(row.dataset.id), now);
-  };
-  if (typeof IntersectionObserver !== 'undefined') {
-    // A fling can jump ahead of the next batch. Eagerly load only the first slide
-    // near the viewport; slides 2-3 load on intentional carousel interaction.
+  const hydrate = row => fillCard(row, byId.get(row.dataset.id));
+  if (defer) {
+    // The margins build the next cards before a fling reaches them: scrollMargin inside the scrolling
+    // .sidebar, rootMargin when the page itself scrolls. The sidebar is not the root, because before
+    // style.css arrives it does not scroll and would count every card as visible.
+    // Eagerly load only their first slide; slides 2-3 load on intentional carousel interaction.
     pendingCards = new IntersectionObserver((entries, observer) => {
       if (generation !== listGeneration) return;
       for (const {target, isIntersecting} of entries) {
@@ -1528,18 +1535,9 @@ function renderList(now = baliTime()) {
         const first = target.querySelector('.photo-wrap img[src]');
         if (first) first.loading = 'eager';
       }
-    }, {rootMargin:'200px'});
+    }, {rootMargin:'600px 0px', scrollMargin:'600px 0px'});
     for (const row of cards.children) pendingCards.observe(row);
   }
-  if (!defer) return;
-  let next = batch;
-  function fill() {
-    if (generation !== listGeneration) return;
-    const end = Math.min(next + batch, shown.length);
-    for (; next < end; next++) hydrate(cards.children[next]);
-    if (next < shown.length) requestAnimationFrame(fill);
-  }
-  requestAnimationFrame(() => requestAnimationFrame(fill));
 }
 // The two shortcuts and the full dialog share the same inputs and apply changes live.
 const picked = id => [...$(id).querySelectorAll('input:checked')].map(box => box.value);
