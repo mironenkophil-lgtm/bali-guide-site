@@ -454,13 +454,16 @@ body[data-collection] .showcase-status{padding:10px 16px;text-wrap:pretty}
 .place-actions>a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 13px;border:1px solid currentColor;border-radius:999px;font-size:14px;font-weight:550;white-space:nowrap}
 .place-more{margin-left:auto}
 .place-more svg{width:21px;height:21px}
-@container (max-width:365px){
-  .place-actions>a{gap:4px;padding-inline:9px;font-size:13px}
+@container (max-width:420px){
+  .place-actions>a{gap:4px;padding-inline:7px;font-size:13px}
   .place-actions>a svg{width:16px;height:16px}
 }
-@container (max-width:324px){
+@container (max-width:354px){
   .place-actions>a{padding-inline:8px;font-size:12px}
   .place-actions>a svg{display:none}
+}
+@container (max-width:290px){
+  .place-actions>a{padding-inline:5px}
 }
 .place-options{width:min(336px,calc(100vw - 24px));max-height:80vh;max-height:80dvh;overflow-y:auto;overscroll-behavior:contain;color:var(--text);background:var(--paper,#fff);border:1px solid var(--line);border-radius:18px;padding:0 10px 10px;box-shadow:0 14px 42px #0002;font:inherit;font-size:16px}
 .place-options::backdrop{background:rgba(32,26,23,.32)}

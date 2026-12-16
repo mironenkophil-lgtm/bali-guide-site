@@ -406,7 +406,7 @@ function markButton(p, mark, bookmark = false) {
 const actionIcon = paths => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 const actionIcons = {
   bookmark: actionIcon('<path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5-7 5Z"/>'),
-  directions: actionIcon('<path d="M5 19 19 5M6 5h13v13"/>'),
+  maps: actionIcon('<path d="M12 21s-6-5.7-6-11a6 6 0 1 1 12 0c0 5.3-6 11-6 11Z"/><circle cx="12" cy="10" r="2.2"/>'),
   instagram: actionIcon('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".55" fill="currentColor"/>'),
   youtube: actionIcon('<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9.2 5 2.8-5 2.8Z" fill="currentColor"/>'),
   website: actionIcon('<path d="M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M11 13 21 3m-7 0h7v7"/>'),
@@ -417,20 +417,20 @@ function placeTitle(p, heading) {
 }
 // «•••» holds the secondary actions (К2); sources sit under the name.
 function placeOptionsHtml(p, onMap = false) {
+  const directions = p.lat != null && p.lng != null ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}` : null;
   const link = (url, text) => url ? `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${escaped(text)}</a>` : '';
   const actions = (onMap ? '' : mapButton(p)) + tripButton(p) + markButton(p, 'been') + similarButton(p);
-  const links = link(safeLink(p.mapUrl), 'Google Maps') + link(menuLink(p), t('Меню'))
+  const links = link(directions, t('Маршрут')) + link(menuLink(p), t('Меню'))
     + link(safeLink(p.reserveUrl), t('Забронировать'));
   const name = escaped(label(p, 'name'));
   return `<div class="options-head"><strong>${name}</strong><button type="button" aria-label="${t('Закрыть')}">×</button></div>
     ${actions}${links ? `<div class="options-links">${links}</div>` : ''}
     ${botPlaceLink(p)}${copyButton(p)}`;
 }
-// Action row: Маршрут (Google Maps), the venue's own Instagram (premium) and site when it has them, «•••» with the rest.
+// Action row: Google Maps card, the venue's own Instagram (premium) and site when it has them, «•••» with the rest.
 function placeActions(p, onMap = false) {
-  const directions = p.lat != null && p.lng != null ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}` : null;
   const link = (url, text, icon) => url ? `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${icon}<span>${escaped(text)}</span></a>` : '';
-  const primary = link(directions, t('Маршрут'), actionIcons.directions)
+  const primary = link(safeLink(p.mapUrl), 'Google Maps', actionIcons.maps)
     + link(premium && safeLink(p.instagramUrl), 'Instagram', actionIcons.instagram) + link(safeLink(p.websiteUrl), t('Сайт'), actionIcons.website);
   const name = escaped(label(p, 'name'));
   return `<div class="place-actions">${primary}
