@@ -201,20 +201,20 @@ function clearSimilar() {
 // «1 место», «3 места», «25 мест».
 const places = n => english ? n + (n === 1 ? ' place' : ' places') : n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'место' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'места' : 'мест');
 const safeLink = value => {try {const u = new URL(value); return u.protocol === 'https:' ? u.href : null;} catch {return null;}};
-// Button text for a source link: «Влог @канал», «Пост @автор» or the site it opens.
-function sourceLabel(url) {
+// Platform and author of a source link: ['youtube', '@канал'], ['instagram', '@автор'] or ['link', 'Google Maps'].
+function sourceKind(url) {
   const host = new URL(url).hostname;
-  if (host === 'www.corner.inc') return 'Corner';
   if (/(^|\.)instagram\.com$/.test(host)) {
     const author = state.instagramAuthors[instagramCode(url)];
-    return author ? t('Пост') + ' @' + author : 'Instagram';
+    return ['instagram', author ? '@' + author : 'Instagram'];
   }
   if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) {
     const channel = state.youtubeChannels[youtubeId(url)];
-    return channel ? t('Влог') + ' ' + (channel.match(/\((@[^)]+)\)$/)?.[1] || channel) : 'YouTube';
+    return ['youtube', channel ? channel.match(/\((@[^)]+)\)$/)?.[1] || channel : 'YouTube'];
   }
-  if (/(^|\.)(google\.com|goo\.gl)$/.test(host)) return 'Google Maps';
-  return host;
+  if (host === 'www.corner.inc') return ['link', 'Corner'];
+  if (/(^|\.)(google\.com|goo\.gl)$/.test(host)) return ['link', 'Google Maps'];
+  return ['link', host];
 }
 const youtubeId = url => {
   try {
@@ -244,12 +244,39 @@ const placeBloggers = (p, channels = state.youtubeChannels, authors = state.inst
   }
   return [...names];
 };
-// «Советуют 3 блогера» under the name; one blogger is the norm, so the line starts at two.
-function bloggerBadge(p) {
+const ruWord = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
+// Premium source line under the name, on every card: one source is a direct button with the platform icon,
+// several fold into «Советуют 4 блогера · 8 публикаций» with buttons and opinions grouped by author.
+function placeSources(p) {
+  if (!premium) return '';
+  const urls = [...new Set((p.sourceUrls || []).map(safeLink).filter(Boolean))];
+  if (!urls.length) return '';
+  const opinions = new Map((p.bloggerNotes || []).map(note => [safeLink(note.url), english ? note.en : note.ru]));
+  const groups = new Map();
+  for (const url of urls) {
+    const [kind, name] = sourceKind(url);
+    if (!groups.has(name)) groups.set(name, {name, links: [], notes: []});
+    const group = groups.get(name);
+    group.links.push([url, kind]);
+    if (opinions.get(url)) group.notes.push(opinions.get(url));
+  }
+  const button = (url, kind, text) => `<a class="source-link" data-kind="${kind}" href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${actionIcons[kind] || actionIcons.website}<span>${escaped(text)}</span></a>`;
+  const notes = group => group.notes.map(note => `<p>${escaped(note)}</p>`).join('');
+  const all = [...groups.values()];
+  if (urls.length === 1) {
+    const only = button(urls[0], all[0].links[0][1], all[0].name);
+    return all[0].notes.length
+      ? `<details class="place-sources"><summary>${only}</summary>${notes(all[0])}</details>`
+      : `<p class="place-sources">${only}</p>`;
+  }
+  const posts = english ? `${urls.length} posts` : `${urls.length} ${ruWord(urls.length, 'публикация', 'публикации', 'публикаций')}`;
+  // The count matches the blogger filter: sites like Corner and the venue's own posts are not bloggers.
   const n = p.bloggers?.length || 0;
-  if (n < 2) return '';
-  const word = english ? 'bloggers' : n % 10 === 1 && n % 100 !== 11 ? 'блогер' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'блогера' : 'блогеров';
-  return `<p class="blogger-badge">${english ? 'Recommended by' : 'Советуют'} ${n} ${word}</p>`;
+  const summary = all.length === 1 ? `${posts} ${english ? 'by ' : ''}${escaped(all[0].name)}` : !n ? posts
+    : english ? `Recommended by ${n} blogger${n > 1 ? 's' : ''} · ${posts}` : `Советуют ${n} ${ruWord(n, 'блогер', 'блогера', 'блогеров')} · ${posts}`;
+  const items = all.map(group => `<li>${all.length > 1 ? `<strong>${escaped(group.name)}</strong>` : ''}<span class="source-links">${group.links.map(([url, kind], i) =>
+    button(url, kind, group.links.length > 1 ? String(i + 1) : all.length > 1 ? t({youtube: 'Влог', instagram: 'Пост'}[kind] || group.name) : group.name)).join('')}</span>${notes(group)}</li>`).join('');
+  return `<details class="place-sources"><summary>${summary}</summary><ul>${items}</ul></details>`;
 }
 
 const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -355,16 +382,7 @@ const menuLink = p => {
   return `https://www.google.com/search?q=${encodeURIComponent(parts.join(' '))}`;
 };
 // Shared body text of a card and a map popup.
-function bloggerNotes(p) {
-  if (!premium || !p.bloggerNotes?.length) return '';
-  const notes = p.bloggerNotes.filter(note => safeLink(note.url)).map(note =>
-    `<li><a href="${escaped(note.url)}" target="_blank" rel="noopener noreferrer">${escaped(t(note.author))}</a>
-      <p>${escaped(english ? note.en : note.ru)}</p></li>`
-  );
-  if (!notes.length) return '';
-  return `<details class="blogger-notes"><summary>${t('Мнения блогеров')} (${notes.length})</summary><ul>${notes.join('')}</ul></details>`;
-}
-const details = p => `<p class="text">${escaped(label(p, 'description'))}</p>${priceInfo(p)}${p.recommendation ? `<p class="text tip">${escaped(label(p, 'recommendation'))}</p>` : ''}${p.note ? `<p class="text note">${escaped(label(p, 'note'))}</p>` : ''}${bloggerNotes(p)}`;
+const details = p => `<p class="text">${escaped(label(p, 'description'))}</p>${priceInfo(p)}${p.recommendation ? `<p class="text tip">${escaped(label(p, 'recommendation'))}</p>` : ''}${p.note ? `<p class="text note">${escaped(label(p, 'note'))}</p>` : ''}`;
 // Straight-line distance in km; Google's drive times on Bali run low, so no travel time is shown.
 function km([lat1, lng1], [lat2, lng2]) {
   const r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lng2 - lng1) * r / 2) ** 2;
@@ -388,37 +406,39 @@ const actionIcons = {
   bookmark: actionIcon('<path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5-7 5Z"/>'),
   directions: actionIcon('<path d="M5 19 19 5M6 5h13v13"/>'),
   instagram: actionIcon('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".55" fill="currentColor"/>'),
+  youtube: actionIcon('<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9.2 5 2.8-5 2.8Z" fill="currentColor"/>'),
   website: actionIcon('<path d="M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M11 13 21 3m-7 0h7v7"/>'),
   more: actionIcon('<path d="M4 12h.01M12 12h.01M20 12h.01" stroke-width="4"/>')
 };
 function placeTitle(p, heading) {
   return `<div class="place-title">${heading}${markButton(p, 'want', true)}</div>`;
 }
+// «•••» holds the secondary actions only (К2); sources sit under the name, the trip button in the row.
 function placeOptionsHtml(p, onMap = false) {
-  const sources = premium ? [...new Set((p.sourceUrls || []).map(safeLink).filter(Boolean))] : [];
-  const instagram = premium && safeLink(p.instagramUrl);
   const link = (url, text) => url ? `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${escaped(text)}</a>` : '';
-  const labels = sources.map(sourceLabel);
-  const videos = sources.map((url, i) => {
-    if (url === instagram) return '';
-    const name = labels[i], number = labels.slice(0, i + 1).filter(l => l === name).length;
-    return link(url, name + (labels.indexOf(name) !== labels.lastIndexOf(name) ? ' ' + number : ''));
-  }).join('');
-  const actions = (onMap ? '' : mapButton(p)) + tripButton(p) + markButton(p, 'been') + similarButton(p);
+  const [, venueUrl] = venueLink(p);
+  const website = safeLink(p.websiteUrl);
+  const actions = (onMap ? '' : mapButton(p)) + markButton(p, 'been') + similarButton(p);
   const links = link(safeLink(p.mapUrl), 'Google Maps') + link(menuLink(p), t('Меню'))
-    + link(safeLink(p.reserveUrl), t('Забронировать')) + videos;
+    + link(safeLink(p.reserveUrl), t('Забронировать')) + (website && website !== venueUrl ? link(website, t('Сайт')) : '');
   const name = escaped(label(p, 'name'));
   return `<div class="options-head"><strong>${name}</strong><button type="button" aria-label="${t('Закрыть')}">×</button></div>
     ${actions}${links ? `<div class="options-links">${links}</div>` : ''}
     ${botPlaceLink(p)}${copyButton(p)}`;
 }
-function placeActions(p, onMap = false) {
-  // The button opens only the venue's own profile; bloggers' posts stay under «•••».
+// The one venue link of the action row: its own Instagram (premium), else its site.
+function venueLink(p) {
   const instagram = premium && safeLink(p.instagramUrl);
+  if (instagram) return ['instagram', instagram, 'Instagram'];
+  const website = safeLink(p.websiteUrl);
+  return website ? ['website', website, t('Сайт')] : [];
+}
+// Action row in a fixed order on every card (К2): Маршрут, + В маршрут, the venue link, «•••».
+function placeActions(p, onMap = false) {
   const directions = p.lat != null && p.lng != null ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}` : null;
-  const link = (url, text, icon = '') => url ? `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${icon}${escaped(text)}</a>` : '';
-  const primary = link(directions, t('Маршрут'), actionIcons.directions)
-    + link(instagram, 'Instagram', actionIcons.instagram) + link(safeLink(p.websiteUrl), t('Сайт'), actionIcons.website);
+  const link = (url, text, icon) => url ? `<a href="${escaped(url)}" target="_blank" rel="noopener noreferrer">${icon}<span>${escaped(text)}</span></a>` : '';
+  const [kind, url, text] = venueLink(p);
+  const primary = link(directions, t('Маршрут'), actionIcons.directions) + tripButton(p) + link(url, text, actionIcons[kind]);
   const name = escaped(label(p, 'name'));
   return `<div class="place-actions">${primary}
     <button class="place-more" type="button" data-place-options="${escaped(p.id)}"${onMap ? ' data-on-map="1"' : ''} aria-haspopup="dialog" aria-label="${t('Ещё')} · ${name}">${actionIcons.more}</button></div>`;
@@ -856,27 +876,13 @@ function photoGallery(p, imgClass, lazy = true) {
     <button type="button" class="carousel-arrow carousel-next" data-slide="1" aria-label="${t('Следующее фото')}"></button>`;
   return `<div class="photo-wrap"><div class="photo-carousel" role="region" aria-roledescription="carousel" aria-label="${escaped(name)}" tabindex="0"><div class="photo-track">${slides}</div>${arrows}<div class="carousel-dots" role="group" aria-label="${t('Фото')}">${dots}</div></div>${photos.map((_, i) => photoCredit(p, i)).join('')}</div>`;
 }
+// One card body for the list, the map popup and the phone sheet (К1): meta, name, sources, hours, texts, actions.
+const placeBody = (p, heading, now, onMap) => `${meta(p)}${placeTitle(p, heading)}${placeSources(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}${placeActions(p, onMap)}`;
 function popup(p) {
-  return `${photoGallery(p, 'popup-img', false)}${placeTitle(p, `<h2>${escaped(label(p, 'name'))}</h2>`)}${meta(p)}${bloggerBadge(p)}${hoursInfo(p)}${details(p)}${similarityReason(p)}${placeActions(p, true)}`;
-}
-function openingBadge(p, now = baliTime()) {
-  if (!p.hours || !Object.keys(p.hours).length) return '';
-  const {open, until, allDay, next, tomorrow} = openingStatus(p.hours, now);
-  if (open) {
-    const text = allDay ? t('Открыто') : t('Открыто до ') + clockTime(until);
-    return `<span class="sheet-badge status-badge is-open">${escaped(text)}</span>`;
-  }
-  if (open === false) {
-    const text = next === undefined ? t('Закрыто') : t(tomorrow ? 'Закрыто, откроется завтра в ' : 'Закрыто, откроется в ') + clockTime(next);
-    return `<span class="sheet-badge status-badge is-closed">${escaped(text)}</span>`;
-  }
-  return '';
+  return `${photoGallery(p, 'popup-img', false)}${placeBody(p, `<h2>${escaped(label(p, 'name'))}</h2>`, baliTime(), true)}`;
 }
 function placeSheetHtml(p, now = baliTime()) {
-  const catText = label(p, 'category').replace(/^\S+\s+/, '');
-  const distText = state.here && p.lat !== null ? distance(km(state.here, [p.lat, p.lng])) : '';
-  const badges = `<div class="sheet-badges"><span class="sheet-badge">${categoryIcon(p.category)} ${escaped(catText)} · ${escaped(p.district)}</span>${distText ? `<span class="sheet-badge">${escaped(distText)}</span>` : ''}${openingBadge(p, now)}</div>`;
-  return `${photoGallery(p, 'sheet-img', false)}${badges}${placeTitle(p, `<h2 id="place-sheet-title">${escaped(label(p, 'name'))}</h2>`)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}${placeActions(p, true)}`;
+  return `${photoGallery(p, 'sheet-img', false)}${placeBody(p, `<h2 id="place-sheet-title">${escaped(label(p, 'name'))}</h2>`, now, true)}`;
 }
 const isMobileSheet = () => typeof matchMedia === 'function' && matchMedia('(max-width:760px)').matches;
 let sheetPrevFocus = null;
@@ -1181,7 +1187,7 @@ function buildTripFromWant(openAfter = false) {
 }
 function cardBody(p, now) {
   const media = photoGallery(p, 'card-photo', true) || `<div class="photo-wrap"><div class="card-photo card-placeholder" aria-hidden="true">${categoryIcon(p.category)}</div></div>`;
-  return `<div class="card-top">${media}<div class="card-heading">${placeTitle(p, `<h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>`)}${meta(p)}${bloggerBadge(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}${placeActions(p)}</div></div>`;
+  return `<div class="card-top">${media}<div class="card-heading">${placeBody(p, `<h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>`, now, false)}</div></div>`;
 }
 function card(p, now, pending = false) {
   return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}">${pending ? '' : cardBody(p, now)}</article>`;

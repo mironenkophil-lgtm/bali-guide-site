@@ -35,7 +35,7 @@ nav{align-items:center}
 .card-photo{width:100%;height:auto;aspect-ratio:4/3;border-radius:4px;display:block}
 .card-placeholder{aspect-ratio:3/1;font-size:40px;background:var(--soft)}
 .card-heading{display:flex;flex-direction:column}
-.card-heading>p.meta:first-of-type{order:-1;margin-bottom:4px}
+.card-heading>p.meta:first-of-type{margin-bottom:4px}
 .place-name,.place-name .place-button{font-size:24px;line-height:1.1;font-weight:800;letter-spacing:-.04em}.place-name{margin:0 0 6px}
 .card p.text{font-size:15px}
 .marks{margin-top:14px}.marks button{height:34px;min-height:34px;padding:0 12px}
@@ -46,6 +46,3 @@ nav{align-items:center}
 }
 .district-pin b{color:var(--gold)}
 .view-switch button.active,.catalog .view-switch .active,.pill.has-filters{color:#fffcef}
-
-/* «Советуют 3 блогера» под названием карточки. */
-.blogger-badge{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--text)}
