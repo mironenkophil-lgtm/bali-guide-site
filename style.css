@@ -6,7 +6,7 @@ button,a,input,select{-webkit-tap-highlight-color:transparent}button,a{touch-act
 header{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--line);background:#fff;position:relative;z-index:1001}
 h1{margin:0;font-size:20px;font-weight:680;letter-spacing:-.034em}
 h1 a,.view-switch button,#telegram{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-h1 a{gap:.36em;min-height:44px}
+h1 a{gap:.36em;min-height:44px;color:#000}
 h1 svg,.view-switch svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 h1 svg{width:6em;height:1.1em}
 .view-switch svg{width:19px;height:19px}
@@ -102,6 +102,11 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:1
   .catalog.list-mode .card{min-width:0;max-width:480px}
   .catalog .view-switch{display:flex;gap:4px;position:fixed;left:50%;transform:translateX(-50%);z-index:1002;bottom:20px;width:max-content;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--control-surface);box-shadow:0 5px 20px #0e2d2421,0 1px 3px #0e2d240a}
   .catalog :is(.sidebar,.personal-panel,.trip-dialog[open]:not(:modal)){padding-bottom:88px;scroll-padding-bottom:88px}
+}
+@media(min-width:1100px){
+  .catalog .view-switch{top:4px;bottom:auto;padding:3px;box-shadow:none}
+  .catalog .view-switch :where(button,#telegram){min-height:40px}
+  .catalog :is(.sidebar,.personal-panel,.trip-dialog[open]:not(:modal)){padding-bottom:0;scroll-padding-bottom:0}
   .catalog .view-switch :where(button,#telegram){min-height:44px;padding:0 17px;border:0;background:none;font-size:15px;white-space:nowrap}
   .catalog .view-switch :is(button:not(.active),#telegram):hover{background:var(--soft)}
   .catalog .view-switch .active{background:var(--accent);color:white}
@@ -206,10 +211,6 @@ select:disabled{opacity:.55}
 .pick-list label:has(:checked) .category-icon{filter:brightness(0) invert(1)}
 #category label{padding-inline:10px 13px}
 #blogger small{font-size:12px;opacity:.76}
-@media(min-width:761px){
-  #category .pick-list{display:grid;grid-template-columns:repeat(4,1fr)}
-  #category label{border-radius:14px;justify-content:flex-start;text-align:left;font-size:13px;padding:8px;min-height:54px}
-}
 #area-search{background:transparent;width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin-bottom:12px;font-size:16px}
 #area-empty{margin:0;color:var(--muted)}
 .show-more{background:none;border:0;padding:10px 0 0;min-height:36px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
@@ -350,9 +351,10 @@ body.personal main{display:none}
 .personal-panel,.personal .trip-dialog[open]:not(:modal){position:static;width:min(100%,760px);max-width:100%;margin:0 auto;border:0;border-radius:0;box-shadow:none;background:transparent;height:calc(100dvh - 56px);max-height:none;overflow-y:auto;overscroll-behavior:contain}
 .saved-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:20px 18px 12px}
 .saved-head h2,.personal .trip-dialog-head h2{font-size:24px;letter-spacing:-.04em;margin:0}
-#saved-filter{display:flex;gap:6px;padding:0 18px 14px;border-bottom:1px solid var(--line)}
-#saved-filter button{background:transparent;border:1px solid var(--line);border-radius:24px;font-weight:550;padding:6px 15px;min-height:42px}
-#saved-filter [aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+/* Same segmented control as «Отметки» in the filters (.segments). */
+#saved-filter{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;max-width:420px;margin:0 18px 14px;padding:4px;border-radius:16px;background:var(--soft)}
+#saved-filter button{background:transparent;border:0;border-radius:12px;font-weight:550;padding:6px 4px;min-height:40px}
+#saved-filter [aria-pressed=true]{background:var(--accent);color:white}
 .saved-row{display:grid;grid-template-columns:clamp(82px,24vw,156px) minmax(0,1fr);align-items:start;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}
 .saved-row .photo-wrap{width:100%}
 .saved-row .photo-wrap img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
@@ -433,8 +435,7 @@ body.personal main{display:none}
 #filter-drawer .telegram-link .telegram-link-hint{margin:10px 0 0}
 #filter-drawer .telegram-link .telegram-link-status{margin:8px 0 0;color:var(--accent)}
 #filter-drawer .telegram-link .telegram-link-status[hidden]{display:none}
-#recover{border:0;border-radius:6px;padding:4px 6px;min-width:0;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-#recover:hover{color:var(--text)}
+#recover{white-space:nowrap}
 #recover[hidden]{display:none}
 @media(max-width:760px){
   body[data-access="showcase"]:has(#recover:not([hidden])) header{height:auto;min-height:48px;flex-wrap:wrap;gap:0 8px;padding-block:2px}
@@ -478,7 +479,7 @@ body[data-collection] .showcase-status{padding:10px 16px;text-wrap:pretty}
   .place-actions>a{gap:4px;padding-inline:7px;font-size:13px}
   .place-actions>a svg{width:16px;height:16px}
 }
-@container (max-width:354px){
+@container (max-width:330px){
   .place-actions>a{padding-inline:8px;font-size:12px}
   .place-actions>a svg{display:none}
 }
@@ -530,3 +531,21 @@ body[data-collection] .showcase-status{padding:10px 16px;text-wrap:pretty}
 .place-sources li>strong{margin-right:4px;font-size:14px;font-weight:600;line-height:1.3;color:var(--text);vertical-align:middle}
 .place-sources .source-icon{width:28px;height:28px;padding:0;margin:2px 4px 2px 0;justify-content:center}
 .place-sources li>p{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--text)}
+
+/* Visual audit 17.12.2026: one look for map controls, toggles and empty states. */
+.leaflet-container .leaflet-control-zoom{display:flex;flex-direction:column;gap:8px;border:0;box-shadow:none}
+.leaflet-container .leaflet-control-zoom a{width:44px;height:44px;border:0;border-radius:50%;background:var(--paper,#fff);color:var(--text);box-shadow:0 1px 6px #0003;font:400 24px/44px 'Inter Tight',system-ui,sans-serif}
+.leaflet-container .leaflet-control-zoom a.leaflet-disabled{color:var(--line)}
+.leaflet-container a.leaflet-popup-close-button{top:8px;right:8px;z-index:2;width:32px;height:32px;border-radius:50%;background:var(--paper,#fff);color:var(--text);box-shadow:0 1px 4px #0003;font:400 22px/32px system-ui,sans-serif}
+.leaflet-container a.leaflet-popup-close-button:hover{color:var(--text);background:var(--soft)}
+@media(min-width:761px){.leaflet-popup-content{max-width:340px}}
+.hours-week summary{position:relative;list-style:none;padding-right:20px}
+.hours-week summary::-webkit-details-marker{display:none}
+.hours-week summary::after{content:'';position:absolute;right:5px;top:50%;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-65%) rotate(45deg)}
+.hours-week[open]>summary::after{transform:translateY(-35%) rotate(-135deg)}
+.place-sheet:focus{outline:none}
+.marks-transfer-btn{margin:10px 18px 0 0}
+.empty .pill{background:var(--accent);border-color:var(--accent);color:var(--paper,#fff)}
+/* Nothing saved and no route: the hint and «Выбрать места» come first, «Собрать маршрут» below as a secondary button. */
+#saved-panel.no-saved:not([hidden]){display:flex;flex-direction:column}
+.no-saved #trip-fab:has(#trip-fab-count[hidden]){order:1;align-self:flex-start;margin-top:0;background:transparent;color:var(--text);border:1px solid var(--line)}

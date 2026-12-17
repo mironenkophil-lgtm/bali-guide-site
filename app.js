@@ -247,6 +247,9 @@ const placeBloggers = (p, channels = state.youtubeChannels, authors = state.inst
   }
   return [...names];
 };
+// Filter label of a blogger id: «Name (@handle)» shows «Name», «@author (Instagram)» shows «@author».
+// The id itself stays in links (?blogger=) and in p.bloggers.
+const bloggerLabel = name => name.replace(/ \((?:@[^()]+|Instagram)\)$/, '');
 const ruWord = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
 // Premium source line under the name, on every card: one source is a direct button with the platform icon,
 // several fold into «Советуют 4 блогера · 8 публикаций» with buttons and opinions grouped by author.
@@ -302,7 +305,8 @@ function parseHours(raw) {
   if (!text) return null;
   const ranges = [];
   for (const range of text.split(',')) {
-    const match = range.trim().match(/^(1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm)?\s*(?:to|[-‒–—−])\s*(1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm)$/);
+    // Google writes minutes with a colon or a dot: «7:30 am», «7.30 am».
+    const match = range.trim().match(/^(1[0-2]|[1-9])(?:[:.]([0-5]\d))?\s*(am|pm)?\s*(?:to|[-‒–—−])\s*(1[0-2]|[1-9])(?:[:.]([0-5]\d))?\s*(am|pm)$/);
     if (!match) return null;
     const [, startHour, startMinute, startPeriod, endHour, endMinute, endPeriod] = match;
     const minutes = (hour, minute, period) => (Number(hour) % 12 + (period === 'pm' ? 12 : 0)) * 60 + Number(minute || 0);
@@ -1354,6 +1358,8 @@ function renderSaved() {
     button.setAttribute('aria-pressed', String(key === filter));
     button.textContent = t(key === 'want' ? 'Хочу' : key === 'been' ? 'Был' : 'Все') + ' ' + count;
   }
+  // Nothing saved: style.css moves «Собрать маршрут» below the empty hint.
+  $('saved-panel').classList.toggle('no-saved', !saved.length);
   const shown = saved.filter(p => !filter || marks[p.id] === filter);
   const empty = saved.length ? t('Здесь появятся места с выбранной отметкой.') : t('Сохраните место закладкой или выберите «Был» в меню «Ещё».');
   $('saved-list').innerHTML = shown.length ? shown.map(p => {
@@ -1625,7 +1631,7 @@ function renderActiveFilters({q, areas, categories, prices, atmospheres, blogger
   prices.forEach(pr => chips.push({kind: 'price', value: pr, label: t(PRICE_LABELS[pr] || pr)}));
   atmospheres.forEach(at => chips.push({kind: 'atmosphere', value: at, label: t(at)}));
   collections.forEach(value => chips.push({kind: 'collection', value, label: t(collectionLabels[value])}));
-  bloggers.forEach(b => chips.push({kind: 'blogger', value: b, label: b}));
+  bloggers.forEach(b => chips.push({kind: 'blogger', value: b, label: bloggerLabel(b)}));
   if (mark) chips.push({kind: 'mark', value: '', label: t(mark === 'want' ? 'Хочу сходить' : 'Уже был')});
   if (openNow) chips.push({kind: 'open', value: '', label: t('Открыто сейчас')});
   if (bounds) chips.push({kind: 'bounds', value: '', label: t('В этой области')});
@@ -1720,7 +1726,7 @@ function render(options = {}) {
           layer.getPopup().options.autoPanPaddingBottomRight = [5, mapBottomPadding(5)];
           layer.getPopup().options.maxHeight = Math.max(80, state.map.getSize().y - 100);
           return popup(p);
-        }, {maxWidth: 310, offset: [0, -16]});
+        }, {maxWidth: 340, offset: [0, -16]});
         const origOpenPopup = marker.openPopup?.bind(marker);
         if (origOpenPopup) {
           marker.openPopup = function (...args) {
@@ -2025,7 +2031,7 @@ async function start() {
   }
   if ($('blogger-option') && $('blogger')) {
     $('blogger-option').hidden = !bloggers.length;
-    if (bloggers.length) boxes('blogger', bloggers.map(name => [name, name]));
+    if (bloggers.length) boxes('blogger', bloggers.map(name => [name, bloggerLabel(name)]));
   }
   // Without Premium every card has zero bloggers, so the order would change nothing.
   if (!bloggers.length) $('sort').querySelector('option[value="bloggers"]')?.remove();

@@ -19,7 +19,7 @@
   <style>:where(svg[aria-hidden="true"]:not([width])){width:1em;height:1em}</style>
   <style>
     #guide-loading{position:fixed;inset:0;z-index:10000;display:grid;place-content:center;
-      gap:14px;text-align:center;background:#fffdf5;color:#112e29;font:17px/1.5 system-ui,sans-serif}
+      gap:14px;text-align:center;background:#fffdf5;color:#112e29;font:17px/1.5 'Inter Tight',system-ui,sans-serif}
     #guide-loading[hidden]{display:none}
     #guide-loading a{color:inherit;text-decoration:underline;padding:12px}
   </style>
@@ -28,7 +28,7 @@
   <noscript><p>Для карты нужен JavaScript.</p></noscript>
   <div id="guide-loading" role="status" hidden><span>Загружаем карту…</span><a id="guide-retry" hidden>Повторить</a></div>
   <script>
-    window.guideVersions = {"places.json": "?v=2141af4c06d489fa", "places.en.json": "?v=ffedf1413b38cf00"};
+    window.guideVersions = {"places.json": "?v=c166be136e11e145", "places.en.json": "?v=ffedf1413b38cf00"};
     const loadingScreen = document.getElementById('guide-loading');
     const entryParams = new URLSearchParams(location.search);
     const guideKeys = ['view', 'place', 'trip', 'marks', 'q', 'area', 'type', 'category', 'price',
@@ -120,12 +120,12 @@
     <symbol id="icon-palm" viewBox="0 0 96 96">
       <g stroke="none">
         <circle cx="21" cy="14" r="8" fill="#ed7127"/>
-        <path fill="#000000" d="M4 63 46 51 55 28Q36 24 20 34Q35 20 55 26Q45 18 31 16Q47 11 56 27Q71 13 82 27Q69 23 57 28Q72 26 79 41L58 29 52 52 92 63A48 48 0 0 1 4 63Z"/>
+        <path fill="currentColor" d="M4 63 46 51 55 28Q36 24 20 34Q35 20 55 26Q45 18 31 16Q47 11 56 27Q71 13 82 27Q69 23 57 28Q72 26 79 41L58 29 52 52 92 63A48 48 0 0 1 4 63Z"/>
       </g>
     </symbol>
     <symbol id="bali-logo" viewBox="0 0 600 110">
       <use href="#icon-palm" width="108" height="108"/>
-      <text x="125" y="92" textLength="470" lengthAdjust="spacingAndGlyphs" fill="#000000" stroke="none"
+      <text x="125" y="92" textLength="470" lengthAdjust="spacingAndGlyphs" fill="currentColor" stroke="none"
         font-family="Inter Tight, sans-serif" font-weight="700" font-size="100" letter-spacing="-2.5">Bali Places</text>
     </symbol>
     <symbol id="icon-map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></symbol>
@@ -219,7 +219,7 @@
     :focus-visible{outline:3px solid currentColor;outline-offset:4px}
     [hidden]{display:none!important}
     header{display:flex;align-items:center;justify-content:space-between;padding:clamp(14px,3.8vh,46px) var(--edge);gap:clamp(14px,2.4vw,36px);font-weight:550;position:relative;z-index:2}
-    .brand{color:#000;font-size:clamp(20px,2vw,34px);display:flex;margin-right:auto}
+    .brand{color:#fff;font-size:clamp(20px,2vw,34px);display:flex;margin-right:auto;filter:drop-shadow(0 1px 6px #0b251d80)}
     .lang{border:1px solid;border-radius:100px;min-height:38px;min-width:55px;font-size:14px}
     .info:hover{text-decoration:underline;text-underline-offset:4px}
     #about .action{background:var(--ink,#112e29);color:var(--paper,#fffdf5);border-radius:50px;font-size:17px;font-weight:600;min-height:54px}
@@ -270,7 +270,6 @@
     @media(max-width:420px){
       header nav:has(.info){gap:4px;align-items:center}
       header nav:has(.info) :is(.info,a){padding-inline:8px;font-size:13px;white-space:nowrap}
-      body[data-access="showcase"] header h1{font-size:18px}
     }
     @media(max-width:359px){
       body[data-access="showcase"] header h1{font-size:16px}
@@ -458,14 +457,14 @@
   <template id="guide">
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
-  <link rel="stylesheet" href="style.css?v=1f00f39f825c5158">
+  <link rel="stylesheet" href="style.css?v=d6328c8859327d4e">
   <link id="theme" rel="stylesheet" href="theme.css?v=3b306912576aab3e">
   <!-- Прежний белый вид: ?theme=classic, светлый: ?theme=warm; выбор запоминается в браузере. -->
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
   <script defer src="vendor/leaflet.js"></script>
   <script defer src="vendor/leaflet.markercluster.js"></script>
-  <script defer src="i18n.js?v=ae49e15ac4dc5c41"></script>
-  <script defer src="app.js?v=92043d12bf4eea69"></script>
+  <script defer src="i18n.js?v=3b323a81fe4101e0"></script>
+  <script defer src="app.js?v=a94228d2783bc224"></script>
   <header>
     <h1><a href="./"><svg role="img" aria-label="Bali Places" width="60" height="11"><use href="#bali-logo"/></svg></a></h1>
     <nav aria-label="Ссылки и язык">
@@ -546,7 +545,7 @@
             </section>
             <section id="premium-teaser" class="premium-teaser" aria-label="Премиум-возможности" hidden>
               <h3>Больше возможностей в Премиуме</h3>
-              <p>Фильтры по цене и атмосфере, подборки блогеров YouTube и Instagram, «Найти похожее», оригиналы рилсов, AI-консьерж и экспорт в KML доступны в Премиум-версии.</p>
+              <p>Фильтры по цене и атмосфере, подборки блогеров YouTube и Instagram, «Найти похожее», оригиналы рилсов, ИИ-консьерж и экспорт в KML доступны в Премиум-версии.</p>
               <a class="premium-teaser-link" href="https://t.me/bali_reels_map_bot?start=upgrade_standard" target="_blank" rel="noopener noreferrer">Перейти на Премиум</a>
             </section>
             <section id="telegram-link" class="premium-teaser telegram-link" aria-label="Telegram" hidden>

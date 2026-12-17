@@ -239,7 +239,7 @@ const messages = {
   "На телефоне Google Maps открывает до 5 точек за раз (3 промежуточные). Откройте по частям:": "Google Maps mobile supports up to 5 stops (3 waypoints) per link. Open in two legs:",
   "Премиум-возможности": "Premium features",
   "Больше возможностей в Премиуме": "Unlock more with Premium",
-  "Фильтры по цене и атмосфере, подборки блогеров YouTube и Instagram, «Найти похожее», оригиналы рилсов, AI-консьерж и экспорт в KML доступны в Премиум-версии.": "Price and atmosphere filters, YouTube and Instagram creator collections, “Find similar”, original reels, AI Concierge, and KML export are available in Premium.",
+  "Фильтры по цене и атмосфере, подборки блогеров YouTube и Instagram, «Найти похожее», оригиналы рилсов, ИИ-консьерж и экспорт в KML доступны в Премиум-версии.": "Price and atmosphere filters, YouTube and Instagram creator collections, “Find similar”, original reels, AI Concierge, and KML export are available in Premium.",
   "Перейти на Премиум": "Upgrade to Premium",
   "Уже покупали?": "Already bought?",
   "Подключить консьержа": "Connect concierge",
