@@ -77,12 +77,19 @@
       </nav>
     </section>
     <template id="landscapes">
-      <picture><source media="(orientation:portrait)" srcset="intro/kelingking-mobile.webp?v=2"><img src="intro/kelingking-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
+      <picture>
+        <source media="(orientation:portrait)" srcset="intro/kelingking-mobile.webp?v=2">
+        <source type="image/avif" srcset="intro/kelingking-desktop.avif?v=3 2048w, intro/kelingking-large.avif?v=3 3360w">
+        <img src="intro/kelingking-desktop.webp?v=3" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
       <picture>
         <source type="image/avif" media="(orientation:portrait)" srcset="intro/sekumpul-mobile.avif?v=2">
-        <source type="image/avif" srcset="intro/sekumpul-desktop.avif?v=2">
-        <source media="(orientation:portrait)" srcset="intro/sekumpul-mobile.webp?v=2"><img src="intro/sekumpul-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
-      <picture><source media="(orientation:portrait)" srcset="intro/batur-mobile.webp?v=2"><img src="intro/batur-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
+        <source media="(orientation:portrait)" srcset="intro/sekumpul-mobile.webp?v=2">
+        <source type="image/avif" srcset="intro/sekumpul-desktop.avif?v=3 2048w, intro/sekumpul-large.avif?v=3 3360w">
+        <img src="intro/sekumpul-desktop.webp?v=3" alt="" loading="lazy" fetchpriority="low" referrerpolicy="no-referrer"></picture>
+      <picture>
+        <source media="(orientation:portrait)" srcset="intro/batur-mobile.webp?v=2">
+        <source type="image/avif" srcset="intro/batur-desktop.avif?v=3 2048w, intro/batur-large.avif?v=3 3360w">
+        <img src="intro/batur-desktop.webp?v=3" alt="" loading="lazy" fetchpriority="low" referrerpolicy="no-referrer"></picture>
     </template>
     <div class="panels">
       <a class="map" href="?view=map&amp;place=532de38572fc">
@@ -321,8 +328,16 @@
     .panels a{--x:61%;--y:55%}
     .panels a:first-child{--x:59%;--y:50%}
     .panels a:nth-child(2){--x:50%;--y:55%}
+    @media(orientation:landscape){
+      /* Leave sea above the cliff, even when a wide window crops the top and bottom. */
+      .panels a:first-child{--x:50%;--y:32%}
+      .panels a:nth-child(2){--y:85%}
+      .panels a:last-child{--x:50%;--y:42%}
+    }
+    @media(min-aspect-ratio:5/2){.panels a:first-child{--y:24%}}
     .panels a::after,.panels a:nth-child(2)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-    .panels a:nth-child(2)::before{background:rgb(0 0 0 / 31%)}
+    .panels a:nth-child(2)::before{background:rgb(0 0 0 / 12%)}
+    @media(orientation:portrait){.panels a:nth-child(2)::before{background:rgb(0 0 0 / 31%)}}
     .panels a::after{background:linear-gradient(#04161380,transparent 25%,#05191355 41%,transparent 67%,#071c18c4)}
     .panels .caption{position:relative;display:grid;text-shadow:0 1px 6px #03181599}
     .panels b{font:620 clamp(20px,2.05vw,52px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.027em;white-space:nowrap}
@@ -355,9 +370,9 @@
       .panels a{padding-bottom:1dvh}
     }
 
-    .panels a:nth-child(1) picture{background-image:url(data:image/webp;base64,UklGRrQCAABXRUJQVlA4IKgCAACwDQCdASpQAC0APsFUpEwnpKOiLNgKqPAYCWwArZtyBI/DcguH/Vlbu24fsTH0Ym4/w3i94SoYJCZth2yifcC1mIYIeyAIQLFqQhYuN+GZktMgB/p33u2s0rlHjDi7582rStccdtPldV0LEbXNpeTgMFnaoWiAAP7xr7/5FVW6+FLbT5jeJ/agSHqI/+QY1+0k0eBVnxIDqPrlDCGHnL5tcxPCaZ1J0GxdoxzMe+WDoR9ABXdcohLxhg8DHOdLlYmxO/S4G3fGsXHBQ5RnO1rHyqcgtUcZlPSisc9/PPV32MAoEXGcbOKs4Azeg+AitWEhtzKchlBK/LeCNZTjX9/YPlLO6qjw6XVpLMp1+FIACCGuC5KMCxtaYpHvYfO6FfiREG+WtSUkjawP3hLC0DB32siYNHj7+CayZt3I7m6R/rJ7KeoeYwmd3hi1WfX9bd/AlQZwUACcjbrFSpZeSML5hDtJVWI/abLWFVcj1l3/4bWpyi8q+pvQjC4dnzkseujenwyViwFNdkobDmI28Fq0AFE7lldGkHClpCAHUOhiZeeXo4JwEoUlqG4YgcOzDUW1xWkUiyPTZ9LmJzKI25sfk7pVFYKBK11sqILDT3gUvVSpT15hXJ6p32X5w8kh9bOLiLunNCbMEDZxfzhxKE/Stsmj+MZ4Co+RH/aaIel83r7arrCywjqPSI2FRF7BaqmFXXzbLNym8WnArqNgUnsrf5DMb9GWIQPH+oT21nHgl/2nIRZpeNBVTWDXyhCwX+sDm3QJeWanVgnWejsYMuGlqWurlX3o7afApbm03PlROZX0SSqlCbh160AlepaJpCknpjY1kv/wA3nHY8K9yt69gcvhsqAkuQfSOjwZ/hRfBhM99I0+h5EzUl2798/BZQn50kBeBoAAAA==)}
-    .panels a:nth-child(2) picture{background-image:url(data:image/webp;base64,UklGRpQBAABXRUJQVlA4IIgBAABwCACdASokAC0APsFSn0unpKKhsdM6APAYCWMAw2fR6XDUMp2fnNAoUX7T2TY711WPkyvupFPm81w4Hiebu/nt3ypunUFwS03HKigAAP7aFmFCsVAPpI3H5jz5OyvzUlcX7zsESH1F5xqXQQYNM8W3M+6+Rdk3DumuhJYISAnKhHxvPfN8OY0aqPAuRY8w3GgZfxVRI1uPiFUQDH24tZoJmo8siP5MSTop925QX64h9We/RGnatWtzXqPCIm9LGOfCk2JnUZKfMnQA4yXshVpYxilBC8jjJ3PV+6EXYVC09ZqhQqKOJHK0e+97yXf6NARj6GvkFcqV4CI3el6M/IcJRLsicIiPyj5ge3DeF5rk2ewtScvcw91WRwXLJLQucrBRNMy4LPTztOmKXyrIAFpvqBuPX88KejGHNvts974/L1yqfZxt0rB00K0i023GJUbibYHx0BotefHt9Hmppc5XvGGFgfn2WmT2YGtGCtTV/uspVCFe07T3ltkvooa9sqgAARxtdrAAAA==)}
-    .panels a:nth-child(3) picture{background-image:url(data:image/webp;base64,UklGRlwBAABXRUJQVlA4IFABAACwCACdASotAC0APsFIoksno6MhsdZsAPAYCUmACdxmUFmJd//x/s/+BddHP/9aD8iizhmZpMIAijw1NAMxyIxDOa8jWt1nQ4x7TEHnkkQA/uDbaR3PBxD1cPsXLK08YwUE/5tffuzbDzSWKfjhzYPsnmDHtdOkH5d9Yh8uB3FAjEdLV6QcxcGUqDvDiElASvqP589j5an1GQlKoXeOiWjkwSiXa+FgSL5OSzGZYbmPHus+WCAhOVq0x4Q1H6mwEbzBDBaz3x0h1/nKinTQKSDPbzl3j9PCqLpSI52+9u+bvpbjbqJrTr80ihZAe+xhbxmXzLwKHhHzJOWn73QwWk3j5aRCWciZPzs4kp/7VHlLTqPuX452s18YNzHlYY+hQ3q1ke9Ju7CsPlfEajBJNX0+XPlEY43N1CWhgv7k0VusdiIFsz3VKWbzpc3DBHoAAAA=)}
+    .panels a:nth-child(1) picture{background-image:url(data:image/webp;base64,UklGRpQCAABXRUJQVlA4IIgCAABQDwCdASpQADUAPu1sq1CppiOiqbgMATAdiWZm70v9WuSMMt9PbqkX1kXa515Fe2kNl325bNBEA53GKP2odFV0726WzpZTvZf7DgTfImnNpu56SOl0ZMTsUH9e40HJXTu0I0s+VKreru+xKJLpNnaEJvqM5mmE+MgXDbDubTp1k7UI0AD+HxSKMq0Uvzj7eDKY4/+LdbbrzdKQFy/egLSZBXn/NbOh77C+0wIAcM6ylpM9HDblbUCXxLR8MvSDzMkraNdJkGamwkopSsyHf8Bju3Je3S8mnrDFCMzQL8P9knebfaARwh3hFBtruR8ctXQa0vwAYlzw2S4p5il9QpbwVHi53Ez+GjYBQZ4SXwiXp0a7ArzQIc3W/v7GR+5ddSxtytBW6OGSqk6c9K8DBVokji4/OIEBBq3lNYHN+KK5HogckBbVSBNg2G0FzEXRZzc48IaM9PrM1Vrq2H0c2iM2cqb5qxDwXkTz6Xblhaobr+FbOAD8wyY4ejSGLPTY9f5XGt7Hy7Adfqvuu5PQTYw5e37LM9t9EA/EKX90GaxZM33GftwNTEUHCyFIDsNCACO2AjwvUfFtH1Na1x7dV2CNmrfj6NjiRu40FXuaed+QKVQ5HvaoaUYVXGkZvt5TGhsmjXjtxocgKpn9rEUGA3H2UjH/A8zZaheZNaw9s+ODToPi8YXYlaz/aNlnurrMocQHV1D2MPx0TR0zIZpQ41mzV3Nov9heGRIU8fO2jEYn3mvHGSoiyuXfb/gvfe6gzfXZI5SJFs6nDap28ZZV8GdmFdT8DKpV+/9n36Z6Fmn6W01+J9jl6cgTlvhxFMU082jSNdgAgZKsB1XltIKVAniU37njvSujQAA=)}
+    .panels a:nth-child(2) picture{background-image:url(data:image/webp;base64,UklGRl4DAABXRUJQVlA4IFIDAABwEgCdASpQADwAPu1gpk2ppaOiMZdMcTAdiWMAyBg/PU9rj4Gau/D5jML+uK5rp5/wmfxZOtWKCbgivOXdzmfDKttxTKdHlU5R/S6KgxwJo1IBY2PBHobyPVXejn6vVq6cgcSSYHNGz3lYQBuFLvnpAt+tJw1H+rIZJqnBsv3u8XLIOYD1QllbxIpg5goWOc7Aetz/AiLK5cbvSUAA/vLwIE/oiA30fJ9gAEJUBCFeRvpe7MoPnAwlVjqxP8+yY71YrbCsTA95FVf1+fzskxI7QZMaZWm2Wf/chLKIH0ElsEdFi18/QSViMoHEav8+71z10l5QU5UocqpFlKYiX9QAEWWpsGtPEflJPwwCeuH1GuWts8614Nh6phl8XsjAG6p1m5qMeldHknhnrCSl3g7kuAx8HxLq65fWtTdsuSqdjbCcROGxWlJocRqYMUtTgqNrAffP7eXIrEOI7irEpYWJ6d0uoeI0sgCs8qlkt0jRa1oLV0mn8ojPDAIyP/8cGs7c5dP0yC8TJcwVfuYjjRLcuZlkBDVLFt5W84qf1+tqVK12SxAYaqajrXm1sn29nFaQqBzeK9MzakmO1zlfsYLR4tYh705cEXnOarz94f6AE2xgTa6kHeHgHlZR/JfiQb4RJvCwtrRTl5wRLEvRgxPQ36gBm6Iw+Pn+L8v7tcvyVa/KDyaQw4kJZ7AkUCjSRaIXs70hFxhs+thUJnGkYhEfQ7nNXZDiK8UIee9ILp0Ww/3XDD+fdGeu/91VRxlPFIQLalDdqqxKjU/1TLekm7UxD/026YE/x+dFVuhgCkXQeCPQ8m3rA7CwCwXcs9fmRB1S1ZNKoEUJDy8yp3xuMW3Qus/oC3W2h+KlE7792H3GOnf7uDRm6fp0fvSOA98e6o0C39dword7W2THgvZ2cZQ2WylgIddOy2jQbNnQtQYL+iLgTf68TvPSNPEjgTPqAOp+mv8J/RRFZAH3LqvLMFPg+RUgNkunsOueHbwSKA8yo628fXvPMgjNDh2A7ojKG3weZY/xQ8Ljkp+H9mf4s+raVorXFYSeoJanBMNziQU8xwDT8TvmIlfpxVVeITjW/p7jApZSyBCzv/a2Q5psxmiClQKnn1H72Sj4lmEMXI95sAAA)}
+    .panels a:nth-child(3) picture{background-image:url(data:image/webp;base64,UklGRrgBAABXRUJQVlA4IKwBAACwDQCdASpQADUAPuFeok2opSMiNNnckRAcCWMAucupl/8f2SrZOQ/fU2JK947sqljWiZ6R/xHNGVrlDQt1LLN4coSN17l1J9hQelV9nT0mmkCi0s0toCdfC1QoHvAPRfIDbU79CwPVitfj0ihWBeBJns+wk/MAAP6x1JXsIqB878QciqITD90i8kYGI4XBRE4/NtGHAxHlyuWGtTRh8BcNPGe4Rf6BtXb8eLLl/TcWC9J5yDW2wr4Gogj0HNCCnipilg76V+dBySPRn+KyNeVJxYgmz+CONyo4B3Cx0jhOAeAJctRGfEyku7DZUzc6JxV0lPbzV5YQlozXQidq7wiIQeZVrCnIdOA58I8Lqa9rqBhXXZB/hohPDgiNQUrtMt+lz97Rs3Kmp4X+UgGx6CExT3NOcQxsSEWe5i0U1zhT3m0wt2XElHkKY0XrfvPGYdqG4OvwlzMknzjo7p3z+MqU4d9K+Zp8jxIgJEmzn3CifFRtr5TPtIQh5CnTmwiEa6L/stEWci2ByqWR9zqeilddX4WI+75Ck80/AtNZ+7tlvfIrEBBwAhIlylHwAA==)}
     .welcome-contacts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 18px;font-size:13px;padding:2px var(--edge) max(4px,env(safe-area-inset-bottom));background:#0d2823}
     .welcome-contacts a{text-decoration:underline;text-underline-offset:3px;min-height:32px}
     #welcome-scene{display:flex;flex-direction:column}
