@@ -56,7 +56,7 @@
     :where(#welcome-scene a){color:inherit}
     .panels{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;z-index:-1}
     .panels::-webkit-scrollbar{display:none}
-    .panels a{position:relative;overflow:hidden;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+    .panel{position:relative;overflow:hidden;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
     .panels img{opacity:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
     .panels img.ready{opacity:1}
     .panels picture{position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -84,42 +84,47 @@
       <picture>
         <source type="image/avif" media="(orientation:portrait)" srcset="intro/sekumpul-mobile.avif?v=2">
         <source media="(orientation:portrait)" srcset="intro/sekumpul-mobile.webp?v=2">
-        <source type="image/avif" srcset="intro/sekumpul-desktop.avif?v=3 2048w, intro/sekumpul-large.avif?v=3 3360w">
-        <img src="intro/sekumpul-desktop.webp?v=3" alt="" loading="lazy" fetchpriority="low" referrerpolicy="no-referrer"></picture>
+        <source type="image/avif" srcset="intro/sekumpul-desktop.avif?v=4 2048w, intro/sekumpul-large.avif?v=4 3360w">
+        <img src="intro/sekumpul-desktop.webp?v=4" alt="" loading="lazy" fetchpriority="low" referrerpolicy="no-referrer"></picture>
       <picture>
         <source media="(orientation:portrait)" srcset="intro/batur-mobile.webp?v=2">
         <source type="image/avif" srcset="intro/batur-desktop.avif?v=3 2048w, intro/batur-large.avif?v=3 3360w">
         <img src="intro/batur-desktop.webp?v=3" alt="" loading="lazy" fetchpriority="low" referrerpolicy="no-referrer"></picture>
     </template>
     <div class="panels">
-      <a class="map" href="?view=map&amp;place=532de38572fc">
-        <span class="caption">
+      <div class="panel">
+        <a class="map caption" href="?view=map&amp;place=532de38572fc">
           <b data-en="Kelingking Beach">Пляж Келингкинг</b>
           <span class="destination" data-en="Open on the map">Открыть на карте</span>
-        </span>
-        <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></i>
-      </a>
-      <a class="map" href="?view=map&amp;place=e4a46f172a10">
-        <span class="caption">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
+      <div class="panel">
+        <a class="map caption" href="?view=map&amp;place=e4a46f172a10">
           <b data-en="Sekumpul Waterfall">Водопад Секумпул</b>
           <span class="destination" data-en="Open on the map">Открыть на карте</span>
-        </span>
-        <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></i>
-      </a>
-      <a class="map" href="?view=map&amp;place=38298bde760f">
-        <span class="caption">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
+      <div class="panel">
+        <a class="map caption" href="?view=map&amp;place=38298bde760f">
           <b data-en="Mount Batur">Вулкан Батур</b>
           <span class="destination" data-en="Open on the map">Открыть на карте</span>
-        </span>
-        <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></i>
-      </a>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
     </div>
     <script>
       if (!direct) {
         const row = document.querySelector('.panels');
-        row.addEventListener('load',e=>e.target.classList.add('ready'),true);
+        row.addEventListener('load', ({target: img}) => {
+          if (!(img instanceof HTMLImageElement)) return;
+          const panel = img.closest('.panel');
+          if (panel === row.children[1]) panel.style.setProperty('--forest', 'url("' + img.currentSrc + '")');
+          img.classList.add('ready');
+        }, true);
         const photos = document.getElementById('landscapes').content;
-        for (const a of row.children) a.prepend(photos.firstElementChild);
+        for (const panel of row.children) panel.prepend(photos.firstElementChild);
       }
     </script>
     <div class="slides" role="group" aria-label="Фото" data-label="Photos">
@@ -164,7 +169,6 @@
     <symbol id="icon-trip" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
     <symbol id="icon-telegram" viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></symbol>
   </svg>
-    <!--welcome-contacts-->
     <dialog id="about" aria-labelledby="about-title">
     <div class="heading">
       <h2 id="about-title" data-en="About the map">О карте</h2>
@@ -187,6 +191,7 @@
           <li data-en="Liza Rudkevich">Лиза Рудкевич</li>
         </ul>
       </details>
+      <!--welcome-contacts-->
     </div>
     <div class="about-actions">
       <span data-en="Explore 17 places for free">17 мест открыты бесплатно</span>
@@ -284,6 +289,10 @@
     #about summary::-webkit-details-marker{display:none}
     #about summary::after{content:'';width:8px;height:8px;margin:0 5px 4px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
     #about details[open] summary::after{transform:rotate(225deg);margin-block:4px 0}
+    #about details + details{margin-top:0}
+    .welcome-contacts div{display:flex;flex-wrap:wrap;column-gap:18px;padding-bottom:10px;font-size:15px}
+    .welcome-contacts a{display:inline-flex;align-items:center;min-height:40px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+    .welcome-contacts span{flex-basis:100%;margin-top:6px;color:#425650}
     .story ul{list-style:none;padding:0;margin:0 0 12px;columns:2;column-gap:20px;line-height:1.8}
     .story li{break-inside:avoid}
     .about-actions{padding-block:18px 22px;gap:14px;border-top:1px solid #17382c20;font-size:15px;font-weight:500}
@@ -310,11 +319,10 @@
     .brand svg{width:6em;height:1.1em}
     header{pointer-events:none}
     header>*{pointer-events:auto}
-    i{display:grid;place-items:center}
     section{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);z-index:1;text-align:center;pointer-events:none;text-shadow:0 3px 25px #0b251d55}
-    section nav{display:flex;gap:4px;width:max-content;margin:0 auto;padding:5px;border-radius:999px;background:#fffdf5;color:#112e29;box-shadow:0 5px 20px #0e2d2426;text-shadow:none;pointer-events:auto}
+    section nav{display:flex;gap:4px;width:max-content;margin:0 auto;padding:5px;border-radius:999px;color:#fffdf5;text-shadow:0 1px 5px #031815cc;pointer-events:auto}
     nav .action{min-height:44px;padding:0 17px;gap:8px;font-size:15px;font-weight:560;border-radius:999px;white-space:nowrap}
-    nav .action svg{width:19px;height:19px}
+    nav .action svg{width:19px;height:19px;filter:drop-shadow(0 1px 3px #031815aa)}
     nav .telegram svg{fill:currentColor;stroke:none}
     nav .action:is(:focus-visible,:active){background:#0d2823;color:#fffcef;outline-offset:1px}
     @media(hover:hover){nav .action:hover{background:#0d2823;color:#fffcef}}
@@ -322,79 +330,77 @@
       section nav{width:min(380px,94vw);padding:4px;gap:3px;border-radius:20px}
       nav .action{flex:1;min-width:0;flex-direction:column;gap:3px;padding:4px 0;border-radius:16px;font-size:clamp(12px,3.3vw,14px);line-height:1.2}
     }
-    .panels a{-webkit-tap-highlight-color:transparent;isolation:isolate;min-width:0;min-height:0;align-items:end;justify-content:space-between;padding:0 2.8vw clamp(22px,6vh,98px)}
-    .panels picture,.panels a>img{z-index:-2;pointer-events:none;background-size:cover;background-position:var(--x) var(--y)}
+    .panel{display:flex;isolation:isolate;min-width:0;align-items:end;padding:0 2.8vw clamp(22px,6vh,98px)}
+    .panels picture,.panel>img{z-index:-2;pointer-events:none;background-size:cover;background-position:var(--x) var(--y)}
     .panels img{object-position:var(--x) var(--y)}
-    .panels a{--x:61%;--y:55%}
-    .panels a:first-child{--x:59%;--y:50%}
-    .panels a:nth-child(2){--x:50%;--y:55%}
+    .panel{--x:61%;--y:55%}
+    .panel:first-child{--x:59%;--y:50%}
+    .panel:nth-child(2){--x:50%;--y:55%}
     @media(orientation:landscape){
       /* Leave sea above the cliff, even when a wide window crops the top and bottom. */
-      .panels a:first-child{--x:50%;--y:32%}
-      .panels a:nth-child(2){--y:85%}
-      .panels a:last-child{--x:50%;--y:42%}
+      .panel:first-child{--x:50%;--y:32%}
+      /* Keep the vertical drop intact. Fill the sides from the forest at the edges of the same photo. */
+      .panel:nth-child(2){--y:50%;container-type:size}
+      .panel:nth-child(2) picture::before,.panel:nth-child(2) picture::after{
+        content:"";position:absolute;inset:0 50% 0 0;z-index:-2;
+        background:var(--forest) left 61% / max(210%,calc(280% - 65cqh)) auto no-repeat
+      }
+      .panel:nth-child(2) picture::after{inset:0 0 0 50%;background-position:right 51%}
+      .panel:nth-child(2) img{
+        object-fit:contain;
+        mask-image:linear-gradient(to right,transparent calc(50% - 45cqh),black calc(50% - 24cqh),
+          black calc(50% + 24cqh),transparent calc(50% + 45cqh))
+      }
+      .panel:last-child{--x:50%;--y:42%}
     }
-    @media(min-aspect-ratio:5/2){.panels a:first-child{--y:24%}}
-    .panels a::after,.panels a:nth-child(2)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-    .panels a:nth-child(2)::before{background:rgb(0 0 0 / 12%)}
-    @media(orientation:portrait){.panels a:nth-child(2)::before{background:rgb(0 0 0 / 31%)}}
-    .panels a::after{background:linear-gradient(#04161380,transparent 25%,#05191355 41%,transparent 67%,#071c18c4)}
-    .panels .caption{position:relative;display:grid;text-shadow:0 1px 6px #03181599}
+    @media(min-aspect-ratio:5/2){.panel:first-child{--y:24%}}
+    .panel:nth-child(2)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgb(0 0 0 / 18%)}
+    @media(orientation:portrait){.panel:nth-child(2)::before{background:rgb(0 0 0 / 31%)}}
+    .panel::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+    .panel::after{background:linear-gradient(#04161380,transparent 25%,#05191355 41%,transparent 67%,#071c18c4)}
+    .panels .caption{position:relative;gap:.35em;text-shadow:0 1px 6px #03181599;text-underline-offset:4px}
+    .caption svg{width:1.15em;height:1.15em;filter:drop-shadow(0 1px 3px #031815aa)}
+    @media(hover:hover){.caption:hover b{text-decoration:underline}}
     .panels b{font:620 clamp(20px,2.05vw,52px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.027em;white-space:nowrap}
-    .panels a:focus-visible{outline-offset:-6px}
-    .panels i{flex:none;border-radius:50%;border:1px solid #fff9;width:clamp(40px,3.3vw,65px);aspect-ratio:1;transition:background-color .2s,color .2s}
-    .panels a:is(:focus-visible,:active) i{background:#fffcef;color:#142e23}
-    @media(hover:hover){.panels a:hover i{background:#fffcef;color:#142e23}}
     .destination{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
     @media(max-width:950px) and (orientation:landscape),(max-height:550px){
       header{padding-block:8px;gap:12px}
       .panels b{font-size:2.1vw}
-      .panels i{width:32px}
     }
     @media(orientation:portrait){
       header{padding-block:clamp(3px,1dvh,14px)}
-      .panels a{padding:0 var(--edge) clamp(10px,1.8dvh,30px)}
-      .panels a{--x:50%;--y:50%}
-      .panels a::after{background:linear-gradient(#071c1829 18%,#06190f19 36%,#071c18aa)}
-      .panels a:first-child::after{background:linear-gradient(#03182288,#061d2360 40%,#041f2366 55%,#03182210 73%,#03182299)}
+      .panel{padding:0 var(--edge) clamp(10px,1.8dvh,30px)}
+      .panel{--x:50%;--y:50%}
+      .panel::after{background:linear-gradient(#071c1829 18%,#06190f19 36%,#071c18aa)}
+      .panel:first-child::after{background:linear-gradient(#03182288,#061d2360 40%,#041f2366 55%,#03182210 73%,#03182299)}
       .panels b{font-size:min(6.3vw,clamp(20px,2.75dvh,36px))}
-      .panels i{width:36px}
     }
     @media(max-height:710px) and (orientation:portrait){
       header{padding-block:1px}
-      .panels a{padding-bottom:8px}
+      .panel{padding-bottom:8px}
     }
     @media(orientation:portrait) and (max-height:900px){
-      .panels a i{width:32px}
-      .panels a{padding-bottom:1dvh}
+      .panel{padding-bottom:1dvh}
     }
 
-    .panels a:nth-child(1) picture{background-image:url(data:image/webp;base64,UklGRpQCAABXRUJQVlA4IIgCAABQDwCdASpQADUAPu1sq1CppiOiqbgMATAdiWZm70v9WuSMMt9PbqkX1kXa515Fe2kNl325bNBEA53GKP2odFV0726WzpZTvZf7DgTfImnNpu56SOl0ZMTsUH9e40HJXTu0I0s+VKreru+xKJLpNnaEJvqM5mmE+MgXDbDubTp1k7UI0AD+HxSKMq0Uvzj7eDKY4/+LdbbrzdKQFy/egLSZBXn/NbOh77C+0wIAcM6ylpM9HDblbUCXxLR8MvSDzMkraNdJkGamwkopSsyHf8Bju3Je3S8mnrDFCMzQL8P9knebfaARwh3hFBtruR8ctXQa0vwAYlzw2S4p5il9QpbwVHi53Ez+GjYBQZ4SXwiXp0a7ArzQIc3W/v7GR+5ddSxtytBW6OGSqk6c9K8DBVokji4/OIEBBq3lNYHN+KK5HogckBbVSBNg2G0FzEXRZzc48IaM9PrM1Vrq2H0c2iM2cqb5qxDwXkTz6Xblhaobr+FbOAD8wyY4ejSGLPTY9f5XGt7Hy7Adfqvuu5PQTYw5e37LM9t9EA/EKX90GaxZM33GftwNTEUHCyFIDsNCACO2AjwvUfFtH1Na1x7dV2CNmrfj6NjiRu40FXuaed+QKVQ5HvaoaUYVXGkZvt5TGhsmjXjtxocgKpn9rEUGA3H2UjH/A8zZaheZNaw9s+ODToPi8YXYlaz/aNlnurrMocQHV1D2MPx0TR0zIZpQ41mzV3Nov9heGRIU8fO2jEYn3mvHGSoiyuXfb/gvfe6gzfXZI5SJFs6nDap28ZZV8GdmFdT8DKpV+/9n36Z6Fmn6W01+J9jl6cgTlvhxFMU082jSNdgAgZKsB1XltIKVAniU37njvSujQAA=)}
-    .panels a:nth-child(2) picture{background-image:url(data:image/webp;base64,UklGRl4DAABXRUJQVlA4IFIDAABwEgCdASpQADwAPu1gpk2ppaOiMZdMcTAdiWMAyBg/PU9rj4Gau/D5jML+uK5rp5/wmfxZOtWKCbgivOXdzmfDKttxTKdHlU5R/S6KgxwJo1IBY2PBHobyPVXejn6vVq6cgcSSYHNGz3lYQBuFLvnpAt+tJw1H+rIZJqnBsv3u8XLIOYD1QllbxIpg5goWOc7Aetz/AiLK5cbvSUAA/vLwIE/oiA30fJ9gAEJUBCFeRvpe7MoPnAwlVjqxP8+yY71YrbCsTA95FVf1+fzskxI7QZMaZWm2Wf/chLKIH0ElsEdFi18/QSViMoHEav8+71z10l5QU5UocqpFlKYiX9QAEWWpsGtPEflJPwwCeuH1GuWts8614Nh6phl8XsjAG6p1m5qMeldHknhnrCSl3g7kuAx8HxLq65fWtTdsuSqdjbCcROGxWlJocRqYMUtTgqNrAffP7eXIrEOI7irEpYWJ6d0uoeI0sgCs8qlkt0jRa1oLV0mn8ojPDAIyP/8cGs7c5dP0yC8TJcwVfuYjjRLcuZlkBDVLFt5W84qf1+tqVK12SxAYaqajrXm1sn29nFaQqBzeK9MzakmO1zlfsYLR4tYh705cEXnOarz94f6AE2xgTa6kHeHgHlZR/JfiQb4RJvCwtrRTl5wRLEvRgxPQ36gBm6Iw+Pn+L8v7tcvyVa/KDyaQw4kJZ7AkUCjSRaIXs70hFxhs+thUJnGkYhEfQ7nNXZDiK8UIee9ILp0Ww/3XDD+fdGeu/91VRxlPFIQLalDdqqxKjU/1TLekm7UxD/026YE/x+dFVuhgCkXQeCPQ8m3rA7CwCwXcs9fmRB1S1ZNKoEUJDy8yp3xuMW3Qus/oC3W2h+KlE7792H3GOnf7uDRm6fp0fvSOA98e6o0C39dword7W2THgvZ2cZQ2WylgIddOy2jQbNnQtQYL+iLgTf68TvPSNPEjgTPqAOp+mv8J/RRFZAH3LqvLMFPg+RUgNkunsOueHbwSKA8yo628fXvPMgjNDh2A7ojKG3weZY/xQ8Ljkp+H9mf4s+raVorXFYSeoJanBMNziQU8xwDT8TvmIlfpxVVeITjW/p7jApZSyBCzv/a2Q5psxmiClQKnn1H72Sj4lmEMXI95sAAA)}
-    .panels a:nth-child(3) picture{background-image:url(data:image/webp;base64,UklGRrgBAABXRUJQVlA4IKwBAACwDQCdASpQADUAPuFeok2opSMiNNnckRAcCWMAucupl/8f2SrZOQ/fU2JK947sqljWiZ6R/xHNGVrlDQt1LLN4coSN17l1J9hQelV9nT0mmkCi0s0toCdfC1QoHvAPRfIDbU79CwPVitfj0ihWBeBJns+wk/MAAP6x1JXsIqB878QciqITD90i8kYGI4XBRE4/NtGHAxHlyuWGtTRh8BcNPGe4Rf6BtXb8eLLl/TcWC9J5yDW2wr4Gogj0HNCCnipilg76V+dBySPRn+KyNeVJxYgmz+CONyo4B3Cx0jhOAeAJctRGfEyku7DZUzc6JxV0lPbzV5YQlozXQidq7wiIQeZVrCnIdOA58I8Lqa9rqBhXXZB/hohPDgiNQUrtMt+lz97Rs3Kmp4X+UgGx6CExT3NOcQxsSEWe5i0U1zhT3m0wt2XElHkKY0XrfvPGYdqG4OvwlzMknzjo7p3z+MqU4d9K+Zp8jxIgJEmzn3CifFRtr5TPtIQh5CnTmwiEa6L/stEWci2ByqWR9zqeilddX4WI+75Ck80/AtNZ+7tlvfIrEBBwAhIlylHwAA==)}
-    .welcome-contacts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 18px;font-size:13px;padding:2px var(--edge) max(4px,env(safe-area-inset-bottom));background:#0d2823}
-    .welcome-contacts a{text-decoration:underline;text-underline-offset:3px;min-height:32px}
+    .panel:nth-child(1) picture{background-image:url(data:image/webp;base64,UklGRpQCAABXRUJQVlA4IIgCAABQDwCdASpQADUAPu1sq1CppiOiqbgMATAdiWZm70v9WuSMMt9PbqkX1kXa515Fe2kNl325bNBEA53GKP2odFV0726WzpZTvZf7DgTfImnNpu56SOl0ZMTsUH9e40HJXTu0I0s+VKreru+xKJLpNnaEJvqM5mmE+MgXDbDubTp1k7UI0AD+HxSKMq0Uvzj7eDKY4/+LdbbrzdKQFy/egLSZBXn/NbOh77C+0wIAcM6ylpM9HDblbUCXxLR8MvSDzMkraNdJkGamwkopSsyHf8Bju3Je3S8mnrDFCMzQL8P9knebfaARwh3hFBtruR8ctXQa0vwAYlzw2S4p5il9QpbwVHi53Ez+GjYBQZ4SXwiXp0a7ArzQIc3W/v7GR+5ddSxtytBW6OGSqk6c9K8DBVokji4/OIEBBq3lNYHN+KK5HogckBbVSBNg2G0FzEXRZzc48IaM9PrM1Vrq2H0c2iM2cqb5qxDwXkTz6Xblhaobr+FbOAD8wyY4ejSGLPTY9f5XGt7Hy7Adfqvuu5PQTYw5e37LM9t9EA/EKX90GaxZM33GftwNTEUHCyFIDsNCACO2AjwvUfFtH1Na1x7dV2CNmrfj6NjiRu40FXuaed+QKVQ5HvaoaUYVXGkZvt5TGhsmjXjtxocgKpn9rEUGA3H2UjH/A8zZaheZNaw9s+ODToPi8YXYlaz/aNlnurrMocQHV1D2MPx0TR0zIZpQ41mzV3Nov9heGRIU8fO2jEYn3mvHGSoiyuXfb/gvfe6gzfXZI5SJFs6nDap28ZZV8GdmFdT8DKpV+/9n36Z6Fmn6W01+J9jl6cgTlvhxFMU082jSNdgAgZKsB1XltIKVAniU37njvSujQAA=)}
+    .panel:nth-child(2) picture{background-image:url(data:image/webp;base64,UklGRl4DAABXRUJQVlA4IFIDAABwEgCdASpQADwAPu1gpk2ppaOiMZdMcTAdiWMAyBg/PU9rj4Gau/D5jML+uK5rp5/wmfxZOtWKCbgivOXdzmfDKttxTKdHlU5R/S6KgxwJo1IBY2PBHobyPVXejn6vVq6cgcSSYHNGz3lYQBuFLvnpAt+tJw1H+rIZJqnBsv3u8XLIOYD1QllbxIpg5goWOc7Aetz/AiLK5cbvSUAA/vLwIE/oiA30fJ9gAEJUBCFeRvpe7MoPnAwlVjqxP8+yY71YrbCsTA95FVf1+fzskxI7QZMaZWm2Wf/chLKIH0ElsEdFi18/QSViMoHEav8+71z10l5QU5UocqpFlKYiX9QAEWWpsGtPEflJPwwCeuH1GuWts8614Nh6phl8XsjAG6p1m5qMeldHknhnrCSl3g7kuAx8HxLq65fWtTdsuSqdjbCcROGxWlJocRqYMUtTgqNrAffP7eXIrEOI7irEpYWJ6d0uoeI0sgCs8qlkt0jRa1oLV0mn8ojPDAIyP/8cGs7c5dP0yC8TJcwVfuYjjRLcuZlkBDVLFt5W84qf1+tqVK12SxAYaqajrXm1sn29nFaQqBzeK9MzakmO1zlfsYLR4tYh705cEXnOarz94f6AE2xgTa6kHeHgHlZR/JfiQb4RJvCwtrRTl5wRLEvRgxPQ36gBm6Iw+Pn+L8v7tcvyVa/KDyaQw4kJZ7AkUCjSRaIXs70hFxhs+thUJnGkYhEfQ7nNXZDiK8UIee9ILp0Ww/3XDD+fdGeu/91VRxlPFIQLalDdqqxKjU/1TLekm7UxD/026YE/x+dFVuhgCkXQeCPQ8m3rA7CwCwXcs9fmRB1S1ZNKoEUJDy8yp3xuMW3Qus/oC3W2h+KlE7792H3GOnf7uDRm6fp0fvSOA98e6o0C39dword7W2THgvZ2cZQ2WylgIddOy2jQbNnQtQYL+iLgTf68TvPSNPEjgTPqAOp+mv8J/RRFZAH3LqvLMFPg+RUgNkunsOueHbwSKA8yo628fXvPMgjNDh2A7ojKG3weZY/xQ8Ljkp+H9mf4s+raVorXFYSeoJanBMNziQU8xwDT8TvmIlfpxVVeITjW/p7jApZSyBCzv/a2Q5psxmiClQKnn1H72Sj4lmEMXI95sAAA)}
+    .panel:nth-child(3) picture{background-image:url(data:image/webp;base64,UklGRrgBAABXRUJQVlA4IKwBAACwDQCdASpQADUAPuFeok2opSMiNNnckRAcCWMAucupl/8f2SrZOQ/fU2JK947sqljWiZ6R/xHNGVrlDQt1LLN4coSN17l1J9hQelV9nT0mmkCi0s0toCdfC1QoHvAPRfIDbU79CwPVitfj0ihWBeBJns+wk/MAAP6x1JXsIqB878QciqITD90i8kYGI4XBRE4/NtGHAxHlyuWGtTRh8BcNPGe4Rf6BtXb8eLLl/TcWC9J5yDW2wr4Gogj0HNCCnipilg76V+dBySPRn+KyNeVJxYgmz+CONyo4B3Cx0jhOAeAJctRGfEyku7DZUzc6JxV0lPbzV5YQlozXQidq7wiIQeZVrCnIdOA58I8Lqa9rqBhXXZB/hohPDgiNQUrtMt+lz97Rs3Kmp4X+UgGx6CExT3NOcQxsSEWe5i0U1zhT3m0wt2XElHkKY0XrfvPGYdqG4OvwlzMknzjo7p3z+MqU4d9K+Zp8jxIgJEmzn3CifFRtr5TPtIQh5CnTmwiEa6L/stEWci2ByqWR9zqeilddX4WI+75Ck80/AtNZ+7tlvfIrEBBwAhIlylHwAA==)}
     #welcome-scene{display:flex;flex-direction:column}
     .landscape{position:relative;flex:1;isolation:isolate}
-    @media(orientation:portrait){
-      .welcome-contacts{font-size:12px;gap:0 14px;padding-inline:8px}
-      .welcome-contacts span{flex-basis:100%;text-align:center}
-      .welcome-contacts a{min-height:26px}
-    }
     @media(max-height:650px) and (orientation:portrait){
       #welcome-scene{min-height:568px}
       .lang{min-height:32px}
       .info{min-height:34px}
       section nav{padding-block:0}
       section nav .action{gap:1px;padding:0}
-      .panels a i{width:26px}
-      .panels a b{font-size:17px}
+      .panel b{font-size:17px}
     }
     @media(min-width:761px) and (min-height:501px), (min-width:951px){
       .landscape{
         --edge:clamp(20px,2.8vw,72px);--row:clamp(96px,14vh,156px);
-        --label:25px;--arrow:clamp(34px,2.8vw,48px);
+        --label:25px;
         display:grid;grid-template-rows:var(--row) 1fr
       }
       .landscape header,.landscape section{grid-area:1/1}
@@ -413,23 +419,22 @@
         flex-direction:column;gap:4px;padding:4px 0;background:none;border-radius:4px;
         font-size:21px;letter-spacing:-.015em;line-height:1.2
       }
-      nav .action svg{width:1.25em;height:1.25em;filter:drop-shadow(0 1px 3px #031815aa)}
+      nav .action svg{width:1.25em;height:1.25em}
       nav .action:focus-visible{outline-offset:5px}
       @media(hover:hover){nav .action:hover{text-decoration:underline;text-underline-offset:4px}}
-      .lang{min-height:var(--arrow);min-width:3em}
-      .panels a{
-        display:grid;grid-template:var(--row) / minmax(0,1fr) var(--arrow);gap:8px;
+      .lang{min-height:clamp(34px,2.8vw,48px);min-width:3em}
+      .panel{
+        display:grid;grid-template-rows:var(--row);
         align-items:center;align-content:end;padding:0 var(--edge)
       }
       .landscape .slides{bottom:calc(var(--row) / 2);translate:-50% 50%}
       .panels .caption{justify-self:start;max-width:calc(50vw - var(--edge) - 96px)}
       .panels b{white-space:normal;text-align:left}
-      .panels i{width:var(--arrow)}
       @media(max-width:960px){
         .landscape{grid-template-rows:66px auto 1fr}
         .landscape section{grid-row:2}
       }
-      .panels a::after{background:linear-gradient(#041613a8,transparent 28%,transparent 69%,#071c18c4)}
+      .panel::after{background:linear-gradient(#041613a8,transparent 28%,transparent 69%,#071c18c4)}
     }
     @media(max-width:760px) and (orientation:portrait){
       .landscape{--nav-bottom:max(14px,env(safe-area-inset-bottom));--nav-height:60px}
@@ -437,12 +442,10 @@
       section{inset:0;transform:none;display:flex;flex-direction:column;justify-content:center}
       section nav{
         position:absolute;bottom:var(--nav-bottom);left:0;right:0;margin:auto;
-        width:min(380px,92vw);height:var(--nav-height);padding:4px;
-        background:#092720ac;color:#fffdf5;border:1px solid #fff5;
-        -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
+        width:min(380px,92vw);height:var(--nav-height);padding:4px
       }
-      .panels a{padding-bottom:calc(var(--nav-bottom) + var(--nav-height) + 36px)}
-      .panels a::after,.panels a:first-child::after{background:linear-gradient(#071c1840,#06190f19 31%,#071c18cc 72%,#071c1899)}
+      .panel{padding-bottom:calc(var(--nav-bottom) + var(--nav-height) + 36px)}
+      .panel::after,.panel:first-child::after{background:linear-gradient(#071c1840,#06190f19 31%,#071c18cc 72%,#071c1899)}
       .landscape .slides{bottom:calc(var(--nav-bottom) + var(--nav-height) + 6px)}
     }
     .slides{position:absolute;left:50%;bottom:clamp(22px,6vh,98px);translate:-50% 0;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;z-index:1}
@@ -459,9 +462,7 @@
     }
     @media(max-height:500px) and (orientation:landscape){
       .landscape .slides{bottom:6px}
-      .welcome-contacts{font-size:11px;gap:0 10px;padding:1px 5px}
-      .welcome-contacts a{min-height:24px}
-      .panels a{padding-bottom:10px}
+      .panel{padding-bottom:10px}
     }
   </style>
   <template id="welcome-art">
@@ -480,7 +481,7 @@
     const aboutDialog = document.getElementById('about');
     const aboutButton = document.querySelector('#welcome-scene .info');
     aboutButton.onclick = () => {
-      aboutDialog.querySelector('details').open = false;
+      for (const section of aboutDialog.querySelectorAll('details')) section.open = false;
       aboutDialog.showModal();
       aboutDialog.querySelector('.story').scrollTop = 0;
     };
@@ -490,9 +491,11 @@
       if (event.clientX < box.left || event.clientX > box.right ||
           event.clientY < box.top || event.clientY > box.bottom) aboutDialog.close();
     };
-    aboutDialog.querySelector('details').ontoggle = event => {
-      if (event.target.open) event.target.scrollIntoView({block:'nearest'});
-    };
+    for (const section of aboutDialog.querySelectorAll('details')) {
+      section.ontoggle = () => {
+        if (section.open) section.scrollIntoView({block:'nearest'});
+      };
+    }
     if (!direct) {
       const scene = document.getElementById('welcome-scene');
       const source = (entryParams.get('src') || entryParams.get('utm_source') || '').replace(/[^A-Za-z0-9_-]/g, '');
@@ -809,6 +812,7 @@
         if (direct && en) {
           aboutButton.textContent = aboutButton.dataset.en;
           for (const node of aboutDialog.querySelectorAll('[data-en]')) node.textContent = node.dataset.en;
+          for (const link of aboutDialog.querySelectorAll('a[data-en-href]')) link.href = link.dataset.enHref;
           const close = aboutDialog.querySelector('.close');
           close.ariaLabel = close.dataset.label;
         }
