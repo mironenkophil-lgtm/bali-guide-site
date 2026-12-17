@@ -1767,9 +1767,9 @@ function reportMapProblem(provider, code) {
   fetch(endpoint, {method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
     headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({provider, code})}).catch(() => {});
 }
-function monitorMapTiles(base, gl, recover) {
+function monitorMapTiles(gl) {
   let errors = [], reportedAt = -Infinity;
-  base.on(gl ? 'error' : 'tileerror', event => {
+  gl.on('error', event => {
     const now = Date.now();
     errors = errors.filter(at => now - at < 30000); errors.push(now);
     if (errors.length < 3 || now - reportedAt < 900000) return;
@@ -1778,11 +1778,10 @@ function monitorMapTiles(base, gl, recover) {
     const code = !navigator.onLine ? 'offline' : status >= 400 && status <= 599 ? 'http-' + status
       : /webgl|context/i.test(error?.message || '') ? 'webgl'
       : /network|fetch|load|ajax/i.test(error?.message || '') ? 'network' : 'unknown';
-    reportMapProblem(gl ? 'vector' : 'raster', code);
-    window.baliEvent?.((gl ? 'vector_' : 'raster_') + code);
-    recover?.();
+    reportMapProblem('vector', code);
+    window.baliEvent?.('vector_' + code);
   });
-  base.on(gl ? 'idle' : 'load', () => {errors = [];});
+  gl.on('idle', () => {errors = [];});
 }
 
 // Leaflet can display and operate the pins while the vector renderer downloads.
@@ -1814,90 +1813,41 @@ function startBase(map) {
   Promise.all(scripts).then(finish, finish);
 }
 
-function retryRasterTiles(tiles) {
-  // Leaflet considers a failed image finished. Retry only missing tiles which
-  // are still on the map, once per image and again if connectivity returns.
-  const failed = new Set(), retried = new WeakSet();
-  let timer;
-  function retry() {
-    if (!navigator.onLine || document.hidden) return;
-    for (const tile of failed) {
-      if (retried.has(tile)) continue;
-      failed.delete(tile);
-      if (!tile.isConnected) continue;
-      retried.add(tile);
-      tile.src = tile.src;
-    }
-  }
-  function online() {
-    for (const tile of failed) retried.delete(tile);
-    retry();
-  }
-  tiles.on('tileerror', ({tile}) => {
-    if (!tile) return;
-    failed.add(tile);
-    if (!timer && !retried.has(tile)) {
-      timer = setTimeout(() => {timer = null; retry();}, 1500);
-    }
-  });
-  tiles.on('tileload tileunload tileabort', ({tile}) => failed.delete(tile));
-  window.addEventListener('online', online);
-  document.addEventListener('visibilitychange', retry);
-  tiles.once('remove', () => {
-    clearTimeout(timer);
-    failed.clear();
-    window.removeEventListener('online', online);
-    document.removeEventListener('visibilitychange', retry);
-  });
+// OpenFreeMap sits behind Cloudflare, which Russian networks block without a VPN.
+// On our own domain its requests go through our server (/ofm/, see deploy/baliplaces.caddy).
+// There is no raster fallback: the free OSM tile server forbids commercial sites.
+// Without WebGL the pins and cards still work on a plain background.
+const OFM = 'https://tiles.openfreemap.org/';
+function ofmRequest(url) {
+  return /(^|\.)baliplaces\.ru$/.test(location.hostname) && url.startsWith(OFM)
+    ? {url: location.origin + '/ofm/' + url.slice(OFM.length)} : {url};
 }
-
 function installBase(map) {
-  const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-  let vector, fallback = false, timer;
-  function raster(reason) {
-    if (fallback) return;
-    fallback = true;
-    clearTimeout(timer);
-    if (vector && map.hasLayer(vector)) {
-      // The Leaflet adapter assumes its GL constructor completed, even when WebGL failed.
-      if (!vector.getMaplibreMap()) vector.onRemove = () => vector.getContainer()?.remove();
-      map.removeLayer(vector);
-    }
-    window.baliEvent?.(reason);
-    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-      {maxZoom:19, crossOrigin:true, attribution:osm});
-    monitorMapTiles(tiles, false);
-    retryRasterTiles(tiles);
-    tiles.once('tileload', () => window.baliEvent?.('raster_ok'));
-    tiles.addTo(map);
-  }
-  if (typeof L.maplibreGL !== 'function' || typeof maplibregl === 'undefined') return raster('raster');
+  if (typeof L.maplibreGL !== 'function' || typeof maplibregl === 'undefined') return window.baliEvent?.('no_base');
   try {
-    if (!document.createElement('canvas').getContext('webgl')) return raster('raster');
-    vector = L.maplibreGL({style:'vendor/map-style.json', attribution:'<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> ' + osm});
+    if (!document.createElement('canvas').getContext('webgl')) return window.baliEvent?.('no_base');
+    const vector = L.maplibreGL({style:'vendor/map-style.json', transformRequest:ofmRequest,
+      attribution:'<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
     vector.addTo(map);
     const gl = vector.getMaplibreMap();
-    // Never remove MapLibre in the middle of its own event dispatch.
-    const recover = () => setTimeout(() => raster('fallback'), 0);
-    monitorMapTiles(gl, true, recover);
-    gl.once('webglcontextlost', recover);
-    let received = false;
+    monitorMapTiles(gl);
+    let received = false, timer;
     gl.on('sourcedata', event => {
-      if (received || fallback || event.sourceId !== 'openmaptiles' || !event.tile ||
-          event.tile.state !== 'loaded') return;
+      if (received || event.sourceId !== 'openmaptiles' || !event.tile || event.tile.state !== 'loaded') return;
       received = true;
       clearTimeout(timer);
       window.baliEvent?.('vector_ok');
     });
+    // Diagnostics only: a slow base map is reported, the renderer keeps trying.
     function checkTiles() {
-      if (received || fallback) return;
+      if (received) return;
       if (!navigator.onLine) window.addEventListener('online', checkTiles, {once:true});
       else if (document.hidden) document.addEventListener('visibilitychange', checkTiles, {once:true});
-      else raster('vector_timeout');
+      else window.baliEvent?.('vector_timeout');
     }
     timer = setTimeout(checkTiles, 9000);
   } catch {
-    raster('gl_error');
+    window.baliEvent?.('gl_error');
   }
 }
 
