@@ -60,18 +60,15 @@
     .panels img{opacity:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
     .panels img.ready{opacity:1}
     .panels picture{position:absolute;inset:0;z-index:-1;pointer-events:none}
-    .brand span{display:none}
   </style>
   <main id="welcome-scene">
     <div class="landscape">
     <header>
-      <span class="brand"><svg aria-hidden="true"><use href="#icon-palm"/></svg><span>Bali Places</span></span>
+      <span class="brand"><svg role="img" aria-label="Bali Places"><use href="#bali-logo"/></svg></span>
       <button class="info" aria-haspopup="dialog" data-en="About">О карте</button>
       <a id="language" class="lang" href="?lang=en" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
     </header>
     <section>
-      <h1>Bali Places</h1>
-      <p data-en="Places from Bali travel blogs, all on one map">Места из блогов о Бали на одной карте</p>
       <nav aria-label="Bali Places">
         <a class="action map" href="?view=map"><svg aria-hidden="true"><use href="#icon-map"/></svg><span data-en="Map">Карта</span></a>
         <a class="action list" href="?view=list"><svg aria-hidden="true"><use href="#icon-list"/></svg><span data-en="List">Список</span></a>
@@ -120,15 +117,16 @@
     </script>
     </div>
   <svg id="symbols" aria-hidden="true" width="0" height="0" style="position:absolute">
-    <symbol id="icon-palm" viewBox="0 0 512 512">
+    <symbol id="icon-palm" viewBox="0 0 96 96">
       <g stroke="none">
-        <circle cx="256" cy="256" r="256" fill="#f9f7f3"/>
-        <circle cx="256" cy="256" r="205" fill="#ece6da"/>
-        <path fill="#ed7127" d="M256 412 164 289a115 115 0 1 1 184 0Z"/>
-        <circle cx="256" cy="220" r="65" fill="#f9f7f3"/>
-        <circle cx="229" cy="192" r="8" fill="#ed7127"/>
-        <path fill="#292426" d="M212 241 254 229 263 206Q244 202 228 212Q243 198 263 204Q253 196 239 194Q255 189 264 205Q279 191 290 205Q277 201 265 206Q280 204 287 219L266 207 260 230 300 241A48 48 0 0 1 212 241Z"/>
+        <circle cx="21" cy="14" r="8" fill="#ed7127"/>
+        <path fill="#000000" d="M4 63 46 51 55 28Q36 24 20 34Q35 20 55 26Q45 18 31 16Q47 11 56 27Q71 13 82 27Q69 23 57 28Q72 26 79 41L58 29 52 52 92 63A48 48 0 0 1 4 63Z"/>
       </g>
+    </symbol>
+    <symbol id="bali-logo" viewBox="0 0 600 110">
+      <use href="#icon-palm" width="108" height="108"/>
+      <text x="125" y="92" textLength="470" lengthAdjust="spacingAndGlyphs" fill="#000000" stroke="none"
+        font-family="Inter Tight, sans-serif" font-weight="700" font-size="100" letter-spacing="-2.5">Bali Places</text>
     </symbol>
     <symbol id="icon-map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></symbol>
     <symbol id="icon-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2" stroke-width="2.2"/></symbol>
@@ -221,8 +219,7 @@
     :focus-visible{outline:3px solid currentColor;outline-offset:4px}
     [hidden]{display:none!important}
     header{display:flex;align-items:center;justify-content:space-between;padding:clamp(14px,3.8vh,46px) var(--edge);gap:clamp(14px,2.4vw,36px);font-weight:550;position:relative;z-index:2}
-    .brand{font-size:clamp(22px,2vw,38px);letter-spacing:-.05em;display:flex;align-items:center;gap:9px;font-weight:800;margin-right:auto}
-    .brand svg{width:1.55em;height:1.55em;stroke-width:2.9}
+    .brand{color:#000;font-size:clamp(20px,2vw,34px);display:flex;margin-right:auto}
     .lang{border:1px solid;border-radius:100px;min-height:38px;min-width:55px;font-size:14px}
     .info:hover{text-decoration:underline;text-underline-offset:4px}
     #about .action{background:var(--ink,#112e29);color:var(--paper,#fffdf5);border-radius:50px;font-size:17px;font-weight:600;min-height:54px}
@@ -276,19 +273,17 @@
       body[data-access="showcase"] header h1{font-size:18px}
     }
     @media(max-width:359px){
-      body[data-access="showcase"] header h1 svg{display:none}
+      body[data-access="showcase"] header h1{font-size:16px}
       header nav:has(.info) :is(.info,a){padding-inline:6px}
     }
   </style>
   <style>
+    .brand svg{width:6em;height:1.1em}
     header{pointer-events:none}
     header>*{pointer-events:auto}
-    .brand svg{width:42px;height:42px;margin-right:6px}
     i{display:grid;place-items:center}
-    section{position:absolute;top:45%;left:0;right:0;transform:translateY(-50%);z-index:1;text-align:center;pointer-events:none;text-shadow:0 3px 25px #0b251d55}
-    h1{font:680 min(10.4vw,16.8dvh)/1.08 "Inter Tight",sans-serif;letter-spacing:-.029em;padding-bottom:.025em;word-spacing:.08em}
-    section p{text-shadow:0 1px 5px #031815c4;font-size:clamp(19px,1.6vw,32px);letter-spacing:.002em;font-weight:500}
-    section nav{display:flex;gap:4px;width:max-content;margin:clamp(24px,4.7vh,65px) auto 0;padding:5px;border-radius:999px;background:#fffdf5;color:#112e29;box-shadow:0 5px 20px #0e2d2426;text-shadow:none;pointer-events:auto}
+    section{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);z-index:1;text-align:center;pointer-events:none;text-shadow:0 3px 25px #0b251d55}
+    section nav{display:flex;gap:4px;width:max-content;margin:0 auto;padding:5px;border-radius:999px;background:#fffdf5;color:#112e29;box-shadow:0 5px 20px #0e2d2426;text-shadow:none;pointer-events:auto}
     nav .action{min-height:44px;padding:0 17px;gap:8px;font-size:15px;font-weight:560;border-radius:999px;white-space:nowrap}
     nav .action svg{width:19px;height:19px}
     nav .telegram svg{fill:currentColor;stroke:none}
@@ -320,12 +315,9 @@
       header{padding-block:8px;gap:12px}
       .panels b{font-size:2.1vw}
       .panels i{width:32px}
-      section p{font-size:16px}
-      section nav{margin-top:16px}
     }
     @media(orientation:portrait){
       header{padding-block:clamp(3px,1dvh,14px)}
-      .brand svg{width:34px;height:34px}
       .panels a{padding:0 var(--edge) clamp(10px,1.8dvh,30px)}
       .panels a+a::after{box-shadow:inset 0 1px #fff6}
       .panels a:first-child{--x:46%;--y:50%}
@@ -333,23 +325,16 @@
       .panels a:nth-child(2){--y:70%}
       .panels a::after{background:linear-gradient(#071c1829 18%,#06190f19 36%,#071c18aa)}
       .panels a:first-child::after{background:linear-gradient(#03182288,#061d2360 40%,#041f2366 55%,#03182210 73%,#03182299)}
-      section{top:50%}
-      h1{font-size:min(11.2vw,5.3dvh)}
-      section p{font-size:clamp(13px,1.8dvh,21px);text-wrap:balance;max-width:88%;margin:2px auto 0}
-      section nav{margin-top:clamp(7px,1.4dvh,24px)}
       .panels b{font-size:min(6.3vw,clamp(20px,2.75dvh,36px))}
       .panels i{width:36px}
     }
     @media(max-height:710px) and (orientation:portrait){
       header{padding-block:1px}
       .panels a{padding-bottom:8px}
-      section p{font-size:13px}
-      section nav{margin-top:6px}
     }
     @media(orientation:portrait) and (max-height:900px){
       .panels a i{width:32px}
       .panels a{padding-bottom:1dvh}
-      h1{font-size:min(10.4vw,4.8dvh)}
     }
 
     .panels a:nth-child(1) picture{background-image:url(data:image/webp;base64,UklGRrQCAABXRUJQVlA4IKgCAACwDQCdASpQAC0APsFUpEwnpKOiLNgKqPAYCWwArZtyBI/DcguH/Vlbu24fsTH0Ym4/w3i94SoYJCZth2yifcC1mIYIeyAIQLFqQhYuN+GZktMgB/p33u2s0rlHjDi7582rStccdtPldV0LEbXNpeTgMFnaoWiAAP7xr7/5FVW6+FLbT5jeJ/agSHqI/+QY1+0k0eBVnxIDqPrlDCGHnL5tcxPCaZ1J0GxdoxzMe+WDoR9ABXdcohLxhg8DHOdLlYmxO/S4G3fGsXHBQ5RnO1rHyqcgtUcZlPSisc9/PPV32MAoEXGcbOKs4Azeg+AitWEhtzKchlBK/LeCNZTjX9/YPlLO6qjw6XVpLMp1+FIACCGuC5KMCxtaYpHvYfO6FfiREG+WtSUkjawP3hLC0DB32siYNHj7+CayZt3I7m6R/rJ7KeoeYwmd3hi1WfX9bd/AlQZwUACcjbrFSpZeSML5hDtJVWI/abLWFVcj1l3/4bWpyi8q+pvQjC4dnzkseujenwyViwFNdkobDmI28Fq0AFE7lldGkHClpCAHUOhiZeeXo4JwEoUlqG4YgcOzDUW1xWkUiyPTZ9LmJzKI25sfk7pVFYKBK11sqILDT3gUvVSpT15hXJ6p32X5w8kh9bOLiLunNCbMEDZxfzhxKE/Stsmj+MZ4Co+RH/aaIel83r7arrCywjqPSI2FRF7BaqmFXXzbLNym8WnArqNgUnsrf5DMb9GWIQPH+oT21nHgl/2nIRZpeNBVTWDXyhCwX+sDm3QJeWanVgnWejsYMuGlqWurlX3o7afApbm03PlROZX0SSqlCbh160AlepaJpCknpjY1kv/wA3nHY8K9yt69gcvhsqAkuQfSOjwZ/hRfBhM99I0+h5EzUl2798/BZQn50kBeBoAAAA==)}
@@ -366,23 +351,17 @@
     }
     @media(max-height:650px) and (orientation:portrait){
       #welcome-scene{min-height:568px}
-      .brand svg{height:24px}
       .lang{min-height:32px}
       .info{min-height:34px}
-      h1{font-size:24px}
-      section p{font-size:12px;max-width:98%}
-      section nav{margin-top:4px;padding-block:0}
+      section nav{padding-block:0}
       section nav .action{gap:1px;padding:0}
       .panels a i{width:26px}
       .panels a b{font-size:17px}
     }
     @media(max-width:760px) and (orientation:portrait){
       .landscape{--nav-bottom:max(14px,env(safe-area-inset-bottom));--nav-height:60px}
-      .brand{font-size:clamp(18px,5.2vw,22px);font-weight:680;letter-spacing:-.025em;word-spacing:.08em;gap:.36em;white-space:nowrap;text-shadow:0 1px 6px #03181599}
-      .brand svg{width:1.55em;height:1.55em;margin-right:0}
-      .brand span{display:inline}
+      .brand{font-size:clamp(18px,5.2vw,22px)}
       section{inset:0;transform:none;display:flex;flex-direction:column;justify-content:center}
-      section h1,section p{display:none}
       section nav{
         position:absolute;bottom:var(--nav-bottom);left:0;right:0;margin:auto;
         width:min(380px,92vw);height:var(--nav-height);padding:4px;
@@ -479,7 +458,7 @@
   <template id="guide">
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
-  <link rel="stylesheet" href="style.css?v=862361ccd1eb7d78">
+  <link rel="stylesheet" href="style.css?v=1f00f39f825c5158">
   <link id="theme" rel="stylesheet" href="theme.css?v=3b306912576aab3e">
   <!-- Прежний белый вид: ?theme=classic, светлый: ?theme=warm; выбор запоминается в браузере. -->
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
@@ -488,7 +467,7 @@
   <script defer src="i18n.js?v=ae49e15ac4dc5c41"></script>
   <script defer src="app.js?v=92043d12bf4eea69"></script>
   <header>
-    <h1><a href="./"><svg aria-hidden="true"><use href="#icon-palm"/></svg>Bali Places</a></h1>
+    <h1><a href="./"><svg role="img" aria-label="Bali Places" width="60" height="11"><use href="#bali-logo"/></svg></a></h1>
     <nav aria-label="Ссылки и язык">
       <a id="telegram" href="https://t.me/bali_reels_map_bot?start=site" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true"><use href="#icon-telegram"/></svg><span>Telegram</span></a>
       <a id="recover" href="/recover" hidden>Уже покупали?</a>

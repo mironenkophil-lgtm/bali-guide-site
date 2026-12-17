@@ -8,7 +8,7 @@ h1{margin:0;font-size:20px;font-weight:680;letter-spacing:-.034em}
 h1 a,.view-switch button,#telegram{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 h1 a{gap:.36em;min-height:44px}
 h1 svg,.view-switch svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-h1 svg{width:1.55em;height:1.55em}
+h1 svg{width:6em;height:1.1em}
 .view-switch svg{width:19px;height:19px}
 .view-switch button,#telegram{font-weight:560;border-radius:999px}
 #telegram svg{fill:currentColor;stroke:none}
@@ -458,7 +458,7 @@ body[data-collection] .showcase-status{padding:10px 16px;text-wrap:pretty}
   body[data-collection]:not(.list-mode) .filters{padding:0}
 }
 @media(max-width:359px){
-  body[data-collection] h1 svg{display:none}
+  body[data-collection] h1{font-size:16px}
 }
 
 /* Shared actions for the catalog, map popup and phone sheet. */
