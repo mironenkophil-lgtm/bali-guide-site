@@ -54,9 +54,9 @@
     .direct #welcome-scene{display:none}
     #welcome-scene{min-height:100vh;min-height:100dvh;position:relative;isolation:isolate}
     :where(#welcome-scene a){color:inherit}
-    .panels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));z-index:-1}
-    .panels a{position:relative;overflow:hidden}
-    @media(orientation:portrait){.panels{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}}
+    .panels{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;z-index:-1}
+    .panels::-webkit-scrollbar{display:none}
+    .panels a{position:relative;overflow:hidden;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
     .panels img{opacity:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
     .panels img.ready{opacity:1}
     .panels picture{position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -77,12 +77,12 @@
       </nav>
     </section>
     <template id="landscapes">
-      <picture><source media="(max-width:900px)" srcset="intro/kelingking-mobile.webp?v=1"><img src="intro/kelingking-desktop.webp?v=1" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
+      <picture><source media="(orientation:portrait)" srcset="intro/kelingking-mobile.webp?v=2"><img src="intro/kelingking-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
       <picture>
-        <source type="image/avif" media="(max-width:900px)" srcset="intro/sekumpul-mobile.avif?v=2">
+        <source type="image/avif" media="(orientation:portrait)" srcset="intro/sekumpul-mobile.avif?v=2">
         <source type="image/avif" srcset="intro/sekumpul-desktop.avif?v=2">
-        <source media="(max-width:900px)" srcset="intro/sekumpul-mobile.webp?v=2"><img src="intro/sekumpul-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
-      <picture><source media="(max-width:900px)" srcset="intro/batur-mobile.webp?v=2"><img src="intro/batur-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
+        <source media="(orientation:portrait)" srcset="intro/sekumpul-mobile.webp?v=2"><img src="intro/sekumpul-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
+      <picture><source media="(orientation:portrait)" srcset="intro/batur-mobile.webp?v=2"><img src="intro/batur-desktop.webp?v=2" alt="" loading="lazy" fetchpriority="high" referrerpolicy="no-referrer"></picture>
     </template>
     <div class="panels">
       <a class="map" href="?view=map&amp;place=532de38572fc">
@@ -113,6 +113,29 @@
         row.addEventListener('load',e=>e.target.classList.add('ready'),true);
         const photos = document.getElementById('landscapes').content;
         for (const a of row.children) a.prepend(photos.firstElementChild);
+      }
+    </script>
+    <div class="slides" role="group" aria-label="Фото" data-label="Photos">
+      <button class="prev" aria-label="Предыдущее фото" data-label="Previous photo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="dot" aria-label="Пляж Келингкинг" data-label="Kelingking Beach" aria-current="true"></button>
+      <button class="dot" aria-label="Водопад Секумпул" data-label="Sekumpul Waterfall"></button>
+      <button class="dot" aria-label="Вулкан Батур" data-label="Mount Batur"></button>
+      <button class="next" aria-label="Следующее фото" data-label="Next photo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <script>
+      if (!direct) {
+        const row = document.querySelector('.panels');
+        // One photo per screen: swipe on a phone, arrows or dots on a computer. Arrows wrap around.
+        const dots = [...document.querySelectorAll('.slides .dot')];
+        const current = () => Math.round(row.scrollLeft / row.clientWidth);
+        const go = i => row.scrollTo({left: (i + dots.length) % dots.length * row.clientWidth,
+          behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+        document.querySelector('.slides .prev').onclick = () => go(current() - 1);
+        document.querySelector('.slides .next').onclick = () => go(current() + 1);
+        dots.forEach((dot, i) => dot.onclick = () => go(i));
+        row.addEventListener('scroll', () => dots.forEach((dot, i) => dot.ariaCurrent = i === current() ? 'true' : null), {passive: true});
+        // Lazy photos keep the load event fast; the next slides should be ready before the first swipe.
+        addEventListener('load', () => row.querySelectorAll('img').forEach(img => img.loading = 'eager'), {once: true});
       }
     </script>
     </div>
@@ -177,7 +200,7 @@
           backup = new Image();
           backup.alt = '';
           backup.referrerPolicy = 'no-referrer';
-          backup.loading = 'lazy';
+          backup.loading = img.loading; // eager after the page load, so hidden slides get their copy too
           backup.src = 'https://mironenkophil-lgtm.github.io/bali-guide-site/intro/' + file.split('/').pop();
           picture.after(backup);
         }
@@ -297,11 +320,10 @@
     .panels img{object-position:var(--x) var(--y)}
     .panels a{--x:61%;--y:55%}
     .panels a:first-child{--x:59%;--y:50%}
-    .panels a:nth-child(2){--x:50%;--y:50%}
+    .panels a:nth-child(2){--x:50%;--y:55%}
     .panels a::after,.panels a:nth-child(2)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
     .panels a:nth-child(2)::before{background:rgb(0 0 0 / 31%)}
     .panels a::after{background:linear-gradient(#04161380,transparent 25%,#05191355 41%,transparent 67%,#071c18c4)}
-    .panels a+a::after{box-shadow:inset 1px 0 #fff6}
     .panels .caption{position:relative;display:grid;text-shadow:0 1px 6px #03181599}
     .panels b{font:620 clamp(20px,2.05vw,52px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.027em;white-space:nowrap}
     .panels a:focus-visible{outline-offset:-6px}
@@ -318,10 +340,7 @@
     @media(orientation:portrait){
       header{padding-block:clamp(3px,1dvh,14px)}
       .panels a{padding:0 var(--edge) clamp(10px,1.8dvh,30px)}
-      .panels a+a::after{box-shadow:inset 0 1px #fff6}
-      .panels a:first-child{--x:46%;--y:50%}
-      .panels a:last-child{--x:58%;--y:40%}
-      .panels a:nth-child(2){--y:70%}
+      .panels a{--x:50%;--y:50%}
       .panels a::after{background:linear-gradient(#071c1829 18%,#06190f19 36%,#071c18aa)}
       .panels a:first-child::after{background:linear-gradient(#03182288,#061d2360 40%,#041f2366 55%,#03182210 73%,#03182299)}
       .panels b{font-size:min(6.3vw,clamp(20px,2.75dvh,36px))}
@@ -367,10 +386,24 @@
         background:#092720ac;color:#fffdf5;border:1px solid #fff5;
         -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
       }
-      .panels a:last-child{padding-bottom:calc(var(--nav-bottom) + var(--nav-height) + 10px)}
-      .panels a:last-child::after{background:linear-gradient(#071c1829,#06190f19 31%,#071c18cc 72%,#071c1899)}
+      .panels a{padding-bottom:calc(var(--nav-bottom) + var(--nav-height) + 36px)}
+      .panels a::after,.panels a:first-child::after{background:linear-gradient(#071c1840,#06190f19 31%,#071c18cc 72%,#071c1899)}
+      .landscape .slides{bottom:calc(var(--nav-bottom) + var(--nav-height) + 6px)}
+    }
+    .slides{position:absolute;left:50%;bottom:clamp(22px,6vh,98px);translate:-50% 0;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;z-index:1}
+    .slides button{min-height:0;width:22px;height:22px;border-radius:50%}
+    .slides .dot::before{content:"";width:7px;height:7px;border-radius:50%;background:#fffdf5;opacity:.5;transition:opacity .2s,width .2s}
+    .slides .dot[aria-current]::before{opacity:1;width:18px;border-radius:4px}
+    .slides .dot[aria-current]{width:28px}
+    .slides :is(.prev,.next){display:none}
+    @media(hover:hover) and (pointer:fine){
+      .slides{background:#09272066;border:1px solid #fff4;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+      .slides :is(.prev,.next){display:grid;place-items:center;width:38px;height:38px;color:#fffdf5}
+      .slides :is(.prev,.next):hover{background:#fffdf5;color:#112e29}
+      .slides svg{width:18px;height:18px}
     }
     @media(max-height:500px) and (orientation:landscape){
+      .landscape .slides{bottom:6px}
       .welcome-contacts{font-size:11px;gap:0 10px;padding:1px 5px}
       .welcome-contacts a{min-height:24px}
       .panels a{padding-bottom:10px}
