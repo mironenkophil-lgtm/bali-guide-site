@@ -376,6 +376,46 @@
       .panels a i{width:26px}
       .panels a b{font-size:17px}
     }
+    @media(min-width:761px) and (min-height:501px), (min-width:951px){
+      .landscape{
+        --edge:clamp(20px,2.8vw,72px);--row:clamp(96px,14vh,156px);
+        --label:25px;--arrow:clamp(34px,2.8vw,48px);
+        display:grid;grid-template-rows:var(--row) 1fr
+      }
+      .landscape header,.landscape section{grid-area:1/1}
+      .landscape header{padding-block:0;text-shadow:0 1px 5px #03181599}
+      .landscape section{position:static;transform:none;align-self:center}
+      section nav{
+        gap:34.75px;
+        padding:0;background:none;color:inherit;box-shadow:none;text-shadow:0 1px 5px #031815cc
+      }
+      .landscape .brand,.landscape .info,.landscape .lang,.panels b{
+        font-size:var(--label);font-weight:560;letter-spacing:-.015em;line-height:1.2
+      }
+      /* The 600-unit wordmark is 6em wide, so its 100-unit type renders at 1em. */
+      #bali-logo text{font-weight:560;letter-spacing:-1.5px}
+      .landscape section nav .action{
+        flex-direction:column;gap:4px;padding:4px 0;background:none;border-radius:4px;
+        font-size:21px;letter-spacing:-.015em;line-height:1.2
+      }
+      nav .action svg{width:1.25em;height:1.25em;filter:drop-shadow(0 1px 3px #031815aa)}
+      nav .action:focus-visible{outline-offset:5px}
+      @media(hover:hover){nav .action:hover{text-decoration:underline;text-underline-offset:4px}}
+      .lang{min-height:var(--arrow);min-width:3em}
+      .panels a{
+        display:grid;grid-template:var(--row) / minmax(0,1fr) var(--arrow);gap:8px;
+        align-items:center;align-content:end;padding:0 var(--edge)
+      }
+      .landscape .slides{bottom:calc(var(--row) / 2);translate:-50% 50%}
+      .panels .caption{justify-self:start;max-width:calc(50vw - var(--edge) - 96px)}
+      .panels b{white-space:normal;text-align:left}
+      .panels i{width:var(--arrow)}
+      @media(max-width:960px){
+        .landscape{grid-template-rows:66px auto 1fr}
+        .landscape section{grid-row:2}
+      }
+      .panels a::after{background:linear-gradient(#041613a8,transparent 28%,transparent 69%,#071c18c4)}
+    }
     @media(max-width:760px) and (orientation:portrait){
       .landscape{--nav-bottom:max(14px,env(safe-area-inset-bottom));--nav-height:60px}
       .brand{font-size:clamp(18px,5.2vw,22px)}
