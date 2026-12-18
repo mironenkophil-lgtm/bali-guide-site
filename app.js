@@ -1558,7 +1558,7 @@ function renderList(now = baliTime()) {
     for (const row of cards.children) pendingCards.observe(row);
   }
 }
-// The two shortcuts and the full dialog share the same inputs and apply changes live.
+// The filter dialog applies changes live.
 const picked = id => [...$(id).querySelectorAll('input:checked')].map(box => box.value);
 function pick(id, values) {
   $(id).querySelectorAll('input').forEach(box => {box.checked = values.includes(box.value);});
@@ -1578,7 +1578,7 @@ function updateChoices(id, button, limit, expanded, label, query = '') {
     if (extra) hidden++;
     box.parentElement.hidden = query ? !matchesQuery : extra && !expanded;
   }
-  button.hidden = Boolean(query) || !hidden || $('filter-drawer').dataset.mode !== 'all';
+  button.hidden = Boolean(query) || !hidden;
   button.setAttribute('aria-expanded', String(expanded));
   button.textContent = expanded ? t('Свернуть') : t(label) + ' (' + (id === 'area' ? options.length : hidden) + ')';
   if (id === 'area') $('area-empty').hidden = matches > 0;
@@ -1592,25 +1592,18 @@ function showAtmospheres(expanded) {
 function showBloggers(expanded) {
   if ($('more-bloggers')) updateChoices('blogger', $('more-bloggers'), 10, expanded, 'Ещё');
 }
-function openFilters(mode, trigger) {
+function openFilters() {
   const dialog = $('filter-drawer');
-  dialog.dataset.mode = mode;
-  $('filter-title').textContent = t({area: 'Район', category: 'Категория', all: 'Все фильтры'}[mode]);
-  $('reset').textContent = t(mode === 'all' ? 'Сбросить всё' : 'Сбросить');
   if ($('marks-trip-status')) {
     $('marks-trip-status').hidden = true;
     $('marks-trip-status').textContent = '';
   }
   $('area-search').value = '';
-  showAreas(mode === 'area');
+  showAreas(false);
   showAtmospheres(false);
   showBloggers(false);
-  const rect = trigger.getBoundingClientRect();
-  dialog.style.setProperty('--anchor-x', rect.left + 'px');
-  dialog.style.setProperty('--anchor-y', rect.bottom + 8 + 'px');
   dialog.showModal();
   dialog.querySelector('.filter-options').scrollTop = 0;
-  if (mode === 'area' && matchMedia('(min-width:761px)').matches) $('area-search').focus();
 }
 function categoryLabel(value) {
   const sample = state.places.find(p => p.category === value);
@@ -1621,30 +1614,6 @@ const collectionLabels = {
   breakfast: 'Завтраки в Чангу', matcha: 'Где пить матчу', work: 'Кафе для работы',
   date: 'Ужин вдвоём', family: 'С детьми'
 };
-function renderActiveFilters({q, areas, categories, prices, atmospheres, bloggers, collections, mark, openNow, bounds}) {
-  const container = $('active-filters');
-  if (!container) return;
-  const chips = [];
-  if (q) chips.push({kind: 'search', value: '', label: `«${q}»`});
-  areas.forEach(a => chips.push({kind: 'area', value: a, label: a}));
-  categories.forEach(c => chips.push({kind: 'category', value: c, label: categoryLabel(c)}));
-  prices.forEach(pr => chips.push({kind: 'price', value: pr, label: t(PRICE_LABELS[pr] || pr)}));
-  atmospheres.forEach(at => chips.push({kind: 'atmosphere', value: at, label: t(at)}));
-  collections.forEach(value => chips.push({kind: 'collection', value, label: t(collectionLabels[value])}));
-  bloggers.forEach(b => chips.push({kind: 'blogger', value: b, label: bloggerLabel(b)}));
-  if (mark) chips.push({kind: 'mark', value: '', label: t(mark === 'want' ? 'Хочу сходить' : 'Уже был')});
-  if (openNow) chips.push({kind: 'open', value: '', label: t('Открыто сейчас')});
-  if (bounds) chips.push({kind: 'bounds', value: '', label: t('В этой области')});
-  if (!chips.length) {
-    container.innerHTML = '';
-    container.hidden = true;
-    return;
-  }
-  container.innerHTML = chips.map(chip =>
-    `<button type="button" class="filter-chip" data-clear="${escaped(chip.kind)}" data-value="${escaped(chip.value)}" aria-label="${escaped(t('Убрать фильтр') + ': ' + chip.label)}">${escaped(chip.label)} <span aria-hidden="true">×</span></button>`
-  ).join('') + `<button type="button" class="filter-chip filter-chip-reset" data-clear="all">${escaped(t('Сбросить всё'))}</button>`;
-  container.hidden = false;
-}
 function clearFilters() {
   $('search').value = '';
   for (const id of ['area', 'category', 'collection', 'blogger', 'price', 'atmosphere']) pick(id, []);
@@ -1689,10 +1658,8 @@ function render(options = {}) {
   document.querySelectorAll('[data-focus]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.focus === state.focus)));
   $('sort-option').hidden = Boolean(source);
   const activeFilters = [areas.length, categories.length, collections.length, bloggers.length, prices.length, atmospheres.length, mark, openNow, state.bounds].filter(Boolean).length;
-  $('filter-label').textContent = t('Все фильтры') + (activeFilters ? ' (' + activeFilters + ')' : '');
+  $('filter-label').textContent = t('Фильтры') + (activeFilters ? ' (' + activeFilters + ')' : '');
   $('all-filters').classList.toggle('has-filters', activeFilters > 0);
-  $('quick-area').classList.toggle('has-filters', areas.length > 0);
-  $('quick-category').classList.toggle('has-filters', categories.length > 0);
   $('sort').disabled = Boolean(source);
   const matches = source ? similarPlaces(source, state.places, state.focus) : [];
   state.matches = new Map(matches.map(match => [match.place.id, match]));
@@ -1709,7 +1676,6 @@ function render(options = {}) {
   // A phone on the map hides the list: paint the pins first and build the list right after that frame.
   if (options.listLater) requestAnimationFrame(() => setTimeout(() => renderList()));
   else renderList(now);
-  renderActiveFilters({q, areas, categories, prices, atmospheres, bloggers, collections, mark, openNow, bounds: state.bounds});
   if (state.map) {
     state.openDistrict = null;
     state.categoryPins = categories.length > 0;
@@ -1853,7 +1819,7 @@ function installBase(map) {
 
 function restoreFilters(params) {
   $('search').value = params.get('q') || '';
-  const openOption = $('open-now-option'), openFilter = $('open-now');
+  const openOption = $('open-option'), openFilter = $('open-now');
   if (openOption && openFilter && !showcase) {
     openOption.hidden = !state.places.some(p => p.hours && Object.keys(p.hours).length);
     openFilter.checked = !openOption.hidden && params.get('open') === '1';
@@ -2062,18 +2028,26 @@ for (const id of ['category', 'collection', 'blogger', 'price', 'atmosphere']) $
 $('mark').addEventListener('change', render);
 $('open-now')?.addEventListener('change', render);
 $('sort').addEventListener('change', () => {if ($('sort').value === 'near' && !watchLocation()) $('sort').value = ''; renderList(); document.querySelector('.sidebar').scrollTop = 0;});
-$('active-filters')?.addEventListener('click', event => {
-  const chip = event.target.closest('[data-clear]');
-  if (!chip) return;
-  const {clear, value} = chip.dataset;
-  if (clear === 'all') return resetAll();
-  if (clear === 'search') $('search').value = '';
-  else if (clear === 'mark') pick('mark', ['']);
-  else if (clear === 'open' && $('open-now')) $('open-now').checked = false;
-  else if (clear === 'bounds') state.bounds = null;
-  else if (['area', 'category', 'collection', 'blogger', 'price', 'atmosphere'].includes(clear)) pick(clear, picked(clear).filter(v => v !== value));
-  render();
-});
+// List: scrolling down hides the header (body.compact-top) and leaves the search row;
+// scrolling up 40px or reaching the top brings it back.
+// The class survives a trip to the map, so Back returns to the same layout and scroll.
+{
+  const list = document.querySelector('.sidebar');
+  let lastY = 0, upward = 0, quietUntil = 0;
+  list.addEventListener('scroll', () => {
+    const y = list.scrollTop, dy = y - lastY, now = performance.now();
+    lastY = y;
+    if (now < quietUntil || !document.body.classList.contains('list-mode')) return; // the fold itself can shift the scroll
+    const compact = document.body.classList.contains('compact-top');
+    let next = compact;
+    if (dy > 0) {upward = 0; if (y > 80) next = true;}
+    else if ((upward -= dy) > 40 || y <= 0) next = false;
+    if (next === compact) return;
+    document.body.classList.toggle('compact-top', next);
+    upward = 0;
+    quietUntil = now + 350;
+  }, {passive: true});
+}
 // A single reusable modal keeps long action lists clear of the scrolling Leaflet popup and mobile sheet.
 document.addEventListener('click', event => {
   const more = event.target.closest('.place-more');
@@ -2104,22 +2078,15 @@ $('similar-focus').addEventListener('click', event => {
   const button = event.target.closest('[data-focus]');
   if (button) {state.focus = button.dataset.focus; render();}
 });
-for (const [id, mode] of [['quick-area', 'area'], ['quick-category', 'category'], ['all-filters', 'all']]) {
-  $(id).addEventListener('click', event => openFilters(mode, event.currentTarget));
-}
+$('all-filters').addEventListener('click', openFilters);
 $('area-search').addEventListener('input', () => showAreas($('more-areas').getAttribute('aria-expanded') === 'true'));
 $('more-areas').addEventListener('click', event => showAreas(event.currentTarget.getAttribute('aria-expanded') !== 'true'));
 $('more-atmospheres').addEventListener('click', event => showAtmospheres(event.currentTarget.getAttribute('aria-expanded') !== 'true'));
 $('more-bloggers').addEventListener('click', event => showBloggers(event.currentTarget.getAttribute('aria-expanded') !== 'true'));
 $('reset').addEventListener('click', () => {
-  const mode = $('filter-drawer').dataset.mode;
-  if (mode === 'all') resetAll();
-  else {
-    pick(mode, []);
-    $(mode).dispatchEvent(new Event('change'));
-  }
+  resetAll();
   $('area-search').value = '';
-  showAreas(mode === 'area');
+  showAreas(false);
   showAtmospheres(false);
   showBloggers(false);
   $('filter-drawer').querySelector('.filter-options').scrollTop = 0;

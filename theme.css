@@ -6,6 +6,8 @@
 :root{--text:#112e29;--muted:#556b63;--line:#d3dacf;--accent:#0d2823;--soft:#eaf0e7;--paper:#fffdf5;--gold:#966113;
   font-family:'Inter Tight',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.01em;background:var(--paper)}
 :focus-visible{outline-color:var(--gold)}
+/* Шапка, поиск и фильтры уже в общей палитре design/site-style; карточки и меню пока в прежней. */
+header,.filters{--text:#181818;--muted:#605f5a;--line:#e1dfd7;--accent:#181818;--soft:#f3efe6;--gold:#d8641d;color:var(--text)}
 
 header,.filters,.view-switch,#locate,.leaflet-popup-content-wrapper,.leaflet-popup-tip,.photo-credit span,.marks-dialog,.marks-import-banner-actions button,.marks-dialog-actions button,#marks-import-input,.place-sheet,.trip-dialog,.trip-stop-controls button,.trip-secondary-actions button{background:var(--paper)}
 h1{font-size:22px}
@@ -45,4 +47,4 @@ nav{align-items:center}
   #search:focus{border-color:var(--gold)}
 }
 .district-pin b{color:var(--gold)}
-.view-switch button.active,.catalog .view-switch .active,.pill.has-filters{color:#fffcef}
+.view-switch button.active,.catalog .view-switch .active{color:#fffcef}
