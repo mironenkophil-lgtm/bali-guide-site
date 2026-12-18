@@ -354,7 +354,7 @@ function hoursInfo(p, now = baliTime()) {
   const today = hoursLabel(p.hours[weekdays[now.day]]);
   const idAttr = p.id ? ` data-hours-place="${escaped(p.id)}"` : '';
   const week = p.id ? '' : hoursWeekHtml(p);
-  return `<p class="meta">${t('Сегодня')} ${escaped(today)}${status && status !== today ? ' · ' + status : ''}</p><details class="hours-week meta"${idAttr}><summary>${t('Часы на неделю')}</summary>${week}</details>`;
+  return `<details class="hours-week meta"${idAttr}><summary>${status || `${t('Сегодня')} ${escaped(today)}`}</summary>${week}</details>`;
 }
 function populateHoursWeek(details) {
   if (!details || details.querySelector('dl')) return;
@@ -392,7 +392,7 @@ const menuLink = p => {
   return `https://www.google.com/search?q=${encodeURIComponent(parts.join(' '))}`;
 };
 // Shared body text of a card and a map popup.
-const details = p => `<p class="text">${escaped(label(p, 'description'))}</p>${priceInfo(p)}${p.recommendation ? `<p class="text tip">${escaped(label(p, 'recommendation'))}</p>` : ''}${p.note ? `<p class="text note">${escaped(label(p, 'note'))}</p>` : ''}`;
+const details = p => `<p class="text">${escaped(label(p, 'description'))}</p>${p.recommendation ? `<p class="text tip">${escaped(label(p, 'recommendation'))}</p>` : ''}${p.note ? `<p class="text note">${escaped(label(p, 'note'))}</p>` : ''}`;
 // Straight-line distance in km; Google's drive times on Bali run low, so no travel time is shown.
 function km([lat1, lng1], [lat2, lng2]) {
   const r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lng2 - lng1) * r / 2) ** 2;
@@ -799,7 +799,7 @@ const categoryIcons = {
     'M1.5 10Q2 2 12 2T22.5 10Z M2 17H22Q22 22 17 22H7Q2 22 2 17',
     'M1 11.5H23V15H16L13 17L9 15H1Z')
 };
-const fallbackIcon = {angle: 0, layers: [['#112e29', 'M12 1A8 8 0 0 0 4 9C4 15 12 23 12 23S20 15 20 9A8 8 0 0 0 12 1ZM15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9Z']]};
+const fallbackIcon = {angle: 0, layers: [['#181818', 'M12 1A8 8 0 0 0 4 9C4 15 12 23 12 23S20 15 20 9A8 8 0 0 0 12 1ZM15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9Z']]};
 const categorySymbol = category => category.split(/\s/)[0];
 const iconFor = symbol => Object.hasOwn(categoryIcons, symbol) ? categoryIcons[symbol] : fallbackIcon;
 function categoryIcon(category) {
@@ -827,10 +827,10 @@ function emojiRenderer() {
         sprite.width = sprite.height = 40 * scale;
         const ctx = sprite.getContext('2d');
         ctx.scale(scale, scale);
-        ctx.shadowColor = '#112e2926'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1;
+        ctx.shadowColor = '#18181826'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1;
         ctx.fillStyle = '#fffdf5'; ctx.beginPath(); ctx.arc(20, 20, 16, 0, Math.PI * 2); ctx.fill();
         ctx.shadowColor = 'transparent';
-        ctx.strokeStyle = mark === 'want' ? '#966113' : '#112e2933';
+        ctx.strokeStyle = mark === 'want' ? '#ed7127' : '#18181833';
         ctx.lineWidth = mark === 'want' ? 2 : 1; ctx.stroke();
         const {layers, angle} = iconFor(symbol);
         ctx.translate(20, 20); ctx.scale(20 / 24, 20 / 24);
@@ -886,8 +886,8 @@ function photoGallery(p, imgClass, lazy = true) {
     <button type="button" class="carousel-arrow carousel-next" data-slide="1" aria-label="${t('Следующее фото')}"></button>`;
   return `<div class="photo-wrap"><div class="photo-carousel" role="region" aria-roledescription="carousel" aria-label="${escaped(name)}" tabindex="0"><div class="photo-track">${slides}</div>${arrows}<div class="carousel-dots" role="group" aria-label="${t('Фото')}">${dots}</div></div>${photos.map((_, i) => photoCredit(p, i)).join('')}</div>`;
 }
-// One card body for the list, the map popup and the phone sheet (К1): meta, name, sources, hours, texts, actions.
-const placeBody = (p, heading, now, onMap) => `${meta(p)}${placeTitle(p, heading)}${placeSources(p)}${hoursInfo(p, now)}${details(p)}${similarityReason(p)}${placeActions(p, onMap)}`;
+// One card body for the list, the map popup and the phone sheet (К1): meta, name, hours and price, texts, sources, actions.
+const placeBody = (p, heading, now, onMap) => `${meta(p)}${placeTitle(p, heading)}<div class="facts">${hoursInfo(p, now)}${priceInfo(p)}</div>${details(p)}${similarityReason(p)}${placeSources(p)}${placeActions(p, onMap)}`;
 function popup(p) {
   return `${photoGallery(p, 'popup-img', false)}${placeBody(p, `<h2>${escaped(label(p, 'name'))}</h2>`, baliTime(), true)}`;
 }

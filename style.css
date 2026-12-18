@@ -456,7 +456,7 @@ body[data-collection] .showcase-status{padding:10px 16px;text-wrap:pretty}
 .bookmark[aria-pressed=true] svg{fill:currentColor;color:var(--gold,var(--accent))}
 .place-actions{container-type:inline-size;display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:16px;flex-wrap:wrap}
 .place-actions>a,.place-options a{color:var(--text);text-decoration:none}
-.place-actions>a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 13px;border:1px solid currentColor;border-radius:999px;font-size:14px;font-weight:550;white-space:nowrap}
+.place-actions>a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 13px;border:1px solid currentColor;border-radius:999px;font-size:14px;font-weight:550;white-space:nowrap}
 .place-more{margin-left:auto}
 .place-more svg{width:21px;height:21px}
 @container (max-width:420px){
@@ -519,6 +519,8 @@ body[data-collection] .showcase-status{padding:10px 16px;text-wrap:pretty}
 /* Visual audit 17.12.2026: one look for map controls, toggles and empty states. */
 .leaflet-container .leaflet-control-zoom{display:flex;flex-direction:column;gap:8px;border:0;box-shadow:none}
 .leaflet-container .leaflet-control-zoom a{width:44px;height:44px;border:0;border-radius:50%;background:var(--paper,#fff);color:var(--text);box-shadow:0 1px 6px #0003;font:400 24px/44px 'Inter Tight',system-ui,sans-serif}
+/* Leaflet squares the outer corners of the first and last button. */
+.leaflet-container .leaflet-control-zoom a:is(:first-child,:last-child){border-radius:50%}
 .leaflet-container .leaflet-control-zoom a.leaflet-disabled{color:var(--line)}
 .leaflet-container a.leaflet-popup-close-button{top:8px;right:8px;z-index:2;width:32px;height:32px;border-radius:50%;background:var(--paper,#fff);color:var(--text);box-shadow:0 1px 4px #0003;font:400 22px/32px system-ui,sans-serif}
 .leaflet-container a.leaflet-popup-close-button:hover{color:var(--text);background:var(--soft)}
@@ -527,6 +529,14 @@ body[data-collection] .showcase-status{padding:10px 16px;text-wrap:pretty}
 .hours-week summary::-webkit-details-marker{display:none}
 .hours-week summary::after{content:'';position:absolute;right:5px;top:50%;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-65%) rotate(45deg)}
 .hours-week[open]>summary::after{transform:translateY(-35%) rotate(-135deg)}
+/* Hours and price share one line under the name; the week opens from the hours. */
+.facts{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin:0 0 2px;font-size:15px}
+.facts .meta,.facts .price.text{margin:0;font-size:15px;color:var(--text)}
+.facts .hours-week summary{color:inherit}
+.facts .hours-week summary::before{content:'';position:absolute;inset:-8px 0}
+.facts .hours-week[open]{flex-basis:100%}
+.facts .hours-week dl{font-size:14px;color:var(--muted)}
+.place-sheet .place-actions>a:first-child{background:var(--accent);border-color:var(--accent);color:var(--paper,#fff)}
 .place-sheet:focus{outline:none}
 .marks-transfer-btn{margin:10px 18px 0 0}
 .empty .pill{background:var(--accent);border-color:var(--accent);color:var(--paper,#fff)}

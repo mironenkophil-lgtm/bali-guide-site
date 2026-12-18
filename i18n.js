@@ -92,7 +92,6 @@ const messages = {
   "Забронировать": "Reserve",
   "Открыто сейчас": "Open now",
   "Сегодня": "Today",
-  "Часы на неделю": "Weekly hours",
   "Нет данных": "Hours unavailable",
   "Круглосуточно": "Open 24 hours",
   "Открыто": "Open",
