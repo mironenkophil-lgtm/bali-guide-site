@@ -85,11 +85,11 @@
         <source type="image/avif" media="(orientation:portrait)" srcset="intro/sekumpul-mobile.avif?v=2">
         <source media="(orientation:portrait)" srcset="intro/sekumpul-mobile.webp?v=2">
         <source type="image/avif" srcset="intro/sekumpul-desktop.avif?v=4 2048w, intro/sekumpul-large.avif?v=4 3360w">
-        <img src="intro/sekumpul-desktop.webp?v=4" alt="" loading="lazy" fetchpriority="low" referrerpolicy="no-referrer"></picture>
+        <img src="intro/sekumpul-desktop.webp?v=4" alt="" fetchpriority="low" referrerpolicy="no-referrer"></picture>
       <picture>
         <source media="(orientation:portrait)" srcset="intro/batur-mobile.webp?v=2">
         <source type="image/avif" srcset="intro/batur-desktop.avif?v=3 2048w, intro/batur-large.avif?v=3 3360w">
-        <img src="intro/batur-desktop.webp?v=3" alt="" loading="lazy" fetchpriority="low" referrerpolicy="no-referrer"></picture>
+        <img src="intro/batur-desktop.webp?v=3" alt="" fetchpriority="low" referrerpolicy="no-referrer"></picture>
     </template>
     <div class="panels">
       <div class="panel">
@@ -100,6 +100,7 @@
         </a>
       </div>
       <div class="panel">
+        <picture></picture>
         <a class="map caption" href="?view=map&amp;place=e4a46f172a10">
           <b data-en="Sekumpul Waterfall">Водопад Секумпул</b>
           <span class="destination" data-en="Open on the map">Открыть на карте</span>
@@ -107,6 +108,7 @@
         </a>
       </div>
       <div class="panel">
+        <picture></picture>
         <a class="map caption" href="?view=map&amp;place=38298bde760f">
           <b data-en="Mount Batur">Вулкан Батур</b>
           <span class="destination" data-en="Open on the map">Открыть на карте</span>
@@ -120,11 +122,17 @@
         row.addEventListener('load', ({target: img}) => {
           if (!(img instanceof HTMLImageElement)) return;
           const panel = img.closest('.panel');
-          if (panel === row.children[1]) panel.style.setProperty('--forest', 'url("' + img.currentSrc + '")');
-          img.classList.add('ready');
+          if (panel !== row.children[1]) return img.classList.add('ready');
+          // Reuse the loaded waterfall for both sides on the same paint.
+          requestAnimationFrame(() => {
+            panel.style.setProperty('--forest', 'url("' + img.currentSrc + '")');
+            img.classList.add('ready');
+          });
         }, true);
         const photos = document.getElementById('landscapes').content;
-        for (const panel of row.children) panel.prepend(photos.firstElementChild);
+        row.firstElementChild.prepend(photos.firstElementChild);
+        const first = row.querySelector('img');
+        addEventListener('load', () => first.loading = 'eager', {once:true});
       }
     </script>
     <div class="slides" role="group" aria-label="Фото" data-label="Photos">
@@ -146,8 +154,6 @@
         document.querySelector('.slides .next').onclick = () => go(current() + 1);
         dots.forEach((dot, i) => dot.onclick = () => go(i));
         row.addEventListener('scroll', () => dots.forEach((dot, i) => dot.ariaCurrent = i === current() ? 'true' : null), {passive: true});
-        // Preload before the first swipe.
-        addEventListener('load', () => row.querySelectorAll('img').forEach(img => img.loading = 'eager'), {once: true});
       }
     </script>
     </div>
@@ -219,31 +225,50 @@
   </dialog>
   </main>
   <script>
-    if (!direct && location.hostname === 'baliplaces.ru') {
-      // Mirror only missing public photos. Keep the private path and search string off Pages.
-      for (const img of document.querySelectorAll('.panels img')) {
-        const picture = img.parentNode;
-        let backup;
-        function tryMirror() {
-          if (!picture.isConnected || backup || (img.complete && img.naturalWidth)) return;
-          const mobile = picture.querySelector('source:not([type])');
-          const file = matchMedia(mobile.media).matches ? mobile.srcset : img.src;
-          backup = new Image();
-          backup.alt = '';
-          backup.referrerPolicy = 'no-referrer';
-          backup.loading = img.loading; // eager after the page load, so hidden slides get their copy too
-          backup.src = 'https://mironenkophil-lgtm.github.io/bali-guide-site/intro/' + file.split('/').pop();
-          picture.after(backup);
-        }
-        const timer = setTimeout(tryMirror, 2000);
-        img.onerror = tryMirror;
-        img.onload = () => {
-          clearTimeout(timer);
-          if (backup?.naturalWidth) img.style.transition = 'none';
-          backup?.remove();
-          backup = null;
-        };
-        if (img.complete && !img.naturalWidth) tryMirror();
+    // Mirror only missing public photos. Keep the private path and search string off Pages.
+    function watchPhoto(img) {
+      if (location.hostname !== 'baliplaces.ru') return;
+      const picture = img.parentNode;
+      let backup;
+      function tryMirror() {
+        if (!picture.isConnected || backup || (img.complete && img.naturalWidth)) return;
+        const mobile = picture.querySelector('source:not([type])');
+        const file = matchMedia(mobile.media).matches ? mobile.srcset : img.src;
+        backup = new Image();
+        backup.alt = '';
+        backup.referrerPolicy = 'no-referrer';
+        backup.src = 'https://mironenkophil-lgtm.github.io/bali-guide-site/intro/' + file.split('/').pop();
+        picture.after(backup);
+        if (picture.closest('.panel:first-child')) backup.onload = loadOtherCovers;
+      }
+      const timer = setTimeout(tryMirror, 6000);
+      img.onerror = tryMirror;
+      img.onload = () => {
+        clearTimeout(timer);
+        if (backup?.naturalWidth) img.style.transition = 'none';
+        backup?.remove();
+        backup = null;
+      };
+      if (img.complete && img.currentSrc && !img.naturalWidth) tryMirror();
+    }
+    // Only insert hidden sources after the cover loads or the visitor swipes.
+    function loadOtherCovers() {
+      for (const picture of document.querySelectorAll('.panels picture:empty')) {
+        const next = document.getElementById('landscapes').content.firstElementChild;
+        picture.replaceWith(next);
+        watchPhoto(next.querySelector('img'));
+      }
+    }
+    if (!direct) {
+      const row = document.querySelector('.panels');
+      const first = row.querySelector('img');
+      watchPhoto(first);
+      if (first.complete && first.currentSrc) loadOtherCovers();
+      else {
+        first.addEventListener('load', loadOtherCovers, {once:true});
+        first.addEventListener('error', loadOtherCovers, {once:true});
+        row.addEventListener('scroll', loadOtherCovers, {once:true, passive:true});
+        document.querySelector('.slides').addEventListener('click', loadOtherCovers, {once:true});
       }
     }
     // Only send fixed events and the page ID.
@@ -623,8 +648,8 @@
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
   <script defer src="vendor/leaflet.js"></script>
   <script defer src="vendor/leaflet.markercluster.js"></script>
-  <script defer src="i18n.js?v=b4f0a4442ee4e505"></script>
-  <script defer src="app.js?v=feeb161072c2661d"></script>
+  <script defer src="i18n.js?v=675f9433924a8989"></script>
+  <script defer src="app.js?v=228029be7a08d10d"></script>
   <header>
     <h1><a href="./"><svg role="img" aria-label="Bali Places" width="60" height="11"><use href="#bali-logo"/></svg></a></h1>
     <nav aria-label="Ссылки и язык">
@@ -760,46 +785,6 @@
     <button id="place-sheet-close" class="place-sheet-close" type="button" aria-label="Закрыть">×</button>
     <div id="place-sheet-body" class="place-sheet-body"></div>
   </section>
-  <dialog id="trip-dialog" class="trip-dialog" aria-labelledby="trip-dialog-title">
-    <div class="trip-dialog-head">
-      <div>
-        <h2 id="trip-dialog-title">Маршрут дня</h2>
-        <p id="trip-dialog-summary" class="trip-dialog-summary"></p>
-      </div>
-      <button id="trip-dialog-close" type="button" aria-label="Закрыть">×</button>
-    </div>
-    <div id="trip-import-banner" class="trip-import-banner" role="region" hidden></div>
-    <div id="trip-stops" class="trip-stops"></div>
-    <p id="trip-status" class="trip-status" role="status" hidden></p>
-    <div class="trip-dialog-actions">
-      <button id="trip-browse" type="button" class="trip-gmaps-btn" hidden>Выбрать места</button>
-      <a id="trip-gmaps" class="trip-gmaps-btn" href="#" target="_blank" rel="noopener noreferrer">Открыть маршрут в Google Maps</a>
-      <div id="trip-gmaps-legs" class="trip-gmaps-legs" hidden></div>
-      <div class="trip-secondary-actions">
-        <button id="trip-from-want" type="button">Собрать из «Хочу»</button>
-        <button id="trip-share" type="button">Поделиться маршрутом</button>
-        <button id="trip-clear" type="button">Очистить</button>
-      </div>
-    </div>
-  </dialog>
-  <dialog id="marks-dialog" class="marks-dialog" aria-labelledby="marks-dialog-title">
-    <div class="marks-dialog-head">
-      <h2 id="marks-dialog-title">Экспорт и импорт отметок</h2>
-      <button id="marks-dialog-close" type="button" aria-label="Закрыть">×</button>
-    </div>
-    <p id="marks-dialog-summary" class="marks-dialog-summary"></p>
-    <div class="marks-dialog-actions">
-      <button id="marks-copy-link" type="button">Скопировать ссылку</button>
-      <button id="marks-copy-json" type="button">Скопировать JSON</button>
-    </div>
-    <label class="marks-dialog-label" for="marks-import-input">Импорт из ссылки, кода или JSON</label>
-    <textarea id="marks-import-input" rows="3" placeholder="Вставьте ссылку, код или JSON"></textarea>
-    <div class="marks-dialog-actions">
-      <button id="marks-import-merge" type="button">Добавить к моим</button>
-      <button id="marks-import-replace" type="button">Заменить мои</button>
-    </div>
-    <p id="marks-import-status" class="marks-import-status" role="status" hidden></p>
-  </dialog>
   </template>
   <script>
     const guide = document.getElementById('guide');
@@ -845,20 +830,29 @@
         window.guideData = Promise.all(files.map(file => fetch(file + (window.guideVersions[file] || ''))));
         window.guideData.catch(() => {}); // start() handles the error when app.js is ready.
       }
-      if (params.get('place') || !['list', 'saved', 'trip'].includes(params.get('view'))) {
-        // Fetch the vector library in parallel without holding up interaction with pins.
-        const renderer = document.createElement('link');
-        renderer.rel = 'preload';
-        renderer.as = 'script';
-        renderer.fetchPriority = 'low';
-        renderer.href = 'vendor/maplibre-gl.js';
-        if (window.WebGLRenderingContext) document.head.append(renderer);
+      if (window.WebGLRenderingContext && (params.get('place') || !['list', 'saved', 'trip'].includes(params.get('view')))) {
+        // Start the vector style and tile discovery alongside the renderer, behind the pins.
+        const vendor = document.body.dataset.collection ? '/vendor/' : 'vendor/';
+        function preload(href, as) {
+          const link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = as;
+          link.fetchPriority = 'low';
+          if (as === 'fetch') link.crossOrigin = 'anonymous';
+          link.href = href;
+          document.head.append(link);
+        }
+        preload(vendor + 'maplibre-gl.js', 'script');
+        preload(vendor + 'leaflet-maplibre-gl.js', 'script');
+        preload(vendor + 'maplibre-gl.css', 'style');
+        preload(vendor + 'map-style.json', 'fetch');
+        if (/(^|\.)baliplaces\.ru$/.test(location.hostname)) preload('/ofm/planet', 'fetch');
       }
       const home = new URL(location.href);
       home.search = home.hash = '';
       copyEntryParams(params, home);
       screenContent.querySelector('h1 a').href = home.href;
-      const guideStyle = screenContent.querySelector('link[href^="style.css"]');
+      const guideStyle = screenContent.querySelector('link[href^="style.css"],link[href^="/style.css"]');
       guideStyle.onload = () => window.guideProgress('css');
       guideStyle.onerror = () => delay('css_error');
       // Keep dependencies in order without blocking the loading message.
@@ -868,8 +862,12 @@
       }
       // Tell the offline map which photos this browser actually chose, without sharing a personal URL.
       if (!direct && 'serviceWorker' in navigator && ['standard', 'premium'].includes(document.body.dataset.access)) {
-        const covers = Array.from(document.querySelectorAll('.panels picture img'), img => img.currentSrc.split('/').pop());
-        navigator.serviceWorker.ready.then(worker => worker.active?.postMessage({covers})).catch(() => {});
+        loadOtherCovers();
+        const covers = Array.from(document.querySelectorAll('.panels picture img'));
+        navigator.serviceWorker.ready.then(async worker => {
+          await Promise.allSettled(covers.map(img => img.decode()));
+          worker.active?.postMessage({covers: covers.map(img => img.currentSrc.split('/').pop())});
+        }).catch(() => {});
       }
       if (!document.body.dataset.collection) {
         aboutDialog.close();

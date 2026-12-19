@@ -261,7 +261,7 @@ const messages = {
   "🍔 Бургеры и фастфуд": "🍔 Burgers and fast food"
 };
 const t = value => english ? (messages[value] ?? value) : value;
-if (english) {
+function translateGuide() {
   document.documentElement.lang = 'en';
   document.title = t(document.title);
   const nodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

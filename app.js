@@ -7,6 +7,50 @@ const standardTier = document.body.dataset?.access === 'standard';
 const premium = !['showcase', 'standard'].includes(document.body.dataset?.access);
 const preview = document.body.dataset?.preview === 'tariffs';
 const datasetPath = preview ? document.body.dataset.access + '/' : '';
+// The welcome screen needs neither dialog. Mount both before localizing the guide.
+document.body.insertAdjacentHTML('beforeend', `
+  <dialog id="trip-dialog" class="trip-dialog" aria-labelledby="trip-dialog-title">
+    <div class="trip-dialog-head">
+      <div>
+        <h2 id="trip-dialog-title">Маршрут дня</h2>
+        <p id="trip-dialog-summary" class="trip-dialog-summary"></p>
+      </div>
+      <button id="trip-dialog-close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div id="trip-import-banner" class="trip-import-banner" role="region" hidden></div>
+    <div id="trip-stops" class="trip-stops"></div>
+    <p id="trip-status" class="trip-status" role="status" hidden></p>
+    <div class="trip-dialog-actions">
+      <button id="trip-browse" type="button" class="trip-gmaps-btn" hidden>Выбрать места</button>
+      <a id="trip-gmaps" class="trip-gmaps-btn" href="#" target="_blank" rel="noopener noreferrer">Открыть маршрут в Google Maps</a>
+      <div id="trip-gmaps-legs" class="trip-gmaps-legs" hidden></div>
+      <div class="trip-secondary-actions">
+        <button id="trip-from-want" type="button">Собрать из «Хочу»</button>
+        <button id="trip-share" type="button">Поделиться маршрутом</button>
+        <button id="trip-clear" type="button">Очистить</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="marks-dialog" class="marks-dialog" aria-labelledby="marks-dialog-title">
+    <div class="marks-dialog-head">
+      <h2 id="marks-dialog-title">Экспорт и импорт отметок</h2>
+      <button id="marks-dialog-close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <p id="marks-dialog-summary" class="marks-dialog-summary"></p>
+    <div class="marks-dialog-actions">
+      <button id="marks-copy-link" type="button">Скопировать ссылку</button>
+      <button id="marks-copy-json" type="button">Скопировать JSON</button>
+    </div>
+    <label class="marks-dialog-label" for="marks-import-input">Импорт из ссылки, кода или JSON</label>
+    <textarea id="marks-import-input" rows="3" placeholder="Вставьте ссылку, код или JSON"></textarea>
+    <div class="marks-dialog-actions">
+      <button id="marks-import-merge" type="button">Добавить к моим</button>
+      <button id="marks-import-replace" type="button">Заменить мои</button>
+    </div>
+    <p id="marks-import-status" class="marks-import-status" role="status" hidden></p>
+  </dialog>
+`);
+if (english) translateGuide();
 const $ = id => document.getElementById(id);
 const state = {places: [], lockedPlaces: [], youtubeChannels: {}, instagramAuthors: {}, visible: [], selected: null, similar: null, focus: 'all', matches: new Map(), map: null, pins: null, markers: new Map(), markerCache: new Map(), here: null, sortedAt: null, watch: null, follow: false, location: null, bounds: null, userViewport: false, programmaticDepth: 0, programmaticMoves: 0, autoPanning: false, lastAreas: '', pendingMarks: null, pendingTrip: null};
 let searchTimer;
@@ -866,19 +910,20 @@ function photoCredit(p, index = 0) {
   const rights = license && terms ? `, ${link(license, terms)}` : '';
   return `<details class="photo-credit" data-credit-index="${index}"${index ? ' hidden' : ''}><summary aria-label="${t('Фото')}">©</summary><span>${t('Фото')}: ${link(source, author)}${title}${rights} · ${t('уменьшено и кадрировано при показе')}</span></details>`;
 }
-function photoGallery(p, imgClass, lazy = true) {
+function photoGallery(p, imgClass, lazy = true, waitForCover = false) {
   const photos = placePhotos(p);
   if (!photos.length) return '';
   const name = label(p, 'name');
   const attrs = lazy ? ' loading="lazy" decoding="async"' : '';
+  const source = waitForCover ? 'data-src' : 'src';
   if (photos.length === 1) {
-    return `<div class="photo-wrap"><img class="${imgClass}" src="${escaped(photos[0])}" alt="${escaped(name)}"${attrs}>${photoCredit(p)}</div>`;
+    return `<div class="photo-wrap"><img class="${imgClass}" ${source}="${escaped(photos[0])}" alt="${escaped(name)}"${attrs}>${photoCredit(p)}</div>`;
   }
-  // In the list, keep slides 2-3 off the network until intentional carousel interaction.
+  // List, popup and phone sheet share the same controls for loading slides 2-3 on demand.
   const slides = photos.map((src, i) => {
-    const defer = lazy && i > 0;
-    const srcAttr = defer ? `data-src="${escaped(src)}"` : `src="${escaped(src)}"`;
-    const loadAttrs = defer ? ' decoding="async" fetchpriority="low"' : `${i ? ' fetchpriority="low"' : ''}${attrs}`;
+    const defer = i > 0;
+    const srcAttr = `${defer ? 'data-src' : source}="${escaped(src)}"`;
+    const loadAttrs = defer ? ' decoding="async" fetchpriority="low"' : attrs;
     return `<img class="${imgClass} carousel-slide" data-slide-index="${i}" ${srcAttr} alt="${escaped(name)} (${i + 1}/${photos.length})"${loadAttrs} draggable="false">`;
   }).join('');
   const dots = photos.map((_, i) => `<button type="button" class="carousel-dot${i === 0 ? ' is-active' : ''}" data-slide="${i}" aria-label="${t('Фото')} ${i + 1}" aria-pressed="${i === 0}"></button>`).join('');
@@ -1196,14 +1241,14 @@ function buildTripFromWant(openAfter = false) {
     openTripDialog();
   }
 }
-function cardBody(p, now) {
-  const media = photoGallery(p, 'card-photo', true) || `<div class="photo-wrap"><div class="card-photo card-placeholder" aria-hidden="true">${categoryIcon(p.category)}</div></div>`;
+function cardBody(p, now, waitForCover) {
+  const media = photoGallery(p, 'card-photo', true, waitForCover) || `<div class="photo-wrap"><div class="card-photo card-placeholder" aria-hidden="true">${categoryIcon(p.category)}</div></div>`;
   return `<div class="card-top">${media}<div class="card-heading">${placeBody(p, `<h2 class="place-name"><button class="place-button" data-place="${p.id}" type="button">${escaped(label(p, 'name'))}</button></h2>`, now, false)}</div></div>`;
 }
 // A pending card is an empty placeholder until it nears the screen (see renderList). Its inline
 // height keeps placeholders off-screen even before style.css arrives.
-function card(p, now, pending = false) {
-  return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"${pending ? ' style="min-height:290px"' : ''}>${pending ? '' : cardBody(p, now)}</article>`;
+function card(p, now, pending = false, waitForCover = false) {
+  return `<article class="card${p.id === state.selected ? ' selected' : ''}" id="place-${p.id}" data-id="${p.id}"${pending ? ' style="min-height:290px"' : ''}>${pending ? '' : cardBody(p, now, waitForCover)}</article>`;
 }
 function fillCard(row, p) {
   if (row.firstChild) return;
@@ -1519,7 +1564,7 @@ function setMark(id, mark) {
   if (state.view === 'saved') renderSaved();
 }
 let listGeneration = 0, pendingCards;
-function renderList(now = baliTime()) {
+function renderList(now = baliTime(), restoreScroll = false) {
   const sortBy = !state.similar ? $('sort').value : '';
   const shown = sortBy === 'near' && state.here
     ? [...state.visible].sort((a, b) => (a.lat === null) - (b.lat === null) || (a.lat !== null && km(state.here, [a.lat, a.lng]) - km(state.here, [b.lat, b.lng])))
@@ -1536,11 +1581,42 @@ function renderList(now = baliTime()) {
   pendingCards?.disconnect();
   pendingCards = null;
   const generation = ++listGeneration;
-  const batch = 24;
+  // Keep the existing buffer when restoring a nonzero scroll offset on Back.
+  // On first load, build two rows in the desktop grid or three cards in one column.
+  const mobile = isMobileSheet();
+  let batch = !mobile && state.view === 'list' ? 6 : 3;
+  if (restoreScroll) batch = 24;
+  else if (mobile && state.view === 'map') batch = 0;
   const defer = typeof IntersectionObserver !== 'undefined';
   const cards = $('cards');
-  cards.innerHTML = shown.length ? shown.map((p, i) => card(p, now, defer && i >= batch)).join('') : `<div class="empty"><strong>${t('Ничего не нашлось')}</strong>${state.similar ? t('Совпадений по описаниям нет. Выберите другой признак или сбросьте фильтры.') : selectedMark() ? t('Сохраните место закладкой или выберите «Был» в меню «Ещё».') : t('Измените запрос или сбросьте фильтры.')}</div>`;
+  const firstScreen = state.view === 'list' && !restoreScroll && generation === 1 && mobile && defer;
+  cards.innerHTML = shown.length ? shown.map((p, i) => card(p, now, defer && i >= batch, firstScreen && i > 0)).join('') : `<div class="empty"><strong>${t('Ничего не нашлось')}</strong>${state.similar ? t('Совпадений по описаниям нет. Выберите другой признак или сбросьте фильтры.') : selectedMark() ? t('Сохраните место закладкой или выберите «Был» в меню «Ещё».') : t('Измените запрос или сбросьте фильтры.')}</div>`;
   if (!shown.length) return;
+  if (state.view === 'list' && !restoreScroll) {
+    const cover = cards.querySelector('img.card-photo[src]');
+    if (cover) {
+      cover.fetchPriority = 'high';
+      cover.loading = 'eager';
+    }
+    // On a slow phone three concurrent downloads can triple the wait for the first image.
+    // Never hold the next covers behind a stalled request or a scroll.
+    if (firstScreen) {
+      const sidebar = cards.closest('.sidebar');
+      const release = () => {
+        clearTimeout(timer);
+        sidebar.removeEventListener('scroll', release);
+        if (generation !== listGeneration) return;
+        for (const img of cards.querySelectorAll('.photo-wrap img[data-src]:first-child')) {
+          img.src = img.dataset.src;
+          delete img.dataset.src;
+        }
+      };
+      const timer = setTimeout(release, 1200);
+      sidebar.addEventListener('scroll', release, {once:true, passive:true});
+      if (cover?.decode) cover.decode().then(release, release);
+      else release();
+    }
+  }
   const byId = new Map(shown.map(p => [p.id, p]));
   const hydrate = row => fillCard(row, byId.get(row.dataset.id));
   if (defer) {
@@ -1555,7 +1631,10 @@ function renderList(now = baliTime()) {
         observer.unobserve(target);
         hydrate(target);
         const first = target.querySelector('.photo-wrap img[src]');
-        if (first) first.loading = 'eager';
+        if (first) {
+          if (state.view === 'list' && target === cards.firstElementChild) first.fetchPriority = 'high';
+          first.loading = 'eager';
+        }
       }
     }, {rootMargin:'600px 0px', scrollMargin:'600px 0px'});
     for (const row of cards.children) pendingCards.observe(row);
@@ -1680,7 +1759,7 @@ function render(options = {}) {
     && words.every(word => fold([p.name, p.description, p.recommendation, p.district, p.category, ...['name', 'description', 'recommendation', 'area', 'category'].map(field => label(p, field))].join(' ')).includes(word)));
   // A phone on the map hides the list: paint the pins first and build the list right after that frame.
   if (options.listLater) requestAnimationFrame(() => setTimeout(() => renderList()));
-  else renderList(now);
+  else renderList(now, options.restoreScroll);
   if (state.map) {
     state.openDistrict = null;
     state.categoryPins = categories.length > 0;
@@ -1757,6 +1836,7 @@ function monitorMapTiles(gl) {
 
 // Leaflet can display and operate the pins while the vector renderer downloads.
 // A list-only visit does not need the renderer, its stylesheet or background tiles.
+const mapVendor = collection ? '/vendor/' : 'vendor/';
 let baseStarted = false;
 function startBase(map) {
   if (baseStarted || !map) return;
@@ -1764,11 +1844,11 @@ function startBase(map) {
   if (!document.createElement || !window.WebGLRenderingContext) return installBase(map);
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = 'vendor/maplibre-gl.css';
+  css.href = mapVendor + 'maplibre-gl.css';
   document.head.append(css);
   const scripts = ['maplibre-gl', 'leaflet-maplibre-gl'].map(name => new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = 'vendor/' + name + '.js';
+    script.src = mapVendor + name + '.js';
     script.async = false;
     script.onload = resolve;
     script.onerror = reject;
@@ -1797,7 +1877,7 @@ function installBase(map) {
   if (typeof L.maplibreGL !== 'function' || typeof maplibregl === 'undefined') return window.baliEvent?.('no_base');
   try {
     if (!document.createElement('canvas').getContext('webgl')) return window.baliEvent?.('no_base');
-    const vector = L.maplibreGL({style:'vendor/map-style.json', transformRequest:ofmRequest,
+    const vector = L.maplibreGL({style:mapVendor + 'map-style.json', transformRequest:ofmRequest,
       attribution:'<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
     vector.addTo(map);
     const gl = vector.getMaplibreMap();
@@ -2267,7 +2347,7 @@ addEventListener('popstate', event => {
   state.selected = null;
   restoreFilters(params);
   showView(guideView(params), false);
-  render();
+  render({restoreScroll: event.state?.scroll});
   if (params.get('place')) select(params.get('place'));
   else if (event.state?.center && state.map) {
     runProgrammaticMove(() => {
