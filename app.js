@@ -1164,6 +1164,7 @@ function toggleTripPlace(id) {
     tripIds = orderTripNearestNeighbor([...tripIds, id]);
   }
   saveTrip();
+  window.baliEvent?.('trip_edit');
   syncTripUI();
 }
 function buildTripFromWant(openAfter = false) {
@@ -1477,6 +1478,7 @@ function locate() {
 function select(id, fromMap = false) {
   const p = state.visible.find(place => place.id === id);
   if (!p) return;
+  window.baliEvent?.(fromMap ? 'pin' : 'place');
   if (!fromMap && state.view !== 'map' && p.lat !== null) navigate('map', id);
   state.selected = id;
   document.querySelectorAll('.card.selected').forEach(c => c.classList.remove('selected'));
@@ -1507,6 +1509,7 @@ function select(id, fromMap = false) {
 }
 function setMark(id, mark) {
   if (!state.places.some(p => p.id === id)) return;
+  window.baliEvent?.('mark');
   if (marks[id] === mark) delete marks[id]; else marks[id] = mark;
   try {localStorage.setItem(MARKS_KEY, JSON.stringify(marks));} catch {}
   document.querySelectorAll(`[data-mark][data-id="${id}"]`).forEach(b => b.setAttribute('aria-pressed', String(marks[id] === b.dataset.mark)));
@@ -1603,6 +1606,7 @@ function openFilters() {
   showAtmospheres(false);
   showBloggers(false);
   dialog.showModal();
+  window.baliEvent?.('filters');
   dialog.querySelector('.filter-options').scrollTop = 0;
 }
 function categoryLabel(value) {
@@ -1615,6 +1619,7 @@ const collectionLabels = {
   date: 'Ужин вдвоём', family: 'С детьми'
 };
 function clearFilters() {
+  clearTimeout(searchEventTimer);
   $('search').value = '';
   for (const id of ['area', 'category', 'collection', 'blogger', 'price', 'atmosphere']) pick(id, []);
   pick('mark', ['']);
@@ -1857,6 +1862,14 @@ function unpackPlace(p) {
 }
 
 async function start() {
+  // The server has resolved the delivery. Keep its code out of shared URLs and reloads.
+  if (breakfast) {
+    const url = new URL(location.href);
+    if (url.searchParams.get('src') === 'ig_breakfast__dm' && url.searchParams.has('d')) {
+      url.searchParams.delete('d');
+      history.replaceState(history.state, '', url);
+    }
+  }
   window.baliEvent?.('app');
   applyTelegramSource();
   const files = english ? ['places.json', 'places.en.json'] : ['places.json'];
@@ -2000,6 +2013,7 @@ async function start() {
       const dot = L.circleMarker([p.lat, p.lng], {renderer: dots, radius: collection ? 5 : 4, color: '#777', weight: 1, fillColor: '#999', fillOpacity: 0.65, interactive: true});
       dot.bindPopup?.(layer => {
         layer.getPopup().options.autoPanPaddingBottomRight = [5, mapBottomPadding(5)];
+        window.baliEvent?.('locked');
         return lockedPopup(p);
       }, {maxWidth: 260});
       return dot;
@@ -2022,12 +2036,30 @@ async function start() {
   if (hasSavedPlace) select(savedPlace);
   if (!showcase && state.pendingTrip && initialView !== 'trip') openTripDialog();
 }
-$('search').addEventListener('input', () => {clearTimeout(searchTimer); searchTimer = setTimeout(clearSimilar, 160);});
+let searchEventTimer;
+$('search').addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  clearTimeout(searchEventTimer);
+  searchTimer = setTimeout(clearSimilar, 160);
+  searchEventTimer = setTimeout(() => {
+    window.baliEvent?.($('search').value.trim() ? 'search' : 'search_clear');
+    if (!state.visible.length) window.baliEvent?.('empty');
+  }, 650);
+});
 $('area')?.addEventListener('change', () => {state.bounds = null; render({fit: true});});
 for (const id of ['category', 'collection', 'blogger', 'price', 'atmosphere']) $(id)?.addEventListener('change', () => render());
 $('mark').addEventListener('change', render);
 $('open-now')?.addEventListener('change', render);
 $('sort').addEventListener('change', () => {if ($('sort').value === 'near' && !watchLocation()) $('sort').value = ''; renderList(); document.querySelector('.sidebar').scrollTop = 0;});
+// Only fixed control names leave the browser. Never send selected values or search text.
+for (const id of ['area', 'category', 'collection', 'blogger', 'price', 'atmosphere', 'mark', 'open-now']) {
+  $(id)?.addEventListener('change', () => {
+    window.baliEvent?.('filter_' + id);
+    if (!state.visible.length) window.baliEvent?.('empty');
+  });
+}
+$('sort').addEventListener('change', () => window.baliEvent?.('sort'));
+$('filter-drawer').addEventListener('close', () => window.baliEvent?.('filters_close'));
 // List: scrolling down hides the header (body.compact-top) and leaves the search row;
 // scrolling up 40px or reaching the top brings it back.
 // The class survives a trip to the map, so Back returns to the same layout and scroll.
@@ -2047,6 +2079,17 @@ $('sort').addEventListener('change', () => {if ($('sort').value === 'near' && !w
     upward = 0;
     quietUntil = now + 350;
   }, {passive: true});
+}
+if (window.baliEvent) {
+  const actions = [
+    ['#plans,.locked-cta', 'plans'], ['#telegram,.bot-link', 'telegram'],
+    ['.place-more', 'more'], ['[data-similar]', 'similar'],
+    ['.place-actions a,.options-links a', 'external']
+  ];
+  document.addEventListener('click', event => {
+    const action = actions.find(([selector]) => event.target.closest(selector));
+    if (action) window.baliEvent(action[1]);
+  }, true);
 }
 // A single reusable modal keeps long action lists clear of the scrolling Leaflet popup and mobile sheet.
 document.addEventListener('click', event => {
@@ -2084,6 +2127,7 @@ $('more-areas').addEventListener('click', event => showAreas(event.currentTarget
 $('more-atmospheres').addEventListener('click', event => showAtmospheres(event.currentTarget.getAttribute('aria-expanded') !== 'true'));
 $('more-bloggers').addEventListener('click', event => showBloggers(event.currentTarget.getAttribute('aria-expanded') !== 'true'));
 $('reset').addEventListener('click', () => {
+  window.baliEvent?.('reset');
   resetAll();
   $('area-search').value = '';
   showAreas(false);
@@ -2092,6 +2136,7 @@ $('reset').addEventListener('click', () => {
   $('filter-drawer').querySelector('.filter-options').scrollTop = 0;
 });
 $('filters-done').addEventListener('click', () => {
+  window.baliEvent?.('apply');
   $('filter-drawer').close();
   document.querySelector('.sidebar').scrollTop = 0;
 });
@@ -2214,6 +2259,7 @@ $('trip-browse').addEventListener('click', () => {
 });
 addEventListener('popstate', event => {
   if (!state.view) return;
+  window.baliEvent?.('history');
   const params = new URLSearchParams(location.search);
   closePlaceOptions(false);
   closePlaceSheet(false);

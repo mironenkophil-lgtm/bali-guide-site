@@ -28,7 +28,7 @@
   <noscript><p>Для карты нужен JavaScript.</p></noscript>
   <div id="guide-loading" role="status" hidden><span>Загружаем карту…</span><a id="guide-retry" hidden>Повторить</a></div>
   <script>
-    window.guideVersions = {"places.json": "?v=c166be136e11e145", "places.en.json": "?v=ffedf1413b38cf00"};
+    window.guideVersions = {"places.json": "?v=de6bd77feeeeacf1", "places.en.json": "?v=ffedf1413b38cf00"};
     const loadingScreen = document.getElementById('guide-loading');
     const entryParams = new URLSearchParams(location.search);
     const guideKeys = ['view', 'place', 'trip', 'marks', 'q', 'area', 'type', 'category', 'price',
@@ -146,7 +146,7 @@
         document.querySelector('.slides .next').onclick = () => go(current() + 1);
         dots.forEach((dot, i) => dot.onclick = () => go(i));
         row.addEventListener('scroll', () => dots.forEach((dot, i) => dot.ariaCurrent = i === current() ? 'true' : null), {passive: true});
-        // Lazy photos keep the load event fast; the next slides should be ready before the first swipe.
+        // Preload before the first swipe.
         addEventListener('load', () => row.querySelectorAll('img').forEach(img => img.loading = 'eager'), {once: true});
       }
     </script>
@@ -192,7 +192,7 @@
           <p data-en="Here was a café from a saved post and a beach from a vlog. Were they close together or on opposite sides of the island? To find out, I had to scroll through posts and rewind videos all over again.">Вот кафе из сохранённого поста, а вот пляж из влога. Они рядом или на разных концах острова? Чтобы разобраться, приходилось снова листать посты и перематывать видео.</p>
           <p data-en="That’s how I got the idea to put everything on one map. Now I can see at a glance where to stop for breakfast on the way to the beach.">Так и появилась идея собрать всё на одной карте. Теперь сразу видно, где позавтракать по пути на пляж.</p>
           <div class="byline" data-en="Filipp, creator of Bali Places">Филипп, автор Bali Places</div>
-          <p class="count"><span data-en="The map now covers">Сейчас на карте</span> <b><span id="place-count" data-en="774 places">774 места</span></b> <span data-en="across Bali, Nusa Penida and Nusa Lembongan.">на Бали, Нуса‑Пениде и Лембонгане.</span></p>
+          <p class="count"><span data-en="The map now covers">Сейчас на карте</span> <b><span id="place-count" data-en="775 places">775 мест</span></b> <span data-en="across Bali, Nusa Penida and Nusa Lembongan.">на Бали, Нуса‑Пениде и Лембонгане.</span></p>
           <details>
             <summary data-en="Where the recommendations come from">Откуда взялись рекомендации</summary>
             <p data-en="Sources include 125 videos from 18 YouTube channels and posts from 76 Instagram accounts.">Среди источников карты — 125 видео с 18 каналов YouTube и публикации 76 аккаунтов в Instagram.</p>
@@ -246,7 +246,7 @@
         if (img.complete && !img.naturalWidth) tryMirror();
       }
     }
-    // Only the private origin issues a random page ID. Never transmit the URL or browser text.
+    // Only send fixed events and the page ID.
     const visit = document.querySelector('meta[name="bali-open"]')?.content;
     if (visit) {
       let sequence = 0;
@@ -257,10 +257,19 @@
       const view = entryParams.get('view');
       window.baliEvent(!direct ? 'welcome' : ['list','trip','saved'].includes(view) ? view : 'map');
       addEventListener('pageshow', event => {if (event.persisted) window.baliEvent('restore');});
-      document.getElementById('welcome-scene').addEventListener('click', event => {
-        const link = event.target.closest('#welcome-scene a.map, #welcome-scene a.list');
-        if (link && !event.defaultPrevented) window.baliEvent(link.matches('.map') ? 'click_map' : 'click_list');
-      });
+      addEventListener('pagehide', () => window.baliEvent('hide'));
+      document.getElementById('about').addEventListener('close', () => window.baliEvent('about_close'));
+      const actions = [
+        ['#welcome-scene a.map', 'click_map'], ['#welcome-scene a.list', 'click_list'],
+        ['#welcome-scene a.saved', 'click_saved'], ['.info', 'about'], ['#language', 'language'],
+        ['.about-nav button:first-child', 'about_story'], ['.about-nav button:nth-child(2)', 'about_features'],
+        ['.about-nav button:last-child,.about-more .jump', 'about_plans'], ['.about-checkout', 'plans'],
+        ['.telegram', 'telegram']
+      ];
+      document.addEventListener('click', event => {
+        const action = actions.find(([selector]) => event.target.closest(selector));
+        if (action) window.baliEvent(action[1]);
+      }, true);
     }
   </script>
   <style>
@@ -615,7 +624,7 @@
   <script defer src="vendor/leaflet.js"></script>
   <script defer src="vendor/leaflet.markercluster.js"></script>
   <script defer src="i18n.js?v=b4f0a4442ee4e505"></script>
-  <script defer src="app.js?v=69e2135059566b07"></script>
+  <script defer src="app.js?v=feeb161072c2661d"></script>
   <header>
     <h1><a href="./"><svg role="img" aria-label="Bali Places" width="60" height="11"><use href="#bali-logo"/></svg></a></h1>
     <nav aria-label="Ссылки и язык">
