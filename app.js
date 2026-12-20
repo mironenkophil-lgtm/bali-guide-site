@@ -964,6 +964,7 @@ function openPlaceSheet(p) {
       ? document.activeElement
       : null;
   }
+  window.baliCard?.(p.id);
   body.innerHTML = placeSheetHtml(p);
   body.scrollTop = 0;
   if (sheet.dataset) sheet.dataset.placeId = p.id;
@@ -978,6 +979,7 @@ function closePlaceSheet(clearSelection = true) {
   const sheet = $('place-sheet'), backdrop = $('place-sheet-backdrop');
   if (!sheet || sheet.hidden) return;
   closePlaceOptions(false);
+  window.baliCard?.(null);
   sheet.classList?.remove?.('is-open');
   sheet.hidden = true;
   if (sheet.style) {sheet.style.transform = ''; sheet.style.transition = '';}
@@ -1523,7 +1525,7 @@ function locate() {
 function select(id, fromMap = false) {
   const p = state.visible.find(place => place.id === id);
   if (!p) return;
-  window.baliEvent?.(fromMap ? 'pin' : 'place');
+  window.baliEvent?.(fromMap ? 'pin' : 'place', id);
   if (!fromMap && state.view !== 'map' && p.lat !== null) navigate('map', id);
   state.selected = id;
   document.querySelectorAll('.card.selected').forEach(c => c.classList.remove('selected'));
@@ -1554,7 +1556,7 @@ function select(id, fromMap = false) {
 }
 function setMark(id, mark) {
   if (!state.places.some(p => p.id === id)) return;
-  window.baliEvent?.('mark');
+  window.baliEvent?.(marks[id] === mark ? 'unmark' : mark, id);
   if (marks[id] === mark) delete marks[id]; else marks[id] = mark;
   try {localStorage.setItem(MARKS_KEY, JSON.stringify(marks));} catch {}
   document.querySelectorAll(`[data-mark][data-id="${id}"]`).forEach(b => b.setAttribute('aria-pressed', String(marks[id] === b.dataset.mark)));
@@ -1784,6 +1786,8 @@ function render(options = {}) {
             return origOpenPopup(...args);
           };
         }
+        marker.on('popupopen', () => window.baliCard?.(p.id));
+        marker.on('popupclose', () => window.baliCard?.(null));
         marker.on('click', () => select(p.id, true));
         state.markerCache.set(p.id, marker);
       }
@@ -1841,7 +1845,7 @@ let baseStarted = false;
 function startBase(map) {
   if (baseStarted || !map) return;
   baseStarted = true;
-  if (!document.createElement || !window.WebGLRenderingContext) return installBase(map);
+  if (!document.createElement || !window.WebGLRenderingContext) return window.baliEvent?.('no_webgl');
   const css = document.createElement('link');
   css.rel = 'stylesheet';
   css.href = mapVendor + 'maplibre-gl.css';
@@ -1854,14 +1858,15 @@ function startBase(map) {
     script.onerror = reject;
     document.head.append(script);
   }));
-  let timer = setTimeout(finish, 5000);
-  function finish() {
-    if (!timer) return;
+  // A slow download must not permanently disable the base layer.
+  const timer = setTimeout(() => window.baliEvent?.('base_timeout'), 5000);
+  Promise.all(scripts).then(() => {
     clearTimeout(timer);
-    timer = null;
     installBase(map);
-  }
-  Promise.all(scripts).then(finish, finish);
+  }, () => {
+    clearTimeout(timer);
+    window.baliEvent?.('base_script');
+  });
 }
 
 // OpenFreeMap sits behind Cloudflare, which Russian networks block without a VPN.
@@ -1874,9 +1879,9 @@ function ofmRequest(url) {
     ? {url: location.origin + '/ofm/' + url.slice(OFM.length)} : {url};
 }
 function installBase(map) {
-  if (typeof L.maplibreGL !== 'function' || typeof maplibregl === 'undefined') return window.baliEvent?.('no_base');
+  if (typeof L.maplibreGL !== 'function' || typeof maplibregl === 'undefined') return window.baliEvent?.('base_missing');
   try {
-    if (!document.createElement('canvas').getContext('webgl')) return window.baliEvent?.('no_base');
+    if (!document.createElement('canvas').getContext('webgl')) return window.baliEvent?.('no_webgl');
     const vector = L.maplibreGL({style:mapVendor + 'map-style.json', transformRequest:ofmRequest,
       attribution:'<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
     vector.addTo(map);
@@ -2066,6 +2071,32 @@ async function start() {
     } : {animate: false, disableClusteringAtZoom: 1, chunkedLoading: true});
     state.districts = L.layerGroup().addTo(state.map);
     state.map.on('autopanstart', () => {state.autoPanning = true;});
+    if (window.baliEvent) {
+      // Ignore recentering after a search, a marker selection or a popup.
+      let zoom = state.map.getZoom(), gesture = 0, last = -Infinity;
+      const activity = code => {
+        if (performance.now() - last < 700) return;
+        last = performance.now();
+        window.baliEvent(code);
+      };
+      const container = state.map.getContainer();
+      for (const type of ['wheel', 'dblclick', 'keydown', 'touchmove', 'click']) {
+        container.addEventListener(type, event => {
+          if (type === 'click' && !event.target.closest('.leaflet-control-zoom')) return;
+          if (type === 'touchmove' && event.touches.length < 2) return;
+          if (type === 'keydown' && !['+', '-', '='].includes(event.key)) return;
+          gesture = performance.now() + 1200;
+        }, {capture: true, passive: true});
+      }
+      state.map.on('zoomend', () => {
+        const next = state.map.getZoom();
+        if (gesture > performance.now() && next !== zoom && !state.programmaticDepth && !state.programmaticMoves)
+          activity(next > zoom ? 'zoom_in' : 'zoom_out');
+        zoom = next;
+        gesture = 0;
+      });
+      state.map.on('dragend', () => activity('pan'));
+    }
     state.map.on('dragstart', () => {
       state.programmaticMoves = 0;
       state.autoPanning = false;
@@ -2135,10 +2166,13 @@ for (const id of ['category', 'collection', 'blogger', 'price', 'atmosphere']) $
 $('mark').addEventListener('change', render);
 $('open-now')?.addEventListener('change', render);
 $('sort').addEventListener('change', () => {if ($('sort').value === 'near' && !watchLocation()) $('sort').value = ''; renderList(); document.querySelector('.sidebar').scrollTop = 0;});
-// Only fixed control names leave the browser. Never send selected values or search text.
+// For an area or category, reference a catalogue item with that value.
+// Never forward the input value itself.
 for (const id of ['area', 'category', 'collection', 'blogger', 'price', 'atmosphere', 'mark', 'open-now']) {
-  $(id)?.addEventListener('change', () => {
-    window.baliEvent?.('filter_' + id);
+  $(id)?.addEventListener('change', event => {
+    const field = id === 'area' ? 'district' : id === 'category' ? 'category' : null;
+    const example = field && event.target.checked && state.places.find(p => p[field] === event.target.value);
+    window.baliEvent?.('filter_' + id, example?.id);
     if (!state.visible.length) window.baliEvent?.('empty');
   });
 }
@@ -2164,15 +2198,31 @@ $('filter-drawer').addEventListener('close', () => window.baliEvent?.('filters_c
     quietUntil = now + 350;
   }, {passive: true});
 }
+function eventPlace(element) {
+  return element.closest('[data-place-id]')?.dataset.placeId || element.closest('.card')?.dataset.id
+    || element.closest('.leaflet-popup')?.querySelector('[data-place-options]')?.dataset.placeOptions;
+}
 if (window.baliEvent) {
   const actions = [
     ['#plans,.locked-cta', 'plans'], ['#telegram,.bot-link', 'telegram'],
     ['.place-more', 'more'], ['[data-similar]', 'similar'],
-    ['.place-actions a,.options-links a', 'external']
+    ['.place-actions a,.options-links a,.source-link', 'external']
   ];
   document.addEventListener('click', event => {
     const action = actions.find(([selector]) => event.target.closest(selector));
-    if (action) window.baliEvent(action[1]);
+    if (!action) return;
+    let code = action[1];
+    if (code === 'external') {
+      const link = event.target.closest('a');
+      const label = link.textContent.trim();
+      if (link.closest('.options-links')) {
+        code = label === t('Меню') ? 'menu' : label === t('Маршрут') ? 'directions' : 'booking';
+      } else if (label === 'Google Maps') code = 'maps';
+      else if (label === 'Instagram' || link.dataset.kind === 'instagram') code = 'instagram';
+      else if (!link.classList.contains('source-link')) code = 'website';
+    }
+    const detail = ['plans', 'telegram'].includes(code) ? undefined : eventPlace(event.target);
+    window.baliEvent(code, detail);
   }, true);
 }
 // A single reusable modal keeps long action lists clear of the scrolling Leaflet popup and mobile sheet.
@@ -2585,7 +2635,14 @@ document.addEventListener('scroll', event => {
       const index = width ? Math.max(1, Math.round(event.target.scrollLeft / width)) : 1;
       loadCarouselSlides(event.target.closest('.photo-carousel'), index);
     }
-    syncCarouselControls(event.target);
+    const track = event.target;
+    clearTimeout(track.photoTimer);
+    track.photoTimer = setTimeout(() => {
+      const index = Math.round(track.scrollLeft / (track.clientWidth || 1));
+      if (index !== (track.photoIndex || 0)) window.baliEvent?.('photo', eventPlace(track));
+      track.photoIndex = index;
+    }, 250);
+    syncCarouselControls(track);
     return;
   }
   cancelCarouselHover();

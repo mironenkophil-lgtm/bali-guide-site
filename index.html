@@ -271,18 +271,44 @@
         document.querySelector('.slides').addEventListener('click', loadOtherCovers, {once:true});
       }
     }
-    // Only send fixed events and the page ID.
+    // Never send form text, links or coordinates. Detail is a catalogue ID
+    // and, for a closed card, its visible duration in seconds.
     const visit = document.querySelector('meta[name="bali-open"]')?.content;
     if (visit) {
-      let sequence = 0;
-      window.baliEvent = code => {
-        fetch('/map-event', {method:'POST', body:visit + ' ' + (++sequence) + ' ' + code,
+      let sequence = 0, total = 0, since = document.hidden ? null : performance.now();
+      const shown = () => total + (since === null ? 0 : performance.now() - since);
+      window.baliEvent = (code, detail) => {
+        const ticks = Math.round(performance.now() / 100);
+        if (!code || sequence >= 9999 || ticks > 864000) return;
+        const fields = [visit, ++sequence, code, ticks, Math.floor(shown() / 1000)];
+        if (detail) fields.push(detail);
+        fetch('/map-event', {method:'POST', body:fields.join(' '),
           keepalive:true, credentials:'omit', referrerPolicy:'no-referrer'}).catch(() => {});
       };
+      let card, opened;
+      function flushCard() {
+        const seconds = Math.floor((shown() - opened) / 1000);
+        if (card && seconds > 0) window.baliEvent('card_time', card + ':' + seconds);
+        opened = shown();
+      }
+      window.baliCard = id => {
+        if (card === id) return;
+        flushCard();
+        card = id;
+      };
+      document.addEventListener('visibilitychange', () => {
+        total = shown();
+        since = document.hidden ? null : performance.now();
+        if (document.hidden) flushCard();
+        window.baliEvent(document.hidden ? 'background' : 'foreground');
+      });
+      setInterval(() => {
+        if (!document.hidden && sequence < 500 && performance.now() < 1800000) window.baliEvent('tick');
+      }, 30000);
       const view = entryParams.get('view');
       window.baliEvent(!direct ? 'welcome' : ['list','trip','saved'].includes(view) ? view : 'map');
       addEventListener('pageshow', event => {if (event.persisted) window.baliEvent('restore');});
-      addEventListener('pagehide', () => window.baliEvent('hide'));
+      addEventListener('pagehide', () => {flushCard(); window.baliEvent('hide');});
       document.getElementById('about').addEventListener('close', () => window.baliEvent('about_close'));
       const actions = [
         ['#welcome-scene a.map', 'click_map'], ['#welcome-scene a.list', 'click_list'],
@@ -649,7 +675,7 @@
   <script defer src="vendor/leaflet.js"></script>
   <script defer src="vendor/leaflet.markercluster.js"></script>
   <script defer src="i18n.js?v=1339abff2a9b5265"></script>
-  <script defer src="app.js?v=256632bed2a81582"></script>
+  <script defer src="app.js?v=cb49f61479e92a41"></script>
   <header>
     <h1><a href="./"><svg role="img" aria-label="Bali Places" width="60" height="11"><use href="#bali-logo"/></svg></a></h1>
     <nav aria-label="Ссылки и язык">
