@@ -238,13 +238,6 @@ body.compact-top.list-mode header{height:0!important;min-height:0!important;padd
 .marks-transfer-btn,.footer-link{border:0;background:none;padding:4px 0;color:var(--accent);font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
 footer .footer-link{padding:2px 0;color:var(--muted);font-size:inherit;text-decoration:none}
 footer .footer-link:hover,footer .footer-link:focus-visible{color:var(--text);text-decoration:underline;text-underline-offset:2px}
-.footer-legal summary{cursor:pointer;list-style:none;padding:2px 0}
-.footer-legal summary::-webkit-details-marker{display:none}
-.footer-legal summary:hover,.footer-legal summary:focus-visible{color:var(--text);text-decoration:underline;text-underline-offset:2px}
-.footer-legal[open]{flex:1 0 100%}
-.footer-legal p{margin:6px 0 0}
-.footer-legal a{white-space:nowrap}
-.footer-sep{opacity:.55}
 .marks-import-banner{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:13.5px;line-height:1.4}
 .marks-import-banner[hidden]{display:none}
 .marks-import-banner p{margin:0 0 8px}
@@ -427,9 +420,12 @@ body.personal main{display:none}
   body[data-access="showcase"]:has(#recover:not([hidden])) nav{flex-wrap:wrap;justify-content:flex-end;gap:4px}
 }
 
-/* The breakfast collection opens directly on the map. */
-body[data-collection] #plans{display:flex;align-items:center;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--accent);color:white;font-size:14px;font-weight:600}
-body[data-collection] #plans:hover{background:#444}
+/* Make room for the four public header actions beside the desktop view switch. */
+@media(min-width:1100px) and (max-width:1210px){
+  body[data-access="showcase"] .view-switch{left:calc(50% - 60px)}
+}
+
+/* Collections open directly on the map. */
 body[data-collection] .showcase-status{padding:10px 16px;text-wrap:pretty}
 .breakfast-pin{display:grid;place-items:center;background:var(--control-surface);border:2px solid var(--gold,var(--accent));border-radius:50%;box-shadow:0 2px 6px #432b1933}
 .breakfast-pin .category-icon{width:22px;height:22px}
@@ -437,13 +433,8 @@ body[data-collection] .showcase-status{padding:10px 16px;text-wrap:pretty}
 .breakfast-pin.east{border-top-left-radius:0;border-bottom-left-radius:0}
 .breakfast-pin.west{border-top-right-radius:0;border-bottom-right-radius:0}
 @media(max-width:760px){
-  body[data-collection] header{padding:0 10px}
-  body[data-collection] #plans{font-size:13px;padding:0 10px}
   body[data-collection]:not(.list-mode) .filter-bar{display:none}
   body[data-collection]:not(.list-mode) .filters{padding:0}
-}
-@media(max-width:359px){
-  body[data-collection] h1{font-size:16px}
 }
 
 /* Shared actions for the catalog, map popup and phone sheet. */

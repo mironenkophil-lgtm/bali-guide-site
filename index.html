@@ -642,7 +642,7 @@
   <template id="guide">
   <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="vendor/MarkerCluster.css">
-  <link rel="stylesheet" href="style.css?v=3a1f049770a6da4d">
+  <link rel="stylesheet" href="style.css?v=94af7be299198b1c">
   <link id="theme" rel="stylesheet" href="theme.css?v=0afff5b5ec1ec5e9">
   <!-- Прежний белый вид: ?theme=classic, светлый: ?theme=warm; выбор запоминается в браузере. -->
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
@@ -869,26 +869,24 @@
           worker.active?.postMessage({covers: covers.map(img => img.currentSrc.split('/').pop())});
         }).catch(() => {});
       }
-      if (!document.body.dataset.collection) {
+      aboutDialog.close();
+      mapLabel.textContent = en ? 'Open map' : 'Открыть карту';
+      mapLabel.dataset.en = 'Open map';
+      aboutMap.onclick = event => {
+        event.preventDefault();
         aboutDialog.close();
-        mapLabel.textContent = en ? 'Open map' : 'Открыть карту';
-        mapLabel.dataset.en = 'Open map';
-        aboutMap.onclick = event => {
-          event.preventDefault();
-          aboutDialog.close();
-          document.getElementById('map-view').click();
-        };
-        if (direct && en) {
-          aboutButton.textContent = aboutButton.dataset.en;
-          for (const node of aboutDialog.querySelectorAll('[data-en]')) node.textContent = node.dataset.en;
-          for (const link of aboutDialog.querySelectorAll('a[data-en-href]')) link.href = link.dataset.enHref;
-          const close = aboutDialog.querySelector('.close');
-          close.ariaLabel = close.dataset.label;
-        }
-        screenContent.querySelector('header nav').prepend(aboutButton);
-        screenContent.append(aboutDialog);
-        document.head.append(document.getElementById('about-style'));
+        document.getElementById('map-view').click();
+      };
+      if (direct && en) {
+        aboutButton.textContent = aboutButton.dataset.en;
+        for (const node of aboutDialog.querySelectorAll('[data-en]')) node.textContent = node.dataset.en;
+        for (const link of aboutDialog.querySelectorAll('a[data-en-href]')) link.href = link.dataset.enHref;
+        const close = aboutDialog.querySelector('.close');
+        close.ariaLabel = close.dataset.label;
       }
+      screenContent.querySelector('header nav').prepend(aboutButton);
+      screenContent.append(aboutDialog);
+      document.head.append(document.getElementById('about-style'));
       document.body.replaceChildren(document.getElementById('symbols'), loadingScreen, screenContent);
     }
     if (direct) mountGuide();
