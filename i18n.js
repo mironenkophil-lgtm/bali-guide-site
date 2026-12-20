@@ -14,6 +14,7 @@ const messages = {
   "Ужин вдвоём": "Date night",
   "С детьми": "With kids",
   "Мнения блогеров": "Blogger reviews",
+  "9 мест для ужина в Улувату. Серые точки — на полной карте.": "9 dinner spots in Uluwatu. Grey dots are on the full map.",
   "9 мест для завтрака в Чангу. Серые точки — на полной карте.": "9 breakfast spots in Canggu. Grey dots are on the full map.",
   " из подборки. Серые точки — на полной карте.": " from this guide. Grey dots are on the full map.",
   "Бесплатная витрина": "Free preview",

@@ -1943,9 +1943,10 @@ function unpackPlace(p) {
 
 async function start() {
   // The server has resolved the delivery. Keep its code out of shared URLs and reloads.
-  if (breakfast) {
+  if (breakfast || collection === 'dinner') {
     const url = new URL(location.href);
-    if (url.searchParams.get('src') === 'ig_breakfast__dm' && url.searchParams.has('d')) {
+    const dmSource = breakfast ? 'ig_breakfast__dm' : 'ig_dinner__uluwatu';
+    if (url.searchParams.get('src') === dmSource && url.searchParams.has('d')) {
       url.searchParams.delete('d');
       history.replaceState(history.state, '', url);
     }
@@ -1962,8 +1963,11 @@ async function start() {
   state.lockedPlaces = showcase ? data.lockedPlaces || [] : [];
   if (showcase) {
     $('saved-transfer').hidden = true;
-    $('showcase-status').textContent = breakfast
-      ? t('9 мест для завтрака в Чангу. Серые точки — на полной карте.')
+    const guideStatus = {
+      breakfast: '9 мест для завтрака в Чангу. Серые точки — на полной карте.',
+      dinner: '9 мест для ужина в Улувату. Серые точки — на полной карте.'
+    }[collection];
+    $('showcase-status').textContent = guideStatus ? t(guideStatus)
       : collection ? places(state.places.length) + t(' из подборки. Серые точки — на полной карте.')
       : t('Открыто ') + places(state.places.length) + t(' из ') + (state.places.length + state.lockedPlaces.length) + t('. Серые точки — в обоих тарифах. Поиск и фильтры — по открытым местам.');
   } else {
