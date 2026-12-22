@@ -1,0 +1,6 @@
+Minimal sprite subset (airport_11, circle_11_black, road_1..road_6) extracted from
+OpenFreeMap ofm_f384 sprites (https://github.com/hyperknot/openfreemap-styles).
+
+OpenFreeMap styles are licensed under the MIT License; OpenMapTiles/Maki icon
+assets are CC0 1.0 / BSD-3-Clause. Map attribution to OpenFreeMap, OpenMapTiles,
+and OpenStreetMap contributors is displayed in the map control.
