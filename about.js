@@ -4,7 +4,7 @@ const features = [
     path: 'M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0 M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
     ru: [
       "Посмотреть, что рядом",
-      "Карта, список и поиск по расстоянию",
+      "Карта, список и сортировка по расстоянию",
       "Выберите район и категорию или включите «Ближе ко мне». В карточке найдёте фото, описание, советы и ссылку на Google Maps. Для мест с известным расписанием есть фильтр «Открыто сейчас». Карта доступна на русском и английском."
     ],
     en: [
@@ -31,12 +31,12 @@ const features = [
     ru: [
       "Сохранить свои места",
       "Отметки «Хочу» и «Был»",
-      "Все отметки попадают в «Мои места» в этом браузере. В платных тарифах их можно перенести на другое устройство файлом или отправить друзьям по ссылке."
+      "Все отметки попадают в «Мои места» в этом браузере. В платных тарифах их можно перенести на другое устройство с помощью ссылки или кода или отправить друзьям по ссылке."
     ],
     en: [
       "Save your places",
       "“Want to go” and “Visited”",
-      "Find your picks in My places on this browser. Both paid plans let you move them between devices with a file or share them with friends via a link."
+      "Find your picks in My places on this browser. Both paid plans let you move them between devices using a link or code or share them with friends via a link."
     ]
   },
   {
@@ -49,7 +49,7 @@ const features = [
     en: [
       "Plan a day out",
       "Up to 8 stops with Google Maps directions",
-      "Add stops by hand or from your wish list. The map suggests an order and estimates travel time. Send the route to a friend with a link."
+      "Add stops by hand or from your “Want to go” list. The map suggests an order and estimates travel time. Send the route to a friend with a link."
     ]
   },
   {
@@ -69,12 +69,12 @@ const features = [
     path: 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM10 8l6 4-6 4Z',
     ru: [
       "Найти место из влога",
-      "Поиск по YouTube-блогерам и ссылки на источники",
+      "Поиск по блогерам и ссылки на YouTube и Instagram",
       "В Премиуме у каждого места есть ссылка на влог, рилс или пост. Выберите любимых авторов, чтобы найти места из их видео и сравнить впечатления."
     ],
     en: [
       "Find a place from a vlog",
-      "Filter by YouTube creator and open original posts",
+      "Filter by creator and open YouTube and Instagram links",
       "Every place in Premium links to the original vlog, reel or post. Choose your favourite creators to find places from their videos and compare their impressions."
     ]
   },
@@ -168,7 +168,7 @@ function content(lang, count, prices) {
     <h3>${t('Какой тариф выбрать?', 'Which plan is right for you?')}</h3>
     <p class="free">${t(
       '<strong>Бесплатно открыты 17 мест.</strong> Попробуйте поиск, посмотрите фото и советы, сохраните место в «Хочу» и откройте маршрут в Google Maps.',
-      '<strong>Explore 17 places for free.</strong> Search, see photos and tips, save a place to your wish list and get directions in Google Maps.')}</p>
+      '<strong>Explore 17 places for free.</strong> Search, see photos and tips, mark a place as “Want to go” and get directions in Google Maps.')}</p>
     <p class="lead">${t(
       '<b>Обычный</b> подойдёт, если вы сами планируете день. <b>Премиум</b> нужен, если хотите поручить маршрут консьержу, сравнить цены и найти места из любимых влогов.',
       '<b>Standard</b> is for planning your own day. Choose <b>Premium</b> for concierge itineraries, price comparisons and places from your favourite vlogs.')}</p>
