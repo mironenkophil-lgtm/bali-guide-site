@@ -16,12 +16,12 @@ const features = [
   {
     path: 'M3 5h8m4 0h6M3 12h2m4 0h12M3 19h12m4 0h2M15 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M9 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M19 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
     ru: [
-      "Выбрать место под настроение",
+      "Выбрать место по теме",
       "Завтраки, матча, работа, свидания и отдых с детьми",
-      "Откройте подборку и уточните район. В Премиуме можно добавить фильтры по цене и атмосфере, а для кафе и ресторанов — найти похожие варианты."
+      "Откройте подборку и уточните район. В Премиуме есть фильтры по цене и атмосфере и поиск похожих кафе и ресторанов."
     ],
     en: [
-      "Find a place for the occasion",
+      "Find a place by theme",
       "Breakfast, matcha, remote work, dates and family outings",
       "Choose a collection and narrow it down by district. With Premium, filter by price and atmosphere or find similar cafés and restaurants."
     ]
@@ -57,7 +57,7 @@ const features = [
     ru: [
       "Открыть карту без интернета",
       "Загрузите нужные районы до поездки",
-      "Заранее откройте карту и просмотрите нужные районы с интернетом. Для новых данных и внешних ссылок понадобится сеть. В Премиуме карту также можно скачать в формате KML для сервиса «Google Мои карты»."
+      "Пока есть интернет, откройте карту и просмотрите нужные районы. Для новых данных и внешних ссылок понадобится сеть. В Премиуме карту также можно скачать в формате KML для сервиса «Google Мои карты»."
     ],
     en: [
       "Use the map offline",
@@ -170,7 +170,7 @@ function content(lang, count, prices) {
       '<strong>Бесплатно открыты 17 мест.</strong> Попробуйте поиск, посмотрите фото и советы, сохраните место в «Хочу» и откройте маршрут в Google Maps.',
       '<strong>Explore 17 places for free.</strong> Search, see photos and tips, save a place to your wish list and get directions in Google Maps.')}</p>
     <p class="lead">${t(
-      '<b>Обычный</b> подойдёт, если вы сами планируете день. <b>Премиум</b> — если хотите поручить маршрут консьержу, сравнить цены и найти места из любимых влогов.',
+      '<b>Обычный</b> подойдёт, если вы сами планируете день. <b>Премиум</b> нужен, если хотите поручить маршрут консьержу, сравнить цены и найти места из любимых влогов.',
       '<b>Standard</b> is for planning your own day. Choose <b>Premium</b> for concierge itineraries, price comparisons and places from your favourite vlogs.')}</p>
     ${comparison(t, count, prices)}
     <p class="free">${t(

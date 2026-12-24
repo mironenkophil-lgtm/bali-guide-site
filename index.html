@@ -201,7 +201,7 @@
           <p class="count"><span data-en="The map now covers">Сейчас на карте</span> <b><span id="place-count" data-en="776 places">776 мест</span></b> <span data-en="across Bali, Nusa Penida and Nusa Lembongan.">на Бали, Нуса‑Пениде и Лембонгане.</span></p>
           <details>
             <summary data-en="Where the recommendations come from">Откуда взялись рекомендации</summary>
-            <p data-en="Sources include 125 videos from 18 YouTube channels and posts from 76 Instagram accounts.">Среди источников карты — 125 видео с 18 каналов YouTube и публикации 76 аккаунтов в Instagram.</p>
+            <p data-en="Sources include 125 videos from 18 YouTube channels and posts from 76 Instagram accounts.">Рекомендации взяты из 125 видео с 18 каналов YouTube, публикаций 76 аккаунтов в Instagram и других источников.</p>
             <ul>
               <li>Adelle</li><li>Allison Baek</li><li>Atelier Romy</li>
               <li>Hamimommy</li><li>Jasmine Bickel</li><li>kiana</li>
@@ -598,7 +598,7 @@
       aboutDialog.showModal();
       aboutDialog.querySelector('.story').scrollTop = 0;
       try {
-        const {prepareAbout} = await import('./about.js?v=1');
+        const {prepareAbout} = await import('./about.js?v=2');
         if (aboutDialog.open) prepareAbout(aboutDialog);
       } catch {
         const en = document.documentElement.lang === 'en';
@@ -674,8 +674,8 @@
   <script>try{const theme=new URLSearchParams(location.search).get('theme');if(theme)localStorage.setItem('theme',theme);if(localStorage.getItem('theme')==='classic'){document.getElementById('theme').disabled=true;document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
   <script defer src="vendor/leaflet.js"></script>
   <script defer src="vendor/leaflet.markercluster.js"></script>
-  <script defer src="i18n.js?v=4b8d092d1c412970"></script>
-  <script defer src="app.js?v=029320df866cf2d0"></script>
+  <script defer src="i18n.js?v=36b16ef2e14fcd9d"></script>
+  <script defer src="app.js?v=3f568f03da7be361"></script>
   <header>
     <h1><a href="./"><svg role="img" aria-label="Bali Places" width="60" height="11"><use href="#bali-logo"/></svg></a></h1>
     <nav aria-label="Ссылки и язык">
